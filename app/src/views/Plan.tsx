@@ -6,7 +6,7 @@ import { dt, num, t } from '../i18n';
 import { find, flushAll, get, manuscript, patch, placeOf, put, run, set, setPrefs, sumWords, toast, useStore, walk, type BNode, type View } from '../store';
 import { Head, IB } from '../ui/kit';
 import { jumpTo, openCodex, tasks, useOpen, type Aufgabe } from '../ui/Page';
-import { STEPS } from '.';
+import { STEPS } from '../views';
 import { useScenes } from './Plot';
 
 type Punkt = { k: string; l: string; ok: boolean; info?: string; teil?: number; los: () => void; was: string; kann?: boolean };
