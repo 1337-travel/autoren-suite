@@ -78,7 +78,7 @@ impl App {
                 let v: Vec<String> = (0..s.pages().min(6)).filter_map(|i| pdf::svg_page(&s, i)).filter(|x| x.len() > 900).take(2).collect();
                 Ok(json!({"pages": v, "width": l.width, "height": l.height}))
             }
-            // Text sample as an image so that the surface does not need the fonts itself
+            // Render a font sample as an image so the UI does not need the font installed.
             "font" => {
                 let f = a.s("family")?;
                 let q = suite_typeset::markup::q;

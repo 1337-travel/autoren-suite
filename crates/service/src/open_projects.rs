@@ -177,7 +177,7 @@ impl App {
                     })
                     .collect::<Vec<_>>()))
             }
-            // Merge both versions. Before a stand is created, the copy migrates to the folder "conflicts".
+            // Save a snapshot before merging the versions and archive the duplicate in konflikte.
             "merge" => {
                 let f = pick()?;
                 let (_t, mut other) = open_copy(&f)?;

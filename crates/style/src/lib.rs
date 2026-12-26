@@ -39,7 +39,7 @@ pub struct Finding {
     pub to: usize,
     pub sev: u8,
     pub hint: String,
-    /// Joint key of matching hits
+    /// Shared key for matching results.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub group: String,
     /// In the case of repetitions, the place before: paragraph, from, until
@@ -815,7 +815,7 @@ fn plain_noun(w: &str) -> bool {
         .iter()
         .any(|n| w.strip_suffix("en").unwrap_or(w).ends_with(n))
 }
-/// "And, "or" before a new subset with its own bent verb separates like a comma.
+/// Treat und and oder like commas before a new clause with its own finite verb.
 fn split_at(t: &[Tok], st: usize, i: usize) -> bool {
     let fin = |x: &Tok| matches!(x.tag, 5 | 8);
     t.get(i + 1).is_some_and(|x| matches!(x.low.as_str(), "und" | "oder" | "aber")) && t[st..=i].iter().any(fin) && t[i + 2..].iter().take(4).any(fin)
@@ -981,7 +981,7 @@ pub struct Frequent {
     pub ratio: Option<f64>,
     /// Unusual (log-likelihood versus the comparative value)
     pub score: f64,
-    /// Name of a figure or place
+    /// Character or location name.
     pub name: bool,
 }
 /// Old writing for the comparison: "Knowed" is "knew", "that" is that.

@@ -44,8 +44,8 @@ export const exec = (c: Command) => {
   return r;
 };
 
-// ------------ Markers (codex, style, search, read out) -----------
-export type Hit = { block: number; from: number; to: number; cls: string; attrs?: Record<string, string>; /** Instead of highlighting a trade mark at this point */ marke?: string };
+// Markers for Codex entries, style suggestions, search and narration.
+export type Hit = { block: number; from: number; to: number; cls: string; attrs?: Record<string, string>; /** Place a marker here instead of highlighting the text. */ marke?: string };
 type Deco = Record<string, DecorationSet>;
 export const decoKey = new PluginKey<Deco>('markierungen');
 const deco = () =>

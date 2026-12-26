@@ -1075,7 +1075,7 @@ impl Project {
     }
 
     // ---------- Backup --------
-    /// Complete, tested fuse as ZIP. Cleans up old fuses.
+    /// Write and verify a full ZIP backup, then prune older backups.
     pub fn backup(&mut self, target: &Path, keep_all: bool) -> Result<PathBuf> {
         std::fs::create_dir_all(target)?;
         let title = self.collection_get("settings", "project").get("title").and_then(|t| t.as_str()).unwrap_or("Projekt").to_string();

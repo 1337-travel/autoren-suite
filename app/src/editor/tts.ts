@@ -7,7 +7,7 @@ import { te } from '../messages';
 import { blocks, blockText, at } from './pos';
 import { activeView, paint, views } from './SceneEditor';
 
-/** Read out Sentence by sentence: with the voices of the operating system or its own program. */
+/** Read one sentence at a time using a system or built-in voice. */
 let on = false;
 let turn: object = {};
 let paused = false;

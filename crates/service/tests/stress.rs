@@ -288,7 +288,7 @@ fn beschaedigte_dateien() {
     assert_eq!(call(&a, "scene.node", json!({"id": ids[0]})), before);
 }
 
-/// A corrupted project file or backup: clear message, no crash, and backup helps.
+/// Report corrupted projects or backups without crashing and offer recovery.
 #[test]
 fn beschaedigtes_projekt() {
     let t = tempfile::tempdir().unwrap();

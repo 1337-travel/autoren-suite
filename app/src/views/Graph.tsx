@@ -90,7 +90,7 @@ function Inner({ open }: { open: (id: string) => void }) {
   const [lose, setLose] = useState(false);
   // "Environment of: only entries that are at most as many steps away
   const shown = useMemo(() => {
-    // Those who are not yet connected to anyone stand in the way. Without lines there is nothing to hide.
+    // Hide isolated characters only when at least one relationship exists.
     if (!mid || !codex[mid]) return lose || !links.length ? null : new Set(links.flat());
     const set = new Set([mid]);
     for (let i = 0; i < far; i++) { const now = new Set(set); for (const [a, b] of links) { if (now.has(a)) set.add(b); if (now.has(b)) set.add(a); } }

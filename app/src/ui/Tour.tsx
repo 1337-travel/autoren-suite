@@ -111,7 +111,7 @@ function Karte({ i }: { i: number }) {
     const b = setInterval(f, 400);
     return () => { clearTimeout(a); clearInterval(b); };
   }, [i]); // eslint-disable-line
-  // Read out and then go on
+  // Continue after the narration finishes.
   useEffect(() => {
     if (!loud) return hush;
     let off = false;

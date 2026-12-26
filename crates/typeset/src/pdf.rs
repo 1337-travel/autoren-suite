@@ -49,7 +49,7 @@ pub struct Set {
     pub segs: Vec<Seg>,
     pub report: Report,
     pub geo: Geo,
-    /// Headings with page from 0, for bookmarks
+    /// Headings with zero-based page indices for bookmarks.
     pub heads: Vec<(Head, usize)>,
     /// Marks and register entries with printed page numbers
     pub known: Known,
@@ -321,7 +321,7 @@ fn set_long(b: &Book, l: &Layout, print: bool, x: &Extra, words: usize, mut geo:
         geo.total = n as u32;
     };
     let count = |s: &[Seg]| s.iter().map(Seg::len).sum::<usize>() as u32;
-    // If the count continues in the next band, it must start to the right
+    // Start on a right-hand page when numbering continues into the next volume.
     let m = if print { ru.multiple } else { 1 }.max(if x.band.is_some() { 2 } else { 1 });
     if let Some(s) = segs.last_mut() {
         s.pad = 0;

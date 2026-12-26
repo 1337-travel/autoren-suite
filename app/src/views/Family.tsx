@@ -51,7 +51,7 @@ export function family(rels: Rel[], only?: string): Tree {
     if (own) { for (const x of [r.a, r.b]) if (!own.children.includes(x)) own.children.push(x); } else fam.set(`g${r.a}`, { parents: [], children: [r.a, r.b] });
   }
   const families = [...fam.values()];
-  // Units: Couples (also several marriages) stand side by side
+  // Keep partners side by side, including those with multiple marriages.
   const unit = new Map<string, string[]>();
   for (const i of ids) unit.set(i, [i]);
   for (const [a, b] of [...pairs, ...families.filter((f) => f.parents.length === 2).map((f) => f.parents as [string, string])]) {

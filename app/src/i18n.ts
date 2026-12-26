@@ -9,7 +9,7 @@ export function t(de: string, ...a: (string | number)[]): string {
   return a.length ? s.replace(/\{(\d)\}((?: \p{L}+){0,3})/gu, (_, i, w: string) => String(a[+i]) + (w && String(a[+i]) === '1' ? einzahl(w) : w)) : s;
 }
 const EINS: Record<string, string> = Object.fromEntries('Wörter Wort,Wörtern Wort,Seiten Seite,Szenen Szene,Stränge Strang,Stationen Station,Stellen Stelle,Merkstellen Merkstelle,Fundstellen Fundstelle,Hinweise Hinweis,Dateien Datei,Hördateien Hördatei,Überschneidungen Überschneidung,Stunden Stunde,Minuten Minute,Kapiteln Kapitel,Verbindungen Verbindung,Tage Tag,Tagen Tag,Wochen Woche,Monate Monat,Monaten Monat,Jahre Jahr,Jahren Jahr,Figuren Figur,Personen Person,Drehorte Drehort,Orte Ort,Schriften Schrift,Rückmeldungen Rückmeldung,Quellen Quelle,Notizen Notiz,Namen Name,Löschungen Löschung,Kommentare Kommentar,Vorschläge Vorschlag,Änderungen Änderung,Formatänderungen Formatänderung,Warnungen Warnung,Einträge Eintrag,Einträgen Eintrag,Bilder Bild,Bildern Bild,Fassungen Fassung,Punkte Punkt,Bücher Buch,Büchern Buch,Fragen Frage,Aufgaben Aufgabe,Antworten Antwort,Sätze Satz,Sätzen Satz,Absätze Absatz,Bände Band,Bänden Band,Blätter Blatt,Ereignisse Ereignis,Geräte Gerät,Stände Stand,sind ist,haben hat,liegen liegt,passen passt,werden wird,stehen steht,fehlen fehlt,fehlten fehlte,brauchen braucht'.split(',').map((x) => x.split(' ') as [string, string]));
-/** "1 scenes are" becomes "1 scene is" so that texts with numbers also vote for one. */
+/** Use singular forms for a count of one. */
 function einzahl(w: string): string {
   if (lang !== 'en') return w.replace(/\p{L}+/gu, (x) => EINS[x] ?? x);
   let done = false;

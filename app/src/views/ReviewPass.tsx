@@ -21,7 +21,7 @@ const M = schema.marks;
 type Spot = { block: number; from: number; to: number; kind: string; title: string; text: string; word: string; rep: string[]; rule?: string; cut?: boolean; vor?: [number, number, number] };
 /** With these clues often already helps the pranking. */
 const CUT = ['fuellwort', 'adverb'];
-/** When passing without selection from: These hints apply to the whole scene, not one spot. */
+/** Disable selection during a pass for suggestions that apply to the entire scene. */
 const WHOLE = ['dialoganteil', 'rhythmus', 'haeufigkeit', 'lesbarkeit'];
 
 async function look(id: string, kind: 'stilgang' | 'fehler', skip: string[]): Promise<Spot[]> {

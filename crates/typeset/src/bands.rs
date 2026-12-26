@@ -33,7 +33,7 @@ pub fn split(b: &Book, l: &Layout) -> Result<Vec<Book>> {
         .map(|(i, w)| {
             let mut c = Book { units: vec![], media: Default::default(), ..b.clone() };
             c.units = b.units[w[0]..w[1]].to_vec();
-            // Only the pictures of this band, otherwise strangers would be checked
+            // Restrict image checks to this volume.
             for u in &c.units {
                 u.node.walk(&mut |n| {
                     if n.kind == "image" {
@@ -147,7 +147,7 @@ pub fn propose(b: &Book, l: &Layout, count: usize) -> Result<Proposal> {
     }
     cuts[0].2 = 1;
     let n = cuts.len();
-    // Each further band gets its own title
+    // Give each additional volume its own title.
     let head = 6.0;
     let end = |j: usize| if j < n { cuts[j].2 as f64 } else { total as f64 + 1.0 };
     let solve = |k: usize| -> Vec<usize> {

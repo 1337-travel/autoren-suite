@@ -2,7 +2,7 @@ import { api } from './api';
 import { t } from './i18n';
 import { get, opened, project, put, run, set, setPrefs, toast } from './store';
 
-/** Exercise book: a full novel with around 600 pages to try out search, sentence and edition. */
+/** Use a complete novel of roughly 600 pages to try searching, typesetting and exporting. */
 export async function openDemo() {
   await run(async () => {
     toast(t('Lege das Übungsbuch an …'));

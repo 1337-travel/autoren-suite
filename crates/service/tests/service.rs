@@ -225,7 +225,7 @@ fn reihe() {
     assert_eq!(call(&a, "series.list", json!({})).as_array().unwrap().len(), 2, "die Reihe ist auch vom anderen Band aus bekannt");
 }
 
-/// A reset folder or server must not delete anything, must stand out and heal by itself.
+/// Detect an empty or reset sync target and restore its contents without propagating deletions.
 #[test]
 fn abgleich_erkennt_alten_stand() {
     let t = tempfile::tempdir().unwrap();

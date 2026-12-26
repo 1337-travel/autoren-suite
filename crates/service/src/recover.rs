@@ -1,4 +1,4 @@
-//! View and retrieve individual scenes from a backup without changing the project.
+//! Browse and restore individual scenes without modifying the backup.
 use crate::{App, A};
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
@@ -9,7 +9,7 @@ fn words(n: &Node) -> usize {
     n.textblocks().iter().map(|b| b.plain_all().split_whitespace().count()).sum()
 }
 impl App {
-    /// Unpack backup into your own folder and open only for reading. The last one remains to make sheets fast.
+    /// Open a read-only copy of the backup in a separate directory.
     fn peek_backup<T>(&self, file: &Path, f: impl FnOnce(&mut Project) -> Result<T>) -> Result<T> {
         let m = std::fs::metadata(file).map_err(|_| anyhow!("Die Sicherung wurde nicht gefunden."))?;
         let ts = m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |d| d.as_millis());
@@ -36,7 +36,7 @@ impl App {
                 let l: Vec<Value> = p.linear(false)?.into_iter().filter(|(_, m)| !matches!(m.get("kind").and_then(Value::as_str), Some("manuscript" | "file" | "web"))).map(|(d, m)| json!({"id": m.get("id"), "title": m.get("title"), "kind": m.get("kind"), "words": m.get("words"), "depth": d})).collect();
                 Ok(json!({"scenes": l, "words": p.total_words()?}))
             }),
-            // Difference of a scene between backup and today
+            // Compare a scene with its backed-up version.
             "scene" => {
                 let id = a.s("scene")?;
                 let old = self.peek_backup(&file, |p| p.scene_node(id)).ok();
@@ -46,7 +46,7 @@ impl App {
                     None => Ok(json!({"missing": true})),
                 }
             }
-            // Retrieve the scene: The current text is preserved as a stand. If the scene no longer exists, it will be re-created.
+            // Save the current scene as a snapshot before restoring it. Recreate deleted scenes as needed.
             "take" => {
                 self.guest("scene.set", a)?;
                 let id = a.s("scene")?;

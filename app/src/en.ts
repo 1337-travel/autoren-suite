@@ -1,4 +1,5 @@
 export const EN: Record<string, string> = {
+"der Sätze": "of sentences",
 "Die letzte Sicherung konnte nicht erstellt werden. Abbrechen hält das Buch geöffnet. Prüfe den Sicherungsordner und den freien Speicherplatz.": "The final backup could not be created. Cancel to keep the book open and check the backup folder and available disk space.",
 "Ohne neue Sicherung schließen": "Close without a new backup",
 "Winterlicht": "Winter Light",

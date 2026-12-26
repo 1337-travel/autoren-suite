@@ -9,7 +9,7 @@ import { ORTE2 } from './places2';
 import { WESEN2 } from './creatures2';
 export type { Bild, Farben };
 export { GRUND, HAARE, HAUT };
-/** Put together by groups so that old and new images of a group stand together. */
+/** Keep old and new illustrations together within each group. */
 const sammeln = (...l: Bild[][]) => { const a = l.flat(); return [...new Set(a.map((b) => b.g))].flatMap((g) => a.filter((b) => b.g === g)); };
 export const FIGUREN = sammeln(F1, FIGUREN2);
 export const WESEN = sammeln(W1, WESEN2);

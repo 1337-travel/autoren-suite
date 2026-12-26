@@ -159,7 +159,7 @@ function Join() {
 }
 
 // ---------- Settings ---------
-/** Select the reading voice: included, from the operating system or your own program. With audio sample. */
+/** Preview and select a bundled voice, system voice or external speech provider. */
 export function VoicePick() {
   const v = useStore((s) => s.prefs.stimme) ?? '';
   const lang = useStore((s) => s.settings.project?.lang) ?? 'de';

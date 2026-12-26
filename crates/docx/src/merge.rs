@@ -309,7 +309,7 @@ fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
             b_del[b] = Some(m.clone());
         }
     }
-    // Mapping the basis on today's stand
+    // Map the original version to the current text.
     let os: Vec<char> = ou.iter().map(|u| u.c).collect();
     let mut b2o: Vec<Option<usize>> = vec![None; bu.len()];
     if os == bs {
@@ -631,9 +631,9 @@ fn has_text(n: &Node) -> bool {
 }
 
 pub struct Input<'a> {
-    /// Stand at export per scene
+    /// Scene state at export.
     pub base: &'a BTreeMap<String, Node>,
-    /// Today's stand per scene
+    /// Current scene state.
     pub ours: &'a BTreeMap<String, Node>,
     /// Order of scenes during export
     pub order: &'a [String],

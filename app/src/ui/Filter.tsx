@@ -46,7 +46,7 @@ export function FilterBox({ f, on, close }: { f: Filter; on: (f: Filter) => void
   cur.current = f;
   const keys = new Set<string>();
   walk(binder, (n) => (n.keywords ?? []).forEach((k) => keys.add(k)));
-  // In the scene text the core searches, the hits hang on the filter
+  // The backend searches scene text and attaches matches to the filter.
   useEffect(() => {
     if (!f.text || !f.q || f.q.length < 2) return;
     let off = false;

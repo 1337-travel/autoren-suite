@@ -15,7 +15,7 @@ const DOPPELT_NIE: &[&str] = &["ich", "du", "er", "es", "wir", "man", "und", "od
 fn finite(t: &str) -> bool {
     t.starts_with("VER:") && !t.contains("INF") && !t.contains("PA1") && !t.contains("PA2") && !t.contains("IMP") && !t.contains("EIZ")
 }
-/// Person and number of a bended form: "VER:3:SIN:PRAE" and "VER:AUX:3:SIN:PRAE".
+/// Person and number of an inflected verb, e.g. VER:3:SIN:PRÄ or VER:AUX:3:SIN:PRÄ.
 fn person(t: &str) -> Option<(char, &str)> {
     let mut p = t.split(':').skip(1).skip_while(|x| !["1", "2", "3"].contains(x));
     Some((p.next()?.chars().next()?, p.next()?))
@@ -53,7 +53,7 @@ pub(crate) fn check(t: &[W], out: &mut Raw) {
             if n.is_some_and(|n| n.space && n.is(PRON) && !n.upper()) {
                 let komma = v.is_some_and(|x| x.w == ",");
                 let davor = if komma { i.checked_sub(2).map(|j| &t[j]) } else { v };
-                // A minor sentence must follow: In the end, the bent verb
+                // Expect a subordinate clause with the finite verb at the end.
                 let ende = (i + 2..t.len()).take_while(|j| t[*j].word()).last();
                 let verb_letzt = ende.is_some_and(|j| t[j].any(finite)) && !t.get(i + 2).is_some_and(|x| x.any(finite) && ende != Some(i + 2));
                 let verb = (i + 2..t.len()).take_while(|j| t[*j].word()).any(|j| t[j].any(finite));
@@ -142,7 +142,7 @@ fn artikel(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<Strin
         }
         let art = if ind { "IND" } else { "DEF" };
         let adj: Vec<_> = x.tags.iter().filter(|z| z.contains(art)).filter_map(|z| nominal(z, "ADJ:").or_else(|| nominal(z, "PA1:")).or_else(|| nominal(z, "PA2:"))).collect();
-        // Only if the dictionary knows the form bent at all
+        // Require a dictionary entry for the inflected form.
         if !x.tags.iter().any(|z| z.contains("DEF") || z.contains("IND") || z.contains("SOL")) {
             return;
         }

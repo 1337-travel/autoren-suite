@@ -24,7 +24,7 @@ const FRAGEN_SACH: [string, string, string][] = [
   ['einsatz', 'Was macht dein Buch anders?', 'Jeder Schritt mit Einkaufsliste, Zeitangabe und einem Plan B, wenn etwas schiefgeht.'],
   ['haken', 'Warum soll man dir glauben?', 'Von einer Tischlerin, die in zwanzig Jahren jeden Fehler selbst gemacht hat.'],
 ];
-/** Turns that stand in a lot of flap texts. */
+/** Phrases common in book blurbs. */
 const FLOSKELN = ['nichts ist, wie es scheint', 'nichts ist wie es scheint', 'ein wettlauf gegen die zeit', 'wettlauf gegen die zeit', 'dunkles geheimnis', 'dunkle geheimnisse', 'dem tod ins auge', 'atemberaubend', 'packend', 'fesselnd', 'mitreißend', 'stellt ihr leben auf den kopf', 'ihr leben auf den kopf', 'sein leben auf den kopf', 'ihre welt gerät ins wanken', 'auf der suche nach sich selbst', 'gefühlvoll', 'emotionale achterbahn', 'achterbahn der gefühle', 'nichts mehr, wie es war', 'nothing is as it seems', 'race against time', 'dark secret', 'gripping', 'page-turner', 'unputdownable', 'turned upside down', 'heart-wrenching', 'rollercoaster'];
 const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
 export function Blurb() {

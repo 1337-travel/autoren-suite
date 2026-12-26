@@ -341,7 +341,7 @@ impl R<'_> {
         } else {
             Role::Text
         };
-        // Pictures stand as their own blocks
+        // Store images as separate blocks.
         let mut imgs = vec![];
         c.retain(|n| {
             if n.kind == "image" || n.kind == "page_break" {

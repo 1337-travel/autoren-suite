@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { t } from '../i18n';
 import { get, set, setPrefs, useStore, type View } from '../store';
 
-/** Short guidance on the real surface: a spot brighter, next to it a set. */
+/** Highlight a single control in the live interface and explain it in one sentence. */
 const STOPS: { at: string; view?: View; title: string; text: string }[] = [
   { at: '.schritte', view: 'schreiben', title: 'Vier Schritte bis zum Buch', text: 'Planen, Schreiben, Überarbeiten, Veröffentlichen. Du kannst jederzeit hin und her springen.' },
   { at: '.baum', view: 'schreiben', title: 'Deine Gliederung', text: 'Kapitel enthalten Szenen. Ein Klick öffnet, ziehen ordnet um, ein Rechtsklick zeigt alles Weitere.' },

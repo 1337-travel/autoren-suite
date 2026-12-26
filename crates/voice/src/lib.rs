@@ -1,4 +1,4 @@
-//! Built-in reading voice. Calculates on this computer, without Internet and without foreign programs.
+//! Built-in speech synthesis runs locally and offline.
 //! Model: Supertonic 3 (Supertone Inc., OpenRAIL-M), four subnets and ten voices in one folder.
 use anyhow::{anyhow, bail, Context, Result};
 use rten::{Model, ModelOptions, ValueOrView};
@@ -123,7 +123,7 @@ impl Voice {
         Ok(trim(w.iter().copied().take(len).collect()))
     }
 }
-/// Information showing playback programs to a listening file.
+/// Metadata displayed by audio players.
 pub struct Tag<'a> {
     pub title: &'a str,
     pub album: &'a str,

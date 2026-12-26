@@ -21,7 +21,7 @@ pub struct German {
     tk: Tokenizer,
     rules: Rules,
 }
-/// Style checks the style check, quotation marks and strokes sets the typography. Figures are also allowed to talk as they want.
+/// Leave style, quotation marks and dashes to their respective checks. Dialogue can use informal language.
 const OFF: &[&str] = &["TYPOGRAPHY", "STYLE", "COLLOQUIALISMS", "REDUNDANCY", "GENDER_NEUTRALITY", "EMPFOHLENE_RECHTSCHREIBUNG", "CORRESPONDENCE", "SEMANTICS", "PROPER_NOUNS"];
 /// From the disabled groups, however: "greater as
 const ON: &[&str] = &["KOMP_WIE"];

@@ -91,7 +91,7 @@ impl Speller {
         }
         false
     }
-    /// Bended separable verbs that are missing in the dictionary: "kaputtging, "pre-beautiful.
+    /// Handle missing dictionary forms of separable verbs such as kaputtging.
     fn trennbar(&self, w: &str) -> bool {
         const VOR: [&str; 37] = ["auseinander", "kaputt", "schief", "zurück", "herunter", "hinunter", "herauf", "hinauf", "heraus", "hinaus", "herein", "hinein", "herüber", "hinüber", "hervor", "herum", "umher", "vorbei", "vorüber", "voran", "voraus", "vorwärts", "weiter", "zusammen", "entgegen", "entlang", "empor", "davon", "dahin", "herbei", "hinzu", "herab", "hinab", "zurecht", "nieder", "fest", "fort"];
         // Small words that have just slipped together: "Continue

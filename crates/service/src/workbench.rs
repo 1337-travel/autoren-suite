@@ -1,4 +1,4 @@
-//! Workbench writing: what is in a scene, open spaces, contradictions, mix stands, opposites and word counting.
+//! Writing tools for scene details, unresolved items, inconsistencies and version merging.
 use crate::{App, A};
 use anyhow::{bail, Context, Result};
 use regex::Regex;
@@ -167,7 +167,7 @@ impl App {
         let figur = |id: &str| codex[id]["kind"].as_str().unwrap_or("figur") == "figur";
         let name = |id: &str| codex[id]["name"].as_str().unwrap_or("").to_string();
         let mut o: Vec<Value> = vec![];
-        // Characteristics: (figure, part) to colors with places
+        // Map each character and feature to the colors mentioned and their locations.
         let mut merkmal: BTreeMap<(String, &'static str), Vec<(HashSet<&'static str>, String, Value)>> = BTreeMap::new();
         let mut alter: BTreeMap<String, Vec<(i64, Option<chrono::NaiveDate>, Value)>> = BTreeMap::new();
         for (id, e) in codex.as_object().into_iter().flatten().filter(|(i, _)| figur(i)) {
@@ -273,7 +273,7 @@ impl App {
             for (w, (n, st)) in &namen {
                 let c: Vec<char> = w.chars().collect();
                 if fest.contains(w) || c[0] != k[0] || *n > n0.max(3) / 2 || !fast_gleich(&c, k) { continue; }
-                // Bended (Gretas) or an ordinary word
+                // Allow inflection (Gretas) and words that also serve as names.
                 if c.len() == k.len() + 1 && c.starts_with(k) && matches!(c[c.len() - 1], 's' | 'n' | 'e') || d.is_some_and(|d| d.lemma(w).is_some() || d.lemma(&w.to_lowercase()).is_some()) { continue; }
                 o.push(json!({"art": "name", "k": format!("name:{w}"), "figur": id, "wert": [w, k.iter().collect::<String>(), n.to_string()], "stellen": [st]}));
             }

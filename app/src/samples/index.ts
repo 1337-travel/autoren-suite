@@ -106,7 +106,7 @@ function mark(d: any, needle: string, m: any, extra?: any): boolean {
   }
   return false;
 }
-/** Stand of the sample book. Grows up when the tour shows something new. */
+/** Increment the sample book version when the tour needs new content. */
 export const STAND = 2;
 async function bild(i: string): Promise<Record<string, unknown>> {
   const [b, farben] = BILD[i] ?? [];

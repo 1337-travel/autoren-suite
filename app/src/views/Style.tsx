@@ -69,7 +69,7 @@ export function Stil() {
   const step = (d: number) => { const x = f[Math.max(0, Math.min(f.length - 1, at < 0 ? 0 : at + d))]; if (!x) return; if (f.indexOf(x) >= show) setShow(f.indexOf(x) + 40); go(x); setTimeout(() => box.current?.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' }), 60); };
   const allow = (w: string) => run(async () => { const o = get().settings.stil ?? {}; await put('settings', 'stil', { whitelist: [...new Set([...(o.whitelist ?? []), w.toLowerCase()])] }); });
   if (!n) return <div className="leer"><h2>{t('Noch kein Text')}</h2><p>{t('Sobald du etwas geschrieben hast, steht hier, was am Stil auffällt.')}</p><button className="btn haupt" onClick={() => set({ view: 'schreiben' })}>{t('Zum Schreiben')}</button></div>;
-  // Key figures for all tested scenes, weighted by words
+  // Weight metrics across checked scenes by word count.
   const ms = ready.map((x) => merk.get(x.id)!.r.metrics);
   const words = ms.reduce((a, m) => a + m.words, 0);
   const w = (k: string) => ms.reduce((a, m) => a + (m[k] ?? 0) * m.words, 0) / Math.max(1, words);

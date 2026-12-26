@@ -1,5 +1,5 @@
-//! Reports as PDF: progress, scene analysis, figure sheets, proof of writing.
-//! The surface sends simple building blocks, here a set A4 page is created.
+//! Generate PDF reports for progress, scene analysis, character sheets and writing activity.
+//! Typeset the UI's report blocks on A4 pages.
 use crate::markup::q;
 use crate::world::W;
 use anyhow::{anyhow, Result};

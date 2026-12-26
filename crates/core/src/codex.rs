@@ -1,4 +1,4 @@
-//! Find names from the codex in the text, also bent ("Annas", "the old ferryman").
+//! Match Codex names in context, including inflected forms such as Annas and des alten Fährmanns.
 use regex::Regex;
 use serde_json::{json, Value};
 

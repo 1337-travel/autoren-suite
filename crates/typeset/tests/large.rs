@@ -91,7 +91,7 @@ fn drei_baende() {
     let i = three.rfind("Hochwasser, I: ").expect("Gesamtregister");
     assert!(three[i..].contains("; II: ") && three[i..].contains("; III: "), "{}", &three[i..]);
     assert!(!t.iter().any(|x| x.contains(" 000")));
-    // Every band for itself
+    // Process each volume separately.
     let l = Layout { band_pages: "neu".into(), band_index: "jeder".into(), ..l };
     let v = bands::typeset_bands(&b, &l, true, false).unwrap();
     assert!(v.iter().all(|x| x.set.offset == 0));

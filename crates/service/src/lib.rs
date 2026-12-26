@@ -210,7 +210,7 @@ impl App {
             "backup_dir": self.backup_dir(p).to_string_lossy(),
         }))
     }
-    /// Before closing the program: day stand and backup.
+    /// Save daily progress and create a backup before exit.
     pub fn shutdown(&self) {
         // Last resort when the OS is already shutdown down.
         let _ = self.shutdown_checked(false);
@@ -345,7 +345,7 @@ impl App {
                 }
                 Ok(o)
             }
-            // Home: Stand of the open book remember, remove book from the shelf (the files remain)
+            // Save the current position or remove a book from the shelf without deleting files.
             "shelf.put" => {
                 let d = self.lock().p.as_ref().map(|p| p.dir.to_string_lossy().to_string()).ok_or_else(|| anyhow!("Kein Projekt geöffnet."))?;
                 let mut r = self.prefs()["recent"].as_array().cloned().unwrap_or_default();
@@ -592,7 +592,7 @@ impl App {
             // ---------- Search and replace ---------
             "search" => self.with(|p| p.search(a.s("q")?, a.i("limit", 60) as usize)),
             "refactor" => self.with(|p| p.refactor(a.s("find")?, a.so("replace").unwrap_or(""), a.b("regex"), a.b("case"), a.b("whole"), a.b("meta"), a.list("scenes"), a.b("apply"))),
-            // ----------- Stands --------
+            // Scene snapshots
             "snap.create" => self.with(|p| Ok(json!(p.snapshot_create(a.so("scene"), a.so("name").unwrap_or(""), a.so("kind").unwrap_or("hand"))?))),
             "snap.list" => self.with(|p| p.snapshots(a.so("scene"))),
             "snap.data" => self.with(|p| p.snapshot_data(a.s("id")?)),
@@ -690,7 +690,7 @@ impl App {
                 let lang = a.so("lang").unwrap_or("de");
                 let mut l = suite_style::frequencies(&t, lang, a.i("top", 200) as usize);
                 if let Some(d) = grammar::german().filter(|_| lang.starts_with("de")) {
-                    // Names do not know the lexicon, and they usually stand without an article: "Natalie went, but "the pocket watch"
+                    // Names rarely have articles in German. Compare Natalie ging with die Taschenuhr.
                     let mut n: std::collections::HashMap<String, (usize, usize)> = l.iter().filter(|x| !x.name && x.word.starts_with(char::is_uppercase) && d.unbekannt(&x.word) && d.unbekannt(&x.word.to_lowercase())).map(|x| (x.word.clone(), (0, 0))).collect();
                     for x in &t {
                         let mut davor = String::new();

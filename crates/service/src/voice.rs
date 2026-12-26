@@ -1,4 +1,4 @@
-//! Read out: with the built-in voice or a program like Piper. Both are running on this computer.
+//! Read aloud locally with a built-in voice or an external tool such as Piper.
 use crate::{App, A};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -121,7 +121,7 @@ impl App {
         v.sort_by_key(|(a, _)| std::cmp::Reverse(a.chars().count()));
         v
     }
-    /// Chapters as audio files. Continues to calculate in the background, the surface asks for the stand.
+    /// Render chapters to audio in the background so the UI stays responsive.
     fn record(&self, a: &A, who: usize) -> Result<Value> {
         if job().run {
             bail!("Es entsteht gerade schon eine Hördatei.");

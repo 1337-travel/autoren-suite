@@ -62,7 +62,7 @@ pub struct Layout {
     pub sep_image: String,
     /// none, line, double, corners
     pub frame: String,
-    /// Color cut: color (#rrggbb) or image running across all leaves
+    /// Use a solid color (#rrggbb) or a continuous image across the page edges.
     pub edge_color: String,
     pub edge_image: String,
     pub edge_all: bool,
@@ -74,7 +74,7 @@ pub struct Layout {
     pub own_print: OwnPrint,
     /// Split into volumes, empty = one volume
     pub bands: Vec<Band>,
-    /// further = page numbers run through, new = each band starts at 1
+    /// Continue pagination with weiter or restart at page one with neu.
     pub band_pages: String,
     /// last = total register in the last volume, all = in each, each = each volume only its entries
     pub band_index: String,

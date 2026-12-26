@@ -89,7 +89,7 @@ fn epub(d: &[u8]) -> Result<Buch> {
     for i in opf.deep("manifest").iter().flat_map(|m| m.els()) {
         man.insert(i.attr("id").unwrap_or("").into(), (i.attr("href").unwrap_or("").replace("%20", " "), i.attr("properties").unwrap_or("").into(), i.attr("media-type").unwrap_or("").into()));
     }
-    // Chapter names from the table of contents, for books without real headlines
+    // Use the table of contents when a book lacks chapter headings.
     let mut toc: HashMap<String, String> = HashMap::new();
     let last = |h: &str| h.split('#').next().unwrap_or("").rsplit('/').next().unwrap_or("").replace("%20", " ");
     let mut put = |h: &str, t: String| { let t = t.split_whitespace().collect::<Vec<_>>().join(" "); if !t.is_empty() { toc.entry(last(h)).or_insert(t); } };
@@ -292,7 +292,7 @@ pub fn lesen(name: &str, d: &[u8]) -> Result<Buch> {
         }
         _ => bail!("Dieses Dateiformat wird nicht eingelesen: .{ext}"),
     };
-    // If the document has no headlines, the lines themselves will help
+    // Infer headings from individual lines when the document has no heading styles.
     if o.kap.len() < 3 && !matches!(ext, "txt" | "text" | "md") {
         let v = klartext(&o.kap.iter().flat_map(|k| k.b.iter().cloned()).collect::<Vec<_>>().join("\n\n"));
         if v.len() > o.kap.len() + 1 { o.kap = v; }

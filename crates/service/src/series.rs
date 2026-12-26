@@ -28,7 +28,7 @@ impl App {
         if !r.is_object() {
             r = json!({});
         }
-        // Every band knows the whole series
+        // Each volume records the entire series.
         r[self.pid()?] = json!(paths);
         for p in v.iter().flatten() {
             if let Ok(q) = Project::open(p) {

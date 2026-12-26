@@ -155,7 +155,7 @@ export function closeProject() {
 async function closeToShelf(skipBackup: boolean) {
   return run(async () => {
     await flushAll();
-    // Last stand for the start page. The shelf shows where to go.
+    // Restore the most recent reading position on the home screen shelf.
     await run(async () => { const { noteShelf } = await import('./shelf'); const { dayGoal } = await import('./goals'); const m = manuscript(); const total = m ? sumWords(m) : 0; const h = s.days?.days?.[0]; const today = h ? total - (h.total - h.words) : 0; await noteShelf(today, dayGoal(s.settings.ziele ?? {}, total, today)); });
     await flushAll();
     if (get().saving) throw new Error(t('Noch nicht gespeichert. Bitte erneut versuchen.'));
@@ -201,7 +201,7 @@ export function parentOf(id: string): BNode | null {
   walk(s.binder, (x, _d, p) => { if (x.id === id) r = p; });
   return r;
 }
-/** Where a scene stands: "First book › First chapter. Without parts only the chapter. */
+/** Show the path to the scene, omitting the part when the book has none. */
 export function placeOf(id: string): string {
   const l: string[] = [];
   for (let p = parentOf(id); p && p.kind !== 'manuscript'; p = parentOf(p.id)) if (p.title) l.unshift(p.title);

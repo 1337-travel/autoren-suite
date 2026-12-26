@@ -118,7 +118,7 @@ impl App {
                 if ext == "scriv" || ext == "scrivx" {
                     return self.scriv(if ext == "scrivx" { path.parent().unwrap_or(path) } else { path });
                 }
-                // Moving with figures, places and notes
+                // Import characters, places and notes with the manuscript.
                 let moved = if path.is_dir() {
                     Some(umzug::folder(path)?)
                 } else if matches!(ext.as_str(), "zip" | "textpack" | "pltr" | "yw7" | "yw6") {

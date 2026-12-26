@@ -65,10 +65,10 @@ export function tile(bild: string, color: string, alpha: number): Promise<string
   return tiles.get(k)!;
 }
 const LAMP = 'radial-gradient(75vw 85vh at 26% 4%, rgb(255 206 128 / .26), transparent 62%), linear-gradient(rgb(14 8 3 / .30), rgb(14 8 3 / .52))';
-/** The course of the dark theme read from the style sheet */
+/** Read the dark theme gradient from the stylesheet. */
 function evening() { const x = document.createElement('i'); x.dataset.theme = 'nacht'; document.body.append(x); const g = getComputedStyle(x).getPropertyValue('--grund').trim(); x.remove(); return g; }
 let turn = 0;
-/** Bring everything to the side: runs with the theme, the tiles come a moment later. */
+/** Apply the theme immediately and add texture tiles when ready. */
 export async function dress(p: P, dark: boolean) {
   const d = document.documentElement;
   const n = ++turn;
@@ -83,9 +83,9 @@ export async function dress(p: P, dark: boolean) {
   const css = (key: string, v: string) => (v ? d.style.setProperty(key, v) : d.style.removeProperty(key));
   const col = (night ? pa.nacht : pa.tag) || (dark && !night ? '#ffffff' : '');
   css('--papierfarbe', col);
-  // On light paper it becomes darker to the edge, on dark only a warm glow remains
+  // Darken the edges of light paper. On dark paper, keep only the warm glow.
   const glow = !lamp ? '' : night ? 'radial-gradient(80vw 90vh at 38% 0, rgb(255 206 128 / .13), transparent 70%) fixed' : 'radial-gradient(95vw 120vh at 34% -6%, rgb(255 220 150 / .16) 0, rgb(214 150 66 / .15) 46%, rgb(120 74 22 / .24) 100%) fixed';
-  const eve = dark || lamp; // With lamp light it is evening, even in the bright theme
+  const eve = dark || lamp; // Lamplight creates an evening effect even in the light theme.
   const dc = de.bild ? (eve ? de.nacht : de.tag) : '';
   if (!de.bild && !lamp) { css('--grund', ''); css('--rahmen', ''); }
   const [a, b, card] = await Promise.all([
@@ -98,13 +98,13 @@ export async function dress(p: P, dark: boolean) {
   css('--papier', base ? (glow ? `${glow}, ${base}` : base) : glow ? `${glow}, var(--blatt)` : '');
   css('--karton', card ? `url(${card}) 0 0 / 420px` : '');
   if (de.bild || lamp) {
-    // Without your own table, the lamp light is above the course of the theme
+    // Overlay lamplight on the theme gradient when no desk surface is selected.
     const g = de.bild ? `url(${b}) 0 0 / ${de.size}px, ${dc}` : evening();
     css('--grund', lamp ? `${LAMP}, ${g}` : g);
     css('--rahmen', de.bild ? dc : '');
   }
 }
-/** What the leaf itself needs: colors, ink and, when sheets and surfaces are different light, the right theme. */
+/** Match ink and page colors to the paper when its brightness differs from the interface. */
 export function useSheet(words = 0) {
   const p = useStore((s) => s.prefs) as P;
   const pages = useStore((s) => s.settings.layout?.seiten) as number | undefined;
@@ -126,7 +126,7 @@ export function useSheet(words = 0) {
     return { style: st as React.CSSProperties, 'data-theme': night === dark ? undefined : night ? 'nacht' : 'loeschblatt' };
   }, [p.papier, p.tinte, p.papierHell, p.stapel, p.lampe, theme, words, pages]); // eslint-disable-line
 }
-/** The pile under the leaf grows with the book: 20 pages are a few leaves, 400 a thick pack. */
+/** Scale the paper stack with the typeset page count. */
 export function stack(words: number, pages: number | undefined, color: string, night: boolean): [string, number] {
   const s = Math.max(1, pages ?? words / 250);
   const n = Math.min(18, Math.max(1, Math.round(1.15 * s ** 0.43)));
@@ -154,9 +154,9 @@ export function ruleLines() {
   if (y > 0) d.style.setProperty('--phase', `${(y / z + 3).toFixed(2)}px`);
 }
 document.fonts?.addEventListener?.('loadingdone', () => { if (document.documentElement.dataset.papier === 'linien') ruleLines(); });
-/** Flashcards follow the paper, not the surface. */
+/** Match index cards to the paper color. */
 export const useCardTheme = () => { const p = useStore((s) => s.prefs) as P; return document.documentElement.dataset.theme === 'nacht' && p.papierHell ? 'loeschblatt' : undefined; };
-/** If writing is directly on a dark table, it needs bright colors, even if the theme is light. */
+/** Use light text when writing directly on a dark desk. */
 export const useDeskTheme = () => { const p = useStore((s) => s.prefs) as P; const th = document.documentElement.dataset.theme; return th !== 'nacht' && th !== 'kontrast' && (deskOf(p).dunkel || p.lampe) ? 'nacht' : undefined; };
 export const openDesk = () => { if (get().path && !['schreiben', 'karten'].includes(get().view)) set({ view: 'schreiben' }); set({ modal: { name: 'papier' } }); };
 export const wear = (id: string) => void setPrefs(MOODS.find((m) => m.id === id)!.p);

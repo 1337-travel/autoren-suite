@@ -1,4 +1,4 @@
-/** Cards on the board that remain connected to the book, and ready plates to start. */
+/** Linked cards and starter board templates. */
 import { api, toB64 } from './api';
 import { AVATARE, BAUSTEINE, svgText, WEITE } from './illustrations';
 import { t } from './i18n';
@@ -41,7 +41,7 @@ export async function dateien(el: readonly any[], da: Record<string, any> = {}) 
   }
   return f;
 }
-/** Maps of figures and places get their image from the codex to the corner. Map and picture move together. */
+/** Show a thumbnail from the Codex on character and location cards. */
 export function mitBildern(el: any[]) {
   const oben: any[] = [];
   const l = el.map((e) => {
@@ -200,7 +200,7 @@ export const TAFELN: Tafel[] = [
       return [m, ...o, ...o.map((x) => arrow(m, x))];
     }
     const rel = Object.values(get().relations).filter((x: any) => x.a !== x.b && f.some(([i]) => i === x.a) && f.some(([i]) => i === x.b));
-    // Connected figures stand in a circle, the others in a row below
+    // Arrange connected characters in a circle and place the rest in a row below.
     const im = f.map(([i]) => i).filter((i) => rel.some((x: any) => x.a === i || x.b === i));
     const lone = f.map(([i]) => i).filter((i) => !im.includes(i));
     const p = kreis(im, rel.map((x: any) => [x.a, x.b]));

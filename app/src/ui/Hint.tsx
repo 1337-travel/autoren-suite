@@ -19,7 +19,7 @@ async function load() {
     const i = /^[a-z]+\//.exec(k)?.[0].length ?? 0;
     return [k.slice(0, i) + bare(t(k.slice(i))).toLowerCase(), k];
   }));
-  // In comparison, key figures bring their explanation with
+  // Comparison metrics include their own explanations.
   for (const m of (await import('../practice')).METRICS) { const k = `vergleich/${m.n}`; if (!book[k]) { book[k] = t(m.was); index.set(`vergleich/${bare(t(m.n)).toLowerCase()}`, k); } }
   loaded = l;
 }

@@ -45,7 +45,7 @@ export function person(set: string, g: 'f' | 'm' | '', last: boolean, r = Math.r
   const fam = x === 'f' ? n.replace(/(sk|ck|dzk)i$/, '$1a').replace(/([oe]w|in)$/, (m) => (set === 'ru' ? `${m}a` : m)) : n;
   return pick(s[x], r) + (last ? ` ${fam}` : '');
 }
-/** Which existing figure reads so similar that you confuse it? */
+/** Find existing characters whose names could be confused with this one. */
 export function confusing(name: string, others: string[]): string | null {
   const f = (s: string) => s.trim().split(/\s+/)[0].toLowerCase();
   const a = f(name);

@@ -141,7 +141,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     ed.current.updateScene({ elements: [...ed.current.getSceneElements(), ...el], captureUpdate: m.CaptureUpdateAction.IMMEDIATELY });
     if (!at && (el[0].x < view.x || el[0].y < view.y || el[0].x + el[0].width > view.x + view.w || el[0].y + el[0].height > view.y + view.h)) ed.current.scrollToContent(undefined, { fitToViewport: true, viewportZoomFactor: 0.85, maxZoom: 1, animate: true });
   };
-  /** Use block, line or surface: at the mouse point or in the middle. */
+  /** Insert a component, line or shape at the pointer or in the center. */
   const setze = async (k: string, at?: { clientX: number; clientY: number }) => {
     const m = await import('@excalidraw/excalidraw');
     const s = ed.current.getAppState();
@@ -153,7 +153,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     const roh = k === 'land' ? linie(k, p.x, p.y, kueste(Math.random() * 1e6, 260 / z, 170 / z), { roundness: null }) : l ? linie(k, p.x - 125, p.y - 80) : stein(k, p.x, p.y, b?.frei ? undefined : 120);
     const el = wandeln(m, [roh]);
     const old = ed.current.getSceneElements();
-    // Surfaces belong under everything that already stands, but over the background
+    // Place filled shapes above the background and below existing elements.
     const base = l?.flaeche ? old.filter((e: any) => e.locked || (e.type === 'line' && e.backgroundColor !== 'transparent')) : old;
     ed.current.updateScene({ elements: l?.flaeche ? [...base, ...el, ...old.filter((e: any) => !base.includes(e))] : [...old, ...el], appState: { selectedElementIds: { [el[0].id]: true } }, captureUpdate: m.CaptureUpdateAction.IMMEDIATELY });
   };
@@ -173,7 +173,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     {ties.length > 0 && <div className="tafelhinweis"><span>{ties.length === 1 ? t('{0} und {1} sind hier verbunden, im Codex noch nicht.', get().codex[ties[0].a]?.name, get().codex[ties[0].b]?.name) : t('{0} Verbindungen stehen noch nicht im Codex.', ties.length)}</span><button className="btn klein" onClick={() => void (async () => { for (const x of ties) await put('relations', newId(), x); setTies([]); toast(t('Als Beziehung im Codex eingetragen')); })()}>{t('Eintragen')}</button></div>}
     <Ex excalidrawAPI={(a: any) => { ed.current = a; if ('__s' in window) Object.assign(window, { __tafel: a }); setTimeout(() => document.querySelector('.main-menu-trigger')?.setAttribute('aria-label', t('Menü')), 400); }} onLinkOpen={visit} initialData={init} langCode={getLang() === 'en' ? 'en' : 'de-DE'} theme={dark && get().boards[id]?.art !== 'karte' ? 'dark' : 'light'} onChange={(el: readonly any[], _s: any, files: any) => { if (!there.current && !el.length && last.current !== '[]') return; there.current = true; pend.current = { el, files }; look(el); tm.current ??= window.setTimeout(save, 1200); }} UIOptions={{ canvasActions: { loadScene: false, export: { saveFileToDisk: true }, toggleTheme: false } }} /></div>{side === 'buch' ? <FromBook on={on} place={(r) => void place(r)} /> : side === 'steine' ? <Steine nimm={(k) => void setze(k)} karte={get().boards[id]?.art === 'karte'} /> : null}</div>;
 }
-/** Everything to move in: landscape, buildings, paths, signs, figures, beings and things. */
+/** Draggable scenery, buildings, paths, signs, characters and creatures. */
 function Steine({ nimm, karte }: { nimm: (k: string) => void; karte: boolean }) {
   const [tab, setTab] = useState(karte ? 'karte' : 'figur');
   const [q, setQ] = useState('');

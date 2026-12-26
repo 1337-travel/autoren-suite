@@ -178,7 +178,7 @@ fn drehbuch_gesperrte_seiten() {
     let n4 = names(&pdf::lock_pages(&pdf::typeset(&b, &l, false).unwrap(), &b));
     println!("{n4:?}");
     assert!(n4.contains(&"4-5".to_string()) && !n4.contains(&"5".to_string()) && n4.contains(&"6".to_string()), "{n4:?}");
-    // Only the heading of page 5 is renamed or deleted: the page remains
+    // Renaming or deleting just the heading on page five must preserve that page.
     for f in [0, 1] {
         let mut w = v.clone();
         if f == 0 {

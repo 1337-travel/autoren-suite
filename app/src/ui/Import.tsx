@@ -49,7 +49,7 @@ export function Import() {
     if (!r) return;
     closeModal();
     if (r.first) set({ sel: [r.first], focus: r.first, view: 'schreiben' });
-    void tick(); // Read-in doesn't count as written today
+    void tick(); // Exclude imports from today's word count.
     toast(`${t('{0} Szenen mit {1} Wörtern eingelesen', r.scenes, num(r.words))}${r.codex ? `, ${t('{0} Einträge im Codex', r.codex)}` : ''}`);
   };
   const file = async () => { const x = await pick({ mode: 'open', title: t('Datei einlesen'), filters: [{ name: t('Manuskripte'), extensions: f?.ext ?? EXT }] }); if (x) await look(x); };

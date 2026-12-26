@@ -9,7 +9,7 @@ use suite_core::Node;
 use suite_typeset::layout::{self, Layout};
 use suite_typeset::{bands, cover, pdf};
 
-/// Citation style of the book: Select under "Output", otherwise the default of the template. "file" stands for your own CSL file.
+/// Use the selected citation style or the template default. The datei option loads a custom CSL file.
 fn style_of(p: &suite_core::Project, l: Option<&Layout>) -> Result<(String, Option<String>)> {
     let set = p.collection_get("settings", "layout");
     let name = match l {

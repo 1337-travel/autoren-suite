@@ -190,7 +190,7 @@ impl Sprache {
         if low.len() < 7 {
             return vec![];
         }
-        // "Writer" is not a plate of writing
+        // Avoid false compound splits such as Schriftsteller into Schrift and Teller.
         if ["schriftsteller", "schauspieler", "mitternacht", "augenblick", "urlaub", "gegenwart"].iter().any(|x| w.to_lowercase().starts_with(x)) {
             return vec![];
         }
@@ -218,7 +218,7 @@ impl Sprache {
         if depth > 3 {
             return None;
         }
-        // Longest back part first: the basic word stands right
+        // Check the longest suffix first because the head of a German compound comes last.
         for p in 3..w.len().saturating_sub(2) {
             let Some(right) = self.is_noun(&w[p..]) else { continue };
             let left = &w[..p];

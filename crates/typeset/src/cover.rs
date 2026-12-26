@@ -199,7 +199,7 @@ impl Entwurf {
         s
     }
 }
-/// Only the front side, without trimming: for designs, the small shop image and the e-book.
+/// Render the front cover without bleed for design previews and store thumbnails.
 pub fn front(c: &Cover, l: &Layout, image: Option<&[u8]>, own: &[(String, String, bool, Vec<u8>)]) -> Result<(String, f64, f64)> {
     let (fw, fh) = (l.width, l.height);
     let e = c.entwurf.clone().unwrap_or_default();

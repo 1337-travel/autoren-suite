@@ -94,7 +94,7 @@ export class SceneDoc {
 }
 let pend: Record<string, any> = {};
 let ct: number | undefined;
-/** Apply word numbers collected in the binder so that typing does not re-dramat the entire surface. */
+/** Batch word count updates so each keystroke does not redraw the entire UI. */
 function counts(id: string, r: any) {
   pend[id] = r;
   ct ??= window.setTimeout(() => {

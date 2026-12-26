@@ -27,12 +27,12 @@ const Punkte = ({ l, name, v, on }: { l: [string, string, string][]; name: strin
 const FARBNAMEN: Record<string, string> = { schwarz: 'schwarz', braun: 'braun', hell: 'hellbraun', blond: 'blond', rot: 'rot', grau: 'grau', weiss: 'weiß', blau: 'blau', pink: 'pink', sand: 'Sand', gruen: 'grün', rosa: 'rosa', flieder: 'Flieder', tuerkis: 'türkis', nacht: 'Nacht', rost: 'Rost', ocker: 'Ocker' };
 /** Seek in name, group and short name so that "Oma" also finds the old woman. */
 export const passt = (b: Bild, q: string) => { const w = q.trim().toLowerCase(); return [t(b.name), t(b.g), b.id.slice(b.id.indexOf('-') + 1)].some((x) => x.toLowerCase().includes(w)); };
-/** Buttons to jump into a group. Without choice all stand together. */
+/** Jump to a group or show all groups when none is selected. */
 export function Gruppen({ l, v, on }: { l: Bild[]; v: string; on: (g: string) => void }) {
   const g = [...new Set(l.map((b) => b.g))];
   return g.length < 2 ? null : <div className="gruppen" role="group" aria-label={t('Gruppe')}>{['', ...g].map((x) => <button key={x} className="chip" aria-pressed={v === x} onClick={() => on(x)}>{x ? t(x) : t('Alle')}</button>)}</div>;
 }
-/** Finished images for figures, beings, places and objects. */
+/** Built-in illustrations for characters, creatures, locations and objects. */
 export function BildWahl({ data }: { data?: any }) {
   const id = String(data?.id ?? '');
   const e = get().codex[id] ?? {};

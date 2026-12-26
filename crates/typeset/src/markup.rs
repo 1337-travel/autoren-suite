@@ -101,7 +101,7 @@ pub struct Reg {
 /// What is known in the movement of a piece about the rest of the work.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Known {
-    /// Mark → (band, page)
+    /// Map each marker to its volume and page.
     pub pages: std::collections::HashMap<String, (u32, u32)>,
     pub regs: Vec<Reg>,
 }
@@ -403,7 +403,7 @@ impl G<'_> {
             _ => self.blocks(&n.content, false),
         }
     }
-    /// Speech of a figure as unit: When changing sides (Mehr) and the name with (FORTS.).
+    /// Keep dialogue together. At a page break, add (MEHR) and repeat the speaker with (FORTS.).
     fn close_speech(&mut self) {
         if let Some((n, b)) = self.speech.take() {
             self.out.push_str(&if b.is_empty() { format!("#sp-figur[{n}]\n\n") } else { format!("#sp-rede([{n}], [{b}])\n\n") });
@@ -617,14 +617,14 @@ pub(crate) fn mark_of(n: &Node) -> u32 {
 }
 /// Find locked page beginnings in today's text. Fallen pages go to the place before it.
 ///
-/// Headlines and names are repeated in the script all the time. That's why it doesn't count on the line alone, but what comes after that.
+/// Screenplays repeat names and headings, so use the following text to disambiguate each line.
 fn find_locks(b: &Book, l: &Layout) -> BTreeMap<String, std::collections::HashMap<usize, Vec<String>>> {
     let mut o: BTreeMap<String, std::collections::HashMap<usize, Vec<String>>> = BTreeMap::new();
     let mut known: std::collections::HashMap<u32, u32> = Default::default();
     for h in l.locked.iter().flat_map(|k| k.blocks.iter()) {
         *known.entry(*h).or_default() += 1;
     }
-    // Only text that stands exactly once in the blocked version counts as proof ("ANNA" proves nothing)
+    // Only unique passages in the locked version establish a match. A repeated name like ANNA is insufficient.
     let once = |h: &u32| known.get(h) == Some(&1);
     let now: BTreeMap<&str, (usize, Vec<u32>)> = b.units.iter().enumerate().map(|(i, u)| (u.id.as_str(), (i, u.node.content.iter().map(mark_of).collect()))).collect();
     let words = |s: &str| s.split_whitespace().map(|w| w.to_lowercase()).collect::<Vec<_>>();
@@ -1204,7 +1204,7 @@ HINTERGRUND#set page(header: kopf(), footer: fuss(), background: hintergrund(), 
                 t.push_str(&format!("#block(above: 1.6em, below: 0.4em, sticky: true, strong({}))\n", q(&format!("{} {}{}", if de { "Band" } else { "Volume" }, roman(*nr), if title.is_empty() { String::new() } else { format!(": {title}") }))));
                 for x in heads {
                     refs.push(x.mark.clone());
-                    // The band is already in the headline
+                    // The heading already includes the volume number.
                     t.push_str(&format!("#verz(2, {}, if {1} in fern {{ zahl(fern.at({1}).at(1)) }})\n", q(&x.text), q(&x.mark)));
                 }
             }

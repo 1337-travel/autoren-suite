@@ -356,7 +356,7 @@ impl App {
                 }
                 Ok(json!({"code": code}))
             }
-            // Second device: Create project from the reconciliation folder
+            // Initialize the second device from the sync folder.
             "join" => {
                 let link = a.so("link").filter(|s| !s.trim().is_empty());
                 let net = link.map(|l| Remote::from_code(l, &self.cfg)).transpose()?;

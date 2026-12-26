@@ -8,7 +8,7 @@ import { target } from '../target';
 import { Edit, F, Num, Sel, Weekdays } from '../ui/kit';
 import { dayGoal, finish, iso, isFree, pace, streak, writingDays, type Goal } from '../goals';
 
-/** Words written today, calculated from the stand when opening. */
+/** Calculate today's word count relative to the opening snapshot. */
 export const todayWords = (total: number) => { const d = get().days; const h = d?.days?.[0]; return h && h.day === iso(new Date()) ? Math.max(0, total - (h.total - h.words)) : 0; };
 export function Curve({ days, goal }: { days: { day: string; total: number; words: number }[]; goal: number }) {
   const [hit, setHit] = useState<number | null>(null);

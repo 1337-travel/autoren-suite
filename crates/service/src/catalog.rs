@@ -71,7 +71,7 @@ impl App {
     }
     pub(crate) fn katalog(&self, cmd: &str, a: &A) -> Result<Value> {
         match cmd {
-            // A book, a format. The surface calls it one after the other and shows progress.
+            // Process one book and format per call so the UI can report progress.
             "one" => {
                 let dir = PathBuf::from(a.s("dir")?);
                 let kind = a.s("kind")?;
@@ -81,7 +81,7 @@ impl App {
                 let r = self.publish(&dir, kind, &to)?;
                 Ok(json!({"path": to.to_string_lossy(), "errors": r["errors"].as_u64().unwrap_or(0)}))
             }
-            // "More books of this book in all volumes of the series, each volume leaves itself away
+            // Copy the list of other books to every volume, excluding the volume itself.
             "more" => {
                 self.guest("coll.put", a)?;
                 let (here, src, me) = self.with(|p| Ok((p.dir.clone(), p.collection_get("settings", "mehr"), p.collection_get("settings", "project"))))?;

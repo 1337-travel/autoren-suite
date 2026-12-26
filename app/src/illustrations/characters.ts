@@ -1,4 +1,4 @@
-/** Drawn figures for the codex. Everything from simple shapes, self-designed, 200 × 200. */
+/** Original Codex character portraits built from simple shapes on a 200 × 200 canvas. */
 /** Own colors for a picture: background, skin (0 light to 5 dark) and hair. */
 export type Farben = { bg?: string; haut?: number; haar?: string };
 export type Bild = { id: string; name: string; g: string; svg: (c?: Farben) => string; /** Which can be changed. */ farben?: ('bg' | 'haut' | 'haar')[]; frei?: boolean; /** Width in relation to height, otherwise square. */ breit?: number };

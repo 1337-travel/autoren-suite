@@ -394,7 +394,7 @@ impl<'a> W<'a> {
             }
             "message" => {
                 let p = self.ppr(n, if n.attr("side") == "r" { "NachrichtRechts" } else { "NachrichtLinks" }, extra);
-                // The name stands as its own run and comes back to the field when reading in
+                // Restore the name from its preceding run on import.
                 let name = if n.attr("name").is_empty() { String::new() } else { format!("<w:r><w:rPr><w:rStyle w:val=\"NachrichtName\"/></w:rPr><w:t xml:space=\"preserve\">{}</w:t></w:r><w:r><w:rPr><w:rStyle w:val=\"NachrichtName\"/></w:rPr><w:br/></w:r>", esc(n.attr("name"))) };
                 let i = self.inline(&n.content);
                 self.out.push_str(&format!("<w:p>{p}{name}{i}</w:p>"));

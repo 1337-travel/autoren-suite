@@ -388,7 +388,7 @@ fn markdown_tree(files: Vec<(String, String)>, name: &str) -> Moved {
             (p.rsplit_once('/').map(|x| x.0.to_string()).unwrap_or_default(), l)
         }).filter(|x| !x.1.is_empty())
     });
-    // Folder of a Novelcrafter edition: novel.md is the book, the rest of the codex
+    // Import novel.md as the manuscript and other files as Codex entries in a Novelcrafter export.
     let main = files.iter().position(|(p, _)| p.rsplit('/').next() == Some("novel.md"));
     let mut order: Vec<usize> = (0..files.len()).collect();
     if let Some((dir, l)) = &longform {

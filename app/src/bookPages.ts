@@ -19,7 +19,7 @@ export const layoutOf = (saved: any, tpl: Tpl[]) => ({ ...(tpl.find((x) => x.id 
 export const groesseVon = (l: { width: number; height: number }) => (sizeOf(l) ? t(sizeOf(l)![1]).replace(/(\d),(\d)/g, `$1${komma()}$2`) : `${cm(l.width)} × ${cm(l.height)} cm`);
 const cm = (mm: number) => String(Math.round(mm) / 10).replace('.', komma());
 
-/** The set stand: pages of the whole book and each scene where a book page begins ([paragraph, characters, page]). */
+/** Typeset page count and the position of each page break within its scene. */
 export type Stand = { zeile: number; seiten: number; woerter: number; zeichen: number; norm: number; breite: number; hoehe: number; max: number; ms: number; text: number; starts: Record<string, [number, number, number][]>; von: Record<string, [number, number]>; key: string; chars: number };
 const sum = (l: BNode[]) => l.reduce((a, n) => a + n.chars, 0);
 export async function setzen(l: any): Promise<Stand> {

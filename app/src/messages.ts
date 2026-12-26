@@ -332,7 +332,7 @@ const M: [string, string][] = [
   ['„{0}“ ist keine Schrift im Format TTF oder OTF.', '“{0}” is not a TTF or OTF font.'],
 ];
 let rx: [RegExp, string][] | null = null;
-/** Reporting the core in the language of the surface. */
+/** Display backend messages in the current interface language. */
 export function te(s: string): string {
   if (getLang() !== 'en') return s.replace(/(\d)\.(\d) mm/g, '$1,$2 mm');
   rx ??= M.map(([d, e]) => [new RegExp(`^${d.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(.+?)')}$`, 's'), e]);

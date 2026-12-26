@@ -251,7 +251,7 @@ export const WAS: Record<string, [string, string]> = {
   'Lesbarkeit': ['Geschätzt aus Satz- und Wortlänge. Leicht heißt nicht besser, nur flüssiger zu lesen.', 'Estimated from sentence and word length. Easy does not mean better, just quicker to read.'],
   'LanguageTool verbinden': ['LanguageTool ist eine freie Grammatikprüfung. Mit eigenem Server bleibt dein Text auf dem Rechner.', 'LanguageTool is a free grammar checker. With your own server, your text stays on your computer.'],
 
-  // Edition: Printed Book
+  // Print output
   'Gedrucktes Buch': ['Setzt dein Buch wie eine Druckerei und speichert das PDF, das du hochlädst.', 'Typesets your book the way a printer does and saves the PDF you upload.'],
   'ausgabe/Umschlag': ['Vorderseite, Rücken und Rückseite in einer Datei, mit der richtigen Rückenbreite.', 'Front, spine and back in one file, with the correct spine width.'],
   'ausgabe/E-Book': ['Eine EPUB-Datei für tolino, Kindle, Apple Books und alle anderen.', 'An EPUB file for Kindle, Kobo, Apple Books and all the others.'],

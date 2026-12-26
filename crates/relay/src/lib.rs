@@ -130,7 +130,7 @@ impl State {
     }
     fn handle(&self, r: &mut Request) -> Result<Out> {
         let head = |r: &Request, k: &str| r.headers().iter().find(|h| h.field.as_str().as_str().eq_ignore_ascii_case(k)).map(|h| h.value.as_str().to_string()).unwrap_or_default();
-        // Behind a reverse proxy stands the real sender in the head; only believe your own computer
+        // Trust forwarded client addresses only from a local reverse proxy.
         let peer = r.remote_addr().map(|a| a.ip()).filter(|i| !i.is_loopback()).map(|i| i.to_string()).unwrap_or_else(|| head(r, "x-forwarded-for").rsplit(',').next().unwrap_or("").trim().to_string());
         {
             let mut b = self.bad.lock().unwrap_or_else(|e| e.into_inner());

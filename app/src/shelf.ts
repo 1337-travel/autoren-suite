@@ -21,7 +21,7 @@ async function thumb(sha: string): Promise<string> {
   c.getContext('2d')!.drawImage(i, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.8);
 }
-/** Stand of the open book for the start page remember. */
+/** Save the current book state for the home screen. */
 export async function noteShelf(today = 0, plan = 0): Promise<void> {
   const s = get();
   if (!s.path) return;
