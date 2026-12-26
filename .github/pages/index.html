@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autoren-Suite · Videos &amp; Handbooks</title>
+  <meta name="description" content="Stream the Autoren-Suite trailers and full walkthrough videos with searchable subtitles, or browse the illustrated English and German handbooks online.">
+  <style>
+    :root {
+      --bg: #faf8f2;
+      --surface: #ffffff;
+      --ink: #1c293f;
+      --muted: #515d70;
+      --accent: #964029;
+      --primary: #213657;
+      --border: #d7d4c9;
+      --soft: #f1eee4;
+      --shadow: 0 12px 34px rgba(34, 57, 87, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header, main, footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+    header, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-block: 22px;
+    }
+    header { border-bottom: 1px solid var(--border); }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav, .row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav { font-size: 15px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover, .lang-btn:hover { color: var(--accent); }
+    .brand {
+      font: bold 24px Georgia, serif;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .brand::before {
+      content: "❧";
+      color: var(--accent);
+      margin-right: 9px;
+    }
+    .lang-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      color: var(--ink);
+      font: 600 14px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .intro {
+      padding: 34px 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font: bold 12px system-ui, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      font: normal clamp(32px, 4.4vw, 52px)/1.08 Georgia, serif;
+      letter-spacing: -0.03em;
+      margin: 6px 0 8px;
+    }
+    .intro p {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--muted);
+    }
+    .cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+    .tab {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      font: inherit;
+    }
+    .tab:hover { border-color: var(--accent); }
+    .tab[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(33, 54, 87, 0.2);
+    }
+    .tab-lang {
+      display: inline-block;
+      font: 700 11px system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+    .tab-title {
+      display: block;
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+    .tab-meta {
+      display: block;
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+    .theater {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #131c2b;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #131c2b;
+    }
+    .video-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .video-info h2 {
+      font: bold 19px/1.25 Georgia, serif;
+      margin: 0;
+    }
+    .video-info .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .video-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      align-items: center;
+    }
+    .status-note {
+      font-size: 13px;
+      color: var(--accent);
+      padding: 8px 20px;
+      background: #fdf3ef;
+      border-top: 1px solid #eccfc5;
+      display: none;
+    }
+    .status-note.show { display: block; }
+    .transcript-panel {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .transcript-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .transcript-head h3 {
+      margin: 0;
+      font: bold 16px Georgia, serif;
+    }
+    .transcript-head span {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 8px;
+      font-weight: normal;
+      font-family: system-ui, sans-serif;
+    }
+    .search-input {
+      min-width: 240px;
+      flex: 0 1 320px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 14px system-ui, sans-serif;
+    }
+    .cue-list {
+      max-height: 320px;
+      overflow-y: auto;
+      divide-y: 1px solid var(--border);
+    }
+    .cue-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      padding: 9px 18px;
+      border: 0;
+      border-bottom: 1px solid #ebe8de;
+      background: transparent;
+      color: var(--ink);
+      font: 14px/1.45 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .cue-btn:hover { background: #f8f5ec; }
+    .cue-btn.active {
+      background: #fdf1ec;
+      color: var(--ink);
+    }
+    .cue-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 13px;
+      padding-top: 1px;
+    }
+    .cue-empty {
+      padding: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .cards {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font: bold 20px Georgia, serif;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    @media (max-width: 860px) {
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .tabs { grid-template-columns: 1fr; }
+      .intro { padding-top: 22px; }
+      .cue-btn { grid-template-columns: 62px 1fr; gap: 8px; padding: 9px 12px; }
+      .search-input { min-width: 0; width: 100%; flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/1337-travel/autoren-suite">Autoren-Suite</a>
+    <nav>
+      <a href="https://github.com/1337-travel/autoren-suite/releases/download/v3.4.1/Autoren-Suite-Setup.exe" id="nav-win">Windows (.exe)</a>
+      <a href="https://github.com/1337-travel/autoren-suite/releases/download/v3.4.1/autoren-suite_3.4.1_amd64.deb" id="nav-lin">Linux (.deb)</a>
+      <a href="./Autoren-Suite-Handbook-EN.html">Handbook (EN)</a>
+      <a href="./Autoren-Suite-Handbook-DE.html">Handbuch (DE)</a>
+      <a href="https://github.com/1337-travel/autoren-suite">GitHub</a>
+      <button class="lang-btn" id="lang-toggle" type="button">Deutsch</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow" id="eyebrow">Version 3.4.1 · Offline · Windows &amp; Linux · GPL-3.0</div>
+        <h1 id="page-title">Watch &amp; explore Autoren-Suite</h1>
+        <p id="page-desc">Stream both trailers and the complete 40+ minute guided walkthroughs in 1080p HD with searchable subtitles — or open the illustrated handbooks right in your browser.</p>
+      </div>
+      <div class="cta-group">
+        <a class="btn-primary" id="btn-release" href="https://github.com/1337-travel/autoren-suite/releases/latest">Download v3.4.1</a>
+        <a class="btn-secondary" id="btn-handbook" href="./Autoren-Suite-Handbook-EN.html">Read Illustrated Handbook</a>
+      </div>
+    </section>
+
+    <div class="tabs" id="video-tabs" role="tablist" aria-label="Videos"></div>
+
+    <section class="theater" aria-label="Video player">
+      <div class="video-wrap">
+        <video id="player" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="status-note" id="status-note"></div>
+      <div class="video-bar">
+        <div class="video-info">
+          <h2 id="now-title">English Trailer</h2>
+          <div class="sub" id="now-credit">Synthetic narration · Supertonic 3</div>
+        </div>
+        <div class="video-links">
+          <a id="dl-mp4" href="#">Download MP4</a>
+          <a id="dl-srt" href="#">Download SRT</a>
+          <button class="lang-btn" id="copy-link" type="button">Copy direct link</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="transcript-panel" aria-label="Interactive captions and jump search">
+      <div class="transcript-head">
+        <h3>
+          <span id="cue-heading" style="margin:0;color:inherit;font:inherit">Chapters &amp; subtitle search</span>
+          <span id="cue-count"></span>
+        </h3>
+        <input class="search-input" id="cue-search" type="search" placeholder="Filter subtitles (e.g. Codex, cover, EPUB)…" aria-label="Search subtitles">
+      </div>
+      <div class="cue-list" id="cue-list">
+        <p class="cue-empty" id="cue-empty">Loading subtitles…</p>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h3 id="hb-en-title">Illustrated Handbook (English)</h3>
+        <p id="hb-en-desc">104 screenshots covering Plan, Write, Revise, Publish, imports, backups, privacy switches and keyboard shortcuts.</p>
+        <div class="cta-group">
+          <a class="btn-primary" href="./Autoren-Suite-Handbook-EN.html">Open online</a>
+          <a class="btn-secondary" href="https://github.com/1337-travel/autoren-suite/releases/download/v3.4.1/Autoren-Suite-Handbook-EN.html">Download HTML</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3 id="hb-de-title">Bebildertes Handbuch (Deutsch)</h3>
+        <p id="hb-de-desc">104 Bildschirmfotos zu Planen, Schreiben, Überarbeiten, Veröffentlichen, Import, Sicherungen, Datenschutz und Tastenkürzeln.</p>
+        <div class="cta-group">
+          <a class="btn-primary" href="./Autoren-Suite-Handbook-DE.html">Online öffnen</a>
+          <a class="btn-secondary" href="https://github.com/1337-travel/autoren-suite/releases/download/v3.4.1/Autoren-Suite-Handbook-DE.html">HTML herunterladen</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Benjamin Hassenpflug · GPL-3.0-only</span>
+    <nav>
+      <a href="https://github.com/1337-travel/autoren-suite">Repository</a>
+      <a href="https://github.com/1337-travel/autoren-suite/releases/tag/v3.4.1">Release v3.4.1</a>
+      <a href="https://github.com/1337-travel/autoren-suite/blob/main/NOTICES.md">Third-party notices</a>
+      <a id="coffee" href="https://www.paypal.me/BenjaminHassenpflug">Buy me a coffee</a>
+    </nav>
+  </footer>
+
+  <script src="./hls.min.js"></script>
+  <script>
+    const REL = 'https://github.com/1337-travel/autoren-suite/releases/download/v3.4.1/';
+    const VIDEOS = [
+      {
+        id: 'preview-en',
+        lang: 'en',
+        langLabel: 'English · Trailer',
+        title: 'English Trailer · Overview',
+        tabTitle: 'English Trailer',
+        duration: '1:38 · HD',
+        type: 'mp4',
+        src: './media/preview-en.mp4',
+        vtt: './media/preview-en.vtt',
+        poster: './posters/player-trailer-en.jpg',
+        mp4: REL + 'preview-en.mp4',
+        srt: REL + 'preview-en.srt',
+        trackLabel: 'English',
+        sizeNote: '7.5 MB'
+      },
+      {
+        id: 'guide-en',
+        lang: 'en',
+        langLabel: 'English · Walkthrough',
+        title: 'Full English Walkthrough · All 59 Stops',
+        tabTitle: 'Full Walkthrough (EN)',
+        duration: '40:44 · HD + CC',
+        type: 'hls',
+        src: './stream/guide-en/index.m3u8',
+        vtt: './media/guide-en.vtt',
+        poster: './posters/player-guide-en.jpg',
+        mp4: REL + 'guide-en.mp4',
+        srt: REL + 'guide-en.srt',
+        trackLabel: 'English',
+        sizeNote: '140 MB offline MP4'
+      },
+      {
+        id: 'preview-de',
+        lang: 'de',
+        langLabel: 'Deutsch · Trailer',
+        title: 'Deutscher Trailer · Überblick',
+        tabTitle: 'Deutscher Trailer',
+        duration: '1:45 · HD',
+        type: 'mp4',
+        src: './media/preview-de.mp4',
+        vtt: './media/preview-de.vtt',
+        poster: './posters/player-trailer-de.jpg',
+        mp4: REL + 'preview-de.mp4',
+        srt: REL + 'preview-de.srt',
+        trackLabel: 'Deutsch',
+        sizeNote: '7.3 MB'
+      },
+      {
+        id: 'guide-de',
+        lang: 'de',
+        langLabel: 'Deutsch · Rundgang',
+        title: 'Kompletter Rundgang · Alle Funktionen',
+        tabTitle: 'Kompletter Rundgang (DE)',
+        duration: '45:09 · HD + UT',
+        type: 'hls',
+        src: './stream/guide-de/index.m3u8',
+        vtt: './media/guide-de.vtt',
+        poster: './posters/player-guide-de.jpg',
+        mp4: REL + 'guide-de.mp4',
+        srt: REL + 'guide-de.srt',
+        trackLabel: 'Deutsch',
+        sizeNote: '485 MB offline MP4'
+      }
+    ];
+
+    const UI = {
+      en: {
+        toggle: 'Deutsch',
+        eyebrow: 'Version 3.4.1 · Offline · Windows & Linux · GPL-3.0',
+        title: 'Watch & explore Autoren-Suite',
+        desc: 'Stream both trailers and the complete 40+ minute guided walkthroughs in 1080p HD with searchable subtitles — or open the illustrated handbooks right in your browser.',
+        release: 'Download v3.4.1',
+        handbook: 'Read Illustrated Handbook',
+        handbookHref: './Autoren-Suite-Handbook-EN.html',
+        credit: 'Synthetic narration · Supertonic 3',
+        dlMp4: 'Download MP4',
+        dlSrt: 'Download SRT',
+        copy: 'Copy direct link',
+        copied: 'Link copied',
+        cueHeading: 'Chapters & subtitle search',
+        searchPlaceholder: 'Filter subtitles (e.g. Codex, cover, timeline, EPUB)…',
+        loading: 'Loading subtitles…',
+        noMatches: 'No subtitle lines match your filter.',
+        loadErr: 'Subtitles could not be loaded for this video.',
+        streamErr: 'Streaming playback failed in this browser. You can still download the MP4 below.',
+        coffee: 'Buy me a coffee'
+      },
+      de: {
+        toggle: 'English',
+        eyebrow: 'Version 3.4.1 · Offline · Windows & Linux · GPL-3.0',
+        title: 'Autoren-Suite ansehen & entdecken',
+        desc: 'Beide Trailer und die kompletten Rundgänge (40+ Minuten) direkt in 1080p HD mit durchsuchbaren Untertiteln streamen — oder die bebilderten Handbücher im Browser lesen.',
+        release: 'Version 3.4.1 laden',
+        handbook: 'Handbuch öffnen',
+        handbookHref: './Autoren-Suite-Handbook-DE.html',
+        credit: 'Synthetische Stimme · Supertonic 3',
+        dlMp4: 'MP4 laden',
+        dlSrt: 'SRT laden',
+        copy: 'Direktlink kopieren',
+        copied: 'Link kopiert',
+        cueHeading: 'Kapitel & Untertitel-Suche',
+        searchPlaceholder: 'Untertitel durchsuchen (z. B. Codex, Umschlag, Plot, EPUB)…',
+        loading: 'Untertitel werden geladen…',
+        noMatches: 'Keine Untertitel passen zu diesem Suchbegriff.',
+        loadErr: 'Die Untertitel konnten nicht geladen werden.',
+        streamErr: 'Das Streaming hat in diesem Browser nicht funktioniert. Du kannst die MP4-Datei unten herunterladen.',
+        coffee: 'Einen Kaffee spendieren'
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const player = $('player');
+    let hls = null;
+    let uiLang = 'en';
+    let currentVideo = VIDEOS[0];
+    let cues = [];
+
+    function parseInitialState() {
+      const params = new URLSearchParams(location.search);
+      const qv = (params.get('v') || '').trim().toLowerCase();
+      const hash = location.hash.replace(/^#/, '').trim().toLowerCase();
+      const match = VIDEOS.find(v => v.id === qv) || VIDEOS.find(v => v.id === hash);
+      if (match) {
+        currentVideo = match;
+        uiLang = match.lang;
+      } else if (hash === 'de') {
+        uiLang = 'de';
+        currentVideo = VIDEOS.find(v => v.id === 'preview-de');
+      }
+    }
+
+    function fmtTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function parseTimestamp(str) {
+      const clean = str.trim().replace(',', '.');
+      const parts = clean.split(':').map(Number);
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      return 0;
+    }
+
+    function parseVtt(text) {
+      const blocks = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split(/\n\n+/);
+      const out = [];
+      for (const block of blocks) {
+        const lines = block.trim().split('\n');
+        const idx = lines.findIndex(l => l.includes('-->'));
+        if (idx === -1) continue;
+        const times = lines[idx].split('-->');
+        if (times.length < 2) continue;
+        const start = parseTimestamp(times[0]);
+        const end = parseTimestamp(times[1].trim().split(/\s+/)[0]);
+        const caption = lines.slice(idx + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+        if (caption) out.push({ start, end, text: caption });
+      }
+      return out;
+    }
+
+    function showStatus(msg) {
+      const el = $('status-note');
+      el.textContent = msg || '';
+      el.classList.toggle('show', Boolean(msg));
+    }
+
+    function renderTabs() {
+      const wrap = $('video-tabs');
+      wrap.innerHTML = '';
+      for (const v of VIDEOS) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-pressed', String(v.id === currentVideo.id));
+        btn.innerHTML = `<span class="tab-lang">${v.langLabel}</span><span class="tab-title">${v.tabTitle}</span><span class="tab-meta">${v.duration}</span>`;
+        btn.onclick = () => selectVideo(v, true);
+        wrap.append(btn);
+      }
+    }
+
+    function renderUI() {
+      const t = UI[uiLang];
+      document.documentElement.lang = uiLang;
+      $('lang-toggle').textContent = t.toggle;
+      $('eyebrow').textContent = t.eyebrow;
+      $('page-title').textContent = t.title;
+      $('page-desc').textContent = t.desc;
+      $('btn-release').textContent = t.release;
+      $('btn-handbook').textContent = t.handbook;
+      $('btn-handbook').href = t.handbookHref;
+      $('now-credit').textContent = `${t.credit} · ${currentVideo.duration}`;
+      $('dl-mp4').textContent = `${t.dlMp4} (${currentVideo.sizeNote})`;
+      $('dl-srt').textContent = t.dlSrt;
+      $('copy-link').textContent = t.copy;
+      $('cue-heading').textContent = t.cueHeading;
+      $('cue-search').placeholder = t.searchPlaceholder;
+      $('coffee').textContent = t.coffee;
+      renderTabs();
+      renderCues();
+    }
+
+    function renderCues() {
+      const list = $('cue-list');
+      const query = $('cue-search').value.trim().toLowerCase();
+      const filtered = query ? cues.filter(c => c.text.toLowerCase().includes(query)) : cues;
+      $('cue-count').textContent = cues.length ? `(${filtered.length} / ${cues.length})` : '';
+      list.innerHTML = '';
+      if (!cues.length) {
+        const p = document.createElement('p');
+        p.className = 'cue-empty';
+        p.textContent = UI[uiLang].loading;
+        list.append(p);
+        return;
+      }
+      if (!filtered.length) {
+        const p = document.createElement('p');
+        p.className = 'cue-empty';
+        p.textContent = UI[uiLang].noMatches;
+        list.append(p);
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      for (const cue of filtered) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cue-btn';
+        btn.dataset.start = String(cue.start);
+        btn.dataset.end = String(cue.end);
+        const ts = document.createElement('span');
+        ts.className = 'cue-time';
+        ts.textContent = fmtTime(cue.start);
+        const txt = document.createElement('span');
+        txt.textContent = cue.text;
+        btn.append(ts, txt);
+        btn.onclick = () => {
+          player.currentTime = cue.start;
+          player.play().catch(() => {});
+        };
+        frag.append(btn);
+      }
+      list.append(frag);
+    }
+
+    function highlightActiveCue() {
+      const now = player.currentTime;
+      const items = $('cue-list').querySelectorAll('.cue-btn');
+      let activeEl = null;
+      for (const el of items) {
+        const s = Number(el.dataset.start);
+        const e = Number(el.dataset.end);
+        const isActive = now >= s && now <= e + 0.15;
+        el.classList.toggle('active', isActive);
+        if (isActive && !activeEl) activeEl = el;
+      }
+      if (activeEl && !player.paused) {
+        const box = $('cue-list');
+        const top = activeEl.offsetTop;
+        const bottom = top + activeEl.offsetHeight;
+        if (top < box.scrollTop || bottom > box.scrollTop + box.clientHeight) {
+          box.scrollTop = Math.max(0, top - box.clientHeight / 3);
+        }
+      }
+    }
+
+    async function loadSubtitles(v) {
+      cues = [];
+      renderCues();
+      try {
+        const res = await fetch(v.vtt);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        if (currentVideo.id !== v.id) return;
+        cues = parseVtt(text);
+        renderCues();
+      } catch (err) {
+        if (currentVideo.id !== v.id) return;
+        $('cue-list').innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'cue-empty';
+        p.textContent = UI[uiLang].loadErr;
+        $('cue-list').append(p);
+      }
+    }
+
+    function attachSource(v, autoplay) {
+      if (hls) {
+        hls.destroy();
+        hls = null;
+      }
+      player.pause();
+      player.removeAttribute('src');
+      player.poster = v.poster;
+
+      const oldTracks = player.querySelectorAll('track');
+      oldTracks.forEach(tr => tr.remove());
+
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.srclang = v.lang;
+      track.label = v.trackLabel;
+      track.src = v.vtt;
+      track.default = true;
+      player.append(track);
+
+      showStatus('');
+
+      const enableCaptions = () => {
+        if (player.textTracks && player.textTracks.length) {
+          player.textTracks[0].mode = 'showing';
+        }
+      };
+
+      if (v.type === 'hls') {
+        if (window.Hls && Hls.isSupported()) {
+          hls = new Hls({
+            startLevel: -1,
+            maxBufferLength: 30,
+            enableWorker: true
+          });
+          hls.loadSource(v.src);
+          hls.attachMedia(player);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            enableCaptions();
+            if (autoplay) player.play().catch(() => {});
+          });
+          hls.on(Hls.Events.ERROR, (_, data) => {
+            if (data && data.fatal) {
+              showStatus(UI[uiLang].streamErr);
+            }
+          });
+        } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
+          player.src = v.src;
+          player.addEventListener('loadedmetadata', () => {
+            enableCaptions();
+            if (autoplay) player.play().catch(() => {});
+          }, { once: true });
+        } else {
+          showStatus(UI[uiLang].streamErr);
+        }
+      } else {
+        player.src = v.src;
+        player.addEventListener('loadedmetadata', () => {
+          enableCaptions();
+        }, { once: true });
+        if (autoplay) player.play().catch(() => {});
+      }
+    }
+
+    function selectVideo(v, autoplay) {
+      currentVideo = v;
+      $('now-title').textContent = v.title;
+      $('dl-mp4').href = v.mp4;
+      $('dl-srt').href = v.srt;
+      $('cue-search').value = '';
+      const url = new URL(location.href);
+      url.searchParams.set('v', v.id);
+      url.hash = '';
+      history.replaceState(null, '', url.toString());
+      renderUI();
+      attachSource(v, autoplay);
+      loadSubtitles(v);
+    }
+
+    $('lang-toggle').onclick = () => {
+      uiLang = uiLang === 'en' ? 'de' : 'en';
+      renderUI();
+    };
+    $('cue-search').addEventListener('input', renderCues);
+    $('copy-link').onclick = async () => {
+      const shareUrl = `${location.origin}${location.pathname}?v=${currentVideo.id}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        $('copy-link').textContent = UI[uiLang].copied;
+        setTimeout(() => { $('copy-link').textContent = UI[uiLang].copy; }, 1600);
+      } catch (_) {}
+    };
+    player.addEventListener('timeupdate', highlightActiveCue);
+
+    parseInitialState();
+    selectVideo(currentVideo, false);
+  </script>
+</body>
+</html>

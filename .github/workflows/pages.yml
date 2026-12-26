@@ -1,0 +1,124 @@
+name: Deploy video player and handbooks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/pages/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Ensure ffmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Prepare static site skeleton and hls.js
+        run: |
+          mkdir -p site/media site/posters site/stream/guide-en site/stream/guide-de
+          cp -r .github/pages/* site/
+          cp .github/screenshots/player-*.jpg site/posters/
+          curl -fsSL "https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" -o site/hls.min.js
+          test -s site/hls.min.js
+
+      - name: Download v3.4.1 release videos, subtitles, and handbooks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/rel
+          gh release download v3.4.1 --repo "${{ github.repository }}" --dir /tmp/rel \
+            -p "preview-en.mp4" \
+            -p "preview-en.srt" \
+            -p "preview-de.mp4" \
+            -p "preview-de.srt" \
+            -p "guide-en.mp4" \
+            -p "guide-en.srt" \
+            -p "guide-de.mp4" \
+            -p "guide-de.srt" \
+            -p "Autoren-Suite-Handbook-EN.html" \
+            -p "Autoren-Suite-Handbook-DE.html"
+          ls -lh /tmp/rel
+
+      - name: Place handbooks and remux videos for web streaming
+        run: |
+          mv /tmp/rel/Autoren-Suite-Handbook-EN.html /tmp/rel/Autoren-Suite-Handbook-DE.html site/
+
+          for name in preview-en preview-de; do
+            ffmpeg -y -i "/tmp/rel/${name}.mp4" \
+              -map 0:v:0 -map 0:a:0 -c copy -movflags +faststart \
+              "site/media/${name}.mp4"
+          done
+
+          for name in guide-en guide-de; do
+            ffmpeg -y -i "/tmp/rel/${name}.mp4" \
+              -map 0:v:0 -map 0:a:0 -c copy \
+              -f hls -hls_time 15 -hls_playlist_type vod \
+              -hls_segment_filename "site/stream/${name}/%03d.ts" \
+              "site/stream/${name}/index.m3u8"
+          done
+
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          for name in ("preview-en", "preview-de", "guide-en", "guide-de"):
+              src = Path("/tmp/rel") / f"{name}.srt"
+              dst = Path("site/media") / f"{name}.vtt"
+              text = src.read_text(encoding="utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+              text = re.sub(r"(\d{2}:\d{2}:\d{2}),(\d{3})", r"\1.\2", text)
+              dst.write_text("WEBVTT\n\n" + text.strip() + "\n", encoding="utf-8")
+              print(f"Wrote {dst} ({dst.stat().st_size} bytes)")
+          PY
+
+          rm -rf /tmp/rel
+
+      - name: Verify Pages size limits
+        run: |
+          total_mb=$(du -sm site | awk '{print $1}')
+          echo "Total site size: ${total_mb} MB"
+          test "$total_mb" -lt 950
+          echo "Checking for any single file over 25 MB..."
+          oversized=$(find site -type f -size +25M)
+          if [ -n "$oversized" ]; then
+            echo "Oversized files found:"
+            echo "$oversized"
+            exit 1
+          fi
+          echo "Largest 5 files:"
+          find site -type f -printf "%s %p\n" | sort -rn | head -n 5
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
