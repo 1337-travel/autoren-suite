@@ -1,0 +1,13 @@
+[package]
+name = "suite-cite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Belege und Literaturverzeichnis nach CSL für Word und E-Book"
+
+[dependencies]
+suite-core = { path = "../core" }
+hayagriva = { version = "0.10.1", features = ["archive"] }
+anyhow.workspace = true
+serde_json.workspace = true

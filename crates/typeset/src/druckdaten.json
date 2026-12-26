@@ -1,0 +1,360 @@
+{
+ "stand": "2026-12-23",
+ "anbieter": {
+  "kdp": {
+   "name": "Amazon KDP",
+   "quelle": "https://kdp.amazon.com/de_DE/help/topic/GVBQ3CMEQW3W2VL6",
+   "geprueft": "2026-12-23",
+   "hinweis": "",
+   "seiten": [
+    {
+     "einband": "hardcover",
+     "min": 75,
+     "max": 550
+    },
+    {
+     "breite_ab": 215,
+     "papier": "creme",
+     "min": 24,
+     "max": 550
+    },
+    {
+     "breite_ab": 215,
+     "min": 24,
+     "max": 590
+    },
+    {
+     "hoehe_ab": 290,
+     "papier": "creme",
+     "min": 24,
+     "max": 730
+    },
+    {
+     "hoehe_ab": 290,
+     "farbe": true,
+     "min": 24,
+     "max": 590
+    },
+    {
+     "hoehe_ab": 290,
+     "min": 24,
+     "max": 780
+    },
+    {
+     "breite_ab": 209,
+     "papier": "creme",
+     "min": 24,
+     "max": 750
+    },
+    {
+     "breite_ab": 209,
+     "min": 24,
+     "max": 800
+    },
+    {
+     "papier": "creme",
+     "min": 24,
+     "max": 776
+    },
+    {
+     "min": 24,
+     "max": 828
+    }
+   ],
+   "teiler": 2,
+   "farbauftrag": 300,
+   "beschnitt": 3.175,
+   "bund": [
+    [
+     150,
+     9.6
+    ],
+    [
+     300,
+     12.7
+    ],
+    [
+     500,
+     15.9
+    ],
+    [
+     700,
+     19.1
+    ],
+    [
+     100000,
+     22.3
+    ]
+   ],
+   "rand": 6.4,
+   "rand_beschnitt": 9.6,
+   "ruecken": {
+    "weiss": 0.0572,
+    "creme": 0.0635,
+    "farbe": 0.0596,
+    "paperback": 0,
+    "hardcover": 4.8,
+    "geschaetzt": false
+   },
+   "ruecktext_ab": 80,
+   "decke": {
+    "breiter": 5,
+    "hoeher": 6,
+    "einschlag": 15
+   }
+  },
+  "ingram": {
+   "name": "IngramSpark",
+   "quelle": "https://www.ingramspark.com/hubfs/downloads/file-creation-guide.pdf",
+   "geprueft": "2026-12-23",
+   "hinweis": "Die Rückenbreite steht verbindlich nur in der Umschlagvorlage von IngramSpark (Cover Template Generator). Je nach Papier sind auch nur 900 Seiten (Hardcover 840) möglich.",
+   "seiten": [
+    {
+     "papier": "creme",
+     "min": 18,
+     "max": 1050
+    },
+    {
+     "min": 18,
+     "max": 1200
+    }
+   ],
+   "teiler": 2,
+   "farbauftrag": 240,
+   "beschnitt": 3.175,
+   "bund": [
+    [
+     100000,
+     13
+    ]
+   ],
+   "rand": 13,
+   "rand_beschnitt": 13,
+   "ruecken": {
+    "weiss": 0.0572,
+    "creme": 0.0572,
+    "farbe": 0.0726,
+    "paperback": 0,
+    "hardcover": 0,
+    "geschaetzt": true
+   },
+   "ruecktext_ab": 48,
+   "decke": {
+    "breiter": 8,
+    "hoeher": 6,
+    "einschlag": 16
+   }
+  },
+  "bod": {
+   "name": "BoD",
+   "quelle": "https://www.bod.ch/buch-drucken",
+   "geprueft": "2026-12-23",
+   "hinweis": "Keine Schnittmarken. Maße des Umschlags bitte mit dem Umschlagrechner von BoD vergleichen. BoD nennt an anderer Stelle noch 700 Seiten als Grenze.",
+   "seiten": [
+    {
+     "min": 24,
+     "max": 900
+    }
+   ],
+   "teiler": 2,
+   "farbauftrag": 300,
+   "beschnitt": 5,
+   "bund": [
+    [
+     200,
+     13
+    ],
+    [
+     400,
+     16
+    ],
+    [
+     100000,
+     19
+    ]
+   ],
+   "rand": 10,
+   "rand_beschnitt": 10,
+   "ruecken": {
+    "weiss": 0.054,
+    "creme": 0.06975,
+    "farbe": 0.0575,
+    "paperback": 0.5,
+    "hardcover": 4.5,
+    "geschaetzt": true
+   },
+   "ruecktext_ab": 48,
+   "decke": {
+    "breiter": 3,
+    "hoeher": 6,
+    "einschlag": 16
+   }
+  },
+  "epubli": {
+   "name": "epubli",
+   "quelle": "https://www.epubli.com/buch/klebebindung",
+   "geprueft": "2026-12-23",
+   "hinweis": "Datei höchstens 250 MB, keine Schnittmarken.",
+   "seiten": [
+    {
+     "einband": "hardcover",
+     "min": 36,
+     "max": 980
+    },
+    {
+     "min": 36,
+     "max": 784
+    }
+   ],
+   "teiler": 4,
+   "farbauftrag": 300,
+   "beschnitt": 3,
+   "bund": [
+    [
+     200,
+     13
+    ],
+    [
+     400,
+     16
+    ],
+    [
+     100000,
+     19
+    ]
+   ],
+   "rand": 10,
+   "rand_beschnitt": 10,
+   "ruecken": {
+    "weiss": 0.054,
+    "creme": 0.06975,
+    "farbe": 0.0575,
+    "paperback": 0.5,
+    "hardcover": 4.9,
+    "geschaetzt": true
+   },
+   "ruecktext_ab": 48,
+   "decke": {
+    "breiter": 3,
+    "hoeher": 6,
+    "einschlag": 16
+   }
+  },
+  "tolino": {
+   "name": "tolino media",
+   "quelle": "https://www.tolino-media.de/blog/druckdatei/",
+   "geprueft": "2026-12-23",
+   "hinweis": "Impressumsseite: oben rund 50 mm und unten 30 mm frei lassen. Datei unter 500 MB, keine Schnittmarken.",
+   "seiten": [
+    {
+     "einband": "hardcover",
+     "min": 52,
+     "max": 852
+    },
+    {
+     "min": 32,
+     "max": 866
+    }
+   ],
+   "teiler": 4,
+   "farbauftrag": 300,
+   "beschnitt": 3,
+   "bund": [
+    [
+     200,
+     13
+    ],
+    [
+     400,
+     16
+    ],
+    [
+     100000,
+     19
+    ]
+   ],
+   "rand": 10,
+   "rand_beschnitt": 10,
+   "ruecken": {
+    "weiss": 0.054,
+    "creme": 0.06975,
+    "farbe": 0.0575,
+    "paperback": 0.5,
+    "hardcover": 4.5,
+    "geschaetzt": true
+   },
+   "ruecktext_ab": 48,
+   "decke": {
+    "breiter": 3,
+    "hoeher": 6,
+    "einschlag": 17
+   }
+  },
+  "tredition": {
+   "name": "tredition",
+   "quelle": "",
+   "geprueft": "",
+   "hinweis": "Text mindestens 10 mm von der Schnittkante. Die Seitengrenzen konnten nicht beim Anbieter nachgesehen werden.",
+   "seiten": [
+    {
+     "min": 24,
+     "max": 1000
+    }
+   ],
+   "teiler": 4,
+   "farbauftrag": 300,
+   "beschnitt": 5,
+   "bund": [
+    [
+     100000,
+     15
+    ]
+   ],
+   "rand": 10,
+   "rand_beschnitt": 10,
+   "ruecken": {
+    "weiss": 0.054,
+    "creme": 0.06975,
+    "farbe": 0.0575,
+    "paperback": 0.5,
+    "hardcover": 4.5,
+    "geschaetzt": true
+   },
+   "ruecktext_ab": 48,
+   "decke": {
+    "breiter": 3,
+    "hoeher": 6,
+    "einschlag": 16
+   }
+  },
+  "pdf": {
+   "name": "Ohne Dienstleister",
+   "quelle": "",
+   "geprueft": "",
+   "hinweis": "",
+   "seiten": [
+    {
+     "min": 1,
+     "max": 100000
+    }
+   ],
+   "teiler": 1,
+   "farbauftrag": 300,
+   "beschnitt": 3,
+   "bund": [
+    [
+     100000,
+     5
+    ]
+   ],
+   "rand": 3,
+   "rand_beschnitt": 3,
+   "ruecktext_ab": 48,
+   "decke": {
+    "breiter": 3,
+    "hoeher": 6,
+    "einschlag": 16
+   }
+  }
+ }
+}

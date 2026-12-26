@@ -1,0 +1,843 @@
+# Die fremde Uhr
+
+## Regen über Marienhof
+synopsis: Greta findet eine Uhr auf ihrem Tisch, die sie nie angenommen hat.
+pov: greta
+place: werkstatt
+date: 2024-10-07
+time: 07:30
+tension: 3
+valence: -1
+status: Überarbeitet
+label: Gegenwart
+lines: aussen
+ziel: Greta will ihre Ruhe und eine Tasse Tee.
+konflikt: Auf dem Tisch liegt eine Uhr, die dort nicht liegen dürfte.
+einsatz: Wenn jemand einen Schlüssel hat, ist sie hier nicht mehr sicher.
+wandel: Sie weiß, dass nachts jemand in der Werkstatt war.
+haken: Die Uhr geht rückwärts.
+ausgang: nein-und
+aussen: Die Uhr liegt auf dem Tisch
+notes: Der erste Satz steht. Nicht mehr anfassen!
+
+Der Regen kam von der See und blieb.
+
+Greta stellte den Kessel auf den Ofen, schob mit dem Ellbogen die Tür zur Werkstatt auf und wusste, bevor sie das Licht anmachte, dass etwas anders war. Es tickte. In der Werkstatt tickte es immer, zweiundvierzig Uhren an drei Wänden, aber sie kannte jede einzelne. Die Schiffsuhr aus Husum, die immer ein wenig hinkte. Die beiden Regulatoren vom Schulmeister, die sich seit Jahren nicht einig wurden. Den Wecker der alten Frau Thomsen, der so laut war, dass sie ihm abends ein Handtuch umlegte.
+
+Diese hier kannte sie nicht.
+
+Sie blieb auf der Schwelle stehen und hörte zu. So hatte ihr Vater es ihr beigebracht. Erst hören, dann schauen, dann anfassen. Die meisten Leute machten es andersherum und wunderten sich, wenn etwas kaputtging.
+
+Das fremde Ticken kam von vorn, vom Arbeitstisch. Es war schnell und leise und sehr sauber.
+
+Greta machte Licht.
+
+Auf der grünen Filzmatte lag eine Taschenuhr. Silber, dünn, der Deckel zerkratzt. Daneben kein Zettel, kein Name, kein Umschlag mit einer Anzahlung. Sie nahm sie nicht in die Hand. Sie ging um den Tisch herum, einmal, wie um einen fremden Hund.
+
+„Paul?“, rief sie in den Hof hinaus. Keine Antwort, nur das Wasser in der Rinne.
+
+Die Tür zur Straße war verschlossen, der Riegel lag vor. Das Fenster klemmte seit dem Sommer. Auf den Dielen waren nur ihre eigenen Spuren, und die Asche vor dem Ofen lag glatt und unberührt, so wie sie sie am Abend zusammengekehrt hatte.
+
+Sie setzte sich, zog die Lampe heran und klemmte die Lupe ans Auge. Ihre grünen Augen waren gut, noch immer, aber was sie sah, glaubte sie erst beim dritten Mal: Der Sekundenzeiger lief rückwärts. Er stockte nicht, er zitterte nicht. Er ging ruhig und gleichmäßig in die falsche Richtung, als hätte er nie etwas anderes getan.
+
+In der Küche begann der Kessel zu pfeifen. Greta ließ ihn pfeifen.
+
+Mit dem Daumennagel drückte sie den Deckel auf. Innen war das Silber noch blank, und in der Mitte standen zwei Buchstaben, mit der Hand gestochen, ein wenig schief. J. L.
+
+Es waren die Buchstaben ihres Bruders.
+
+Sie klappte den Deckel zu. Sie klappte ihn wieder auf. Dann stand sie auf, ging in die Küche, nahm den Kessel vom Ofen und merkte erst, als das Wasser über den Rand der Tasse lief, dass sie den Tee vergessen hatte.
+
+## Der Nachbar
+synopsis: Paul behauptet, nichts gehört zu haben. Greta glaubt ihm nicht.
+pov: greta
+place: hof
+date: 2024-10-07
+time: 09:00
+tension: 4
+valence: -1
+status: Überarbeitet
+label: Gegenwart
+lines: aussen, paul
+ziel: Sie will wissen, ob Paul jemanden gesehen hat.
+konflikt: Paul weicht aus.
+einsatz: Er ist der Einzige, der einen Schlüssel hat.
+wandel: Aus dem Nachbarn wird ein Verdächtiger.
+haken: Er fragt nach einer Uhr, von der sie nichts erzählt hat.
+ausgang: nein
+aussen: Paul fragt nach der Uhr
+paul: Er verplappert sich
+
+Paul Harms stand unter dem Vordach und schnitt Holz, als gäbe es keinen Regen.
+
+Er machte das jeden Oktober. Er kam mit dem Anhänger, lud die Stämme ab, schnitt sie auf Ofenlänge und stapelte sie an der Südwand, bis nichts mehr hinpasste. Geld nahm er nicht. Einmal hatte Greta ihm dafür die Standuhr seiner Mutter in Ordnung gebracht, und er hatte so verlegen danebengestanden, als hätte sie ihm die Haare geschnitten.
+
+„Hast du heute Nacht jemanden gesehen?“
+
+„Nachts sehe ich die Innenseite meiner Augenlider.“ Er legte die Säge weg. „Warum?“
+
+„Nur so.“
+
+„Nur so.“ Er wischte sich die Hände an der Hose ab. Es dauerte zu lange. „Bei dem Wetter kommt keiner auf den Hof, Greta. Und wer kommt, der klopft.“
+
+„Du klopfst nie.“
+
+„Ich bin auch nicht wer.“
+
+Sie hätte gern gelacht. Auf dem Dach der Scheune saßen die Dohlen in einer Reihe und machten sich klein. Das Wasser lief in Fäden vom Vordach, und hinter dem Hof, wo die Wiesen anfingen, war gar nichts mehr zu sehen, nur Grau.
+
+„Du hast einen Schlüssel“, sagte sie.
+
+„Den hast du mir gegeben.“
+
+„Ich weiß.“
+
+„Falls was ist, hast du gesagt.“ Er nahm ein Scheit auf, drehte es, legte es wieder hin. Paul war kein Mann, der Dinge zweimal in die Hand nahm. „Ist denn was?“
+
+„Ich frage dich.“
+
+Er sah an ihr vorbei zur Werkstatt. Es war nur ein kurzer Blick. Wer ihn nicht seit vierzehn Jahren jeden Tag sah, hätte ihn übersehen.
+
+„Geht sie denn noch, die Uhr?“
+
+Der Regen wurde lauter.
+
+„Welche Uhr?“, fragte Greta.
+
+„Na, die …“ Er hob die Hand und ließ sie wieder sinken. „Die Schiffsuhr. Die aus Husum. Du hast doch gesagt, die hinkt.“
+
+„Das ist drei Wochen her.“
+
+„Dann ist es drei Wochen her.“ Er zog sich die Mütze tiefer in die Stirn und griff nach der Säge. „Ich muss das hier fertig kriegen, bevor es dunkel wird.“
+
+Es war neun Uhr am Morgen.
+
+Greta ging über den Hof zurück. Erst an der Tür drehte sie sich noch einmal um. Paul sägte nicht. Er stand vor dem Stapel, beide Hände auf dem Holz, und hielt sich daran fest.
+
+## Vierzehn Jahre
+synopsis: Rückblick: der Abend, an dem Jonas verschwand.
+pov: greta
+place: deich
+date: 2010-10-07
+time: 21:00
+tension: 6
+valence: -4
+status: Überarbeitet
+label: Rückblende
+lines: innen
+ziel: Greta will ihren Bruder vom Deich holen.
+konflikt: Er will nicht hören.
+einsatz: Das Wasser steigt.
+wandel: Sie dreht sich um, und er ist weg.
+haken: Niemand hat je gefragt, warum sie allein zurückkam.
+ausgang: nein-und
+innen: „Dann bleib doch“
+
+Damals war der Deich noch aus Gras gewesen, nicht aus Stein.
+
+Sie hatte ihn drei Stunden gesucht. Im Krug, bei den Booten, hinter der Kirche, wo die Jungen saßen, wenn sie nicht gesehen werden wollten. Ihre Schuhe waren voll Wasser. Als sie ihn endlich fand, ging er oben auf der Krone, die Hände in den Taschen, neunzehn Jahre alt und auf alles böse.
+
+„Jonas!“
+
+Er lief weiter. Der Wind riss ihr seinen Namen vom Mund.
+
+„Du kannst nicht die ganze Nacht hier draußen bleiben“, rief sie, als sie nah genug war.
+
+„Wer sagt das?“
+
+„Ich.“
+
+„Du bist nicht Vater.“
+
+Vater war seit zehn Wochen tot. Er hatte an einem Dienstag im Juli den Kopf auf die Werkbank gelegt, zwischen die Feilen und die kleinen Schalen, und Greta hatte geglaubt, er schlafe. Seitdem kamen Briefe. Sie legte sie in die Schublade unter dem Schraubstock, und wenn die Schublade voll war, nahm sie die nächste.
+
+„Geh nach Hause“, sagte Jonas. Er sah sie immer noch nicht an. „Geh und zieh deine Uhren auf.“
+
+„Einer muss es ja tun.“
+
+„Genau. Und das bist immer du.“ Jetzt drehte er sich um. Er hatte geweint, oder es war der Regen. „Weißt du, was du machst? Du hörst dir alles an, und dann sagst du, es ist schon gut. Es ist nicht gut, Greta. Nichts ist gut. Und du merkst es nicht mal.“
+
+Unter ihnen schlug das Wasser gegen das Gras. Es stand hoch, höher als am Nachmittag, und irgendwo in der Dunkelheit klapperte das Tor der alten Schleuse.
+
+Greta war müde. Sie war siebenundzwanzig, und sie hatte genug davon, die Ältere zu sein.
+
+„Dann bleib doch“, sagte sie.
+
+Sie sagte es nicht laut. Er hörte es trotzdem. Er sah sie an, als hätte sie ihm endlich etwas gegeben, worauf er lange gewartet hatte, und dann nickte er.
+
+Sie ging. Sie zählte ihre Schritte, das tat sie immer, wenn sie nicht weinen wollte. Bei zwanzig drehte sie sich um.
+
+Dort war nur noch der Deich.
+
+# Rückwärts
+
+## Das Uhrwerk
+synopsis: Greta öffnet die Uhr und findet darin einen Zettel.
+pov: greta
+place: werkstatt
+date: 2024-10-08
+time: 10:00
+tension: 5
+valence: 0
+status: Überarbeitet
+label: Gegenwart
+lines: aussen
+ziel: Sie will verstehen, wie die Uhr funktioniert.
+konflikt: Jemand hat das Werk umgebaut, und zwar sehr gut.
+einsatz: Nur zwei Menschen konnten das: sie und Jonas.
+wandel: Sie hält es für möglich, dass er lebt.
+haken: Auf dem Zettel steht ein Datum in drei Tagen.
+ausgang: ja-aber
+aussen: Zettel mit Datum
+material: Taschenuhren, Aufbau
+
+An diesem Mittwoch blieb das Schild an der Tür auf „Geschlossen“.
+
+Greta hatte in der Nacht nicht geschlafen. Sie hatte die Uhr in ein Tuch gewickelt und in die Schublade gelegt, dann in die Speisekammer, dann unter das Kissen. Man hörte sie überall. Um vier war sie aufgestanden und hatte sich vor den Ofen gesetzt, und um zehn, als das Licht endlich reichte, breitete sie ein sauberes Tuch auf dem Tisch aus und legte die Werkzeuge zurecht. Pinzette, Schraubendreher, Lupe. Sieben kleine Schalen aus weißem Porzellan.
+
+Sie löste den Boden der Uhr und hielt den Atem an.
+
+Das Gehäuse war alt, sicher achtzig Jahre. Das Räderwerk war es nicht. Jemand hatte es umgebaut, und zwar jemand, der wusste, was er tat. Zwischen dem Sekundenrad und der Hemmung saß ein zusätzliches Rad, kaum größer als ein Sandkorn. Es war nicht gekauft. Man konnte so etwas nicht kaufen. Die Zähne waren von Hand gefeilt, einer nach dem anderen, und am Rand lief eine feine Rille, für die es keinen Grund gab, außer dass sie schön war.
+
+Es war saubere Arbeit. Es war schöne Arbeit.
+
+Greta legte die Pinzette hin, weil ihre Hand nicht ruhig war.
+
+Sie kannte diese Rille. Ihr Vater hatte sie in jedes Rad gezogen, das er selbst gemacht hatte. „Damit man sieht, dass einer da war“, hatte er gesagt. Nur zwei Menschen hatten je bei ihm gelernt, so zu feilen. Die eine saß an diesem Tisch.
+
+Der andere lag seit vierzehn Jahren auf dem Grund der Nordsee. So stand es im Kirchenbuch.
+
+Draußen fuhr ein Wagen vorbei und wurde nicht langsamer. Greta nahm die Pinzette wieder auf. Schraube für Schraube wanderte in die Schalen. Als sie die Unruh anhob, sah sie das Papier.
+
+Es war ein Streifen, gefaltet, bis es nicht mehr weiterging. Sie zog ihn heraus, glättete ihn mit dem Fingernagel und hielt ihn unter die Lampe. Ein Datum stand darauf, elfter Oktober, und eine Uhrzeit. Achtzehn Uhr zwölf. Kein Gruß.
+
+Sie las es noch einmal. Die Sieben hätte einen Strich gehabt, dachte sie, er hat der Sieben immer einen Strich gemacht. Aber es stand keine Sieben da. Natürlich nicht. Er hatte an alles gedacht.
+
+Dann ging sie zum Fenster und zog den Vorhang zu.
+
+## Beim Pastor
+synopsis: Im Kirchenbuch fehlt eine Seite.
+pov: greta
+place: kirche
+date: 2024-10-08
+time: 16:00
+tension: 4
+valence: -1
+status: Entwurf
+label: Gegenwart
+lines: aussen
+ziel: Sie sucht den Eintrag zu Jonas.
+konflikt: Die Seite ist herausgeschnitten.
+einsatz: Ohne Eintrag gibt es keinen Beweis, dass er je begraben wurde.
+wandel: Der Tod ihres Bruders ist auf einmal nur noch eine Behauptung.
+haken: Der Pastor hat Angst.
+ausgang: ja-aber
+aussen: Die Seite fehlt
+
+Die Kirche von Marienhof roch nach Wachs und nassen Mänteln.
+
+„Zweitausendzehn“, sagte Pastor Behrens und fuhr mit dem Finger über die Buchrücken. „Das war ein schweres Jahr.“ Er hustete. Er hustete oft, wenn er nicht weiterwusste.
+
+Er war älter geworden, seit sie ihn zuletzt aus der Nähe gesehen hatte. Der Kragen war ihm zu weit. Auf dem Tisch in der Sakristei standen eine Thermoskanne und ein Teller mit Keksen, und er bot ihr beides an, zweimal, bevor er das Buch endlich aus dem Regal zog.
+
+„Darf ich fragen, wozu du das brauchst?“
+
+„Nein“, sagte Greta.
+
+Sie blätterte selbst. Juli. Da stand ihr Vater, Hinrich Lorenzen, Uhrmacher, in der engen Schrift des Pastors. September. Eine Taufe, zwei Hochzeiten. Oktober. Ein Fischer aus dem Nachbarort. Dann November.
+
+Sie blätterte zurück. Zwischen Oktober und November stand im Falz ein schmaler Rest Papier. Er war glatt.
+
+„Da fehlt eine Seite.“
+
+„Das Buch ist alt.“
+
+„Vierzehn Jahre sind nicht alt.“ Sie strich mit der Fingerspitze über die Kante. „Alte Seiten reißen. Diese hat jemand geschnitten. Mit einem Messer, an einem Lineal entlang.“
+
+Pastor Behrens hustete.
+
+„Wer kommt an diese Bücher?“
+
+„Nun“, sagte er. „Ich. Der Küster. Der Küster ist eigentlich nur sonntags hier, und er ist irgendwie auch nicht mehr so richtig gut zu Fuß, also im Grunde genommen kommt da wohl eigentlich nur …“ Er verstummte.
+
+Greta sah ihn mit ihren blauen Augen an, bis er wegsah.
+
+Es war sehr still. In der Kirche nebenan tropfte es von der Empore in einen Eimer, langsam, ein Tropfen und dann lange nichts. Sie dachte daran, wie sie hier gesessen hatte, in der ersten Reihe, in Mutters schwarzem Mantel, vor einem Sarg, in dem nichts lag. Man hatte ihr gesagt, das sei üblich. Bei Seeleuten mache man das so.
+
+„Haben Sie ihn eingetragen?“, fragte sie. „Damals. Haben Sie Jonas da hineingeschrieben?“
+
+„Ja.“
+
+„Und dann?“
+
+Er nahm die Brille ab und putzte sie an seinem Ärmel, obwohl sie sauber war. Ohne sie sah er aus wie jemand, der auf einen Zug wartet, von dem er weiß, dass er nicht kommt.
+
+„Lass es ruhen, Greta“, sagte er leise. „Bitte.“
+
+Vor der Tür lag die ??? im Nebel, und sie ging schneller, als sie wollte.
+
+## Die volle Schublade
+synopsis: Greta liest zum ersten Mal die alten Briefe ihres Vaters und versteht, wovor Jonas weggelaufen ist.
+pov: greta
+place: werkstatt
+date: 2024-10-08
+time: 22:00
+tension: 5
+valence: -2
+status: Entwurf
+label: Gegenwart
+lines: innen, aussen
+ziel: Sie sucht einen Hinweis in den Papieren von damals.
+konflikt: Sie hat sich vierzehn Jahre lang verboten, sie zu lesen.
+einsatz: Vielleicht hätte sie es verhindern können.
+wandel: Sie erfährt, dass der Hof fast verkauft worden wäre.
+haken: Eine Quittung trägt die Unterschrift von Paul.
+ausgang: ja-aber
+innen: Sie hat die Briefe nie geöffnet
+aussen: Der Regulator wurde verkauft
+
+Die Schublade unter dem Schraubstock ließ sich nur mit Gewalt öffnen.
+
+Greta zog, bis das Holz nachgab, und dann saß sie auf den Dielen, die Schublade auf den Knien, und sah auf die Umschläge. Es waren einundsechzig. Sie hatte sie damals gezählt und dann nie wieder. Manche waren vom Amt, manche von der Bank, einige hatten Fenster und einige nicht. Kein einziger war geöffnet.
+
+Einer muss es ja tun, dachte sie. Und das bist immer du.
+
+Sie nahm das kleine Messer, das sie sonst für Zifferblätter brauchte, und begann beim ältesten.
+
+Nach dem zehnten Brief stand sie auf und machte Tee. Nach dem zwanzigsten ließ sie den Tee stehen. Vater hatte Schulden gehabt. Er hatte für das Dach unterschrieben, für die neue Drehbank, für einen Mann namens Asmussen, der nie zurückgezahlt hatte. Es stand alles da, ordentlich, mit Datum und Betrag. Und er hatte nichts gesagt. Er hatte jeden Abend den großen Regulator aufgezogen, die Meisteruhr, die sein eigener Großvater gebaut hatte, und dabei gepfiffen.
+
+Die Uhr war im September verschwunden. Gestohlen, hatte Jonas gesagt. Er habe die Tür nicht abgeschlossen, es tue ihm leid. Greta hatte gesagt, es sei schon gut.
+
+Im einundvierzigsten Umschlag lag eine Quittung.
+
+Es war kein Brief vom Amt. Es war ein Blatt aus einem Schulheft, zweimal gefaltet, und jemand hatte es ohne Marke zwischen die anderen gesteckt. Ein Händler in Hamburg bestätigte den Kauf einer Präzisionspendeluhr, Lorenzen, Marienhof, um achtzehnhundertneunzig. Darunter stand eine Summe. Greta las sie dreimal. Dann suchte sie den letzten Brief der Bank heraus und legte beide nebeneinander unter die Lampe.
+
+Es war dieselbe Zahl.
+
+Der Hof war nicht gerettet worden, weil sie die Uhren aufgezogen hatte. Jemand hatte ihn bezahlt, am vierten Oktober zweitausendzehn, drei Tage bevor ihr Bruder auf dem Deich stand und sagte, dass nichts gut sei.
+
+Er hatte es ihr sagen wollen. Und sie hatte ihn gefragt, ob er die ganze Nacht draußen bleiben wolle.
+
+Um sie herum tickte es, zweiundvierzigmal, und darunter die dreiundvierzigste, schnell und leise und sauber. Greta drehte das Blatt um. Auf der Rückseite hatte ein Zeuge unterschrieben, mit einer Schrift, die sie von jedem Lieferschein kannte, groß und ungelenk, als wäre der Stift zu dünn für die Hand.
+
+P. Harms.
+
+# Pauls Holz
+
+## Pauls Küche
+synopsis: Paul gibt zu, dass er Jonas in jener Nacht gesehen hat.
+pov: paul
+place: hof
+date: 2024-10-09
+time: 20:00
+tension: 7
+valence: -2
+status: Entwurf
+label: Nebenhandlung
+lines: paul, innen
+ziel: Paul will endlich reden.
+konflikt: Er hat damals versprochen zu schweigen.
+einsatz: Verliert er Greta, verliert er alles, was er noch hat.
+wandel: Er erzählt die halbe Wahrheit.
+haken: Die andere Hälfte behält er.
+ausgang: ja-aber
+paul: Er erzählt die halbe Wahrheit
+innen: Sie fühlt sich betrogen
+
+Paul hatte Suppe gekocht, weil man mit Suppe anfangen konnte.
+
+Er hatte zwei Teller hingestellt und die guten Löffel, und als sie klopfte, wusste er, dass es schlimm war. Greta klopfte nie. Sie rief über den Hof, oder sie stand auf einmal da.
+
+Sie setzte sich an den Tisch und aß nicht. Der Regen lief ihr aus den Haaren in den Kragen. Sie legte ein Blatt Papier zwischen die Teller und darauf die Uhr.
+
+„Du hast danach gefragt, bevor ich sie dir gezeigt habe.“
+
+Er sah auf seine Hände. Grobe Hände, dachte er, für alles zu grob, auch für das hier.
+
+„Iss erst mal was“, sagte er.
+
+„Paul.“
+
+„Sie wird kalt.“
+
+„Ich habe die Briefe gelesen“, sagte Greta. „Alle.“
+
+Da legte er den Löffel weg. Vierzehn Jahre lang hatte er sich vorgestellt, wie dieser Abend sein würde. In seiner Vorstellung hatte er immer gewusst, was er sagen sollte. In seiner Vorstellung war auch das Licht besser gewesen.
+
+„Er kam zu mir“, sagte er schließlich. „In der Nacht. Nass bis auf die Knochen. Er hat hier gesessen, wo du sitzt, und gezittert, dass die Tassen geklappert haben.“
+
+Sie sagte nichts. Die Uhr lag zwischen ihnen und lief.
+
+„Ich wollte dich holen. Ich hatte die Jacke schon an. Und er hat gesagt, wenn ich dir ein Wort sage, dann geht er wirklich ins Wasser.“ Paul rieb sich die Stirn. „Ich habe ihm geglaubt. Du hast ihn nicht gesehen. Ich habe ihm geglaubt, Greta.“
+
+„Er hat gelebt.“
+
+„Ja.“
+
+„An dem Morgen, als sie mit den Booten draußen waren. Als ich am Steg gestanden habe. Da hast du neben mir gestanden.“
+
+„Ja.“
+
+„Du hast mir deine Handschuhe gegeben.“
+
+Er konnte nicht noch einmal Ja sagen. Er nickte nur, und auch das war zu viel.
+
+Greta stand auf. Der Stuhl fiel um. Sie hob ihn nicht auf, und das war das Schlimmste, denn Greta hob immer alles auf.
+
+„Vierzehn Jahre“, sagte sie. „Du hast mir vierzehn Jahre lang Holz gebracht.“
+
+„Ich wusste nicht, was ich sonst bringen soll.“
+
+Sie sah ihn an, lange, wie sie eine Uhr ansah, von der sie noch nicht wusste, ob es sich lohnte. Dann nahm sie die Uhr und das Blatt und ging.
+
+Die Tür ließ sie offen. Der Regen kam herein, und er saß da und hörte zu, wie ihre Schritte auf dem Hof leiser wurden. Es gab noch etwas. Er hatte es ihr nicht gesagt. Er hatte es sagen wollen, der Satz war schon in seinem Mund gewesen, aber dann hatte sie die Handschuhe erwähnt.
+
+Paul stand auf, hob den Stuhl auf und stellte ihn an seinen Platz zurück. Dann aß er beide Teller leer, weil man nichts wegwirft.
+
+## Der Bulli
+synopsis: Rückblick: Paul fährt Jonas in jener Nacht nach Bremerhaven und verspricht ihm zu schweigen.
+pov: paul
+place: hof
+date: 2010-10-08
+time: 02:30
+tension: 6
+valence: -3
+status: Entwurf
+label: Rückblende
+lines: paul
+ziel: Paul will den Jungen zur Vernunft bringen.
+konflikt: Jonas hat sich schon entschieden.
+einsatz: Wenn er umkehrt, geht Jonas ins Wasser.
+wandel: Paul macht sich zum Mitwisser.
+haken: Jonas lässt ihm etwas für Greta da.
+ausgang: nein-und
+paul: Das Versprechen
+
+Der Bulli roch nach Schaf und Diesel, und die Heizung tat, was sie wollte.
+
+Hinter Dorum schlief der Junge ein. Paul fuhr sechzig, damit er nicht aufwachte. Auf der Straße war niemand. Zu Hause suchten sie jetzt mit Lampen den Deich ab, und wenn er das Fenster herunterdrehte, meinte er, sie rufen zu hören. Das war natürlich Unsinn. Es waren vierzig Kilometer.
+
+Er hätte umkehren können. An jeder Ausfahrt dachte er es. Da vorn, bei der Tankstelle. Da, beim Schild. Man musste nur den Blinker setzen.
+
+„Du überlegst, ob du umdrehst“, sagte Jonas. Er hatte die Augen nicht aufgemacht.
+
+„Ich überlege, ob ich tanken muss.“
+
+„Du lügst schlecht.“
+
+„Ich hab auch keine Übung.“
+
+Der Junge lachte. Es war ein kurzes, trockenes Geräusch, und Paul dachte, dass es das letzte Mal gewesen sein könnte. Er dachte an seinen eigenen Sohn, der in Hannover wohnte und an Weihnachten anrief.
+
+„Sie kommt drüber weg“, sagte Jonas nach einer Weile.
+
+„Wer sagt das?“
+
+„Sie kommt über alles weg. Sie zieht die Uhren auf, und dann ist es Morgen.“
+
+„Junge“, sagte Paul. „Du hast den Hof gerettet. Geh hin und sag es ihr. Sie schmeißt dir einen Teller an den Kopf, und dann kocht sie dir was.“
+
+„Ich habe Vaters Uhr verkauft.“
+
+„Es war eine Uhr.“
+
+„Nein“, sagte Jonas. „Es war das Einzige, was er je gelobt hat.“
+
+Danach sagte lange keiner etwas. Der Regen hatte aufgehört, und über den Feldern hing ein dünner, schmutziger Streifen Licht. Am Hafen standen die Kräne wie Tiere, die im Stehen schlafen. Paul hielt vor dem Tor. Er ließ den Motor laufen, weil er sonst nicht mehr angesprungen wäre.
+
+„Ich schreibe dir“, sagte Jonas. „Einmal im Jahr. Damit du weißt, dass ich nicht … Du weißt schon. Aber du sagst ihr nichts. Versprich es.“
+
+„Und wie lange?“
+
+„Bis ich es selbst kann.“
+
+Paul hätte Nein sagen müssen. Er war fast vierzig, er war der Erwachsene von beiden. Er sah den Jungen an, die nassen Haare, das Kinn, das aufgeschlagen war und blutete, und sagte: „Versprochen.“
+
+Jonas griff in die Jacke und holte etwas heraus, das in ein Taschentuch gewickelt war. „Gib ihr das irgendwann. Wenn sie mal lacht.“
+
+Dann stieg er aus. Er ging durch das Tor, ohne sich umzudrehen, und Paul zählte seine Schritte. Bei zwanzig war er weg.
+
+Im Taschentuch lag eine Feile. Es war die kleine, die vom alten Lorenzen, mit dem Griff aus Birnbaum.
+
+Paul hatte sie immer noch. Sie lag in der Küche hinter dem Mehl. In all den Jahren hatte Greta oft gelächelt. Aber gelacht hatte sie nicht, und er hatte sich an das gehalten, was man ihm gesagt hatte.
+
+## Donnerstag
+synopsis: Greta zerlegt alles, was sie in die Hände bekommt, und Paul stellt ihr die Feile vor die Tür.
+pov: greta
+place: werkstatt
+date: 2024-10-10
+time: 14:00
+tension: 5
+valence: -2
+status: Entwurf
+label: Gegenwart
+lines: innen, paul
+ziel: Sie will nicht nachdenken.
+konflikt: Es gibt nichts, das sie nicht an ihn erinnert.
+einsatz: Wenn sie morgen nicht geht, geht sie nie.
+wandel: Sie beschließt hinzugehen.
+haken: Sturmwarnung für Freitag.
+ausgang: ja
+innen: Sie hält zum ersten Mal eine Uhr an
+paul: Die Feile vor der Tür
+
+Am Donnerstag reparierte Greta neun Uhren.
+
+Es waren Uhren, die gar nicht kaputt waren. Sie nahm sie von der Wand, zerlegte sie, putzte jedes Rad mit Benzin, ölte die Lager und setzte alles wieder zusammen. Wenn sie fertig war, hängte sie die Uhr zurück und nahm die nächste. Die Hände taten es allein. Sie musste nur dabeisitzen.
+
+Gegen Mittag klingelte das Telefon. Sie ging nicht hin. Danach klingelte es noch einmal. Es war nähmlich Frau Thomsen, die ihren Wecker wiederhaben wollte, das wusste Greta auch ohne abzunehmen, denn Frau Thomsen rief immer zweimal hintereinander an.
+
+Was sagt man zu einem Toten, der einen Termin schickt?
+
+Sie hatte sich früher oft vorgestellt, dass er zurückkam. In den ersten Jahren jede Nacht. Er stand in der Tür, nass, und sie schlug ihm ins Gesicht, oder sie fiel ihm um den Hals, je nachdem. Irgendwann war sie dann nicht mehr dazu gekommen, sich etwas vorzustellen, es gab ja immer etwas zu tun, und es war auch leichter gewesen. Ein Bruder, der ertrunken ist, hat einen Platz. Man bringt ihm Blumen. Man weiß, wo man hingehen muss, wenn man traurig ist, auch wenn da nur ein Stein liegt mit einem leeren Kasten darunter.
+
+Und jetzt?
+
+Sie saß vor der zehnten Uhr, dem Wecker mit dem Handtuch, und stellte fest, dass sie wütend war. Es fing in den Händen an. Sie legte den Schraubendreher weg, sehr vorsichtig, damit nichts passierte.
+
+Er hatte es gewusst. Jeden siebten Oktober, wenn sie am Steg gestanden und gefroren hatte, war irgendwo ein Mann durch eine Stadt gegangen und hatte es gewusst.
+
+Greta stand auf, griff nach dem Wecker und hielt ihn an. Sie drückte einfach den Finger auf die Unruh. Es war ein seltsames Gefühl, lebendig, wie ein Käfer. Dann war es still, und sie hatte in vierzig Jahren noch nie eine Uhr angehalten, ohne dass es einen Grund gab.
+
+Es war gar nicht so schwer.
+
+Als sie am Nachmittag die Tür öffnete, um Holz zu holen, stand auf der Stufe ein Einmachglas. Der Regen hatte es außen blank gewaschen. Darin lag, in ein altes Taschentuch gewickelt, die kleine Feile ihres Vaters.
+
+Kein Zettel. Drüben unter dem Vordach stand niemand. Aber das Holz an der Südwand reichte jetzt bis unter die Dachrinne, und jemand hatte eine Plane darübergespannt und sie an allen vier Ecken festgebunden, doppelt, so wie man es macht, wenn Sturm kommt.
+
+Im Radio sagten sie Windstärke zehn für Freitagnacht.
+
+# Der elfte Oktober
+
+## Kein Bus mehr
+synopsis: Greta wartet an der Haltestelle. Der Bus fährt durch.
+pov: greta
+place: haltestelle
+date: 2024-10-11
+time: 18:00
+tension: 6
+valence: -1
+status: Entwurf
+label: Gegenwart
+lines: aussen
+ziel: Sie will Jonas treffen.
+konflikt: Der Bus fährt durch, ohne zu halten.
+einsatz: Es ist der letzte Bus vor dem Sturm.
+aussen: Der Mann mit dem roten Bart
+
+Es war Freitag, und der letzte Bus hatte Verspätung.
+
+Greta stand unter dem Dach der Haltestelle, die Uhr in der Manteltasche, und zählte rückwärts mit. Achtzehn Uhr zwölf. Achtzehn Uhr elf. So konnte man auch leben, dachte sie, immer auf etwas zu, das schon gewesen war.
+
+Der Wind hatte gedreht. Er kam jetzt von Nordwest, in Stößen, und jedes Mal, wenn er Luft holte, war es für einen Augenblick so still, dass man die Halme hörte. Am Fahrplan klapperte das Glas. Jemand hatte ein Herz hineingeritzt und die Buchstaben wieder ausgekratzt.
+
+Sie hatte sich umgezogen. Dreimal. Zuletzt hatte sie wieder den alten Mantel genommen, den mit dem Ölfleck am Ärmel. Wenn er nach vierzehn Jahren kam, dann sollte er sehen, zu wem.
+
+Achtzehn Uhr fünf. Achtzehn Uhr vier.
+
+Was, wenn er es nicht war? Der Gedanke kam spät, und er kam zusammen mit der Kälte. Jemand konnte die Uhr gefunden haben, oder gekauft, auf irgendeinem Markt. Jemand konnte einfach hinter ihr her sein. Sie war eine Frau allein an einer Landstraße, im Dunkeln, und außer Paul wusste niemand, dass sie hier war, und mit Paul redete sie nicht.
+
+Zwei Lichter schoben sich aus dem Nebel.
+
+Der Bus wurde langsamer. Greta trat einen Schritt vor. Sie hob die Hand, nicht hoch, nur so, dass man es noch zurücknehmen konnte. Drinnen war Licht, gelb und warm, und es saßen kaum Leute darin. Eine Frau mit einer Tasche auf dem Schoß. Zwei Schüler. Und hinter der dritten Scheibe ein Mann mit rotem Bart, der sie ansah.
+
+Er stand nicht auf. Er drückte keinen Knopf. Er hob nur die Hand, genau wie sie, nicht hoch.
+
+Dann fuhr der Bus weiter.
+
+Das Wasser aus der Pfütze lief ihr in die Schuhe. Greta stand da und sah den Rücklichtern nach, bis sie hinter der Kurve verschwanden. Sie wartete darauf, dass sie weinte. Stattdessen fiel ihr ein, dass der Bus hinter der Kurve noch einmal hielt. Er drehte dort um. Endstation.
+
+Es waren nur ein paar Hundert Meter. Endstation war am Steg.
+
+Sie holte die Uhr aus der Tasche. Der Zeiger lief und lief. Dann fing Greta an zu rennen, und sie hatte seit vierzehn Jahren nicht mehr gerannt.
+
+## Der Mann am Steg
+synopsis: Jonas ist zurück, aber nicht so, wie sie dachte.
+pov: greta
+place: steg
+date: 2024-10-11
+time: 18:30
+tension: 8
+valence: 1
+status: Entwurf
+label: Gegenwart
+lines: aussen, innen
+ziel: Sie will die Wahrheit hören.
+konflikt: Jonas will Verzeihung, bevor er etwas erklärt.
+einsatz: Wenn sie jetzt geht, kommt er nicht wieder.
+wandel: Sie erfährt, warum er wirklich ging.
+haken: Er ist nicht allein gekommen.
+ausgang: ja-aber
+aussen: Jonas lebt
+innen: Vaters Hände
+
+Am Steg brannte eine Laterne, die seit Jahren kaputt war.
+
+Er stand darunter, den Kragen hochgeschlagen, und hatte noch den Schraubenzieher in der Hand. Natürlich, dachte Greta. Er kommt von den Toten zurück und repariert als Erstes die Lampe.
+
+„Du bist gealtert“, sagte er.
+
+„Du auch.“ Ihre Stimme war ihr fremd. „Du bist tot.“
+
+„Ja“, sagte Jonas. „Das war der Plan.“
+
+Sie hatte sich viele Sätze zurechtgelegt. Unterwegs waren sie ihr alle abhandengekommen. Sie sah ihn an, den Bart, die Narbe am Kinn, die Falten neben den Augen, die vor vierzehn Jahren noch nicht da gewesen waren und bei denen sie nicht dabei gewesen war. Er hatte Vaters Hände. Das war es, was sie nicht ertrug, nicht den Bart, nicht die Narbe, sondern die Hände, die ganz ruhig auf dem Geländer lagen, während in ihr alles durcheinanderlief.
+
+„Warum die Uhr?“
+
+„Weil du sie öffnen würdest“, sagte er. „Einen Brief hättest du in die Schublade gelegt.“
+
+Das saß. Er sah, dass es saß, und schaute aufs Wasser.
+
+„Bevor ich dir etwas erkläre“, sagte er, „muss ich wissen, ob du mir verzeihst.“
+
+„Nein.“
+
+„Nein, du verzeihst mir nicht?“
+
+„Nein, so herum läuft das nicht.“ Greta merkte, dass sie die Fäuste geballt hatte. „Du bist weggegangen, und ich habe eine leere Kiste beerdigt. Du erklärst zuerst.“
+
+Der Wind drückte gegen die Pfähle. Unter ihnen gurgelte es, das Wasser lief auf, zwei Stunden zu früh.
+
+„Ich habe die Uhr verkauft“, sagte Jonas. „Vaters Uhr. Und dann bin ich auf den Deich, um es dir zu sagen, und du hast gesagt, dann bleib doch. Und da habe ich gedacht, sie hat recht. Ohne mich ist sie besser dran.“
+
+„Ich war müde“, sagte Greta.
+
+„Ich weiß.“
+
+„Ich war nur müde, Jonas! Ich habe drei Stunden nach dir gesucht! Ich habe diesen einen Satz vierzehn Jahre lang …“ Sie konnte nicht weitersprechen.
+
+Er machte einen Schritt auf sie zu und blieb wieder stehen, als wäre dort eine Linie.
+
+„Ich habe den Pastor gebeten, mich einzutragen“, sagte er leise. „Damit das Suchen aufhört. Er wollte nicht. Drei Jahre später hat er mir geschrieben, er habe die Seite herausgeschnitten, er könne nicht mehr daran vorbeiblättern.“ Er strich mit dem Daumen über das Geländer. „Ich habe in Rotterdam gearbeitet. Bei einem Uhrmacher. Abends habe ich an dem Rad gefeilt. Ich wollte sehen, ob es geht. Ob man eine Uhr bauen kann, die zurückläuft.“
+
+„Und?“
+
+„Es geht“, sagte Jonas. „Aber es nützt nichts. Es wird trotzdem später.“
+
+Greta musste lachen. Es kam ohne Vorwarnung, es tat in der Brust weh, und es klang nicht schön. Sie lachte und hielt sich am Geländer fest, und als sie aufsah, hatte er nasse Augen.
+
+„Warum jetzt?“, fragte sie.
+
+Er griff in die Jacke und holte ein Foto heraus. Ein Mädchen, vielleicht neun, mit Zahnlücke und roten Zöpfen, hielt eine Taschenlampe unter das Kinn und schnitt eine Grimasse.
+
+„Sie heißt Clara“, sagte er. „Sie hat mich gefragt, ob ich eine Schwester habe.“
+
+Bevor Greta antworten konnte, begann im Dorf die Sirene.
+
+## Die Schleuse
+synopsis: Das Wasser steigt, das alte Schleusentor klemmt, und Paul ist schon draußen.
+pov: greta
+place: schleuse
+date: 2024-10-11
+time: 21:15
+tension: 9
+valence: -2
+status: Entwurf
+label: Gegenwart
+lines: aussen, paul
+ziel: Das Tor muss zu, bevor die Flut den Hof erreicht.
+konflikt: Das Getriebe hat keine Zähne mehr.
+einsatz: Der Hof, das Dorf, und Paul steht bis zur Brust im Wasser.
+wandel: Greta und Jonas arbeiten zum ersten Mal wieder zusammen.
+haken: Sie brauchen ein Teil, das es nicht gibt.
+ausgang: ja-aber
+aussen: Das Tor klemmt
+paul: Paul hält das Tor allein
+
+Man hörte das Tor, bevor man es sah.
+
+Es schlug. Jedes Mal, wenn eine Welle in die alte Schleuse drückte, schlug das Eisen gegen den Stein, und der Deich zitterte unter den Füßen. Der Regen kam waagerecht. Jonas hielt die Taschenlampe, und in ihrem Licht war nichts als Wasser, schwarz und schnell und viel zu hoch.
+
+„Paul!“, schrie Greta.
+
+„Hier!“
+
+Er stand unten in der Kammer, bis zur Brust in der Strömung, und stemmte sich mit dem Rücken gegen das Tor. Er hatte ein Seil um den Bauch gebunden und das andere Ende um den Poller. Er musste seit einer Stunde da stehen.
+
+„Komm da raus!“
+
+„Wenn ich loslasse, geht es auf!“ Er spuckte Wasser. „Die Kurbel dreht durch! Das Rad ist hin!“
+
+Dann fiel das Licht auf Jonas. Paul sah ihn an. Einen Augenblick lang war nur der Wind zu hören.
+
+„Na endlich“, sagte Paul.
+
+Greta war schon auf den Knien vor dem Kasten. Sie riss den Deckel auf. Drinnen saß das Getriebe, mit dem man das Tor zuzog, Eisen auf Eisen, hundert Jahre alt. Ein Schneckenrad, zwei Stirnräder, eine Welle. Sie legte die Hand darauf und spürte es, bevor sie es sah. Am kleinen Rad fehlten vier Zähne. Sie waren glatt abgeschert.
+
+„Es greift nicht“, sagte sie. „Es ist wie bei der Schiffsuhr. Es greift, und dann rutscht es.“
+
+„Kannst du es drehen?“, fragte Jonas. „Andersherum einsetzen? Dann liegt der Schaden auf der Seite, die nichts trägt.“
+
+„Dann läuft es rückwärts.“
+
+Sie sahen sich an.
+
+„Ich brauche ein Zwischenrad“, sagte Greta langsam.
+
+„So groß wie eine Untertasse.“
+
+„Mit einundzwanzig Zähnen.“
+
+„Achtzehn gehen auch, wenn der Abstand stimmt.“ Er leuchtete an der Mauer entlang. Da hing die alte Seilwinde, die seit dem Krieg keiner mehr benutzt hatte, verrostet, mit einem Rad an der Seite. Er war schon dort. Greta zählte die Zähne im Schein der Lampe, eins, zwei, drei, sie verzählte sich, fing von vorn an und war zum ersten Mal seit fünf Tagen vollkommen ruhig.
+
+Achtzehn.
+
+„Die Bohrung ist zu eng!“, rief er.
+
+Sie griff in die Manteltasche. Da war die Uhr, und da war, eingewickelt in ein altes Taschentuch, die kleine Feile mit dem Griff aus Birnbaum. Sie wusste nicht mehr, warum sie sie eingesteckt hatte.
+
+Jonas starrte sie an. „Hast du gelacht?“, fragte er.
+
+„Halt das Licht“, sagte Greta.
+
+## Achtzehn Zähne
+synopsis: Zwei Geschwister feilen im Sturm an einem Rad, das niemand sehen wird.
+pov: paul
+place: schleuse
+date: 2024-10-11
+time: 21:40
+tension: 10
+valence: 1
+status: Entwurf
+label: Gegenwart
+lines: aussen, innen, paul
+ziel: Paul muss durchhalten, bis das Rad passt.
+konflikt: Er spürt seine Beine nicht mehr.
+einsatz: Alles.
+wandel: Das Tor schließt sich. Paul darf loslassen.
+haken: Greta sagt seinen Namen.
+ausgang: ja
+aussen: Das Tor geht zu
+innen: Sie arbeitet mit Jonas, nicht gegen ihn
+paul: Er darf loslassen
+
+Paul spürte seine Beine nicht mehr. Das war nicht das Schlimmste. Das Schlimmste war, dass er sie auf einmal streiten hörte.
+
+„Du nimmst zu viel weg.“
+
+„Ich nehme genau so viel weg, wie nötig ist.“
+
+„Du hast immer zu viel weggenommen.“
+
+„Und du hast immer zu lange gewartet, Greta!“
+
+Das Wasser stand ihm am Schlüsselbein. Eine Welle ging über ihn weg, und als er wieder Luft bekam, war da immer noch das Geräusch, ganz fein, durch den Sturm hindurch: eine Feile auf Eisen. Raspel, raspel. Er hatte den alten Lorenzen so arbeiten hören, sommers bei offenem Fenster. Er hatte manchmal extra langsam Holz gestapelt, um zuzuhören.
+
+Er dachte an seinen Sohn. Er dachte, ich rufe ihn an, morgen, auch wenn nicht Weihnachten ist.
+
+„Jetzt“, sagte Jonas.
+
+„Noch einen Strich.“
+
+„Es passt!“
+
+„Noch einen Strich“, sagte Greta, „damit man sieht, dass einer da war.“
+
+Dann war es kurz still. Das Tor schlug gegen seinen Rücken, einmal, zweimal. Er schloss die Augen. Er hörte, wie etwas Schweres auf eine Welle geschoben wurde, wie jemand fluchte, wie jemand lachte, ausgerechnet, und dann hörte er die Kurbel.
+
+Sie griff.
+
+Sie griff, und das Tor bewegte sich. Es bewegte sich nicht gegen ihn, es bewegte sich von ihm weg, eine Handbreit, noch eine, und die Strömung, die ihn eine Stunde lang an die Mauer gedrückt hatte, wurde schmal und schmaler und war auf einmal nur noch Wasser. Es gab einen dumpfen Schlag. Danach war die Schleuse so leise, dass er seinen eigenen Atem erschrak.
+
+„Paul“, sagte jemand.
+
+Greta lag oben auf dem Bauch, im Schlamm, und streckte ihm beide Hände entgegen. Die Haare klebten ihr im Gesicht. Sie hatte Rost bis zu den Ellbogen.
+
+„Du kannst loslassen“, sagte sie.
+
+Er brauchte einen Moment, bis er verstand, wie das ging.
+
+# Neu aufziehen
+
+## Was bleibt
+synopsis: Greta entscheidet, welche Uhr sie anhält.
+pov: greta
+place: werkstatt
+date: 2024-10-12
+time: 06:00
+tension: 4
+valence: 3
+status: Entwurf
+label: Gegenwart
+lines: innen
+ziel: Sie will wieder schlafen können.
+konflikt: Die Uhr läuft immer noch rückwärts.
+einsatz: Sie muss sich entscheiden, was sie mit den vierzehn Jahren macht.
+wandel: Sie hört auf, zurückzuzählen.
+haken: Auf dem Hof stehen zwei Männer und warten auf Tee.
+ausgang: ja
+innen: Sie hält die Uhr an
+
+Am Morgen hielt sie die Uhr an.
+
+Es war noch dunkel. Der Sturm war gegen vier gegangen, so plötzlich, wie jemand geht, der gemerkt hat, dass er stört. Auf den Wiesen stand Wasser, aber es stand hinter der Schleuse und nicht davor. In der Küche saßen zwei Männer in Decken und schwiegen sich an. Das war gut so. Sie hatten Übung darin.
+
+Greta hatte die Tür zur Werkstatt hinter sich zugemacht und die Lampe angeknipst. Das Tuch lag noch da, und die sieben Schalen. Sie legte die Uhr in die Mitte, löste den Boden und sah dem kleinen Rad eine Weile zu. Es drehte sich, wie Jonas es gewollt hatte. Es war das Schönste, was in diesem Raum je gemacht worden war, und es hatte keinen anderen Zweck, als in die falsche Richtung zu zeigen.
+
+Sie legte den Finger auf die Unruh. Sie kannte das Gefühl jetzt schon.
+
+Zweiundvierzig andere liefen weiter. Einundvierzig, dachte sie, der Wecker steht ja noch.
+
+Mit der Pinzette hob sie das Rad heraus und legte es in die leere Schale. Dann setzte sie das Werk wieder zusammen, ohne das Rad, so wie es vor achtzig Jahren gedacht gewesen war, und zog die Feder neu auf. Eins, zwei, drei. Der Zeiger zögerte. Dann lief er los, in die richtige Richtung.
+
+Es war ein ganz gewöhnliches Ticken. Man hätte es unter den anderen nicht herausgehört.
+
+Sie dachte daran, was sie ihm alles noch nicht gesagt hatte. Es war viel. Sie würde es ihm sagen, nicht heute, nicht alles auf einmal, und manches davon laut. Sie würde ihm auch noch einen Teller an den Kopf werfen. Darauf freute sie sich beinahe.
+
+Sie öffnete die Tür zum Hof. Die Luft war kalt und sauber und roch nach Tang. Über dem Deich wurde es hell, erst grau, dann in einem dünnen, unwahrscheinlichen Gelb. Paul stand schon wieder unter dem Vordach. Er hatte Jonas eine Säge in die Hand gedrückt und zeigte ihm, wo man anfasst.
+
+„Es gibt Tee“, rief sie.
+
+Diesmal hatte sie ihn nicht vergessen.
+
+## Die Seite
+synopsis: Pastor Behrens bringt zurück, was er herausgeschnitten hat.
+pov: greta
+place: kirche
+date: 2024-10-13
+time: 11:00
+tension: 3
+valence: 3
+status: Idee
+label: Nebenhandlung
+lines: aussen, innen
+ziel: Der Pastor will es loswerden.
+konflikt: Er weiß nicht, wohin damit.
+wandel: Aus einer Lüge wird ein leeres Blatt.
+aussen: Die Seite kommt zurück
+
+Nach dem Gottesdienst wartete Pastor Behrens an der Tür, bis alle gegangen waren.
+
+Es dauerte. Das ganze Dorf war gekommen, und jeder wollte Jonas ansehen. Einige fassten ihn an, am Ärmel, an der Schulter, wie man an der Wand entlangtastet, wenn man nachts Licht sucht. Frau Thomsen fragte ihn, ob er jetzt wieder gesund sei. Er sagte Ja, danke, es gehe schon.
+
+„Ich habe etwas, das dir gehört“, sagte der Pastor. Er hustete nicht.
+
+Er zog einen Umschlag aus der Jacke. Darin lag ein Blatt, vergilbt am Rand und an einer Seite glatt geschnitten. Greta erkannte die enge Schrift. Jonas Lorenzen, neunzehn Jahre, geblieben auf See.
+
+„Geblieben“, sagte Jonas. „Das ist ein schönes Wort dafür.“
+
+„Ich konnte es nicht verbrennen“, sagte Behrens. „Und zurücklegen konnte ich es auch nicht. Man wird ja nicht wieder ausgetragen. Dafür gibt es kein Formular.“ Er sah von einem zum anderen. Er war ein alter Mann, der vierzehn Jahre lang schlecht geschlafen hatte, und plötzlich hatte Greta keine Lust mehr, wütend auf ihn zu sein. Es waren so viele, auf die sie wütend sein konnte. Irgendwo musste man anfangen, damit aufzuhören.
+
+„Darf ich?“, fragte sie.
+
+Sie nahm das Blatt und drehte es um. Die Rückseite war leer.
+
+„Haben Sie einen Stift?“
+
+Er suchte in allen Taschen und fand einen. Greta legte das Blatt auf die Mauer, strich es glatt und dachte nach. Hinter dem Friedhof lag das Land flach und nass in der Sonne, und auf dem Deich ging jemand mit einem Hund.
+
+Dann gab sie den Stift ihrem Bruder.
+
+„Schreib du“, sagte sie. „Ich wüsste nicht, wie man das nennt.“
+
+## Der Brief an Clara
+synopsis: Greta schreibt zum ersten Mal seit vierzehn Jahren einen Brief. Noch zu schreiben.
+pov: greta
+place: werkstatt
+date: 2024-10-13
+time: 20:00
+status: Idee
+target: 500
+lines: innen
+ziel: Greta will ihrer Nichte sagen, dass es sie gibt.

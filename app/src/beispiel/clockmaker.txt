@@ -1,0 +1,307 @@
+# The Strange Watch
+
+## Rain over Marienhof
+synopsis: Greta finds a watch on her table that she never took in.
+pov: greta
+place: werkstatt
+date: 2024-10-07
+time: 07:30
+tension: 3
+valence: -1
+status: Revised
+label: Main plot
+lines: aussen
+ziel: Greta wants peace and a cup of tea.
+konflikt: There is a watch on the table that should not be there.
+einsatz: If someone has a key, she is no longer safe here.
+wandel: She knows someone was in the workshop at night.
+haken: The watch runs backwards.
+ausgang: nein-und
+aussen: The watch lies on the table
+notes: The first line stands. Hands off!
+
+The rain came in from the sea and stayed.
+
+Greta put the kettle on the stove, pushed the workshop door open with her elbow and knew, before she switched on the light, that something was different. It ticked. It always ticked in the workshop, forty-two clocks on three walls, but she knew every single one of them. This one she did not know.
+
+She stayed on the threshold and listened. That was how her father had taught her. Listen first, then look, then touch. Most people did it the other way round and were surprised when something broke.
+
+On the green felt lay a pocket watch. Silver, thin, the lid scratched. No note beside it, no name.
+
+“Paul?” she called into the yard. No answer, only the water in the gutter.
+
+She sat down and clamped the loupe to her eye. Her green eyes were still good, but what she saw she believed only the third time: the second hand was running backwards. Calmly, evenly, as if it had never done anything else.
+
+Inside the lid stood two letters, engraved by hand, a little crooked. J. L.
+
+They were her brother’s letters.
+
+She closed the lid. She opened it again. Then she went into the kitchen, took the kettle off the stove and only noticed, when the water ran over the rim of the cup, that she had forgotten the tea.
+
+## The Neighbour
+synopsis: Paul claims he heard nothing. Greta does not believe him.
+pov: greta
+place: hof
+date: 2024-10-07
+time: 09:00
+tension: 4
+valence: -1
+status: Revised
+label: Main plot
+lines: aussen, paul
+ziel: She wants to know whether Paul saw anyone.
+konflikt: Paul dodges the question.
+einsatz: He is the only one with a key.
+wandel: The neighbour becomes a suspect.
+haken: He asks about a watch she never mentioned.
+ausgang: nein
+aussen: Paul asks about the watch
+paul: He gives himself away
+
+Paul Harms stood under the porch and cut wood as if there were no rain.
+
+“Did you see anyone last night?”
+
+“At night I see the inside of my eyelids.” He put the saw down. “Why?”
+
+“No reason.”
+
+He wiped his hands on his trousers. It took too long. “Nobody comes out here in this weather, Greta. And whoever comes, knocks.”
+
+“You have a key.”
+
+“You gave it to me.” He looked past her towards the workshop. “Is it still running, then, the watch?”
+
+The rain grew louder.
+
+“What watch?” asked Greta.
+
+## Fourteen Years
+synopsis: Flashback: the evening Jonas disappeared.
+pov: greta
+place: deich
+date: 2010-10-07
+time: 21:00
+tension: 6
+valence: -4
+status: Revised
+label: Flashback
+lines: innen
+ziel: Greta wants to bring her brother home from the dike.
+konflikt: He will not listen.
+einsatz: The water is rising.
+wandel: She turns round and he is gone.
+haken: Nobody ever asked why she came back alone.
+ausgang: nein-und
+innen: “Then stay”
+
+Back then the dike had still been grass, not stone.
+
+She had been looking for him for three hours. Her shoes were full of water. When she finally found him he was walking along the top, hands in his pockets, nineteen years old and angry at everything.
+
+“Go home,” he said. He still did not look at her. “Go and wind your clocks.”
+
+Greta was tired. She was twenty-seven, and she had had enough of being the older one.
+
+“Then stay,” she said.
+
+She did not say it loudly. He heard it all the same.
+
+She walked. She counted her steps. At twenty she turned round.
+
+There was only the dike.
+
+# Backwards
+
+## The Movement
+synopsis: Greta opens the watch and finds a note inside.
+pov: greta
+place: werkstatt
+date: 2024-10-08
+time: 10:00
+tension: 5
+valence: 0
+status: Revised
+label: Main plot
+lines: aussen
+ziel: She wants to understand how the watch works.
+konflikt: Someone has rebuilt the movement, and very well.
+einsatz: Only two people could do that: she and Jonas.
+wandel: She thinks it possible that he is alive.
+haken: The note has a date on it, three days from now.
+ausgang: ja-aber
+aussen: Note with a date
+material: Pocket watches, parts
+
+It was Wednesday, and the sign on the door stayed at “Closed”.
+
+Greta had not slept. At ten, when the light was finally good enough, she spread a clean cloth on the table and laid out her tools. Tweezers, screwdriver, loupe. Seven small bowls of white china.
+
+She loosened the back of the watch and held her breath. The case was old. The gears were not. Between the second wheel and the escapement sat an extra wheel, hardly bigger than a grain of sand. The teeth had been filed by hand, one after the other.
+
+It was clean work. It was beautiful work.
+
+Only two people had ever learned to file like that from her father. One of them was sitting at this table.
+
+Under the balance was a strip of paper, folded until it would fold no more. A date, the eleventh of October, and a time. Twelve minutes past six. No greeting.
+
+Then she went to the window and drew the curtain.
+
+## At the Vicarage
+synopsis: A page is missing from the parish register.
+pov: greta
+place: kirche
+date: 2024-10-08
+time: 16:00
+tension: 4
+valence: -1
+status: Draft
+label: Main plot
+lines: aussen
+ziel: She is looking for the entry on Jonas.
+konflikt: The page has been cut out.
+einsatz: Without an entry there is no proof he was ever buried.
+wandel: Her brother’s death is suddenly only a claim.
+haken: The pastor is afraid.
+ausgang: ja-aber
+aussen: The page is missing
+
+The church smelled of wax and wet coats.
+
+“Twenty-ten,” said Pastor Behrens and ran his finger along the spines. “That was a hard year.” He coughed. He often coughed when he did not know what to say.
+
+Greta turned the pages herself. September. October. Then November. In between, in the fold, stood a narrow strip of paper, cut clean.
+
+“There is a page missing.”
+
+“The book is old.”
+
+“Old pages tear. This one was cut.” Greta looked at him with her blue eyes until he looked away.
+
+“Let it rest, Greta,” he said quietly. “Please.”
+
+Outside the ??? lay in the fog, and she walked faster than she wanted to.
+
+# The Eleventh of October
+
+## Paul’s Kitchen
+synopsis: Paul admits that he saw Jonas that night.
+pov: paul
+place: hof
+date: 2024-10-09
+time: 20:00
+tension: 7
+valence: -2
+status: Draft
+label: Subplot
+lines: paul, innen
+ziel: Paul finally wants to talk.
+konflikt: He promised back then to keep quiet.
+einsatz: If he loses Greta he loses everything he has left.
+wandel: He tells half the truth.
+haken: He keeps the other half.
+ausgang: ja-aber
+paul: He tells half the truth
+innen: She feels betrayed
+
+Paul had made soup, because soup was something you could start with.
+
+She sat at his table and did not eat. She put the watch between the plates. “You asked about it before I showed it to you.”
+
+He looked at his hands. Rough hands, he thought, too rough for everything, for this as well.
+
+“He came to me,” he said at last. “That night. Soaked to the bone. He said if I told you a word he really would go into the water.”
+
+Greta stood up. The chair fell over. She did not pick it up.
+
+“Fourteen years,” she said. “You brought me wood for fourteen years.”
+
+“I didn’t know what else to bring.”
+
+## No More Buses
+synopsis: Greta waits at the bus stop. The bus drives straight through.
+pov: greta
+place: haltestelle
+date: 2024-10-11
+time: 18:00
+tension: 6
+valence: -1
+status: Draft
+label: Main plot
+lines: aussen
+ziel: She wants to meet Jonas.
+konflikt: The bus drives through without stopping.
+aussen: The man with the red beard
+
+It was Friday, and the last bus was late.
+
+Greta stood under the shelter, the watch in her coat pocket, and counted backwards with it. Twelve minutes past six. Eleven minutes past. You could live like that, she thought, always moving towards something that had already been.
+
+Two lights pushed out of the fog. The bus slowed down. Behind the third window sat a man with a red beard. He raised his hand.
+
+Then the bus drove on.
+
+## The Man on the Jetty
+synopsis: Jonas is back, but not the way she imagined.
+pov: greta
+place: steg
+date: 2024-10-11
+time: 18:30
+tension: 9
+valence: 1
+status: Draft
+label: Main plot
+lines: aussen, innen
+ziel: She wants to hear the truth.
+konflikt: Jonas wants forgiveness before he explains anything.
+aussen: Jonas is alive
+innen: Father’s hands
+
+On the jetty a lantern was burning that had been broken for years.
+
+“You’ve grown older,” he said.
+
+“So have you.” Her voice was strange to her. “You’re dead.”
+
+“Yes,” said Jonas. “That was the plan.”
+
+He had their father’s hands. That was what she could not bear, not the beard, not the scar, but the hands, lying quite still on the railing while everything inside her ran in all directions.
+
+“Why the watch?”
+
+“Because you’d open it,” he said. “A letter you’d have put in the drawer.”
+
+# Winding Again
+
+## What Remains
+synopsis: Greta decides which clock to stop.
+pov: greta
+place: werkstatt
+date: 2024-10-12
+time: 06:00
+tension: 4
+valence: 3
+status: Draft
+label: Main plot
+lines: innen
+ziel: She wants to be able to sleep again.
+innen: She stops the watch
+
+In the morning she stopped the watch.
+
+Forty-two others went on. Outside Paul was chopping wood, slowly, as if he wanted to hear whether she would open the door.
+
+Greta lifted out the small wheel, laid it in the empty bowl and wound the spring. One, two, three. The hand hesitated. Then it set off, in the right direction.
+
+She opened the door. “There’s tea,” she called into the yard.
+
+## The Letter to Clara
+synopsis: Greta writes her first letter in fourteen years. Still to be written.
+pov: greta
+place: werkstatt
+date: 2024-10-13
+time: 20:00
+status: Idea
+target: 500
+lines: innen
+ziel: Greta wants to tell her niece that she exists.

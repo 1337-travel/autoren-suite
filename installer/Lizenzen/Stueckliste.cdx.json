@@ -1,0 +1,10838 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "component": {
+   "type": "application",
+   "name": "Autoren-Suite",
+   "version": "3.4.1"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "adler2",
+   "version": "2.0.1",
+   "purl": "pkg:cargo/adler2@2.0.1",
+   "licenses": [
+    {
+     "expression": "0BSD OR MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aead",
+   "version": "0.5.2",
+   "purl": "pkg:cargo/aead@0.5.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aes",
+   "version": "0.8.4",
+   "purl": "pkg:cargo/aes@0.8.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aes",
+   "version": "0.9.4",
+   "purl": "pkg:cargo/aes@0.9.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aes-gcm",
+   "version": "0.10.3",
+   "purl": "pkg:cargo/aes-gcm@0.10.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ahash",
+   "version": "0.8.17",
+   "purl": "pkg:cargo/ahash@0.8.17",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aho-corasick",
+   "version": "0.7.20",
+   "purl": "pkg:cargo/aho-corasick@0.7.20",
+   "licenses": [
+    {
+     "expression": "Unlicense OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aho-corasick",
+   "version": "1.1.5",
+   "purl": "pkg:cargo/aho-corasick@1.1.5",
+   "licenses": [
+    {
+     "expression": "Unlicense OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "alloc-no-stdlib",
+   "version": "2.0.4",
+   "purl": "pkg:cargo/alloc-no-stdlib@2.0.4",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "alloc-no-stdlib",
+   "version": "3.0.0",
+   "purl": "pkg:cargo/alloc-no-stdlib@3.0.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "alloc-stdlib",
+   "version": "0.2.4",
+   "purl": "pkg:cargo/alloc-stdlib@0.2.4",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "alloc-stdlib",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/alloc-stdlib@0.3.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "allocator-api2",
+   "version": "0.2.22",
+   "purl": "pkg:cargo/allocator-api2@0.2.22",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ammonia",
+   "version": "4.2.7",
+   "purl": "pkg:cargo/ammonia@4.2.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anstream",
+   "version": "1.0.1",
+   "purl": "pkg:cargo/anstream@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anstyle",
+   "version": "1.0.15",
+   "purl": "pkg:cargo/anstyle@1.0.15",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anstyle-parse",
+   "version": "1.0.1",
+   "purl": "pkg:cargo/anstyle-parse@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anstyle-query",
+   "version": "1.1.6",
+   "purl": "pkg:cargo/anstyle-query@1.1.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anstyle-wincon",
+   "version": "3.0.12",
+   "purl": "pkg:cargo/anstyle-wincon@3.0.12",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anyhow",
+   "version": "1.0.105",
+   "purl": "pkg:cargo/anyhow@1.0.105",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "append-only-bytes",
+   "version": "0.1.12",
+   "purl": "pkg:cargo/append-only-bytes@0.1.12",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "approx",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/approx@0.5.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "arbitrary",
+   "version": "1.5.0",
+   "purl": "pkg:cargo/arbitrary@1.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "arc-swap",
+   "version": "1.9.5",
+   "purl": "pkg:cargo/arc-swap@1.9.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "archery",
+   "version": "1.2.3",
+   "purl": "pkg:cargo/archery@1.2.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "argon2",
+   "version": "0.5.3",
+   "purl": "pkg:cargo/argon2@0.5.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "arrayref",
+   "version": "0.3.9",
+   "purl": "pkg:cargo/arrayref@0.3.9",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "arrayvec",
+   "version": "0.7.9",
+   "purl": "pkg:cargo/arrayvec@0.7.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "arref",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/arref@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ascii",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/ascii@1.1.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "async-lock",
+   "version": "3.5.0",
+   "purl": "pkg:cargo/async-lock@3.5.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "async-trait",
+   "version": "0.1.92",
+   "purl": "pkg:cargo/async-trait@0.1.92",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "atomic_float",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/atomic_float@1.1.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT OR Unlicense"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aws-lc-rs",
+   "version": "1.20.0",
+   "purl": "pkg:cargo/aws-lc-rs@1.20.0",
+   "licenses": [
+    {
+     "expression": "ISC AND (Apache-2.0 OR ISC)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aws-lc-sys",
+   "version": "0.48.0",
+   "purl": "pkg:cargo/aws-lc-sys@0.48.0",
+   "licenses": [
+    {
+     "expression": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "az",
+   "version": "1.3.0",
+   "purl": "pkg:cargo/az@1.3.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "base64",
+   "version": "0.22.1",
+   "purl": "pkg:cargo/base64@0.22.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "base64",
+   "version": "0.23.1",
+   "purl": "pkg:cargo/base64@0.23.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "base64ct",
+   "version": "1.8.3",
+   "purl": "pkg:cargo/base64ct@1.8.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "biblatex",
+   "version": "0.12.0",
+   "purl": "pkg:cargo/biblatex@0.12.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bimap",
+   "version": "0.6.3",
+   "purl": "pkg:cargo/bimap@0.6.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bincode",
+   "version": "1.3.3",
+   "purl": "pkg:cargo/bincode@1.3.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bincode",
+   "version": "2.0.1",
+   "purl": "pkg:cargo/bincode@2.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bit-set",
+   "version": "0.11.1",
+   "purl": "pkg:cargo/bit-set@0.11.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bit-set",
+   "version": "0.5.3",
+   "purl": "pkg:cargo/bit-set@0.5.3",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bit-set",
+   "version": "0.8.0",
+   "purl": "pkg:cargo/bit-set@0.8.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bit-vec",
+   "version": "0.10.2",
+   "purl": "pkg:cargo/bit-vec@0.10.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bit-vec",
+   "version": "0.6.3",
+   "purl": "pkg:cargo/bit-vec@0.6.3",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bit-vec",
+   "version": "0.8.0",
+   "purl": "pkg:cargo/bit-vec@0.8.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bitflags",
+   "version": "2.13.2",
+   "purl": "pkg:cargo/bitflags@2.13.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "blake2",
+   "version": "0.10.6",
+   "purl": "pkg:cargo/blake2@0.10.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "blanket",
+   "version": "0.4.0",
+   "purl": "pkg:cargo/blanket@0.4.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "block-buffer",
+   "version": "0.10.4",
+   "purl": "pkg:cargo/block-buffer@0.10.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "block-buffer",
+   "version": "0.12.3",
+   "purl": "pkg:cargo/block-buffer@0.12.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "block-padding",
+   "version": "0.4.2",
+   "purl": "pkg:cargo/block-padding@0.4.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "brotli",
+   "version": "9.1.6",
+   "purl": "pkg:cargo/brotli@9.1.6",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause AND MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "brotli-decompressor",
+   "version": "5.0.3",
+   "purl": "pkg:cargo/brotli-decompressor@5.0.3",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "brotli-decompressor",
+   "version": "6.4.2",
+   "purl": "pkg:cargo/brotli-decompressor@6.4.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bumpalo",
+   "version": "3.20.4",
+   "purl": "pkg:cargo/bumpalo@3.20.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-common",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-common@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-core",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-core@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-derive",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-derive@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-ir",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-ir@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-ndarray",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-ndarray@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-nn",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-nn@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-optim",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-optim@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "burn-tensor",
+   "version": "0.19.1",
+   "purl": "pkg:cargo/burn-tensor@0.19.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "by_address",
+   "version": "1.2.1",
+   "purl": "pkg:cargo/by_address@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bytemuck",
+   "version": "1.25.2",
+   "purl": "pkg:cargo/bytemuck@1.25.2",
+   "licenses": [
+    {
+     "expression": "Zlib OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bytemuck_derive",
+   "version": "1.12.1",
+   "purl": "pkg:cargo/bytemuck_derive@1.12.1",
+   "licenses": [
+    {
+     "expression": "Zlib OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "byteorder",
+   "version": "1.5.1",
+   "purl": "pkg:cargo/byteorder@1.5.1",
+   "licenses": [
+    {
+     "expression": "Unlicense OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "byteorder-lite",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/byteorder-lite@0.1.0",
+   "licenses": [
+    {
+     "expression": "Unlicense OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bytes",
+   "version": "1.12.2",
+   "purl": "pkg:cargo/bytes@1.12.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cached",
+   "version": "2.0.2",
+   "purl": "pkg:cargo/cached@2.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cached_proc_macro",
+   "version": "2.0.0",
+   "purl": "pkg:cargo/cached_proc_macro@2.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cached_proc_macro_types",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/cached_proc_macro_types@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "camino",
+   "version": "1.2.6",
+   "purl": "pkg:cargo/camino@1.2.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cargo-platform",
+   "version": "0.3.3",
+   "purl": "pkg:cargo/cargo-platform@0.3.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cargo_metadata",
+   "version": "0.23.1",
+   "purl": "pkg:cargo/cargo_metadata@0.23.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cbc",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/cbc@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cfb",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/cfb@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cfg-if",
+   "version": "1.0.5",
+   "purl": "pkg:cargo/cfg-if@1.0.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chacha20",
+   "version": "0.9.1",
+   "purl": "pkg:cargo/chacha20@0.9.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chacha20poly1305",
+   "version": "0.10.1",
+   "purl": "pkg:cargo/chacha20poly1305@0.10.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chinese-number",
+   "version": "0.7.8",
+   "purl": "pkg:cargo/chinese-number@0.7.8",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chinese-variant",
+   "version": "1.1.6",
+   "purl": "pkg:cargo/chinese-variant@1.1.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chrono",
+   "version": "0.4.46",
+   "purl": "pkg:cargo/chrono@0.4.46",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chunked_transfer",
+   "version": "1.5.0",
+   "purl": "pkg:cargo/chunked_transfer@1.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ciborium",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/ciborium@0.2.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ciborium-io",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/ciborium-io@0.2.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ciborium-ll",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/ciborium-ll@0.2.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cipher",
+   "version": "0.4.4",
+   "purl": "pkg:cargo/cipher@0.4.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cipher",
+   "version": "0.5.3",
+   "purl": "pkg:cargo/cipher@0.5.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "citationberg",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/citationberg@0.7.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "clap",
+   "version": "4.6.10",
+   "purl": "pkg:cargo/clap@4.6.10",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "clap_builder",
+   "version": "4.6.10",
+   "purl": "pkg:cargo/clap_builder@4.6.10",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "clap_derive",
+   "version": "4.6.9",
+   "purl": "pkg:cargo/clap_derive@4.6.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "clap_lex",
+   "version": "1.1.2",
+   "purl": "pkg:cargo/clap_lex@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cobs",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/cobs@0.3.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "codex",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/codex@0.3.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "color",
+   "version": "0.3.3",
+   "purl": "pkg:cargo/color@0.3.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "color_quant",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/color_quant@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "colorchoice",
+   "version": "1.0.6",
+   "purl": "pkg:cargo/colorchoice@1.0.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "colored",
+   "version": "3.1.1",
+   "purl": "pkg:cargo/colored@3.1.1",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "comemo",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/comemo@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "comemo-macros",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/comemo-macros@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "const-oid",
+   "version": "0.10.3",
+   "purl": "pkg:cargo/const-oid@0.10.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "const-random",
+   "version": "0.1.20",
+   "purl": "pkg:cargo/const-random@0.1.20",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "const-random-macro",
+   "version": "0.1.18",
+   "purl": "pkg:cargo/const-random-macro@0.1.18",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "constant_time_eq",
+   "version": "0.6.2",
+   "purl": "pkg:cargo/constant_time_eq@0.6.2",
+   "licenses": [
+    {
+     "expression": "CC0-1.0 OR MIT-0 OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "convert_case",
+   "version": "0.10.0",
+   "purl": "pkg:cargo/convert_case@0.10.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cookie",
+   "version": "0.18.4",
+   "purl": "pkg:cargo/cookie@0.18.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "core_detect",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/core_detect@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "core_maths",
+   "version": "0.1.1",
+   "purl": "pkg:cargo/core_maths@0.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cpubits",
+   "version": "0.1.1",
+   "purl": "pkg:cargo/cpubits@0.1.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cpufeatures",
+   "version": "0.2.17",
+   "purl": "pkg:cargo/cpufeatures@0.2.17",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cpufeatures",
+   "version": "0.3.2",
+   "purl": "pkg:cargo/cpufeatures@0.3.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crc32fast",
+   "version": "1.5.6",
+   "purl": "pkg:cargo/crc32fast@1.5.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crossbeam-channel",
+   "version": "0.5.17",
+   "purl": "pkg:cargo/crossbeam-channel@0.5.17",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crossbeam-deque",
+   "version": "0.8.8",
+   "purl": "pkg:cargo/crossbeam-deque@0.8.8",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crossbeam-epoch",
+   "version": "0.9.21",
+   "purl": "pkg:cargo/crossbeam-epoch@0.9.21",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crossbeam-utils",
+   "version": "0.8.23",
+   "purl": "pkg:cargo/crossbeam-utils@0.8.23",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crunchy",
+   "version": "0.2.4",
+   "purl": "pkg:cargo/crunchy@0.2.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crypto-common",
+   "version": "0.1.7",
+   "purl": "pkg:cargo/crypto-common@0.1.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crypto-common",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/crypto-common@0.2.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cssparser",
+   "version": "0.38.0",
+   "purl": "pkg:cargo/cssparser@0.38.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cssparser-macros",
+   "version": "0.7.1",
+   "purl": "pkg:cargo/cssparser-macros@0.7.1",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "csv",
+   "version": "1.4.0",
+   "purl": "pkg:cargo/csv@1.4.0",
+   "licenses": [
+    {
+     "expression": "Unlicense/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "csv-core",
+   "version": "0.1.13",
+   "purl": "pkg:cargo/csv-core@0.1.13",
+   "licenses": [
+    {
+     "expression": "Unlicense/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ctor",
+   "version": "1.0.15",
+   "purl": "pkg:cargo/ctor@1.0.15",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ctr",
+   "version": "0.9.2",
+   "purl": "pkg:cargo/ctr@0.9.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cubecl-common",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/cubecl-common@0.8.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cubecl-quant",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/cubecl-quant@0.8.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "curve25519-dalek",
+   "version": "5.1.0",
+   "purl": "pkg:cargo/curve25519-dalek@5.1.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "curve25519-dalek-derive",
+   "version": "0.1.1",
+   "purl": "pkg:cargo/curve25519-dalek-derive@0.1.1",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "darling",
+   "version": "0.20.11",
+   "purl": "pkg:cargo/darling@0.20.11",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "darling",
+   "version": "0.24.1",
+   "purl": "pkg:cargo/darling@0.24.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "darling_core",
+   "version": "0.20.11",
+   "purl": "pkg:cargo/darling_core@0.20.11",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "darling_core",
+   "version": "0.24.1",
+   "purl": "pkg:cargo/darling_core@0.24.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "darling_macro",
+   "version": "0.20.11",
+   "purl": "pkg:cargo/darling_macro@0.20.11",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "darling_macro",
+   "version": "0.24.1",
+   "purl": "pkg:cargo/darling_macro@0.24.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dashmap",
+   "version": "6.2.1",
+   "purl": "pkg:cargo/dashmap@6.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "data-encoding",
+   "version": "2.11.1",
+   "purl": "pkg:cargo/data-encoding@2.11.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "data-url",
+   "version": "0.3.2",
+   "purl": "pkg:cargo/data-url@0.3.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "deranged",
+   "version": "0.5.9",
+   "purl": "pkg:cargo/deranged@0.5.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derivative",
+   "version": "2.2.0",
+   "purl": "pkg:cargo/derivative@2.2.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derive-new",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/derive-new@0.7.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derive_arbitrary",
+   "version": "1.5.0",
+   "purl": "pkg:cargo/derive_arbitrary@1.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derive_more",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/derive_more@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derive_more",
+   "version": "2.1.1",
+   "purl": "pkg:cargo/derive_more@2.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derive_more-impl",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/derive_more-impl@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "derive_more-impl",
+   "version": "2.1.1",
+   "purl": "pkg:cargo/derive_more-impl@2.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "digest",
+   "version": "0.10.7",
+   "purl": "pkg:cargo/digest@0.10.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "digest",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/digest@0.11.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dirs",
+   "version": "6.0.0",
+   "purl": "pkg:cargo/dirs@6.0.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dirs",
+   "version": "7.0.0",
+   "purl": "pkg:cargo/dirs@7.0.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dirs-sys",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/dirs-sys@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "displaydoc",
+   "version": "0.2.7",
+   "purl": "pkg:cargo/displaydoc@0.2.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dom_query",
+   "version": "0.30.1",
+   "purl": "pkg:cargo/dom_query@0.30.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dom_smoothie",
+   "version": "0.20.0",
+   "purl": "pkg:cargo/dom_smoothie@0.20.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dpi",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/dpi@0.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 AND MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dtoa",
+   "version": "1.0.11",
+   "purl": "pkg:cargo/dtoa@1.0.11",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dtoa-short",
+   "version": "0.3.5",
+   "purl": "pkg:cargo/dtoa-short@0.3.5",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dunce",
+   "version": "1.0.5",
+   "purl": "pkg:cargo/dunce@1.0.5",
+   "licenses": [
+    {
+     "expression": "CC0-1.0 OR MIT-0 OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dyn-clone",
+   "version": "1.0.20",
+   "purl": "pkg:cargo/dyn-clone@1.0.20",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ecb",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/ecb@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ecow",
+   "version": "0.2.6",
+   "purl": "pkg:cargo/ecow@0.2.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ed25519",
+   "version": "3.0.0",
+   "purl": "pkg:cargo/ed25519@3.0.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ed25519-dalek",
+   "version": "3.0.0",
+   "purl": "pkg:cargo/ed25519-dalek@3.0.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "either",
+   "version": "1.19.0",
+   "purl": "pkg:cargo/either@1.19.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "embassy-futures",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/embassy-futures@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding",
+   "version": "0.2.33",
+   "purl": "pkg:cargo/encoding@0.2.33",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding-index-japanese",
+   "version": "1.20141219.5",
+   "purl": "pkg:cargo/encoding-index-japanese@1.20141219.5",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding-index-korean",
+   "version": "1.20141219.5",
+   "purl": "pkg:cargo/encoding-index-korean@1.20141219.5",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding-index-simpchinese",
+   "version": "1.20141219.5",
+   "purl": "pkg:cargo/encoding-index-simpchinese@1.20141219.5",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding-index-singlebyte",
+   "version": "1.20141219.5",
+   "purl": "pkg:cargo/encoding-index-singlebyte@1.20141219.5",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding-index-tradchinese",
+   "version": "1.20141219.5",
+   "purl": "pkg:cargo/encoding-index-tradchinese@1.20141219.5",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding_index_tests",
+   "version": "0.1.4",
+   "purl": "pkg:cargo/encoding_index_tests@0.1.4",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "encoding_rs",
+   "version": "0.8.44",
+   "purl": "pkg:cargo/encoding_rs@0.8.44",
+   "licenses": [
+    {
+     "expression": "(Apache-2.0 OR MIT) AND BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ensure-cov",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/ensure-cov@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "enum-as-inner",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/enum-as-inner@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "enum-as-inner",
+   "version": "0.6.1",
+   "purl": "pkg:cargo/enum-as-inner@0.6.1",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "enum-ordinalize",
+   "version": "4.4.2",
+   "purl": "pkg:cargo/enum-ordinalize@4.4.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "enum-ordinalize-derive",
+   "version": "4.4.2",
+   "purl": "pkg:cargo/enum-ordinalize-derive@4.4.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "enum_dispatch",
+   "version": "0.3.13",
+   "purl": "pkg:cargo/enum_dispatch@0.3.13",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "equivalent",
+   "version": "1.0.3",
+   "purl": "pkg:cargo/equivalent@1.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "erased-serde",
+   "version": "0.4.12",
+   "purl": "pkg:cargo/erased-serde@0.4.12",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "euclid",
+   "version": "0.22.14",
+   "purl": "pkg:cargo/euclid@0.22.14",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "event-listener",
+   "version": "5.4.2",
+   "purl": "pkg:cargo/event-listener@5.4.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "event-listener-strategy",
+   "version": "0.5.4",
+   "purl": "pkg:cargo/event-listener-strategy@0.5.4",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fallible-iterator",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/fallible-iterator@0.3.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fallible-streaming-iterator",
+   "version": "0.1.9",
+   "purl": "pkg:cargo/fallible-streaming-iterator@0.1.9",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fancy-regex",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/fancy-regex@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fancy-regex",
+   "version": "0.16.2",
+   "purl": "pkg:cargo/fancy-regex@0.16.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fancy-regex",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/fancy-regex@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fastrand",
+   "version": "2.5.0",
+   "purl": "pkg:cargo/fastrand@2.5.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fdeflate",
+   "version": "0.3.7",
+   "purl": "pkg:cargo/fdeflate@0.3.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fearless_simd",
+   "version": "0.4.1",
+   "purl": "pkg:cargo/fearless_simd@0.4.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fearless_simd",
+   "version": "1.4.0",
+   "purl": "pkg:cargo/fearless_simd@1.4.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fid-rs",
+   "version": "0.2.0",
+   "purl": "pkg:cargo/fid-rs@0.2.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "flagset",
+   "version": "0.4.7",
+   "purl": "pkg:cargo/flagset@0.4.7",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "flate2",
+   "version": "1.1.11",
+   "purl": "pkg:cargo/flate2@1.1.11",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "float-cmp",
+   "version": "0.9.0",
+   "purl": "pkg:cargo/float-cmp@0.9.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "float8",
+   "version": "0.4.2",
+   "purl": "pkg:cargo/float8@0.4.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fnv",
+   "version": "1.0.7",
+   "purl": "pkg:cargo/fnv@1.0.7",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 / MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "foldhash",
+   "version": "0.1.5",
+   "purl": "pkg:cargo/foldhash@0.1.5",
+   "licenses": [
+    {
+     "expression": "Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "foldhash",
+   "version": "0.2.0",
+   "purl": "pkg:cargo/foldhash@0.2.0",
+   "licenses": [
+    {
+     "expression": "Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "font-types",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/font-types@0.11.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fontdb",
+   "version": "0.23.0",
+   "purl": "pkg:cargo/fontdb@0.23.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "form_urlencoded",
+   "version": "1.2.3",
+   "purl": "pkg:cargo/form_urlencoded@1.2.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fs-err",
+   "version": "2.11.0",
+   "purl": "pkg:cargo/fs-err@2.11.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fst",
+   "version": "0.4.7",
+   "purl": "pkg:cargo/fst@0.4.7",
+   "licenses": [
+    {
+     "expression": "Unlicense/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "futures-core",
+   "version": "0.3.34",
+   "purl": "pkg:cargo/futures-core@0.3.34",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "futures-io",
+   "version": "0.3.34",
+   "purl": "pkg:cargo/futures-io@0.3.34",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "futures-lite",
+   "version": "2.7.0",
+   "purl": "pkg:cargo/futures-lite@2.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "generic-array",
+   "version": "0.14.7",
+   "purl": "pkg:cargo/generic-array@0.14.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "generic-btree",
+   "version": "0.10.9",
+   "purl": "pkg:cargo/generic-btree@0.10.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "getopts",
+   "version": "0.2.24",
+   "purl": "pkg:cargo/getopts@0.2.24",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "getrandom",
+   "version": "0.2.17",
+   "purl": "pkg:cargo/getrandom@0.2.17",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "getrandom",
+   "version": "0.3.4",
+   "purl": "pkg:cargo/getrandom@0.3.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "getrandom",
+   "version": "0.4.4",
+   "purl": "pkg:cargo/getrandom@0.4.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ghash",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/ghash@0.5.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "gif",
+   "version": "0.14.2",
+   "purl": "pkg:cargo/gif@0.14.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "gjson",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/gjson@0.8.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "glidesort",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/glidesort@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "glob",
+   "version": "0.3.4",
+   "purl": "pkg:cargo/glob@0.3.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "guillotiere",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/guillotiere@0.7.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "half",
+   "version": "1.8.3",
+   "purl": "pkg:cargo/half@1.8.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "half",
+   "version": "2.7.1",
+   "purl": "pkg:cargo/half@2.7.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "harper-brill",
+   "version": "3.2.0",
+   "purl": "pkg:cargo/harper-brill@3.2.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "harper-core",
+   "version": "3.2.0",
+   "purl": "pkg:cargo/harper-core@3.2.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "harper-pos-utils",
+   "version": "3.2.0",
+   "purl": "pkg:cargo/harper-pos-utils@3.2.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hash32",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/hash32@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hash32",
+   "version": "0.3.1",
+   "purl": "pkg:cargo/hash32@0.3.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hashbrown",
+   "version": "0.12.3",
+   "purl": "pkg:cargo/hashbrown@0.12.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hashbrown",
+   "version": "0.14.5",
+   "purl": "pkg:cargo/hashbrown@0.14.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hashbrown",
+   "version": "0.15.5",
+   "purl": "pkg:cargo/hashbrown@0.15.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hashbrown",
+   "version": "0.16.1",
+   "purl": "pkg:cargo/hashbrown@0.16.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hashbrown",
+   "version": "0.17.2",
+   "purl": "pkg:cargo/hashbrown@0.17.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hashlink",
+   "version": "0.12.3",
+   "purl": "pkg:cargo/hashlink@0.12.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayagriva",
+   "version": "0.10.1",
+   "purl": "pkg:cargo/hayagriva@0.10.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro",
+   "version": "0.7.1",
+   "purl": "pkg:cargo/hayro@0.7.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-ccitt",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/hayro-ccitt@0.3.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-ccitt",
+   "version": "0.4.0",
+   "purl": "pkg:cargo/hayro-ccitt@0.4.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-cmap",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/hayro-cmap@0.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-interpret",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/hayro-interpret@0.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-jbig2",
+   "version": "0.3.1",
+   "purl": "pkg:cargo/hayro-jbig2@0.3.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-jpeg2000",
+   "version": "0.3.5",
+   "purl": "pkg:cargo/hayro-jpeg2000@0.3.5",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-postscript",
+   "version": "0.2.0",
+   "purl": "pkg:cargo/hayro-postscript@0.2.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-svg",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/hayro-svg@0.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-syntax",
+   "version": "0.7.2",
+   "purl": "pkg:cargo/hayro-syntax@0.7.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hayro-write",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/hayro-write@0.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "heapless",
+   "version": "0.7.17",
+   "purl": "pkg:cargo/heapless@0.7.17",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "heapless",
+   "version": "0.9.4",
+   "purl": "pkg:cargo/heapless@0.9.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "heck",
+   "version": "0.4.1",
+   "purl": "pkg:cargo/heck@0.4.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "heck",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/heck@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hex",
+   "version": "0.4.3",
+   "purl": "pkg:cargo/hex@0.4.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "html-escape",
+   "version": "0.2.15",
+   "purl": "pkg:cargo/html-escape@0.2.15",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "html5ever",
+   "version": "0.40.1",
+   "purl": "pkg:cargo/html5ever@0.40.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "http",
+   "version": "1.6.0",
+   "purl": "pkg:cargo/http@1.6.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httparse",
+   "version": "1.10.1",
+   "purl": "pkg:cargo/httparse@1.10.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpdate",
+   "version": "1.0.4",
+   "purl": "pkg:cargo/httpdate@1.0.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hybrid-array",
+   "version": "0.4.16",
+   "purl": "pkg:cargo/hybrid-array@0.4.16",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hypher",
+   "version": "0.1.8",
+   "purl": "pkg:cargo/hypher@0.1.8",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ico",
+   "version": "0.6.0",
+   "purl": "pkg:cargo/ico@0.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_collator",
+   "version": "2.4.1",
+   "purl": "pkg:cargo/icu_collator@2.4.1",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_collator_data",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_collator_data@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_collections",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_collections@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_locale",
+   "version": "2.4.1",
+   "purl": "pkg:cargo/icu_locale@2.4.1",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_locale_core",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_locale_core@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_locale_data",
+   "version": "2.4.1",
+   "purl": "pkg:cargo/icu_locale_data@2.4.1",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_locale_fallback",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_locale_fallback@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_locale_fallback_data",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_locale_fallback_data@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_normalizer",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_normalizer@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_normalizer_data",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_normalizer_data@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_properties",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_properties@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_properties_data",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_properties_data@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_provider",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_provider@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_provider_blob",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_provider_blob@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_segmenter",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_segmenter@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "icu_segmenter_data",
+   "version": "2.4.0",
+   "purl": "pkg:cargo/icu_segmenter_data@2.4.0",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ident_case",
+   "version": "1.0.1",
+   "purl": "pkg:cargo/ident_case@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "idna",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/idna@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "idna_adapter",
+   "version": "1.2.2",
+   "purl": "pkg:cargo/idna_adapter@1.2.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "image",
+   "version": "0.25.10",
+   "purl": "pkg:cargo/image@0.25.10",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "image-webp",
+   "version": "0.2.5",
+   "purl": "pkg:cargo/image-webp@0.2.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "imagesize",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/imagesize@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "imbl",
+   "version": "7.1.0",
+   "purl": "pkg:cargo/imbl@7.1.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0+"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "imbl-sized-chunks",
+   "version": "0.2.0",
+   "purl": "pkg:cargo/imbl-sized-chunks@0.2.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0+"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "indexmap",
+   "version": "1.9.3",
+   "purl": "pkg:cargo/indexmap@1.9.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "indexmap",
+   "version": "2.15.0",
+   "purl": "pkg:cargo/indexmap@2.15.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "infer",
+   "version": "0.19.0",
+   "purl": "pkg:cargo/infer@0.19.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "infer",
+   "version": "0.22.0",
+   "purl": "pkg:cargo/infer@0.22.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "inout",
+   "version": "0.1.4",
+   "purl": "pkg:cargo/inout@0.1.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "inout",
+   "version": "0.2.6",
+   "purl": "pkg:cargo/inout@0.2.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "is-macro",
+   "version": "0.3.8",
+   "purl": "pkg:cargo/is-macro@0.3.8",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "is_terminal_polyfill",
+   "version": "1.70.2",
+   "purl": "pkg:cargo/is_terminal_polyfill@1.70.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "itertools",
+   "version": "0.10.5",
+   "purl": "pkg:cargo/itertools@0.10.5",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "itertools",
+   "version": "0.11.0",
+   "purl": "pkg:cargo/itertools@0.11.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "itertools",
+   "version": "0.12.1",
+   "purl": "pkg:cargo/itertools@0.12.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "itertools",
+   "version": "0.15.0",
+   "purl": "pkg:cargo/itertools@0.15.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "itertools",
+   "version": "0.8.2",
+   "purl": "pkg:cargo/itertools@0.8.2",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "itoa",
+   "version": "1.0.19",
+   "purl": "pkg:cargo/itoa@1.0.19",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "json-patch",
+   "version": "5.0.0",
+   "purl": "pkg:cargo/json-patch@5.0.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jsonptr",
+   "version": "0.8.2",
+   "purl": "pkg:cargo/jsonptr@0.8.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "kamadak-exif",
+   "version": "0.6.2",
+   "purl": "pkg:cargo/kamadak-exif@0.6.2",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "keyboard-types",
+   "version": "0.8.3",
+   "purl": "pkg:cargo/keyboard-types@0.8.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "krilla",
+   "version": "0.8.2",
+   "purl": "pkg:cargo/krilla@0.8.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "krilla-svg",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/krilla-svg@0.8.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "kurbo",
+   "version": "0.13.2",
+   "purl": "pkg:cargo/kurbo@0.13.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lazy_static",
+   "version": "1.5.1",
+   "purl": "pkg:cargo/lazy_static@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "leb128",
+   "version": "0.2.7",
+   "purl": "pkg:cargo/leb128@0.2.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "levenshtein_automata",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/levenshtein_automata@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "libc",
+   "version": "0.2.192",
+   "purl": "pkg:cargo/libc@0.2.192",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "libm",
+   "version": "0.2.16",
+   "purl": "pkg:cargo/libm@0.2.16",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "libsqlite3-sys",
+   "version": "0.41.0",
+   "purl": "pkg:cargo/libsqlite3-sys@0.41.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "linebender_resource_handle",
+   "version": "0.1.1",
+   "purl": "pkg:cargo/linebender_resource_handle@0.1.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "linked-hash-map",
+   "version": "0.5.6",
+   "purl": "pkg:cargo/linked-hash-map@0.5.6",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lipsum",
+   "version": "0.9.1",
+   "purl": "pkg:cargo/lipsum@0.9.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "litemap",
+   "version": "0.8.3",
+   "purl": "pkg:cargo/litemap@0.8.3",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lock_api",
+   "version": "0.4.14",
+   "purl": "pkg:cargo/lock_api@0.4.14",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "log",
+   "version": "0.4.35",
+   "purl": "pkg:cargo/log@0.4.35",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lopdf",
+   "version": "0.48.0",
+   "purl": "pkg:cargo/lopdf@0.48.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro",
+   "version": "1.21.2",
+   "purl": "pkg:cargo/loro@1.21.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro-common",
+   "version": "1.21.2",
+   "purl": "pkg:cargo/loro-common@1.21.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro-delta",
+   "version": "1.21.0",
+   "purl": "pkg:cargo/loro-delta@1.21.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro-internal",
+   "version": "1.21.2",
+   "purl": "pkg:cargo/loro-internal@1.21.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro-kv-store",
+   "version": "1.21.2",
+   "purl": "pkg:cargo/loro-kv-store@1.21.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro-rle",
+   "version": "1.6.0",
+   "purl": "pkg:cargo/loro-rle@1.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro-thunderdome",
+   "version": "0.6.2",
+   "purl": "pkg:cargo/loro-thunderdome@0.6.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loro_fractional_index",
+   "version": "1.18.0",
+   "purl": "pkg:cargo/loro_fractional_index@1.18.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "louds-rs",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/louds-rs@0.7.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lru",
+   "version": "0.18.5",
+   "purl": "pkg:cargo/lru@0.18.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lz4_flex",
+   "version": "0.11.7",
+   "purl": "pkg:cargo/lz4_flex@0.11.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "maplit",
+   "version": "1.0.2",
+   "purl": "pkg:cargo/maplit@1.0.2",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "markup5ever",
+   "version": "0.40.0",
+   "purl": "pkg:cargo/markup5ever@0.40.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "matrixmultiply",
+   "version": "0.3.11",
+   "purl": "pkg:cargo/matrixmultiply@0.3.11",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "md-5",
+   "version": "0.11.0",
+   "purl": "pkg:cargo/md-5@0.11.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "md5",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/md5@0.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "memchr",
+   "version": "2.8.4",
+   "purl": "pkg:cargo/memchr@2.8.4",
+   "licenses": [
+    {
+     "expression": "Unlicense OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "memmap2",
+   "version": "0.9.12",
+   "purl": "pkg:cargo/memmap2@0.9.12",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mime",
+   "version": "0.3.18",
+   "purl": "pkg:cargo/mime@0.3.18",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "miniz_oxide",
+   "version": "0.8.9",
+   "purl": "pkg:cargo/miniz_oxide@0.8.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Zlib OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "miniz_oxide",
+   "version": "0.9.1",
+   "purl": "pkg:cargo/miniz_oxide@0.9.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Zlib OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mio",
+   "version": "1.2.6",
+   "purl": "pkg:cargo/mio@1.2.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mobi",
+   "version": "0.8.0",
+   "purl": "pkg:cargo/mobi@0.8.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "moxcms",
+   "version": "0.8.2",
+   "purl": "pkg:cargo/moxcms@0.8.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "moxcms",
+   "version": "0.9.3",
+   "purl": "pkg:cargo/moxcms@0.9.3",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "muda",
+   "version": "0.22.3",
+   "purl": "pkg:cargo/muda@0.22.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "multiversion_no_op",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/multiversion_no_op@1.0.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mutate_once",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/mutate_once@0.1.2",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ndarray",
+   "version": "0.16.1",
+   "purl": "pkg:cargo/ndarray@0.16.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "new_debug_unreachable",
+   "version": "1.0.6",
+   "purl": "pkg:cargo/new_debug_unreachable@1.0.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nlprule",
+   "version": "0.6.4",
+   "purl": "pkg:cargo/nlprule@0.6.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nom",
+   "version": "8.0.0",
+   "purl": "pkg:cargo/nom@8.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nonmax",
+   "version": "0.5.5",
+   "purl": "pkg:cargo/nonmax@0.5.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num",
+   "version": "0.4.3",
+   "purl": "pkg:cargo/num@0.4.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-bigint",
+   "version": "0.4.8",
+   "purl": "pkg:cargo/num-bigint@0.4.8",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-complex",
+   "version": "0.4.6",
+   "purl": "pkg:cargo/num-complex@0.4.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-conv",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/num-conv@0.2.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-integer",
+   "version": "0.1.47",
+   "purl": "pkg:cargo/num-integer@0.1.47",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-iter",
+   "version": "0.1.46",
+   "purl": "pkg:cargo/num-iter@0.1.46",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-rational",
+   "version": "0.4.2",
+   "purl": "pkg:cargo/num-rational@0.4.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num-traits",
+   "version": "0.2.19",
+   "purl": "pkg:cargo/num-traits@0.2.19",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "num_cpus",
+   "version": "1.17.0",
+   "purl": "pkg:cargo/num_cpus@1.17.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "once_cell",
+   "version": "1.21.4",
+   "purl": "pkg:cargo/once_cell@1.21.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "once_cell_polyfill",
+   "version": "1.70.2",
+   "purl": "pkg:cargo/once_cell_polyfill@1.70.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "opaque-debug",
+   "version": "0.3.1",
+   "purl": "pkg:cargo/opaque-debug@0.3.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "open",
+   "version": "5.4.5",
+   "purl": "pkg:cargo/open@5.4.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "option-ext",
+   "version": "0.2.0",
+   "purl": "pkg:cargo/option-ext@0.2.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ordered-float",
+   "version": "5.5.1",
+   "purl": "pkg:cargo/ordered-float@5.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "palette",
+   "version": "0.7.7",
+   "purl": "pkg:cargo/palette@0.7.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "palette_derive",
+   "version": "0.7.7",
+   "purl": "pkg:cargo/palette_derive@0.7.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "palette_math",
+   "version": "0.7.7",
+   "purl": "pkg:cargo/palette_math@0.7.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "parking",
+   "version": "2.2.1",
+   "purl": "pkg:cargo/parking@2.2.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "parking_lot",
+   "version": "0.12.5",
+   "purl": "pkg:cargo/parking_lot@0.12.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "parking_lot_core",
+   "version": "0.9.12",
+   "purl": "pkg:cargo/parking_lot_core@0.9.12",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "password-hash",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/password-hash@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "paste",
+   "version": "1.0.15",
+   "purl": "pkg:cargo/paste@1.0.15",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pdf-writer",
+   "version": "0.15.0",
+   "purl": "pkg:cargo/pdf-writer@0.15.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "peniko",
+   "version": "0.6.1",
+   "purl": "pkg:cargo/peniko@0.6.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "percent-encoding",
+   "version": "2.3.2",
+   "purl": "pkg:cargo/percent-encoding@2.3.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf",
+   "version": "0.13.1",
+   "purl": "pkg:cargo/phf@0.13.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/phf@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf_generator",
+   "version": "0.13.1",
+   "purl": "pkg:cargo/phf_generator@0.13.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf_generator",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/phf_generator@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf_macros",
+   "version": "0.13.1",
+   "purl": "pkg:cargo/phf_macros@0.13.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf_macros",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/phf_macros@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf_shared",
+   "version": "0.13.1",
+   "purl": "pkg:cargo/phf_shared@0.13.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "phf_shared",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/phf_shared@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pic-scale",
+   "version": "0.7.18",
+   "purl": "pkg:cargo/pic-scale@0.7.18",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pico-args",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/pico-args@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pin-project-lite",
+   "version": "0.2.19",
+   "purl": "pkg:cargo/pin-project-lite@0.2.19",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "plist",
+   "version": "1.11.0",
+   "purl": "pkg:cargo/plist@1.11.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "png",
+   "version": "0.18.1",
+   "purl": "pkg:cargo/png@0.18.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "poly1305",
+   "version": "0.8.0",
+   "purl": "pkg:cargo/poly1305@0.8.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "polycool",
+   "version": "0.4.0",
+   "purl": "pkg:cargo/polycool@0.4.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "polyval",
+   "version": "0.6.2",
+   "purl": "pkg:cargo/polyval@0.6.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "portable-atomic",
+   "version": "1.15.0",
+   "purl": "pkg:cargo/portable-atomic@1.15.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "postcard",
+   "version": "1.2.0",
+   "purl": "pkg:cargo/postcard@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "potential_utf",
+   "version": "0.1.6",
+   "purl": "pkg:cargo/potential_utf@0.1.6",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "powerfmt",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/powerfmt@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ppv-lite86",
+   "version": "0.2.21",
+   "purl": "pkg:cargo/ppv-lite86@0.2.21",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "precomputed-hash",
+   "version": "0.1.1",
+   "purl": "pkg:cargo/precomputed-hash@0.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "proc-macro-hack",
+   "version": "0.5.20+deprecated",
+   "purl": "pkg:cargo/proc-macro-hack@0.5.20+deprecated",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "proc-macro2",
+   "version": "1.0.107",
+   "purl": "pkg:cargo/proc-macro2@1.0.107",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "psm",
+   "version": "0.1.32",
+   "purl": "pkg:cargo/psm@0.1.32",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pulldown-cmark",
+   "version": "0.13.6",
+   "purl": "pkg:cargo/pulldown-cmark@0.13.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pulldown-cmark-escape",
+   "version": "0.11.0",
+   "purl": "pkg:cargo/pulldown-cmark-escape@0.11.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pxfm",
+   "version": "0.2.3",
+   "purl": "pkg:cargo/pxfm@0.2.3",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "quick-error",
+   "version": "2.0.1",
+   "purl": "pkg:cargo/quick-error@2.0.1",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "quick-xml",
+   "version": "0.38.4",
+   "purl": "pkg:cargo/quick-xml@0.38.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "quick-xml",
+   "version": "0.42.0",
+   "purl": "pkg:cargo/quick-xml@0.42.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "quick-xml",
+   "version": "0.43.0",
+   "purl": "pkg:cargo/quick-xml@0.43.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "quick_cache",
+   "version": "0.6.24",
+   "purl": "pkg:cargo/quick_cache@0.6.24",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "quote",
+   "version": "1.0.47",
+   "purl": "pkg:cargo/quote@1.0.47",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand",
+   "version": "0.8.8",
+   "purl": "pkg:cargo/rand@0.8.8",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand",
+   "version": "0.9.5",
+   "purl": "pkg:cargo/rand@0.9.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_chacha",
+   "version": "0.3.1",
+   "purl": "pkg:cargo/rand_chacha@0.3.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_chacha",
+   "version": "0.9.0",
+   "purl": "pkg:cargo/rand_chacha@0.9.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_core",
+   "version": "0.6.4",
+   "purl": "pkg:cargo/rand_core@0.6.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_core",
+   "version": "0.9.5",
+   "purl": "pkg:cargo/rand_core@0.9.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_distr",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/rand_distr@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rand_xoshiro",
+   "version": "0.7.0",
+   "purl": "pkg:cargo/rand_xoshiro@0.7.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rangemap",
+   "version": "1.10.0",
+   "purl": "pkg:cargo/rangemap@1.10.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "raw-window-handle",
+   "version": "0.6.2",
+   "purl": "pkg:cargo/raw-window-handle@0.6.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0 OR Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rawpointer",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/rawpointer@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rayon",
+   "version": "1.12.0",
+   "purl": "pkg:cargo/rayon@1.12.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rayon-cond",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/rayon-cond@0.1.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rayon-core",
+   "version": "1.13.0",
+   "purl": "pkg:cargo/rayon-core@1.13.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "read-fonts",
+   "version": "0.39.2",
+   "purl": "pkg:cargo/read-fonts@0.39.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "regex",
+   "version": "1.13.2",
+   "purl": "pkg:cargo/regex@1.13.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "regex-automata",
+   "version": "0.4.19",
+   "purl": "pkg:cargo/regex-automata@0.4.19",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "regex-syntax",
+   "version": "0.8.12",
+   "purl": "pkg:cargo/regex-syntax@0.8.12",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "resvg",
+   "version": "0.47.0",
+   "purl": "pkg:cargo/resvg@0.47.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rfd",
+   "version": "0.18.0",
+   "purl": "pkg:cargo/rfd@0.18.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rgb",
+   "version": "0.8.53",
+   "purl": "pkg:cargo/rgb@0.8.53",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rmp",
+   "version": "0.8.15",
+   "purl": "pkg:cargo/rmp@0.8.15",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rmp-serde",
+   "version": "1.3.1",
+   "purl": "pkg:cargo/rmp-serde@1.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "roman-numerals-rs",
+   "version": "3.1.0",
+   "purl": "pkg:cargo/roman-numerals-rs@3.1.0",
+   "licenses": [
+    {
+     "expression": "0BSD OR CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "roxmltree",
+   "version": "0.21.3",
+   "purl": "pkg:cargo/roxmltree@0.21.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rs-conllu",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/rs-conllu@0.3.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-base",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-base@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-gemm",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-gemm@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-onnx",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-onnx@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-parallel",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-parallel@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-shape-inference",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-shape-inference@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-simd",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-simd@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-tensor",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-tensor@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rten-vecmath",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/rten-vecmath@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rusqlite",
+   "version": "0.44.0",
+   "purl": "pkg:cargo/rusqlite@0.44.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rust-stemmers",
+   "version": "1.2.0",
+   "purl": "pkg:cargo/rust-stemmers@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT/BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rust_decimal",
+   "version": "1.43.0",
+   "purl": "pkg:cargo/rust_decimal@1.43.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustc-hash",
+   "version": "2.1.5",
+   "purl": "pkg:cargo/rustc-hash@2.1.5",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustls",
+   "version": "0.23.49",
+   "purl": "pkg:cargo/rustls@0.23.49",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR ISC OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustls-pki-types",
+   "version": "1.16.0",
+   "purl": "pkg:cargo/rustls-pki-types@1.16.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustls-platform-verifier",
+   "version": "0.7.1",
+   "purl": "pkg:cargo/rustls-platform-verifier@0.7.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustls-webpki",
+   "version": "0.103.17",
+   "purl": "pkg:cargo/rustls-webpki@0.103.17",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustversion",
+   "version": "1.0.23",
+   "purl": "pkg:cargo/rustversion@1.0.23",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rusty_mp3",
+   "version": "1.7.1",
+   "purl": "pkg:cargo/rusty_mp3@1.7.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rustybuzz",
+   "version": "0.20.1",
+   "purl": "pkg:cargo/rustybuzz@0.20.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ryu",
+   "version": "1.0.23",
+   "purl": "pkg:cargo/ryu@1.0.23",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR BSL-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "safe_arch",
+   "version": "0.7.4",
+   "purl": "pkg:cargo/safe_arch@0.7.4",
+   "licenses": [
+    {
+     "expression": "Zlib OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "same-file",
+   "version": "1.0.6",
+   "purl": "pkg:cargo/same-file@1.0.6",
+   "licenses": [
+    {
+     "expression": "Unlicense/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "schemars",
+   "version": "0.8.22",
+   "purl": "pkg:cargo/schemars@0.8.22",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "schemars_derive",
+   "version": "0.8.22",
+   "purl": "pkg:cargo/schemars_derive@0.8.22",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "scopeguard",
+   "version": "1.2.0",
+   "purl": "pkg:cargo/scopeguard@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "selectors",
+   "version": "0.41.0",
+   "purl": "pkg:cargo/selectors@0.41.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "semver",
+   "version": "1.0.28",
+   "purl": "pkg:cargo/semver@1.0.28",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde",
+   "version": "1.0.230",
+   "purl": "pkg:cargo/serde@1.0.230",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde-untagged",
+   "version": "0.1.9",
+   "purl": "pkg:cargo/serde-untagged@0.1.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_bytes",
+   "version": "0.11.19",
+   "purl": "pkg:cargo/serde_bytes@0.11.19",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_columnar",
+   "version": "0.3.14",
+   "purl": "pkg:cargo/serde_columnar@0.3.14",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_columnar_derive",
+   "version": "0.3.7",
+   "purl": "pkg:cargo/serde_columnar_derive@0.3.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_core",
+   "version": "1.0.230",
+   "purl": "pkg:cargo/serde_core@1.0.230",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_derive",
+   "version": "1.0.230",
+   "purl": "pkg:cargo/serde_derive@1.0.230",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_derive_internals",
+   "version": "0.29.1",
+   "purl": "pkg:cargo/serde_derive_internals@0.29.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_json",
+   "version": "1.0.157",
+   "purl": "pkg:cargo/serde_json@1.0.157",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_path_to_error",
+   "version": "0.1.20",
+   "purl": "pkg:cargo/serde_path_to_error@0.1.20",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_regex",
+   "version": "1.2.0",
+   "purl": "pkg:cargo/serde_regex@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_repr",
+   "version": "0.1.21",
+   "purl": "pkg:cargo/serde_repr@0.1.21",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_spanned",
+   "version": "0.6.9",
+   "purl": "pkg:cargo/serde_spanned@0.6.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_spanned",
+   "version": "1.1.3",
+   "purl": "pkg:cargo/serde_spanned@1.1.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_with",
+   "version": "3.25.0",
+   "purl": "pkg:cargo/serde_with@3.25.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_with_macros",
+   "version": "3.25.0",
+   "purl": "pkg:cargo/serde_with_macros@3.25.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serde_yaml",
+   "version": "0.9.34+deprecated",
+   "purl": "pkg:cargo/serde_yaml@0.9.34+deprecated",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serialize-to-javascript",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/serialize-to-javascript@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "serialize-to-javascript-impl",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/serialize-to-javascript-impl@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "servo_arc",
+   "version": "0.5.0",
+   "purl": "pkg:cargo/servo_arc@0.5.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sha2",
+   "version": "0.10.9",
+   "purl": "pkg:cargo/sha2@0.10.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sha2",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/sha2@0.11.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "signature",
+   "version": "3.0.0",
+   "purl": "pkg:cargo/signature@3.0.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "simd-adler32",
+   "version": "0.3.10",
+   "purl": "pkg:cargo/simd-adler32@0.3.10",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "simdutf8",
+   "version": "0.1.5",
+   "purl": "pkg:cargo/simdutf8@0.1.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "similar",
+   "version": "2.7.0",
+   "purl": "pkg:cargo/similar@2.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "simplecss",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/simplecss@0.2.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "siphasher",
+   "version": "1.0.5",
+   "purl": "pkg:cargo/siphasher@1.0.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "skrifa",
+   "version": "0.42.1",
+   "purl": "pkg:cargo/skrifa@0.42.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "slab",
+   "version": "0.4.12",
+   "purl": "pkg:cargo/slab@0.4.12",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "slotmap",
+   "version": "1.1.1",
+   "purl": "pkg:cargo/slotmap@1.1.1",
+   "licenses": [
+    {
+     "expression": "Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "smallstr",
+   "version": "0.3.1",
+   "purl": "pkg:cargo/smallstr@0.3.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "smallvec",
+   "version": "1.16.7",
+   "purl": "pkg:cargo/smallvec@1.16.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "socket2",
+   "version": "0.6.7",
+   "purl": "pkg:cargo/socket2@0.6.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "spellbook",
+   "version": "0.4.2",
+   "purl": "pkg:cargo/spellbook@0.4.2",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "spin",
+   "version": "0.10.1",
+   "purl": "pkg:cargo/spin@0.10.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "spin",
+   "version": "0.9.9",
+   "purl": "pkg:cargo/spin@0.9.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "srx",
+   "version": "0.1.4",
+   "purl": "pkg:cargo/srx@0.1.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "stable_deref_trait",
+   "version": "1.2.1",
+   "purl": "pkg:cargo/stable_deref_trait@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "stacker",
+   "version": "0.1.25",
+   "purl": "pkg:cargo/stacker@0.1.25",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strict-num",
+   "version": "0.1.1",
+   "purl": "pkg:cargo/strict-num@0.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "string_cache",
+   "version": "0.11.0",
+   "purl": "pkg:cargo/string_cache@0.11.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "stringprep",
+   "version": "0.1.5",
+   "purl": "pkg:cargo/stringprep@0.1.5",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strsim",
+   "version": "0.11.1",
+   "purl": "pkg:cargo/strsim@0.11.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strum",
+   "version": "0.27.2",
+   "purl": "pkg:cargo/strum@0.27.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strum",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/strum@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strum_macros",
+   "version": "0.27.2",
+   "purl": "pkg:cargo/strum_macros@0.27.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strum_macros",
+   "version": "0.28.0",
+   "purl": "pkg:cargo/strum_macros@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "subsetter",
+   "version": "0.2.6",
+   "purl": "pkg:cargo/subsetter@0.2.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "subtle",
+   "version": "2.6.1",
+   "purl": "pkg:cargo/subtle@2.6.1",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "svgtypes",
+   "version": "0.16.2",
+   "purl": "pkg:cargo/svgtypes@0.16.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "syn",
+   "version": "1.0.109",
+   "purl": "pkg:cargo/syn@1.0.109",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "syn",
+   "version": "2.0.119",
+   "purl": "pkg:cargo/syn@2.0.119",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "syn",
+   "version": "3.0.10",
+   "purl": "pkg:cargo/syn@3.0.10",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "synstructure",
+   "version": "0.14.0",
+   "purl": "pkg:cargo/synstructure@0.14.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "syntect",
+   "version": "5.3.0",
+   "purl": "pkg:cargo/syntect@5.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tao",
+   "version": "0.38.0",
+   "purl": "pkg:cargo/tao@0.38.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri",
+   "version": "2.13.1",
+   "purl": "pkg:cargo/tauri@2.13.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-codegen",
+   "version": "2.8.1",
+   "purl": "pkg:cargo/tauri-codegen@2.8.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-macros",
+   "version": "2.8.1",
+   "purl": "pkg:cargo/tauri-macros@2.8.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-plugin-dialog",
+   "version": "2.9.0",
+   "purl": "pkg:cargo/tauri-plugin-dialog@2.9.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-plugin-fs",
+   "version": "2.8.0",
+   "purl": "pkg:cargo/tauri-plugin-fs@2.8.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-plugin-opener",
+   "version": "2.7.3",
+   "purl": "pkg:cargo/tauri-plugin-opener@2.7.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-plugin-single-instance",
+   "version": "2.5.5",
+   "purl": "pkg:cargo/tauri-plugin-single-instance@2.5.5",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-runtime",
+   "version": "2.13.1",
+   "purl": "pkg:cargo/tauri-runtime@2.13.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-runtime-wry",
+   "version": "2.14.0",
+   "purl": "pkg:cargo/tauri-runtime-wry@2.14.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tauri-utils",
+   "version": "2.11.1",
+   "purl": "pkg:cargo/tauri-utils@2.11.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tempfile",
+   "version": "3.27.0",
+   "purl": "pkg:cargo/tempfile@3.27.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tendril",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/tendril@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "thin-vec",
+   "version": "0.2.21",
+   "purl": "pkg:cargo/thin-vec@0.2.21",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "thiserror",
+   "version": "1.0.69",
+   "purl": "pkg:cargo/thiserror@1.0.69",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "thiserror",
+   "version": "2.0.24",
+   "purl": "pkg:cargo/thiserror@2.0.24",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "thiserror-impl",
+   "version": "1.0.69",
+   "purl": "pkg:cargo/thiserror-impl@1.0.69",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "thiserror-impl",
+   "version": "2.0.24",
+   "purl": "pkg:cargo/thiserror-impl@2.0.24",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "thread_local",
+   "version": "1.1.10",
+   "purl": "pkg:cargo/thread_local@1.1.10",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "time",
+   "version": "0.3.55",
+   "purl": "pkg:cargo/time@0.3.55",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "time-core",
+   "version": "0.1.9",
+   "purl": "pkg:cargo/time-core@0.1.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "time-macros",
+   "version": "0.2.32",
+   "purl": "pkg:cargo/time-macros@0.2.32",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tiny-keccak",
+   "version": "2.0.2",
+   "purl": "pkg:cargo/tiny-keccak@2.0.2",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tiny-skia",
+   "version": "0.12.0",
+   "purl": "pkg:cargo/tiny-skia@0.12.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tiny-skia-path",
+   "version": "0.12.0",
+   "purl": "pkg:cargo/tiny-skia-path@0.12.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tiny_http",
+   "version": "0.12.0",
+   "purl": "pkg:cargo/tiny_http@0.12.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tinystr",
+   "version": "0.8.5",
+   "purl": "pkg:cargo/tinystr@0.8.5",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tinyvec",
+   "version": "1.13.3",
+   "purl": "pkg:cargo/tinyvec@1.13.3",
+   "licenses": [
+    {
+     "expression": "Zlib OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tokio",
+   "version": "1.55.0",
+   "purl": "pkg:cargo/tokio@1.55.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml",
+   "version": "0.8.23",
+   "purl": "pkg:cargo/toml@0.8.23",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml",
+   "version": "1.2.3+spec-1.1.0",
+   "purl": "pkg:cargo/toml@1.2.3+spec-1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml_datetime",
+   "version": "0.6.11",
+   "purl": "pkg:cargo/toml_datetime@0.6.11",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml_datetime",
+   "version": "1.1.3+spec-1.1.0",
+   "purl": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml_edit",
+   "version": "0.22.27",
+   "purl": "pkg:cargo/toml_edit@0.22.27",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml_parser",
+   "version": "1.1.7+spec-1.1.0",
+   "purl": "pkg:cargo/toml_parser@1.1.7+spec-1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml_write",
+   "version": "0.1.2",
+   "purl": "pkg:cargo/toml_write@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "toml_writer",
+   "version": "1.2.0+spec-1.1.0",
+   "purl": "pkg:cargo/toml_writer@1.2.0+spec-1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tracing",
+   "version": "0.1.45",
+   "purl": "pkg:cargo/tracing@0.1.45",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tracing-attributes",
+   "version": "0.1.32",
+   "purl": "pkg:cargo/tracing-attributes@0.1.32",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tracing-core",
+   "version": "0.1.37",
+   "purl": "pkg:cargo/tracing-core@0.1.37",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "trie-rs",
+   "version": "0.4.2",
+   "purl": "pkg:cargo/trie-rs@0.4.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ttf-parser",
+   "version": "0.25.1",
+   "purl": "pkg:cargo/ttf-parser@0.25.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "two-face",
+   "version": "0.4.5",
+   "purl": "pkg:cargo/two-face@0.4.5",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typed-arena",
+   "version": "2.0.2",
+   "purl": "pkg:cargo/typed-arena@2.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typed-path",
+   "version": "0.12.4",
+   "purl": "pkg:cargo/typed-path@0.12.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typed-path",
+   "version": "0.13.0",
+   "purl": "pkg:cargo/typed-path@0.13.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typeid",
+   "version": "1.0.3",
+   "purl": "pkg:cargo/typeid@1.0.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typenum",
+   "version": "1.20.1",
+   "purl": "pkg:cargo/typenum@1.20.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-assets",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-assets@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-eval",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-eval@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-html",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-html@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-layout",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-layout@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-library",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-library@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-macros",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-macros@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-pdf",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-pdf@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-realize",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-realize@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-svg",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-svg@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-syntax",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-syntax@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-timing",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-timing@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typst-utils",
+   "version": "0.15.1",
+   "purl": "pkg:cargo/typst-utils@0.15.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unic-langid",
+   "version": "0.9.6",
+   "purl": "pkg:cargo/unic-langid@0.9.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unic-langid-impl",
+   "version": "0.9.6",
+   "purl": "pkg:cargo/unic-langid-impl@0.9.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unic-langid-macros",
+   "version": "0.9.6",
+   "purl": "pkg:cargo/unic-langid-macros@0.9.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unic-langid-macros-impl",
+   "version": "0.9.6",
+   "purl": "pkg:cargo/unic-langid-macros-impl@0.9.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicase",
+   "version": "2.10.0",
+   "purl": "pkg:cargo/unicase@2.10.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-bidi",
+   "version": "0.3.18",
+   "purl": "pkg:cargo/unicode-bidi@0.3.18",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-bidi-mirroring",
+   "version": "0.4.0",
+   "purl": "pkg:cargo/unicode-bidi-mirroring@0.4.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-blocks",
+   "version": "0.1.11",
+   "purl": "pkg:cargo/unicode-blocks@0.1.11",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-ccc",
+   "version": "0.4.0",
+   "purl": "pkg:cargo/unicode-ccc@0.4.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-ident",
+   "version": "1.0.27",
+   "purl": "pkg:cargo/unicode-ident@1.0.27",
+   "licenses": [
+    {
+     "expression": "(MIT OR Apache-2.0) AND Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-math-class",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/unicode-math-class@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-normalization",
+   "version": "0.1.26",
+   "purl": "pkg:cargo/unicode-normalization@0.1.26",
+   "licenses": [
+    {
+     "expression": "(MIT OR Apache-2.0) AND Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-properties",
+   "version": "0.1.5",
+   "purl": "pkg:cargo/unicode-properties@0.1.5",
+   "licenses": [
+    {
+     "expression": "(MIT OR Apache-2.0) AND Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-script",
+   "version": "0.5.9",
+   "purl": "pkg:cargo/unicode-script@0.5.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-segmentation",
+   "version": "1.14.0",
+   "purl": "pkg:cargo/unicode-segmentation@1.14.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-vo",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/unicode-vo@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-width",
+   "version": "0.2.3",
+   "purl": "pkg:cargo/unicode-width@0.2.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unicode-xid",
+   "version": "0.2.6",
+   "purl": "pkg:cargo/unicode-xid@0.2.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "universal-hash",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/universal-hash@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unsafe-libyaml",
+   "version": "0.2.11",
+   "purl": "pkg:cargo/unsafe-libyaml@0.2.11",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unscanny",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/unscanny@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "untrusted",
+   "version": "0.9.0",
+   "purl": "pkg:cargo/untrusted@0.9.0",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "unty",
+   "version": "0.0.4",
+   "purl": "pkg:cargo/unty@0.0.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ureq",
+   "version": "3.6.0",
+   "purl": "pkg:cargo/ureq@3.6.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ureq-proto",
+   "version": "0.7.2",
+   "purl": "pkg:cargo/ureq-proto@0.7.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "url",
+   "version": "2.5.9",
+   "purl": "pkg:cargo/url@2.5.9",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "urlpattern",
+   "version": "0.6.0",
+   "purl": "pkg:cargo/urlpattern@0.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "usvg",
+   "version": "0.47.0",
+   "purl": "pkg:cargo/usvg@0.47.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "utf16_iter",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/utf16_iter@1.1.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "utf8-zero",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/utf8-zero@0.8.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "utf8_iter",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/utf8_iter@1.1.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "utf8parse",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/utf8parse@0.2.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "utf_types",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/utf_types@1.0.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "uuid",
+   "version": "1.30.0",
+   "purl": "pkg:cargo/uuid@1.30.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vello_common",
+   "version": "0.0.8",
+   "purl": "pkg:cargo/vello_common@0.0.8",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vello_cpu",
+   "version": "0.0.8",
+   "purl": "pkg:cargo/vello_cpu@0.0.8",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "walkdir",
+   "version": "2.5.1",
+   "purl": "pkg:cargo/walkdir@2.5.1",
+   "licenses": [
+    {
+     "expression": "Unlicense/MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wasmi",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/wasmi@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wasmi_collections",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/wasmi_collections@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wasmi_core",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/wasmi_core@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wasmi_ir",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/wasmi_ir@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wasmparser",
+   "version": "0.239.0",
+   "purl": "pkg:cargo/wasmparser@0.239.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "web-time",
+   "version": "1.1.0",
+   "purl": "pkg:cargo/web-time@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "web_atoms",
+   "version": "0.3.0",
+   "purl": "pkg:cargo/web_atoms@0.3.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "webpki-roots",
+   "version": "1.0.12",
+   "purl": "pkg:cargo/webpki-roots@1.0.12",
+   "licenses": [
+    {
+     "expression": "CDLA-Permissive-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "webview2-com",
+   "version": "0.39.1",
+   "purl": "pkg:cargo/webview2-com@0.39.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "webview2-com-macros",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/webview2-com-macros@0.8.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "webview2-com-sys",
+   "version": "0.39.1",
+   "purl": "pkg:cargo/webview2-com-sys@0.39.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "weezl",
+   "version": "0.1.12",
+   "purl": "pkg:cargo/weezl@0.1.12",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "weezl",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/weezl@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wide",
+   "version": "0.7.33",
+   "purl": "pkg:cargo/wide@0.7.33",
+   "licenses": [
+    {
+     "expression": "Zlib OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "winapi-util",
+   "version": "0.1.11",
+   "purl": "pkg:cargo/winapi-util@0.1.11",
+   "licenses": [
+    {
+     "expression": "Unlicense OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "window-vibrancy",
+   "version": "0.8.1",
+   "purl": "pkg:cargo/window-vibrancy@0.8.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows",
+   "version": "0.62.2",
+   "purl": "pkg:cargo/windows@0.62.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-collections",
+   "version": "0.3.2",
+   "purl": "pkg:cargo/windows-collections@0.3.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-core",
+   "version": "0.62.2",
+   "purl": "pkg:cargo/windows-core@0.62.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-future",
+   "version": "0.3.2",
+   "purl": "pkg:cargo/windows-future@0.3.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-implement",
+   "version": "0.60.2",
+   "purl": "pkg:cargo/windows-implement@0.60.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-interface",
+   "version": "0.59.3",
+   "purl": "pkg:cargo/windows-interface@0.59.3",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-link",
+   "version": "0.101.0",
+   "purl": "pkg:cargo/windows-link@0.101.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-link",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/windows-link@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-numerics",
+   "version": "0.3.1",
+   "purl": "pkg:cargo/windows-numerics@0.3.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-result",
+   "version": "0.4.1",
+   "purl": "pkg:cargo/windows-result@0.4.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-strings",
+   "version": "0.5.1",
+   "purl": "pkg:cargo/windows-strings@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-sys",
+   "version": "0.101.0",
+   "purl": "pkg:cargo/windows-sys@0.101.0",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-sys",
+   "version": "0.61.2",
+   "purl": "pkg:cargo/windows-sys@0.61.2",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-threading",
+   "version": "0.2.1",
+   "purl": "pkg:cargo/windows-threading@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "windows-version",
+   "version": "0.1.7",
+   "purl": "pkg:cargo/windows-version@0.1.7",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "winnow",
+   "version": "0.7.15",
+   "purl": "pkg:cargo/winnow@0.7.15",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "winnow",
+   "version": "1.0.5",
+   "purl": "pkg:cargo/winnow@1.0.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "write-fonts",
+   "version": "0.48.1",
+   "purl": "pkg:cargo/write-fonts@0.48.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "write16",
+   "version": "1.0.0",
+   "purl": "pkg:cargo/write16@1.0.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "writeable",
+   "version": "0.6.4",
+   "purl": "pkg:cargo/writeable@0.6.4",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wry",
+   "version": "0.58.2",
+   "purl": "pkg:cargo/wry@0.58.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "xmlwriter",
+   "version": "0.1.0",
+   "purl": "pkg:cargo/xmlwriter@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "xmp-writer",
+   "version": "0.3.4",
+   "purl": "pkg:cargo/xmp-writer@0.3.4",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "xxhash-rust",
+   "version": "0.8.21",
+   "purl": "pkg:cargo/xxhash-rust@0.8.21",
+   "licenses": [
+    {
+     "expression": "BSL-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "yaml-rust",
+   "version": "0.4.5",
+   "purl": "pkg:cargo/yaml-rust@0.4.5",
+   "licenses": [
+    {
+     "expression": "MIT/Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "yoke",
+   "version": "0.8.4",
+   "purl": "pkg:cargo/yoke@0.8.4",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "yoke-derive",
+   "version": "0.8.4",
+   "purl": "pkg:cargo/yoke-derive@0.8.4",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "yrs",
+   "version": "0.28.2",
+   "purl": "pkg:cargo/yrs@0.28.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerocopy",
+   "version": "0.8.66",
+   "purl": "pkg:cargo/zerocopy@0.8.66",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerocopy-derive",
+   "version": "0.8.66",
+   "purl": "pkg:cargo/zerocopy-derive@0.8.66",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause OR Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerofrom",
+   "version": "0.1.8",
+   "purl": "pkg:cargo/zerofrom@0.1.8",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerofrom-derive",
+   "version": "0.1.8",
+   "purl": "pkg:cargo/zerofrom-derive@0.1.8",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zeroize",
+   "version": "1.9.2",
+   "purl": "pkg:cargo/zeroize@1.9.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zeroize_derive",
+   "version": "1.5.0",
+   "purl": "pkg:cargo/zeroize_derive@1.5.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerotrie",
+   "version": "0.2.5",
+   "purl": "pkg:cargo/zerotrie@0.2.5",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerovec",
+   "version": "0.11.9",
+   "purl": "pkg:cargo/zerovec@0.11.9",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zerovec-derive",
+   "version": "0.11.7",
+   "purl": "pkg:cargo/zerovec-derive@0.11.7",
+   "licenses": [
+    {
+     "expression": "Unicode-3.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zip",
+   "version": "8.6.0",
+   "purl": "pkg:cargo/zip@8.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zip",
+   "version": "9.10.1",
+   "purl": "pkg:cargo/zip@9.10.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zlib-rs",
+   "version": "0.6.10",
+   "purl": "pkg:cargo/zlib-rs@0.6.10",
+   "licenses": [
+    {
+     "expression": "Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zmij",
+   "version": "1.0.23",
+   "purl": "pkg:cargo/zmij@1.0.23",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zopfli",
+   "version": "0.8.4",
+   "purl": "pkg:cargo/zopfli@0.8.4",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zune-core",
+   "version": "0.5.6",
+   "purl": "pkg:cargo/zune-core@0.5.6",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0 OR Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zune-jpeg",
+   "version": "0.5.18",
+   "purl": "pkg:cargo/zune-jpeg@0.5.18",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0 OR Zlib"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@antfu/install-pkg",
+   "version": "2.1.0",
+   "purl": "pkg:npm/%40antfu/install-pkg@2.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@babel/runtime",
+   "version": "7.29.20",
+   "purl": "pkg:npm/%40babel/runtime@7.29.20",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@braintree/sanitize-url",
+   "version": "6.0.2",
+   "purl": "pkg:npm/%40braintree/sanitize-url@6.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@chevrotain/cst-dts-gen",
+   "version": "11.0.3",
+   "purl": "pkg:npm/%40chevrotain/cst-dts-gen@11.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@chevrotain/gast",
+   "version": "11.0.3",
+   "purl": "pkg:npm/%40chevrotain/gast@11.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@chevrotain/regexp-to-ast",
+   "version": "11.0.3",
+   "purl": "pkg:npm/%40chevrotain/regexp-to-ast@11.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@chevrotain/types",
+   "version": "11.0.3",
+   "purl": "pkg:npm/%40chevrotain/types@11.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@chevrotain/utils",
+   "version": "11.0.3",
+   "purl": "pkg:npm/%40chevrotain/utils@11.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@excalidraw/excalidraw",
+   "version": "0.18.1",
+   "purl": "pkg:npm/%40excalidraw/excalidraw@0.18.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chokidar",
+   "version": "3.6.0",
+   "purl": "pkg:npm/chokidar@3.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "immutable",
+   "version": "4.3.9",
+   "purl": "pkg:npm/immutable@4.3.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "picomatch",
+   "version": "2.3.2",
+   "purl": "pkg:npm/picomatch@2.3.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "readdirp",
+   "version": "3.6.0",
+   "purl": "pkg:npm/readdirp@3.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sass",
+   "version": "1.51.0",
+   "purl": "pkg:npm/sass@1.51.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@excalidraw/laser-pointer",
+   "version": "1.3.1",
+   "purl": "pkg:npm/%40excalidraw/laser-pointer@1.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@excalidraw/markdown-to-text",
+   "version": "0.1.2",
+   "purl": "pkg:npm/%40excalidraw/markdown-to-text@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@excalidraw/mermaid-to-excalidraw",
+   "version": "2.2.2",
+   "purl": "pkg:npm/%40excalidraw/mermaid-to-excalidraw@2.2.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@excalidraw/random-username",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40excalidraw/random-username@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@floating-ui/core",
+   "version": "1.8.1",
+   "purl": "pkg:npm/%40floating-ui/core@1.8.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@floating-ui/dom",
+   "version": "1.8.1",
+   "purl": "pkg:npm/%40floating-ui/dom@1.8.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@floating-ui/react-dom",
+   "version": "2.1.10",
+   "purl": "pkg:npm/%40floating-ui/react-dom@2.1.10",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@floating-ui/utils",
+   "version": "0.2.13",
+   "purl": "pkg:npm/%40floating-ui/utils@0.2.13",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@iconify/types",
+   "version": "2.0.0",
+   "purl": "pkg:npm/%40iconify/types@2.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@iconify/utils",
+   "version": "3.1.8",
+   "purl": "pkg:npm/%40iconify/utils@3.1.8",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@mermaid-js/parser",
+   "version": "0.6.3",
+   "purl": "pkg:npm/%40mermaid-js/parser@0.6.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-android-arm64",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-android-arm64@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-darwin-arm64",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-darwin-arm64@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-darwin-x64",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-darwin-x64@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-linux-arm-gnueabihf",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-linux-arm-gnueabihf@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-linux-arm64-gnu",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-linux-arm64-gnu@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-linux-arm64-musl",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-linux-arm64-musl@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-linux-riscv64-gnu",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-linux-riscv64-gnu@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-linux-x64-gnu",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-linux-x64-gnu@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-linux-x64-musl",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-linux-x64-musl@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-win32-arm64-msvc",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-win32-arm64-msvc@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/canvas-win32-x64-msvc",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40napi-rs/canvas-win32-x64-msvc@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/primitive",
+   "version": "1.1.1",
+   "purl": "pkg:npm/%40radix-ui/primitive@1.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-arrow",
+   "version": "1.1.2",
+   "purl": "pkg:npm/%40radix-ui/react-arrow@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-collection",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-collection@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-compose-refs@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-context",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-context@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-primitive",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-primitive@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-slot",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-slot@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.1.1",
+   "purl": "pkg:npm/%40radix-ui/react-compose-refs@1.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-context",
+   "version": "1.1.1",
+   "purl": "pkg:npm/%40radix-ui/react-context@1.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-direction",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-direction@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-dismissable-layer",
+   "version": "1.1.5",
+   "purl": "pkg:npm/%40radix-ui/react-dismissable-layer@1.1.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-focus-guards",
+   "version": "1.1.1",
+   "purl": "pkg:npm/%40radix-ui/react-focus-guards@1.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-focus-scope",
+   "version": "1.1.2",
+   "purl": "pkg:npm/%40radix-ui/react-focus-scope@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-id",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-id@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-popover",
+   "version": "1.1.6",
+   "purl": "pkg:npm/%40radix-ui/react-popover@1.1.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-popper",
+   "version": "1.2.2",
+   "purl": "pkg:npm/%40radix-ui/react-popper@1.2.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-portal",
+   "version": "1.1.4",
+   "purl": "pkg:npm/%40radix-ui/react-portal@1.1.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-presence",
+   "version": "1.1.2",
+   "purl": "pkg:npm/%40radix-ui/react-presence@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-primitive",
+   "version": "2.0.2",
+   "purl": "pkg:npm/%40radix-ui/react-primitive@2.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-roving-focus",
+   "version": "1.0.2",
+   "purl": "pkg:npm/%40radix-ui/react-roving-focus@1.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/primitive",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/primitive@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-compose-refs@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-context",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-context@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-id",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-id@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-primitive",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-primitive@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-slot",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-slot@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-callback-ref",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-callback-ref@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-controllable-state",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-controllable-state@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-layout-effect",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-layout-effect@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-slot",
+   "version": "1.1.2",
+   "purl": "pkg:npm/%40radix-ui/react-slot@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-tabs",
+   "version": "1.0.2",
+   "purl": "pkg:npm/%40radix-ui/react-tabs@1.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/primitive",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/primitive@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-compose-refs@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-context",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-context@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-id",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-id@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-presence",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-presence@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-primitive",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-primitive@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-slot",
+   "version": "1.0.1",
+   "purl": "pkg:npm/%40radix-ui/react-slot@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-callback-ref",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-callback-ref@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-controllable-state",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-controllable-state@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-layout-effect",
+   "version": "1.0.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-layout-effect@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-callback-ref",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-callback-ref@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-controllable-state",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-controllable-state@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-escape-keydown",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-escape-keydown@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-layout-effect",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-layout-effect@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-rect",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-rect@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/react-use-size",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/react-use-size@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@radix-ui/rect",
+   "version": "1.1.0",
+   "purl": "pkg:npm/%40radix-ui/rect@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tauri-apps/api",
+   "version": "2.13.0",
+   "purl": "pkg:npm/%40tauri-apps/api@2.13.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3",
+   "version": "7.4.3",
+   "purl": "pkg:npm/%40types/d3@7.4.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-array",
+   "version": "3.2.2",
+   "purl": "pkg:npm/%40types/d3-array@3.2.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-axis",
+   "version": "3.0.6",
+   "purl": "pkg:npm/%40types/d3-axis@3.0.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-brush",
+   "version": "3.0.6",
+   "purl": "pkg:npm/%40types/d3-brush@3.0.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-chord",
+   "version": "3.0.6",
+   "purl": "pkg:npm/%40types/d3-chord@3.0.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-color",
+   "version": "3.1.3",
+   "purl": "pkg:npm/%40types/d3-color@3.1.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-contour",
+   "version": "3.0.6",
+   "purl": "pkg:npm/%40types/d3-contour@3.0.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-delaunay",
+   "version": "6.0.4",
+   "purl": "pkg:npm/%40types/d3-delaunay@6.0.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-dispatch",
+   "version": "3.0.7",
+   "purl": "pkg:npm/%40types/d3-dispatch@3.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-drag",
+   "version": "3.0.7",
+   "purl": "pkg:npm/%40types/d3-drag@3.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-dsv",
+   "version": "3.0.7",
+   "purl": "pkg:npm/%40types/d3-dsv@3.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-ease",
+   "version": "3.0.2",
+   "purl": "pkg:npm/%40types/d3-ease@3.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-fetch",
+   "version": "3.0.7",
+   "purl": "pkg:npm/%40types/d3-fetch@3.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-force",
+   "version": "3.0.10",
+   "purl": "pkg:npm/%40types/d3-force@3.0.10",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-format",
+   "version": "3.0.4",
+   "purl": "pkg:npm/%40types/d3-format@3.0.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-geo",
+   "version": "3.1.1",
+   "purl": "pkg:npm/%40types/d3-geo@3.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-hierarchy",
+   "version": "3.1.7",
+   "purl": "pkg:npm/%40types/d3-hierarchy@3.1.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-interpolate",
+   "version": "3.0.4",
+   "purl": "pkg:npm/%40types/d3-interpolate@3.0.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-path",
+   "version": "3.1.1",
+   "purl": "pkg:npm/%40types/d3-path@3.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-polygon",
+   "version": "3.0.2",
+   "purl": "pkg:npm/%40types/d3-polygon@3.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-quadtree",
+   "version": "3.0.6",
+   "purl": "pkg:npm/%40types/d3-quadtree@3.0.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-random",
+   "version": "3.0.4",
+   "purl": "pkg:npm/%40types/d3-random@3.0.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-scale",
+   "version": "4.0.9",
+   "purl": "pkg:npm/%40types/d3-scale@4.0.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-scale-chromatic",
+   "version": "3.1.0",
+   "purl": "pkg:npm/%40types/d3-scale-chromatic@3.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-selection",
+   "version": "3.0.14",
+   "purl": "pkg:npm/%40types/d3-selection@3.0.14",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-shape",
+   "version": "3.2.0",
+   "purl": "pkg:npm/%40types/d3-shape@3.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-time",
+   "version": "3.0.4",
+   "purl": "pkg:npm/%40types/d3-time@3.0.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-time-format",
+   "version": "4.0.3",
+   "purl": "pkg:npm/%40types/d3-time-format@4.0.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-timer",
+   "version": "3.0.2",
+   "purl": "pkg:npm/%40types/d3-timer@3.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-transition",
+   "version": "3.0.9",
+   "purl": "pkg:npm/%40types/d3-transition@3.0.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/d3-zoom",
+   "version": "3.0.9",
+   "purl": "pkg:npm/%40types/d3-zoom@3.0.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/geojson",
+   "version": "7946.0.16",
+   "purl": "pkg:npm/%40types/geojson@7946.0.16",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/trusted-types",
+   "version": "2.0.7",
+   "purl": "pkg:npm/%40types/trusted-types@2.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@upsetjs/venn.js",
+   "version": "2.0.0",
+   "purl": "pkg:npm/%40upsetjs/venn.js@2.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@xyflow/react",
+   "version": "13.1.0",
+   "purl": "pkg:npm/%40xyflow/react@13.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@xyflow/system",
+   "version": "1.0.2",
+   "purl": "pkg:npm/%40xyflow/system@1.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anymatch",
+   "version": "3.1.3",
+   "purl": "pkg:npm/anymatch@3.1.3",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "picomatch",
+   "version": "2.3.2",
+   "purl": "pkg:npm/picomatch@2.3.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aria-hidden",
+   "version": "1.2.6",
+   "purl": "pkg:npm/aria-hidden@1.2.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "binary-extensions",
+   "version": "2.3.0",
+   "purl": "pkg:npm/binary-extensions@2.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "braces",
+   "version": "3.0.3",
+   "purl": "pkg:npm/braces@3.0.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "browser-fs-access",
+   "version": "0.29.1",
+   "purl": "pkg:npm/browser-fs-access@0.29.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "canvas-roundrect-polyfill",
+   "version": "0.0.1",
+   "purl": "pkg:npm/canvas-roundrect-polyfill@0.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chevrotain",
+   "version": "11.0.3",
+   "purl": "pkg:npm/chevrotain@11.0.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "chevrotain-allstar",
+   "version": "0.3.1",
+   "purl": "pkg:npm/chevrotain-allstar@0.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "classcat",
+   "version": "5.0.5",
+   "purl": "pkg:npm/classcat@5.0.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "clsx",
+   "version": "1.1.1",
+   "purl": "pkg:npm/clsx@1.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "commander",
+   "version": "7.2.0",
+   "purl": "pkg:npm/commander@7.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cose-base",
+   "version": "1.0.3",
+   "purl": "pkg:npm/cose-base@1.0.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "crc-32",
+   "version": "0.3.0",
+   "purl": "pkg:npm/crc-32@0.3.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cross-env",
+   "version": "7.0.3",
+   "purl": "pkg:npm/cross-env@7.0.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cross-spawn",
+   "version": "7.1.2",
+   "purl": "pkg:npm/cross-spawn@7.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cytoscape",
+   "version": "3.35.1",
+   "purl": "pkg:npm/cytoscape@3.35.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cytoscape-cose-bilkent",
+   "version": "4.1.0",
+   "purl": "pkg:npm/cytoscape-cose-bilkent@4.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cytoscape-fcose",
+   "version": "2.3.0",
+   "purl": "pkg:npm/cytoscape-fcose@2.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cose-base",
+   "version": "2.3.0",
+   "purl": "pkg:npm/cose-base@2.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "layout-base",
+   "version": "2.0.1",
+   "purl": "pkg:npm/layout-base@2.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3",
+   "version": "7.9.2",
+   "purl": "pkg:npm/d3@7.9.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-array",
+   "version": "3.2.5",
+   "purl": "pkg:npm/d3-array@3.2.5",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-axis",
+   "version": "3.0.1",
+   "purl": "pkg:npm/d3-axis@3.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-brush",
+   "version": "3.0.1",
+   "purl": "pkg:npm/d3-brush@3.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-chord",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-chord@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-color",
+   "version": "3.1.1",
+   "purl": "pkg:npm/d3-color@3.1.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-contour",
+   "version": "4.0.3",
+   "purl": "pkg:npm/d3-contour@4.0.3",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-delaunay",
+   "version": "6.0.6",
+   "purl": "pkg:npm/d3-delaunay@6.0.6",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-dispatch",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-dispatch@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-drag",
+   "version": "3.0.1",
+   "purl": "pkg:npm/d3-drag@3.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-dsv",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-dsv@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-ease",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-ease@3.0.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-fetch",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-fetch@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-force",
+   "version": "3.0.1",
+   "purl": "pkg:npm/d3-force@3.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-format",
+   "version": "3.1.3",
+   "purl": "pkg:npm/d3-format@3.1.3",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-geo",
+   "version": "3.1.2",
+   "purl": "pkg:npm/d3-geo@3.1.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-hierarchy",
+   "version": "3.1.3",
+   "purl": "pkg:npm/d3-hierarchy@3.1.3",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-interpolate",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-interpolate@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-path",
+   "version": "3.1.1",
+   "purl": "pkg:npm/d3-path@3.1.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-polygon",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-polygon@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-quadtree",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-quadtree@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-random",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-random@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-sankey",
+   "version": "0.12.3",
+   "purl": "pkg:npm/d3-sankey@0.12.3",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-array",
+   "version": "2.12.1",
+   "purl": "pkg:npm/d3-array@2.12.1",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-path",
+   "version": "1.0.9",
+   "purl": "pkg:npm/d3-path@1.0.9",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-shape",
+   "version": "1.3.7",
+   "purl": "pkg:npm/d3-shape@1.3.7",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "internmap",
+   "version": "1.0.1",
+   "purl": "pkg:npm/internmap@1.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-scale",
+   "version": "4.0.3",
+   "purl": "pkg:npm/d3-scale@4.0.3",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-scale-chromatic",
+   "version": "3.1.1",
+   "purl": "pkg:npm/d3-scale-chromatic@3.1.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-selection",
+   "version": "3.0.1",
+   "purl": "pkg:npm/d3-selection@3.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-shape",
+   "version": "3.2.1",
+   "purl": "pkg:npm/d3-shape@3.2.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-time",
+   "version": "3.1.1",
+   "purl": "pkg:npm/d3-time@3.1.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-time-format",
+   "version": "4.1.1",
+   "purl": "pkg:npm/d3-time-format@4.1.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-timer",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-timer@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-transition",
+   "version": "3.0.2",
+   "purl": "pkg:npm/d3-transition@3.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "d3-zoom",
+   "version": "3.0.1",
+   "purl": "pkg:npm/d3-zoom@3.0.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dagre-d3-es",
+   "version": "7.0.14",
+   "purl": "pkg:npm/dagre-d3-es@7.0.14",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dayjs",
+   "version": "1.11.23",
+   "purl": "pkg:npm/dayjs@1.11.23",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "delaunator",
+   "version": "5.1.0",
+   "purl": "pkg:npm/delaunator@5.1.0",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "detect-node-es",
+   "version": "1.1.0",
+   "purl": "pkg:npm/detect-node-es@1.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dompurify",
+   "version": "3.5.2",
+   "purl": "pkg:npm/dompurify@3.5.2",
+   "licenses": [
+    {
+     "expression": "(MPL-2.0 OR Apache-2.0)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "es-toolkit",
+   "version": "1.54.0",
+   "purl": "pkg:npm/es-toolkit@1.54.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "es6-promise-pool",
+   "version": "2.5.0",
+   "purl": "pkg:npm/es6-promise-pool@2.5.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fastdom",
+   "version": "1.0.12",
+   "purl": "pkg:npm/fastdom@1.0.12",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fill-range",
+   "version": "7.1.1",
+   "purl": "pkg:npm/fill-range@7.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fractional-indexing",
+   "version": "3.2.0",
+   "purl": "pkg:npm/fractional-indexing@3.2.0",
+   "licenses": [
+    {
+     "expression": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fsevents",
+   "version": "2.3.3",
+   "purl": "pkg:npm/fsevents@2.3.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fuzzy",
+   "version": "0.1.3",
+   "purl": "pkg:npm/fuzzy@0.1.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "get-nonce",
+   "version": "1.0.1",
+   "purl": "pkg:npm/get-nonce@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "glob-parent",
+   "version": "5.1.2",
+   "purl": "pkg:npm/glob-parent@5.1.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "glur",
+   "version": "1.1.2",
+   "purl": "pkg:npm/glur@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hachure-fill",
+   "version": "0.5.2",
+   "purl": "pkg:npm/hachure-fill@0.5.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "iconv-lite",
+   "version": "0.6.3",
+   "purl": "pkg:npm/iconv-lite@0.6.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "image-blob-reduce",
+   "version": "3.0.1",
+   "purl": "pkg:npm/image-blob-reduce@3.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "import-meta-resolve",
+   "version": "4.2.0",
+   "purl": "pkg:npm/import-meta-resolve@4.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "inherits",
+   "version": "2.0.4",
+   "purl": "pkg:npm/inherits@2.0.4",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "internmap",
+   "version": "2.0.3",
+   "purl": "pkg:npm/internmap@2.0.3",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "is-binary-path",
+   "version": "2.1.0",
+   "purl": "pkg:npm/is-binary-path@2.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "is-extglob",
+   "version": "2.1.1",
+   "purl": "pkg:npm/is-extglob@2.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "is-glob",
+   "version": "4.0.3",
+   "purl": "pkg:npm/is-glob@4.0.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "is-number",
+   "version": "7.0.0",
+   "purl": "pkg:npm/is-number@7.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "isexe",
+   "version": "2.0.0",
+   "purl": "pkg:npm/isexe@2.0.0",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "isomorphic.js",
+   "version": "0.2.5",
+   "purl": "pkg:npm/isomorphic.js@0.2.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jotai",
+   "version": "2.11.0",
+   "purl": "pkg:npm/jotai@2.11.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jotai-scope",
+   "version": "0.7.2",
+   "purl": "pkg:npm/jotai-scope@0.7.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jsqr",
+   "version": "1.4.0",
+   "purl": "pkg:npm/jsqr@1.4.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "katex",
+   "version": "0.18.10",
+   "purl": "pkg:npm/katex@0.18.10",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "commander",
+   "version": "15.1.0",
+   "purl": "pkg:npm/commander@15.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "khroma",
+   "version": "2.1.0",
+   "purl": "pkg:npm/khroma@2.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langium",
+   "version": "3.3.1",
+   "purl": "pkg:npm/langium@3.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "layout-base",
+   "version": "1.0.2",
+   "purl": "pkg:npm/layout-base@1.0.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lib0",
+   "version": "0.2.121",
+   "purl": "pkg:npm/lib0@0.2.121",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lodash-es",
+   "version": "4.18.1",
+   "purl": "pkg:npm/lodash-es@4.18.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lodash.debounce",
+   "version": "4.0.8",
+   "purl": "pkg:npm/lodash.debounce@4.0.8",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lodash.throttle",
+   "version": "4.1.1",
+   "purl": "pkg:npm/lodash.throttle@4.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lucide-react",
+   "version": "1.95.0",
+   "purl": "pkg:npm/lucide-react@1.95.0",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "marked",
+   "version": "16.4.2",
+   "purl": "pkg:npm/marked@16.4.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mermaid",
+   "version": "11.17.2",
+   "purl": "pkg:npm/mermaid@11.17.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@braintree/sanitize-url",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40braintree/sanitize-url@7.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@chevrotain/types",
+   "version": "11.1.2",
+   "purl": "pkg:npm/%40chevrotain/types@11.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@mermaid-js/parser",
+   "version": "1.2.1",
+   "purl": "pkg:npm/%40mermaid-js/parser@1.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "points-on-curve",
+   "version": "0.2.0",
+   "purl": "pkg:npm/points-on-curve@0.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "roughjs",
+   "version": "4.6.6",
+   "purl": "pkg:npm/roughjs@4.6.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "multimath",
+   "version": "2.0.0",
+   "purl": "pkg:npm/multimath@2.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nanoid",
+   "version": "5.1.16",
+   "purl": "pkg:npm/nanoid@5.1.16",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "normalize-path",
+   "version": "3.0.0",
+   "purl": "pkg:npm/normalize-path@3.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "object-assign",
+   "version": "4.1.1",
+   "purl": "pkg:npm/object-assign@4.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "open-color",
+   "version": "1.9.1",
+   "purl": "pkg:npm/open-color@1.9.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "orderedmap",
+   "version": "2.1.1",
+   "purl": "pkg:npm/orderedmap@2.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "package-manager-detector",
+   "version": "1.10.0",
+   "purl": "pkg:npm/package-manager-detector@1.10.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pako",
+   "version": "2.0.3",
+   "purl": "pkg:npm/pako@2.0.3",
+   "licenses": [
+    {
+     "expression": "(MIT AND Zlib)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "path-data-parser",
+   "version": "0.1.0",
+   "purl": "pkg:npm/path-data-parser@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "path-key",
+   "version": "3.1.1",
+   "purl": "pkg:npm/path-key@3.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pdfjs-dist",
+   "version": "6.5.438",
+   "purl": "pkg:npm/pdfjs-dist@6.5.438",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "perfect-freehand",
+   "version": "1.2.0",
+   "purl": "pkg:npm/perfect-freehand@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pica",
+   "version": "7.1.1",
+   "purl": "pkg:npm/pica@7.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "png-chunk-text",
+   "version": "1.0.0",
+   "purl": "pkg:npm/png-chunk-text@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "png-chunks-encode",
+   "version": "1.0.0",
+   "purl": "pkg:npm/png-chunks-encode@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "png-chunks-extract",
+   "version": "1.0.0",
+   "purl": "pkg:npm/png-chunks-extract@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "points-on-curve",
+   "version": "1.0.1",
+   "purl": "pkg:npm/points-on-curve@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "points-on-path",
+   "version": "0.2.1",
+   "purl": "pkg:npm/points-on-path@0.2.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "points-on-curve",
+   "version": "0.2.0",
+   "purl": "pkg:npm/points-on-curve@0.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-commands",
+   "version": "1.7.3",
+   "purl": "pkg:npm/prosemirror-commands@1.7.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-dropcursor",
+   "version": "1.8.4",
+   "purl": "pkg:npm/prosemirror-dropcursor@1.8.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-gapcursor",
+   "version": "1.4.1",
+   "purl": "pkg:npm/prosemirror-gapcursor@1.4.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-inputrules",
+   "version": "1.7.0",
+   "purl": "pkg:npm/prosemirror-inputrules@1.7.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-keymap",
+   "version": "1.2.3",
+   "purl": "pkg:npm/prosemirror-keymap@1.2.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-model",
+   "version": "1.26.0",
+   "purl": "pkg:npm/prosemirror-model@1.26.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-schema-list",
+   "version": "1.6.1",
+   "purl": "pkg:npm/prosemirror-schema-list@1.6.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-state",
+   "version": "1.4.4",
+   "purl": "pkg:npm/prosemirror-state@1.4.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-tables",
+   "version": "1.8.5",
+   "purl": "pkg:npm/prosemirror-tables@1.8.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-transform",
+   "version": "1.13.1",
+   "purl": "pkg:npm/prosemirror-transform@1.13.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prosemirror-view",
+   "version": "1.45.0",
+   "purl": "pkg:npm/prosemirror-view@1.45.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pwacompat",
+   "version": "2.0.17",
+   "purl": "pkg:npm/pwacompat@2.0.17",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "qrcode-generator",
+   "version": "2.0.4",
+   "purl": "pkg:npm/qrcode-generator@2.0.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react",
+   "version": "19.3.1",
+   "purl": "pkg:npm/react@19.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-compiler-runtime",
+   "version": "1.0.0",
+   "purl": "pkg:npm/react-compiler-runtime@1.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-dom",
+   "version": "19.3.1",
+   "purl": "pkg:npm/react-dom@19.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-remove-scroll",
+   "version": "2.7.2",
+   "purl": "pkg:npm/react-remove-scroll@2.7.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-remove-scroll-bar",
+   "version": "2.3.9",
+   "purl": "pkg:npm/react-remove-scroll-bar@2.3.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-style-singleton",
+   "version": "2.2.3",
+   "purl": "pkg:npm/react-style-singleton@2.2.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "robust-predicates",
+   "version": "3.0.3",
+   "purl": "pkg:npm/robust-predicates@3.0.3",
+   "licenses": [
+    {
+     "expression": "Unlicense"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "roughjs",
+   "version": "4.6.4",
+   "purl": "pkg:npm/roughjs@4.6.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "points-on-curve",
+   "version": "0.2.0",
+   "purl": "pkg:npm/points-on-curve@0.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rw",
+   "version": "1.3.3",
+   "purl": "pkg:npm/rw@1.3.3",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "safer-buffer",
+   "version": "2.1.2",
+   "purl": "pkg:npm/safer-buffer@2.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "scheduler",
+   "version": "0.28.0",
+   "purl": "pkg:npm/scheduler@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "shebang-command",
+   "version": "2.0.0",
+   "purl": "pkg:npm/shebang-command@2.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "shebang-regex",
+   "version": "3.0.0",
+   "purl": "pkg:npm/shebang-regex@3.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sliced",
+   "version": "1.0.1",
+   "purl": "pkg:npm/sliced@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "source-map-js",
+   "version": "1.3.0",
+   "purl": "pkg:npm/source-map-js@1.3.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "strictdom",
+   "version": "1.0.1",
+   "purl": "pkg:npm/strictdom@1.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "stylis",
+   "version": "4.4.0",
+   "purl": "pkg:npm/stylis@4.4.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tinyexec",
+   "version": "1.6.0",
+   "purl": "pkg:npm/tinyexec@1.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "to-regex-range",
+   "version": "5.0.1",
+   "purl": "pkg:npm/to-regex-range@5.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ts-dedent",
+   "version": "2.3.0",
+   "purl": "pkg:npm/ts-dedent@2.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tslib",
+   "version": "2.9.1",
+   "purl": "pkg:npm/tslib@2.9.1",
+   "licenses": [
+    {
+     "expression": "0BSD"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tunnel-rat",
+   "version": "0.1.2",
+   "purl": "pkg:npm/tunnel-rat@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zustand",
+   "version": "4.5.7",
+   "purl": "pkg:npm/zustand@4.5.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "use-callback-ref",
+   "version": "1.3.3",
+   "purl": "pkg:npm/use-callback-ref@1.3.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "use-sidecar",
+   "version": "1.1.3",
+   "purl": "pkg:npm/use-sidecar@1.1.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "use-sync-external-store",
+   "version": "1.7.0",
+   "purl": "pkg:npm/use-sync-external-store@1.7.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "uuid",
+   "version": "14.0.3",
+   "purl": "pkg:npm/uuid@14.0.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vscode-jsonrpc",
+   "version": "8.2.0",
+   "purl": "pkg:npm/vscode-jsonrpc@8.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vscode-languageserver",
+   "version": "9.0.1",
+   "purl": "pkg:npm/vscode-languageserver@9.0.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vscode-languageserver-protocol",
+   "version": "3.17.5",
+   "purl": "pkg:npm/vscode-languageserver-protocol@3.17.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vscode-languageserver-textdocument",
+   "version": "1.0.16",
+   "purl": "pkg:npm/vscode-languageserver-textdocument@1.0.16",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vscode-languageserver-types",
+   "version": "3.17.5",
+   "purl": "pkg:npm/vscode-languageserver-types@3.17.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vscode-uri",
+   "version": "3.0.8",
+   "purl": "pkg:npm/vscode-uri@3.0.8",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "w3c-keyname",
+   "version": "2.2.8",
+   "purl": "pkg:npm/w3c-keyname@2.2.8",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "webworkify",
+   "version": "1.5.0",
+   "purl": "pkg:npm/webworkify@1.5.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "which",
+   "version": "2.0.2",
+   "purl": "pkg:npm/which@2.0.2",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "y-prosemirror",
+   "version": "1.3.7",
+   "purl": "pkg:npm/y-prosemirror@1.3.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "y-protocols",
+   "version": "1.0.7",
+   "purl": "pkg:npm/y-protocols@1.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "yjs",
+   "version": "13.6.33",
+   "purl": "pkg:npm/yjs@13.6.33",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zustand",
+   "version": "5.1.1",
+   "purl": "pkg:npm/zustand@5.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ]
+  }
+ ]
+}

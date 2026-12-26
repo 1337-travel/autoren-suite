@@ -1,0 +1,268 @@
+passiv
++ Der Kuchen wurde von den Kindern gegessen.
++ Am nächsten Morgen wurde das Boot am anderen Ufer gefunden.
++ Er merkte, dass er beobachtet wurde.
++ Das Tor war schon lange nicht mehr geöffnet worden.
++ Die Briefe werden jeden Montag abgeholt.
++ Hier wird nicht geraucht.
++ Sie wurden gebeten, leise zu sein.
++ Der Vertrag soll morgen unterschrieben werden.
++ Das Fenster konnte nicht mehr geschlossen werden.
++ Von oben wurde ihm ein Seil zugeworfen.
++ Die Mühle wurde 1845 gebaut und 1862 zerstört.
++ Während der Nacht wurden drei Schafe gerissen.
+- Er wird morgen kommen.
+- Es wurde dunkel.
+- Sie wurde Lehrerin.
+- Er war gelaufen, bis die Lunge brannte.
+- Sie ist gestern angekommen.
+- Er hat den Hund gefüttert.
+- Das Wasser wurde kälter.
+- Wir werden sehen.
+- Sie wurde rot.
+- Er wird wohl geschlafen haben.
+- Sie hatte das Haus verlassen.
+- Er wurde wütend und warf den Stuhl um.
+- Aus dem Regen wurde Schnee.
+- Sie wird ihren Vater nie verstehen.
+- Der Junge war verschwunden.
+- Er wurde vierzig.
+- Sie wird ihren Vater nie vergessen.
+- Er wird den Brief morgen bekommen.
++ Der Dieb wurde am Ende verraten.
++ Das Paket wird morgen zugestellt.
+- Der Wind war stärker geworden.
+fuellwort
++ Das war eigentlich nicht nötig.
++ Er war irgendwie anders als früher.
++ Sie hatte halt keine Zeit.
++ Es war ziemlich kalt.
++ Er wusste es quasi schon.
+- Anna schloss die Tür.
+- Der Regen fiel auf das Dach.
+- Er zählte die Stufen und blieb stehen.
+- „Das ist eigentlich gut“, sagte sie.
+- Der Hund lag vor dem Ofen.
+adverb
++ „Geh weg“, sagte er wütend.
++ Der Berg war sehr hoch.
++ Er war extrem müde.
+- Er reiste nach Weise.
+- Die Waise schlief.
+- Sie ging nach Hause.
+nominalstil
++ Die Durchführung der Untersuchung erfolgte nach Prüfung der Voraussetzungen durch die Verwaltung.
++ Die Verbesserung der Beleuchtung führte zur Steigerung der Sicherheit und zur Verringerung der Belastung.
+- Die Zeitung lag auf der Heizung.
+- Er las die Zeitung und trank Kaffee.
+- Anna öffnete den Brief und las ihn zweimal.
+filterwort
++ Sie sah, wie der Mann über die Brücke ging.
++ Er hörte, dass jemand die Treppe heraufkam.
++ Anna spürte, wie ihr kalt wurde.
+- Der Mann ging über die Brücke.
+- Jemand kam die Treppe herauf.
+- Die Uhr schlug drei.
+sprechverb
+- „Komm her“, zischte er.
+- „Nie wieder“, schluchzte sie.
+- „Komm her“, sagte er.
+- Der Wind heulte.
+- Sie ging in den Garten.
+phrase
++ Im Grunde genommen war er froh.
++ Aufgrund der Tatsache, dass es regnete, blieb er.
+- Er war froh.
+- Weil es regnete, blieb er.
+gleichzeitigkeit
++ Während er aß, las er die Zeitung.
++ Sie winkte, indem sie den Arm hob.
+- Er aß. Dann las er die Zeitung.
+- Während des Krieges lebten sie auf dem Land.
+partizip
++ Lachend lief sie über die Wiese.
++ Den Kopf schüttelnd ging er hinaus.
+- Er ging am Abend.
+- Der Abend war warm.
+- Die Jugend von heute.
+- Die Legende erzählt davon.
+- Ein lachendes Kind lief vorbei.
+- Sein Freund kam aus dem Dorf.
+- Tausend Sterne standen am Himmel.
+adjektiv
++ Der alte, müde, graue Mann ging über den langen, schmalen, dunklen Weg.
+- Der Mann ging über den Weg.
+- Er öffnete das Fenster und sah hinaus.
+adjektiv
+- Das rote Haus stand am Ende der Straße.
+- Sie trug einen blauen Mantel.
+- Der Hund war alt.
+passiv
++ In dem kleinen Laden an der Ecke wurden früher Schuhe repariert.
++ Als der Sturm vorüber war, wurden die Bänke wieder aufgestellt.
++ Der Junge wurde von seiner Großmutter aufgezogen, die kein Wort zu viel sprach.
++ Man sagte ihr, das Haus werde im Frühjahr abgerissen.
++ Die Suppe wird mit einem Löffel Butter verfeinert.
++ Nachdem der Brief geöffnet worden war, schwieg der ganze Tisch.
++ Ihm wurde die Tür vor der Nase zugeschlagen.
++ Auf dem Hof wurde gelacht und gesungen.
++ Der Hund musste eingeschläfert werden.
++ Von ihr wurde erwartet, dass sie lächelte.
+- Er wurde Vater, bevor er zwanzig war.
+- Sie war in die Stadt gefahren, ohne ein Wort zu sagen.
+- Der Schnee war geschmolzen.
+- Er wird das schon schaffen.
+- Mit den Jahren wurde er stiller.
+- Die Kinder sind eingeschlafen.
+- Morgen werde ich ihn fragen.
+- Ihre Hände waren kalt, und der Atem stand ihr vor dem Mund.
+- Der Zug war längst abgefahren, als sie den Bahnsteig erreichte.
+- Er hatte den Schlüssel verloren und saß nun auf der Treppe.
+- Wenn es Abend wird, zieht Nebel auf.
+- Sie wäre beinahe gestürzt.
+- Wir werden den Weg zusammen gehen.
+fuellwort
++ Sie war sozusagen seine letzte Hoffnung.
++ Das hatte er nun wirklich nicht erwartet.
++ Im Haus war es gewissermaßen still.
++ Natürlich wusste sie, wo er war.
++ Er hatte überhaupt keine Lust.
+- Die Katze sprang vom Schrank und verschwand unter dem Bett.
+- Am Hafen lagen drei Boote.
+- Er zog den Mantel an und ging.
+- Sie schnitt das Brot in dünne Scheiben.
+- Der Vater legte die Zeitung weg.
+- Im Garten blühten die ersten Krokusse.
+- Greta zählte das Geld, zweimal.
+- Das Licht im Flur ging aus.
+adverb
++ „Lass das“, sagte sie leise.
++ „Und jetzt?“, fragte er müde.
++ Das Wasser war sehr kalt.
++ Er sagte freundlicherweise nichts dazu.
++ „Komm rein“, sagte er ruhig.
++ Der Keller war unglaublich dunkel.
+- „Lass das“, sagte sie.
+- Er ging über die Brücke.
+- Sie fragte den Schaffner nach dem Weg.
+- „Geh du voran“, sagte Paul und blieb stehen.
+- Der Lehrer sagte seinen Namen.
+- Am Abend ging sie zum Fluss.
+- Er fragte seine Schwester.
+nominalstil
++ Die Bearbeitung der Anmeldungen erfolgt nach Eingang der Bestätigung.
++ Zur Vermeidung von Verzögerungen ist eine Benachrichtigung der Verwaltung nötig.
++ Die Überprüfung der Genauigkeit und die Berechnung der Abweichung dauerten lange.
+- Seine Wohnung lag über einer Bäckerei.
+- Sie hatte keine Ahnung, was die Rechnung kosten würde.
+- Der Regen lief über die Scheibe.
+- In der Dämmerung sah die Siedlung aus wie gemalt.
+- Vater schob die Zeitung unter die Heizung.
+- Der Zug hielt auf freier Strecke.
+- Die Hoffnung stirbt zuletzt, sagte Oma.
+filterwort
++ Er bemerkte, dass das Fenster offen stand.
++ Sie fühlte, wie ihr Herz schlug.
++ Paul sah, dass der Tisch leer war.
++ Sie hörte das Knacken der Dielen.
+- Das Fenster stand offen.
+- Ihr Herz schlug.
+- Die Dielen knackten.
+- Der Tisch war leer.
+- Drüben brannte noch Licht.
+- Er schob den Teller weg.
+sprechverb
+- „Verschwinde!“, brüllte der Wirt.
+- „Ich weiß nicht“, stammelte Greta.
+- „Du lügst“, fauchte sie.
+- „Verschwinde!“, sagte der Wirt.
+- „Ich weiß nicht.“ Greta sah weg.
+- „Du lügst“, sagte sie.
+- „Wo warst du?“, fragte er.
+- Das Kind schrie die halbe Nacht.
+- Der Hund knurrte.
+phrase
++ Im Endeffekt blieb alles beim Alten.
++ Zu diesem Zeitpunkt war er schon fort.
+- Alles blieb beim Alten.
+- Da war er schon fort.
+- Der Grund des Sees war schlammig.
+- Sie standen auf dem Grund des Tals.
+gleichzeitigkeit
++ Während sie redete, sah er aus dem Fenster.
++ Er beruhigte sie, indem er leise summte.
+- Sie redete. Er sah aus dem Fenster.
+- Während der Fahrt schlief sie.
+- Er summte leise, und sie wurde ruhig.
+- Nach dem Essen gingen sie hinaus.
+partizip
++ Schweigend räumte er den Tisch ab.
+- Eine hinkende Taube saß auf dem Sims.
++ Zitternd hielt sie die Lampe hoch.
+- Am Wochenende blieb der Laden zu.
+- Ihr Freund wohnte in der Gegend.
+- Er wollte das Geld spenden.
+- Sie musste den Wagen wenden.
+- Dutzende Vögel saßen auf dem Draht.
+- Er war ein Fremder im eigenen Haus.
+- Der Vorsitzende hob die Hand.
+adjektiv
++ Ein kleiner, dicker, freundlicher Mann öffnete.
++ Ihre langen, dünnen, blassen Finger lagen auf dem Tisch.
++ Das alte, windschiefe, graue Haus stand leer.
+- Ein Mann öffnete.
+- Ihre Finger lagen auf dem Tisch.
+- Das Haus stand leer.
+- Ein Hund lief über den nassen Platz.
+- Sie nahm die blaue Tasse vom Regal.
+- Er trug ein Hemd ohne Kragen.
+wiederholung
++ Der Mann ging zum Fenster. Dann ging der Mann wieder hinaus.
+- Sie öffnete die Haustür. Die Tür klemmte.
++ Er nickte. Sie sah ihn an. Er nickte noch einmal.
++ Das Schiff lag im Hafen. Am Schiffsmast hing eine Laterne.
+- Der Mann ging zum Fenster und sah hinaus.
+- Sie öffnete den Brief. Das Papier war feucht.
+- Er lachte. Draußen fiel Schnee.
+- Das Boot lag im Hafen. Am Mast hing eine Laterne.
+sprechverb
++ „Ja“, lächelte sie.
++ „Von mir aus“, nickte er.
++ „So nicht“, grinste Paul.
++ „Raus hier“, bellte der Wirt.
+- „Ja.“ Sie lächelte.
+- „Paul?“, rief sie in den Hof hinaus.
+- „Komm“, flüsterte sie.
+- Er lachte. „Du bist verrückt.“
+fuellwort
+- Sie wusste, dass etwas anders war.
+- Zweiundvierzig Uhren hingen dort, aber sie kannte jede einzelne.
+- Keine Antwort, nur das Wasser in der Rinne.
+- Ihre Augen waren gut, noch immer.
+- Sie las es noch einmal. Dann ging sie zum Fenster.
+- So konnte man auch leben, immer auf etwas zu, das schon gewesen war.
+- Er war nicht wirklich müde.
++ Er war ja doch auch nur ein Mensch.
+filterwort
+- Er sah an ihr vorbei zur Werkstatt.
+- Greta sah ihn an, bis er wegsah.
+- Er sah auf seine Hände.
+- Die Kirche roch nach Wachs und nassen Mänteln.
+- Grobe Hände, dachte er, für alles zu grob.
+- Sie fühlte sich müde.
++ Er hörte Schritte auf der Treppe.
++ Sie sah einen Mann am Fenster.
++ Er wusste, dass sie log.
+wiederholung
+- Achtzehn Uhr zwölf. Achtzehn Uhr elf.
+- Es war saubere Arbeit. Es war schöne Arbeit.
+- Er hustete. Er hustete oft, wenn er nicht weiterwusste.
+- Er sah auf seine Hände. Grobe Hände, dachte er.
+- Greta stand auf. Der Stuhl fiel um. Draußen stand ein Auto.
++ Der Kessel pfiff. Sie nahm den Lappen vom Haken und hob den Kessel vom Herd.
++ Auf dem Regal lag Staub. Er strich mit dem Finger über das Regal und verzog das Gesicht.
+adverb
+- Sie ging schneller, als sie wollte.
+adjektiv
+- Ruhig, gleichmäßig, als hätte er nie etwas anderes getan.
+- Er war müde, nass und froh.

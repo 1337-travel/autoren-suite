@@ -1,0 +1,346 @@
+# Sprache, Gattung, Nachname, Titelanfang. Was die Liste nicht kennt, wird übergangen.
+en	krimi	Doyle	The Adventures of Sherlock Holmes
+en	krimi	Doyle	The Hound of the Baskervilles
+en	krimi	Doyle	A Study in Scarlet
+en	krimi	Doyle	The Sign of the Four
+en	krimi	Doyle	The Memoirs of Sherlock Holmes
+en	krimi	Collins	The Moonstone
+en	krimi	Collins	The Woman in White
+en	krimi	Christie	The Mysterious Affair at Styles
+en	krimi	Christie	The Secret Adversary
+en	krimi	Christie	The Murder on the Links
+en	krimi	Chesterton	The Innocence of Father Brown
+en	krimi	Chesterton	The Wisdom of Father Brown
+en	krimi	Chesterton	The Man Who Was Thursday
+en	krimi	Bentley	Trent's Last Case
+en	krimi	Freeman	The Red Thumb Mark
+en	krimi	Green	The Leavenworth Case
+en	krimi	Rinehart	The Circular Staircase
+en	krimi	Hornung	The Amateur Cracksman
+en	krimi	Leroux	The Mystery of the Yellow Room
+en	krimi	Poe	The Works of Edgar Allan Poe — Volume 1
+en	thriller	Buchan	The Thirty-Nine Steps
+en	thriller	Buchan	Greenmantle
+en	thriller	Childers	The Riddle of the Sands
+en	thriller	Conrad	The Secret Agent
+en	thriller	Oppenheim	The Great Impersonation
+en	thriller	Hope	The Prisoner of Zenda
+en	thriller	Connell	The Most Dangerous Game
+en	scifi	Wells	The War of the Worlds
+en	scifi	Wells	The Time Machine
+en	scifi	Wells	The Island of Doctor Moreau
+en	scifi	Wells	The Invisible Man
+en	scifi	Wells	The First Men in the Moon
+en	scifi	Verne	Twenty Thousand Leagues under the Sea
+en	scifi	Verne	From the Earth to the Moon
+en	scifi	Burroughs	A Princess of Mars
+en	scifi	Burroughs	At the Earth's Core
+en	scifi	Bellamy	Looking Backward
+en	scifi	Doyle	The Lost World
+en	scifi	Lindsay	A Voyage to Arcturus
+en	scifi	Piper	Little Fuzzy
+en	scifi	Twain	A Connecticut Yankee
+en	scifi	Forster	The Machine Stops
+en	fantasy	Baum	The Wonderful Wizard of Oz
+en	fantasy	Baum	The Marvelous Land of Oz
+en	fantasy	MacDonald	Phantastes
+en	fantasy	MacDonald	Lilith
+en	fantasy	MacDonald	The Princess and the Goblin
+en	fantasy	Morris	The Well at the World's End
+en	fantasy	Morris	The Wood Beyond the World
+en	fantasy	Dunsany	The King of Elfland's Daughter
+en	fantasy	Dunsany	The Book of Wonder
+en	fantasy	Dunsany	The Gods of Pegana
+en	fantasy	Eddison	The Worm Ouroboros
+en	fantasy	Carroll	Alice's Adventures in Wonderland
+en	fantasy	Carroll	Through the Looking-Glass
+en	fantasy	Cabell	Jurgen
+en	fantasy	Barrie	Peter Pan
+en	liebe	Austen	Pride and Prejudice
+en	liebe	Austen	Sense and Sensibility
+en	liebe	Austen	Emma
+en	liebe	Austen	Persuasion
+en	liebe	Austen	Mansfield Park
+en	liebe	Austen	Northanger Abbey
+en	liebe	Bronte	Jane Eyre
+en	liebe	Bronte	Wuthering Heights
+en	liebe	Bronte	Villette
+en	liebe	Gaskell	North and South
+en	liebe	Forster	A Room with a View
+en	liebe	Hardy	Far from the Madding Crowd
+en	liebe	Arnim	The Enchanted April
+en	liebe	Hull	The Sheik
+en	liebe	Webster	Daddy-Long-Legs
+en	historisch	Scott	Ivanhoe
+en	historisch	Scott	Rob Roy
+en	historisch	Dickens	A Tale of Two Cities
+en	historisch	Hawthorne	The Scarlet Letter
+en	historisch	Orczy	The Scarlet Pimpernel
+en	historisch	Sabatini	Scaramouche
+en	historisch	Sabatini	Captain Blood
+en	historisch	Dumas	The Three Musketeers
+en	historisch	Dumas	The Count of Monte Cristo
+en	historisch	Wallace	Ben-Hur
+en	historisch	Thackeray	Vanity Fair
+en	historisch	Cooper	The Last of the Mohicans
+en	abenteuer	Stevenson	Treasure Island
+en	abenteuer	Stevenson	Kidnapped
+en	abenteuer	London	The Call of the Wild
+en	abenteuer	London	White Fang
+en	abenteuer	London	The Sea-Wolf
+en	abenteuer	Haggard	King Solomon's Mines
+en	abenteuer	Haggard	She
+en	abenteuer	Defoe	The Life and Adventures of Robinson Crusoe
+en	abenteuer	Burroughs	Tarzan of the Apes
+en	abenteuer	Melville	Moby Dick
+en	abenteuer	Verne	Around the World in Eighty Days
+en	abenteuer	Grey	Riders of the Purple Sage
+en	abenteuer	Kipling	The Jungle Book
+en	abenteuer	Kipling	Kim
+en	abenteuer	Twain	Adventures of Huckleberry Finn
+en	abenteuer	Twain	The Adventures of Tom Sawyer
+en	horror	Stoker	Dracula
+en	horror	Shelley	Frankenstein
+en	horror	Stevenson	The Strange Case of Dr. Jekyll
+en	horror	James	The Turn of the Screw
+en	horror	James	Ghost Stories of an Antiquary
+en	horror	Le Fanu	Carmilla
+en	horror	Wilde	The Picture of Dorian Gray
+en	horror	Leroux	The Phantom of the Opera
+en	horror	Chambers	The King in Yellow
+en	horror	Hodgson	The House on the Borderland
+en	horror	Machen	The Great God Pan
+en	horror	Walpole	The Castle of Otranto
+en	humor	Jerome	Three Men in a Boat
+en	humor	Wodehouse	My Man Jeeves
+en	humor	Wodehouse	Right Ho, Jeeves
+en	humor	Wodehouse	Psmith in the City
+en	humor	Twain	The Innocents Abroad
+en	humor	Grossmith	The Diary of a Nobody
+en	humor	Wilde	The Importance of Being Earnest
+en	humor	Leacock	Literary Lapses
+en	kinder	Grahame	The Wind in the Willows
+en	kinder	Burnett	The Secret Garden
+en	kinder	Burnett	A Little Princess
+en	kinder	Alcott	Little Women
+en	kinder	Montgomery	Anne of Green Gables
+en	kinder	Spyri	Heidi
+en	kinder	Nesbit	Five Children and It
+en	kinder	Nesbit	The Railway Children
+en	kinder	Milne	Winnie-the-Pooh
+en	kinder	Collodi	The Adventures of Pinocchio
+en	kinder	Potter	The Tale of Peter Rabbit
+en	kinder	Sewell	Black Beauty
+en	roman	Fitzgerald	The Great Gatsby
+en	roman	Fitzgerald	This Side of Paradise
+en	roman	Dickens	Great Expectations
+en	roman	Dickens	David Copperfield
+en	roman	Dickens	Oliver Twist
+en	roman	Joyce	Ulysses
+en	roman	Joyce	Dubliners
+en	roman	Joyce	A Portrait of the Artist
+en	roman	Eliot	Middlemarch
+en	roman	Conrad	Heart of Darkness
+en	roman	Woolf	Mrs. Dalloway
+en	roman	Woolf	To the Lighthouse
+en	roman	Forster	Howards End
+en	roman	Wharton	The Age of Innocence
+en	roman	Wharton	Ethan Frome
+en	roman	Hemingway	The Sun Also Rises
+en	roman	Cather	My Ántonia
+en	roman	Maugham	Of Human Bondage
+en	roman	Dostoyevsky	Crime and Punishment
+en	roman	Dostoyevsky	The Brothers Karamazov
+en	roman	Tolstoy	Anna Karenina
+en	roman	Tolstoy	War and Peace
+en	kurz	Joyce	Dubliners
+en	kurz	Mansfield	The Garden Party
+en	kurz	Mansfield	Bliss
+en	kurz	Chekhov	The Lady with the Dog
+en	kurz	O. Henry	The Four Million
+en	kurz	Bierce	The Damned Thing
+en	kurz	Bierce	Can Such Things Be
+en	sach	Darwin	On the Origin of Species
+en	sach	Thoreau	Walden
+en	sach	Smith	An Inquiry into the Nature
+en	sach	Mill	On Liberty
+en	sach	Franklin	The Autobiography of Benjamin Franklin
+en	sach	Machiavelli	The Prince
+en	sach	Strunk	The Elements of Style
+en	sach	Wollstonecraft	A Vindication of the Rights of Woman
+en	sach	Russell	The Problems of Philosophy
+en	lyrik	Whitman	Leaves of Grass
+en	lyrik	Dickinson	Poems
+en	lyrik	Blake	Songs of Innocence
+en	lyrik	Keats	Poems Published in 1820
+en	lyrik	Eliot	The Waste Land
+en	drama	Shakespeare	Hamlet
+en	drama	Shakespeare	Romeo and Juliet
+en	drama	Shakespeare	Macbeth
+en	drama	Shakespeare	A Midsummer Night's Dream
+en	drama	Ibsen	A Doll's House
+en	drama	Shaw	Pygmalion
+en	drama	Wilde	The Importance of Being Earnest
+de	krimi	Huch	Der Fall Deruga
+de	krimi	Droste-Hulshoff	Die Judenbuche
+de	krimi	Fontane	Unterm Birnbaum
+de	krimi	Hoffmann	Das Fräulein von Scuderi
+de	krimi	Groner	Die goldene Kugel
+de	krimi	Groller	Detektiv Dagoberts Taten
+de	krimi	Heller	Der Kaiser von Senegal
+de	krimi	Schiller	Der Verbrecher aus verlorener Ehre
+de	krimi	Wassermann	Der Fall Maurizius
+de	krimi	Rosenhayn	Joe Jenkins
+de	krimi	Hesse-Wartegg	Der Schatz
+de	scifi	Lasswitz	Auf zwei Planeten
+de	scifi	Kellermann	Der Tunnel
+de	scifi	Dominik	Der Wettflug der Nationen
+de	scifi	Verne	Reise nach dem Mittelpunkt der Erde
+de	scifi	Verne	Von der Erde zum Mond
+de	scifi	Verne	20000 Meilen
+de	scifi	Scheerbart	Lesabéndio
+de	scifi	Scheerbart	Die große Revolution
+de	fantasy	Hoffmann	Der goldne Topf
+de	fantasy	Hoffmann	Klein Zaches
+de	fantasy	Fouque	Undine
+de	fantasy	Chamisso	Peter Schlemihls wundersame Geschichte
+de	fantasy	Novalis	Heinrich von Ofterdingen
+de	fantasy	Kubin	Die andere Seite
+de	horror	Hoffmann	Die Elixiere des Teufels
+de	horror	Hoffmann	Der Sandmann
+de	horror	Hoffmann	Nachtstücke
+de	horror	Storm	Der Schimmelreiter
+de	horror	Meyrink	Der Golem
+de	horror	Meyrink	Das grüne Gesicht
+de	horror	Meyrink	Walpurgisnacht
+de	horror	Ewers	Alraune
+de	horror	Ewers	Das Grauen
+de	horror	Gotthelf	Die schwarze Spinne
+de	liebe	Goethe	Die Leiden des jungen Werther
+de	liebe	Goethe	Die Wahlverwandtschaften
+de	liebe	Fontane	Effi Briest
+de	liebe	Fontane	Irrungen, Wirrungen
+de	liebe	Fontane	Schach von Wuthenow
+de	liebe	Keller	Romeo und Julia auf dem Dorfe
+de	liebe	Keller	Der grüne Heinrich
+de	liebe	Storm	Immensee
+de	liebe	Courths-Mahler	Die Bettelprinzeß
+de	liebe	Courths-Mahler	Griseldis
+de	liebe	Marlitt	Das Geheimnis der alten Mamsell
+de	liebe	Marlitt	Goldelse
+de	liebe	Schnitzler	Fräulein Else
+de	liebe	Schnitzler	Der Weg ins Freie
+de	liebe	Keyserling	Wellen
+de	liebe	Keyserling	Schwüle Tage
+de	liebe	Keyserling	Abendliche Häuser
+de	historisch	Kleist	Michael Kohlhaas
+de	historisch	Hauff	Lichtenstein
+de	historisch	Freytag	Soll und Haben
+de	historisch	Freytag	Die Ahnen
+de	historisch	Dahn	Ein Kampf um Rom
+de	historisch	Meyer	Der Heilige
+de	historisch	Meyer	Jürg Jenatsch
+de	historisch	Meyer	Das Amulett
+de	historisch	Stifter	Witiko
+de	historisch	Fontane	Vor dem Sturm
+de	historisch	Huch	Der große Krieg in Deutschland
+de	abenteuer	May	Winnetou
+de	abenteuer	May	Durch die Wüste
+de	abenteuer	May	Der Schatz im Silbersee
+de	abenteuer	Gerstacker	Die Flußpiraten des Mississippi
+de	abenteuer	Gerstacker	Die Regulatoren in Arkansas
+de	abenteuer	Sealsfield	Das Kajütenbuch
+de	abenteuer	Verne	Reise um die Erde in 80 Tagen
+de	abenteuer	Defoe	Robinson Crusoe
+de	humor	Busch	Max und Moritz
+de	humor	Busch	Die fromme Helene
+de	humor	Raabe	Der Schüdderump
+de	humor	Raabe	Stopfkuchen
+de	humor	Raabe	Horacker
+de	humor	Thoma	Lausbubengeschichten
+de	humor	Thoma	Tante Frieda
+de	humor	Heine	Deutschland. Ein Wintermärchen
+de	humor	Reuter	Ut mine Stromtid
+de	humor	Keller	Kleider machen Leute
+de	humor	Keller	Die drei gerechten Kammacher
+de	kinder	Spyri	Heidis Lehr- und Wanderjahre
+de	kinder	Spyri	Heidi
+de	kinder	Grimm	Kinder- und Hausmärchen
+de	kinder	Hoffmann	Der Struwwelpeter
+de	kinder	Hoffmann	Nußknacker und Mausekönig
+de	kinder	Bonsels	Die Biene Maja
+de	kinder	Hauff	Märchen
+de	kinder	Ury	Nesthäkchen
+de	kinder	Rhoden	Der Trotzkopf
+de	kinder	Bechstein	Deutsches Märchenbuch
+de	kinder	Lofting	Doktor Dolittle
+de	roman	Mann	Buddenbrooks
+de	roman	Mann	Der Tod in Venedig
+de	roman	Mann	Der Untertan
+de	roman	Mann	Tonio Kröger
+de	roman	Kafka	Der Prozess
+de	roman	Kafka	Die Verwandlung
+de	roman	Kafka	Das Schloss
+de	roman	Kafka	Amerika
+de	roman	Fontane	Der Stechlin
+de	roman	Fontane	Frau Jenny Treibel
+de	roman	Hesse	Demian
+de	roman	Hesse	Siddhartha
+de	roman	Hesse	Unterm Rad
+de	roman	Hesse	Peter Camenzind
+de	roman	Rilke	Die Aufzeichnungen des Malte Laurids Brigge
+de	roman	Zweig	Amok
+de	roman	Zweig	Die Welt von Gestern
+de	roman	Zweig	Brennendes Geheimnis
+de	roman	Roth	Hiob
+de	roman	Roth	Radetzkymarsch
+de	roman	Goethe	Wilhelm Meisters Lehrjahre
+de	roman	Musil	Die Verwirrungen des Zöglings Törleß
+de	roman	Schnitzler	Leutnant Gustl
+de	roman	Walser	Der Gehülfe
+de	roman	Walser	Jakob von Gunten
+de	roman	Walser	Geschwister Tanner
+de	roman	Reventlow	Herrn Dames Aufzeichnungen
+de	roman	Stifter	Der Nachsommer
+de	roman	Ebner-Eschenbach	Das Gemeindekind
+de	roman	Reuter	Aus guter Familie
+de	roman	Christ	Erinnerungen einer Überflüssigen
+de	kurz	Kleist	Die Marquise von O
+de	kurz	Kafka	In der Strafkolonie
+de	kurz	Kafka	Ein Landarzt
+de	kurz	Hebel	Schatzkästlein
+de	kurz	Keller	Die Leute von Seldwyla
+de	kurz	Stifter	Bunte Steine
+de	kurz	Storm	Aquis submersus
+de	kurz	Eichendorff	Aus dem Leben eines Taugenichts
+de	sach	Nietzsche	Also sprach Zarathustra
+de	sach	Nietzsche	Jenseits von Gut und Böse
+de	sach	Freud	Die Traumdeutung
+de	sach	Freud	Das Unbehagen in der Kultur
+de	sach	Marx	Manifest der Kommunistischen Partei
+de	sach	Weber	Die protestantische Ethik
+de	sach	Kant	Kritik der reinen Vernunft
+de	sach	Brehm	Brehms Tierleben
+de	sach	Humboldt	Ansichten der Natur
+de	sach	Schopenhauer	Aphorismen zur Lebensweisheit
+de	lyrik	Heine	Buch der Lieder
+de	lyrik	Rilke	Das Stunden-Buch
+de	lyrik	Rilke	Neue Gedichte
+de	lyrik	Rilke	Duineser Elegien
+de	lyrik	Trakl	Gedichte
+de	lyrik	Morgenstern	Galgenlieder
+de	lyrik	Goethe	Gedichte
+de	lyrik	Eichendorff	Gedichte
+de	lyrik	Droste-Hulshoff	Gedichte
+de	drama	Goethe	Faust
+de	drama	Schiller	Die Räuber
+de	drama	Schiller	Kabale und Liebe
+de	drama	Schiller	Wilhelm Tell
+de	drama	Buchner	Woyzeck
+de	drama	Buchner	Dantons Tod
+de	drama	Lessing	Nathan der Weise
+de	drama	Lessing	Emilia Galotti
+de	drama	Kleist	Der zerbrochne Krug
+de	drama	Wedekind	Frühlings Erwachen
+de	drama	Hauptmann	Die Weber
+de	drama	Schnitzler	Reigen

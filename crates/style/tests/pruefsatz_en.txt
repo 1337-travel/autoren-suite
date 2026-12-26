@@ -1,0 +1,250 @@
+passiv
++ The cake was eaten by the children.
++ The letters are collected every Monday.
++ The door had been opened during the night.
++ He was told to wait outside.
++ The bridge will be closed tomorrow.
++ She got arrested in the spring.
+- He was tired and hungry.
+- She was walking along the river.
+- It was a cold morning.
+- They were friends for years.
+- He has eaten the cake.
+- She was in the garden.
+- The dog was old.
+- It was red.
+fuellwort
++ It was actually quite simple.
+- He was just tired.
++ She basically knew it already.
+- Anna closed the door.
+- Rain fell on the roof.
+- He counted the steps and stopped.
+adverb
++ “Go away,” he said angrily.
++ The hill was very steep.
++ She was extremely tired.
+- The family sat down.
+- He ate the jelly.
+- Only the fly moved.
+- His reply was short.
+- An ugly dog stood there.
+filterwort
++ She saw the man cross the bridge.
++ He heard someone on the stairs.
++ Anna felt the cold creep in.
+- The man crossed the bridge.
+- Someone climbed the stairs.
+phrase
++ In order to win, he trained every day.
++ Due to the fact that it rained, he stayed.
+- To win, he trained every day.
+- Because it rained, he stayed.
+adjektiv
++ The old, tired, grey man walked down the long, narrow, dark road.
+- The man walked down the road.
+- She opened the red door and looked outside.
+nominalstil
++ The implementation of the assessment required the involvement of the department and the assistance of the government.
+- He read the letter twice.
+- The station was empty.
+passiv
++ The roof was repaired before winter.
++ Dinner is served at eight.
++ The boy was raised by his grandmother.
++ All the windows had been broken.
++ The house will be torn down in spring.
++ The letter was never answered.
++ They were driven home by a stranger.
++ The lamp was knocked over in the struggle.
++ His name has been forgotten.
++ The gate must be locked at night.
++ The children were being watched.
++ She was given a second chance.
+- She has gone to the city.
+- He is running late.
+- The snow had melted.
+- They were laughing at the back of the room.
+- It was late, and the street was empty.
+- He was a doctor.
+- The river is wide here.
+- We are going home.
+- She had lost her key and sat on the stairs.
+- The train had left when she reached the platform.
+- He was excited about the trip.
+- Her hands were cold.
+- There was a red car outside.
+- He was married with two sons.
+- They are getting older.
+- The wind was rising.
+fuellwort
++ He really did not want to go.
++ It was somewhat cold in the hall.
++ She was literally the last to know.
+- Perhaps it was just a dream.
++ He simply walked away.
+- The cat jumped off the shelf.
+- Three boats lay in the harbour.
+- She cut the bread into thin slices.
+- Father put the paper down.
+- The light in the hall went out.
+- He counted the money twice.
+- The first crocuses had come up.
+- He put on his coat and left.
+adverb
++ “Stop it,” she said quietly.
++ “And now?” he asked wearily.
++ The water was very cold.
++ The cellar was incredibly dark.
++ “Come in,” he said calmly.
+- “Stop it,” she said.
+- He walked over the bridge.
+- She asked the guard for directions.
+- His only friend had moved away.
+- The early bus was full.
+- A friendly man opened the door.
+- He said his name.
+- The bully sat at the back.
+- In July the lake is warm.
+filterwort
++ He noticed that the window was open.
++ She felt her heart beating.
++ Paul saw that the table was empty.
++ She heard the boards creak.
++ He watched the smoke rise.
+- The window was open.
+- Her heart was beating.
+- The boards creaked.
+- The table was empty.
+- A light still burned across the road.
+- He pushed the plate away.
+- Smoke rose from the chimney.
+sprechverb
+- “Get out!” roared the landlord.
+- “I don't know,” stammered Greta.
+- “You're lying,” she hissed.
+- “Never again,” she sobbed.
+- “Get out!” said the landlord.
+- “I don't know.” Greta looked away.
+- “You're lying,” she said.
+- “Where were you?” he asked.
+- The dog growled.
+- The child screamed half the night.
+phrase
++ At this point in time nobody knew.
++ He stayed in spite of the fact that it was late.
++ She came for the purpose of helping.
+- Nobody knew yet.
+- He stayed although it was late.
+- She came to help.
+- The point of the knife was bent.
+- In fact he had never been there.
+gleichzeitigkeit
++ While she talked, he looked out of the window.
++ As he ate, he read the paper.
+- She talked. He looked out of the window.
+- He was as tall as his father.
+- After dinner they went out.
+- He worked as a cook.
+partizip
+- Shaking his head, he left the room.
++ Laughing, she ran across the meadow.
+- Holding the lamp high, he went down the stairs.
+- He shook his head and left the room.
+- Nothing moved in the yard.
+- During the night it snowed.
+- Everything was packed.
+- Morning came late.
+- She laughed and ran across the meadow.
+- Evening fell over the harbour.
+adjektiv
++ A small, fat, friendly man opened the door.
++ Her long, thin, pale fingers lay on the table.
++ The old, crooked, grey house stood empty.
+- A man opened the door.
+- Her fingers lay on the table.
+- The house stood empty.
+- A dog ran across the wet square.
+- She took the blue cup from the shelf.
+- He wore a shirt without a collar.
+nominalstil
++ The assessment of the performance required the attendance of the management.
++ The establishment of the department led to an improvement in the maintenance.
++ Confirmation of the application follows completion of the investigation.
+- His flat was above a bakery.
+- Rain ran down the pane.
+- The train stopped between stations.
+- She had a question about the bill.
+- The apartment was small.
+wiederholung
+- The man went to the window. Then the man went out again.
++ He nodded. She looked at him. He nodded once more.
++ She opened the drawer. Inside the drawer lay a key.
+- The man went to the window and looked out.
+- She opened the letter. The paper was damp.
+- He laughed. Outside it was snowing.
+- The boat lay in the harbour. A lantern hung from the mast.
+passiv
++ Every night the shop was swept by the youngest son.
++ The money had been hidden under the floor.
++ Nobody was hurt when the wall came down.
++ The song is still sung in the villages.
+- The old man was snoring.
+- She has always been kind to me.
+- The shop was open until nine.
+- My brother is a teacher now.
+adverb
++ She was really angry.
++ “Fine,” he said coldly.
+- The lonely house stood by the road.
+- They supply bread to the whole street.
+- Her belly hurt.
+fuellwort
++ He was basically alone.
++ It was quite late.
+- A bird sat on the wire.
+- The bus left without him.
+- Snow lay on the roofs.
+filterwort
++ I noticed a smell of smoke.
++ She saw him wave from the boat.
+- The smell of smoke hung in the hall.
+- He waved from the boat.
+sprechverb
+- “Run!” screamed the boy.
+- “Run!” said the boy.
+- The engine roared.
+partizip
++ Whistling, he locked the shop.
+- The building was tall.
+- Spring came early.
+- The king had no sons.
+- Something fell in the attic.
+nominalstil
+- The moment passed.
+- A fence ran along the field.
+- The garden was full of weeds.
+gleichzeitigkeit
+- He was as quiet as a mouse.
+- For a while nobody spoke.
+sprechverb
++ “Yes,” she smiled.
++ “Fine by me,” he nodded.
++ “Not like that,” Paul grinned.
++ “Out,” barked the landlord.
+- “Yes.” She smiled.
+- “Paul?” she called into the yard.
+fuellwort
+- There was no answer, only the water in the gutter.
+- Then she went to the window and read it again.
+filterwort
+- He looked past her at the workshop.
+- The church smelled of wax and wet coats.
+- She felt tired.
+wiederholung
+- He looked at his hands. Rough hands, he thought.
+adjektiv
++ A small, round, wooden box stood on the shelf.
+wiederholung
++ The kettle whistled. She took the cloth from its hook and lifted the kettle from the stove.
++ Dust lay on the shelf. He ran a finger along the shelf and pulled a face.

@@ -1,0 +1,15 @@
+[package]
+name = "suite-voice"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Eingebaute Vorlesestimme ohne Internet"
+
+[dependencies]
+anyhow.workspace = true
+regex.workspace = true
+rten = { version = "0.28.0", default-features = false, features = ["onnx_format", "contrib"] }
+rten-tensor = "0.28.0"
+rusty_mp3 = "1.7.1"
+unicode-normalization = "0.1"

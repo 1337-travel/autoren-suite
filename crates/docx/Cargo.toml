@@ -1,0 +1,24 @@
+[package]
+name = "suite-docx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Word-Import und -Export mit Änderungsverfolgung"
+
+[dependencies]
+suite-cite = { path = "../cite" }
+suite-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
+similar.workspace = true
+sha2.workspace = true
+hex.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+rand = "0.8"
+tempfile = "3"

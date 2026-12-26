@@ -1,0 +1,11 @@
+[package]
+name = "suite-english"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Englische Rechtschreibung und Grammatik auf dem eigenen Rechner (Harper)"
+
+[dependencies]
+harper-core = { version = "3.2", default-features = false }
+serde_json.workspace = true

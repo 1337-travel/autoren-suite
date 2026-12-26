@@ -1,0 +1,12 @@
+[package]
+name = "suite-german"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Deutsche Grammatikprüfung ohne Internet"
+
+[dependencies]
+anyhow.workspace = true
+regex.workspace = true
+nlprule = { version = "0.6.4", default-features = false, features = ["regex-fancy"] }

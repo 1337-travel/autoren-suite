@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Autoren-Suite: Seite ablegen",
+  "description": "Legt die offene Seite in der Recherche deines Buchs ab. Sie geht nur an das Programm auf diesem Rechner.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "110",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1:38917/*"],
+  "background": { "service_worker": "hintergrund.js" },
+  "options_ui": { "page": "optionen.html", "open_in_tab": true },
+  "action": { "default_title": "In der Autoren-Suite ablegen", "default_icon": { "16": "symbol-16.png", "32": "symbol-32.png", "48": "symbol-48.png" } },
+  "icons": { "16": "symbol-16.png", "48": "symbol-48.png", "128": "symbol-128.png" }
+}

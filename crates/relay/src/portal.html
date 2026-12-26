@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Leseprobe</title>
+<style>html,body{margin:0;height:100%;background:#f3e9ea;color:#1a2037;font:17px/1.55 system-ui,sans-serif}iframe{border:0;width:100%;height:100%;display:block;background:#fff}#m{max-width:34em;margin:0 auto;padding:18vh 22px}h1{font:600 1.5em/1.3 Georgia,serif;margin:0 0 .5em}</style></head>
+<body><div id="m" role="status"><h1>Leseprobe</h1><p id="t">Wird geöffnet …</p></div>
+<script>
+// Entschlüsselt wird nur hier im Browser. Der Schlüssel steht hinter dem # und wird nie an den Server gesendet.
+(async()=>{
+const say=t=>{document.getElementById('t').textContent=t};
+const id=location.pathname.split('/').pop(),ks=location.hash.slice(1),K='leser:'+id;
+try{
+if(!/^[0-9a-f]{64}$/.test(ks))return say('Der Link ist unvollständig. Bitte kopiere ihn ganz, auch den Teil hinter dem #.');
+if(!crypto.subtle)return say('Dieser Browser kann die Leseprobe nur über eine https-Adresse öffnen.');
+const raw=new Uint8Array(ks.match(/../g).map(x=>parseInt(x,16))),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+const r=await fetch('/v1/leser/'+id+'/buch');
+if(!r.ok)return say(r.status===404?'Diese Leseprobe gibt es nicht mehr.':'Die Leseprobe ist gerade nicht erreichbar.');
+const b=new Uint8Array(await r.arrayBuffer());let h;
+try{h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode('buch')},key,b.slice(12)))}catch(e){return say('Der Link passt nicht zu dieser Leseprobe. Bitte kopiere ihn noch einmal ganz.')}
+let st='null';try{st=localStorage.getItem(K)||'null';JSON.parse(st)}catch(e){st='null'}
+h=h.replace('/*STAND*/null',()=>st.replace(/</g,'\\u003c'));
+const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.title='Leseprobe';f.srcdoc=h;
+addEventListener('message',async e=>{
+ if(e.source!==f.contentWindow||!e.data)return;
+ if(e.data.titel)document.title=String(e.data.titel).slice(0,200);
+ if(e.data.save)try{localStorage.setItem(K,JSON.stringify(e.data.save))}catch(x){}
+ if(e.data.send){let ok=false;try{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode('antwort')},key,new TextEncoder().encode(JSON.stringify(e.data.send)))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);ok=(await fetch('/v1/leser/'+id+'/antwort',{method:'POST',body:o})).ok}catch(x){}
+  f.contentWindow.postMessage({ok},'*')}
+});
+document.body.replaceChildren(f);
+}catch(e){say('Die Leseprobe konnte nicht geöffnet werden. Bitte versuch es später noch einmal.')}
+})();
+</script></body></html>

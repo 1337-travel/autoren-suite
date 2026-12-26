@@ -1,0 +1,12 @@
+target/
+node_modules/
+dist/
+*.exe
+/geheim*
+*GEHEIM*
+__pycache__/
+*.log
+.env*
+*.key
+*.pem
+*.pfx

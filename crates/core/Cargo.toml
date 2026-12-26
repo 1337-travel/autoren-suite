@@ -1,0 +1,29 @@
+[package]
+name = "suite-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Projektmodell, Speicherung, CRDT, Suche, Sicherung"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+hex.workspace = true
+base64.workspace = true
+zip.workspace = true
+regex.workspace = true
+fancy-regex.workspace = true
+rusqlite.workspace = true
+yrs.workspace = true
+loro.workspace = true
+similar.workspace = true
+unicode-segmentation.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+rand = "0.8"

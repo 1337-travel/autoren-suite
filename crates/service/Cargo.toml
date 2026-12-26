@@ -1,0 +1,50 @@
+[package]
+name = "suite-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Alle Befehle der Oberfläche an einer Stelle"
+
+[dependencies]
+tempfile = "3"
+suite-core = { path = "../core" }
+suite-docx = { path = "../docx" }
+suite-cite = { path = "../cite" }
+suite-typeset = { path = "../typeset" }
+suite-epub = { path = "../epub" }
+suite-style = { path = "../style" }
+suite-english = { path = "../english" }
+suite-spell = { path = "../spell" }
+suite-german = { path = "../german" }
+suite-voice = { path = "../voice" }
+suite-formats = { path = "../formats" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+base64.workspace = true
+hex.workspace = true
+sha2.workspace = true
+chrono.workspace = true
+rayon = "1"
+regex.workspace = true
+similar.workspace = true
+zip.workspace = true
+ureq = { version = "3", features = ["platform-verifier"] }
+dom_smoothie = "0.20"
+dom_query = "0.30"
+url = "2"
+chacha20poly1305 = "0.10"
+argon2 = "0.5"
+getrandom = "0.3"
+ed25519-dalek = "3"
+aes-gcm = "0.10"
+mobi = "0.8"
+flate2 = "1"
+csv = "1"
+dirs = "6"
+tiny_http = { version = "0.12", default-features = false }
+
+[dev-dependencies]
+suite-relay = { path = "../relay" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }

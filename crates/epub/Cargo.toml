@@ -1,0 +1,23 @@
+[package]
+name = "suite-epub"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Barrierefreies EPUB 3"
+
+[dependencies]
+suite-cite = { path = "../cite" }
+sha2.workspace = true
+suite-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
+chrono.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }

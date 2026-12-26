@@ -1,0 +1,51 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+exclude = ["app"]
+
+[workspace.package]
+version = "3.4.1"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+anyhow = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+quick-xml = "0.43"
+regex = "1"
+fancy-regex = "0.14"
+rusqlite = { version = "0.44", features = ["bundled", "backup", "functions"] }
+yrs = "0.28.2"
+loro = "1.21.2"
+similar = { version = "2", features = ["unicode", "inline"] }
+unicode-segmentation = "1"
+
+[profile.dev]
+debug = 1
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+# Typst prüft im Testmodus strenger und bricht ab, wo es sonst neu rechnet
+[profile.dev.package.typst-layout]
+debug-assertions = false
+opt-level = 2
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 4
+# Schneller Bau für Tests
+[profile.probe]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 2

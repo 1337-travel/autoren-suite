@@ -1,0 +1,31 @@
+[package]
+name = "autoren-suite"
+version = "3.4.1"
+edition = "2021"
+publish = false
+license = "GPL-3.0-only"
+description = "Autoren-Suite"
+
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-opener = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+suite-service = { path = "../../crates/service" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 4
+[profile.probe]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 2

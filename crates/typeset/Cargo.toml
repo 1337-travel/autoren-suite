@@ -1,0 +1,28 @@
+[package]
+name = "suite-typeset"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Buchsatz mit Typst, Bundsteg, Druck-PDF, Umschlag, Barcode"
+
+[dependencies]
+suite-cite = { path = "../cite" }
+suite-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+typst = "0.15.1"
+typst-layout = "0.15.1"
+typst-pdf = "0.15.1"
+typst-svg = "0.15.1"
+hayagriva = { version = "0.10.1", features = ["archive"] }
+lopdf = { version = "0.48", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+moxcms = "0.9"
+flate2 = "1"
+rayon = "1"
+
+[dev-dependencies]
+tempfile = "3"

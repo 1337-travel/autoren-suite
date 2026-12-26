@@ -1,0 +1,1198 @@
+Mitgelieferte Daten
+
+Wörter für die Stimmung: de.wertung aus einer eigenen Liste und OpenThesaurus (LGPL 2.1), en.wertung aus VADER, Copyright 2016 C.J. Hutto (MIT-Lizenz: Nutzung, Änderung und Weitergabe sind frei, wenn dieser Hinweis dabeibleibt; keine Gewähr).
+
+Vergleichswerte und Bücherliste: gemessen an ELTeC, der European Literary Text Collection (COST-ELTeC, CC BY 4.0, https://github.com/COST-ELTeC), Teile ELTeC-deu und ELTeC-eng, und an GerDraCor (DraCor, CC0, https://dracor.org). Die Texte selbst liegen nicht bei. Die Messwerte stammen von der Autoren-Suite.
+
+Kleine Schriftproben: Von jeder Schrift im Katalog liegen nur wenige Zeichen bei, damit ihr Name angezeigt werden kann. Quelle: https://github.com/google/fonts. Name, Gestaltung und Lizenz:
+
+ABeeZee  |  Anja Meiners  |  SIL Open Font License 1.1
+Abel  |  MADType  |  SIL Open Font License 1.1
+Aboreto  |  Dominik Jáger  |  SIL Open Font License 1.1
+Abril Fatface  |  TypeTogether  |  SIL Open Font License 1.1
+Aclonica  |  Astigmatic  |  Apache License 2.0
+Acme  |  Juan Pablo del Peral, HT Fonts  |  SIL Open Font License 1.1
+Actor  |  Thomas Junold  |  SIL Open Font License 1.1
+Adamina  |  Cyreal  |  SIL Open Font License 1.1
+Advent Pro  |  VivaRado  |  SIL Open Font License 1.1
+Afacad  |  Kristian Möller, Dicotype  |  SIL Open Font License 1.1
+Afacad Flux  |  Kristian Möller, Dicotype  |  SIL Open Font License 1.1
+Agbalumo  |  Raphael Alẹ́gbẹ́lẹ́yẹ̀, Sorkin Type, Eben Sorkin  |  SIL Open Font License 1.1
+Agdasima  |  The DocRepair Project, Patric King  |  SIL Open Font License 1.1
+Agrave Pro  |  Daan Jobsis  |  SIL Open Font License 1.1
+Agu Display  |  Seun Badejo  |  SIL Open Font License 1.1
+Aguafina Script  |  Sudtipos  |  SIL Open Font License 1.1
+Akronim  |  Grzegorz Klimczewski  |  SIL Open Font License 1.1
+Akt  |  Dmitry Grenev  |  SIL Open Font License 1.1
+Aladin  |  Sudtipos  |  SIL Open Font License 1.1
+Alan Sans  |  Raphaël Ronot, Samar Zureik  |  SIL Open Font License 1.1
+Alata  |  Spyros Zevelakis, Eben Sorkin  |  SIL Open Font License 1.1
+Alatsi  |  Spyros Zevelakis, Eben Sorkin  |  SIL Open Font License 1.1
+Albert Sans  |  Andreas Rasmussen  |  SIL Open Font License 1.1
+Aldrich  |  MADType  |  SIL Open Font License 1.1
+Alegreya  |  Juan Pablo del Peral, HT Fonts  |  SIL Open Font License 1.1
+Alegreya Sans  |  Juan Pablo del Peral, HT Fonts  |  SIL Open Font License 1.1
+Aleo  |  Alessio Laiso  |  SIL Open Font License 1.1
+Alex Brush  |  Robert Leuschke  |  SIL Open Font License 1.1
+Alfa Slab One  |  JM Solé  |  SIL Open Font License 1.1
+Alice  |  Ksenya Erulevich, Cyreal  |  SIL Open Font License 1.1
+Alien Block  |  Kensuke Uchida  |  SIL Open Font License 1.1
+Alike  |  Sveta Sebyakina, Cyreal  |  SIL Open Font License 1.1
+Alike Angular  |  Sveta Sebyakina, Cyreal  |  SIL Open Font License 1.1
+Alkatra  |  Suman Bhandary  |  SIL Open Font License 1.1
+Allan  |  Anton Koovit  |  SIL Open Font License 1.1
+Allerta  |  Matt McInerney  |  SIL Open Font License 1.1
+Allerta Stencil  |  Matt McInerney  |  SIL Open Font License 1.1
+Allison  |  Robert Leuschke  |  SIL Open Font License 1.1
+Allura  |  Robert Leuschke  |  SIL Open Font License 1.1
+Almendra  |  Ana Sanfelippo  |  SIL Open Font License 1.1
+Almendra Display  |  Ana Sanfelippo  |  SIL Open Font License 1.1
+Alumni Sans  |  Robert Leuschke  |  SIL Open Font License 1.1
+Alumni Sans Collegiate One  |  Robert Leuschke  |  SIL Open Font License 1.1
+Alumni Sans Inline One  |  Robert Leuschke  |  SIL Open Font License 1.1
+Alumni Sans Pinstripe  |  Robert Leuschke  |  SIL Open Font License 1.1
+Amarante  |  Karolina Lach  |  SIL Open Font License 1.1
+Amaranth  |  Gesine Todt  |  SIL Open Font License 1.1
+Amarna  |  Ishtār van Looy  |  SIL Open Font License 1.1
+Amatic SC  |  Vernon Adams, Ben Nathan, Thomas Jockin  |  SIL Open Font License 1.1
+Amethysta  |  Cyreal  |  SIL Open Font License 1.1
+Anaheim  |  Vernon Adams  |  SIL Open Font License 1.1
+Ancizar Sans  |  Universidad Nacional de Colombia (UNAL), César Puertas, Viviana Monsalve, Julián Moncada  |  SIL Open Font License 1.1
+Ancizar Serif  |  Universidad Nacional de Colombia (UNAL), César Puertas, Viviana Monsalve, Julián Moncada  |  SIL Open Font License 1.1
+Andada Pro  |  HT Fonts, Carolina Giovagnoli  |  SIL Open Font License 1.1
+Andika  |  SIL International  |  SIL Open Font License 1.1
+Anek Latin  |  Ek Type  |  SIL Open Font License 1.1
+Annie Use Your Telescope  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Anonymous Pro  |  Mark Simonson  |  SIL Open Font License 1.1
+Anta  |  Sergej Lebedev  |  SIL Open Font License 1.1
+Antic  |  Santiago Orozco  |  SIL Open Font License 1.1
+Antic Didone  |  Santiago Orozco  |  SIL Open Font License 1.1
+Antic Slab  |  Santiago Orozco  |  SIL Open Font License 1.1
+Anton  |  Vernon Adams  |  SIL Open Font License 1.1
+Antonio  |  Vernon Adams  |  SIL Open Font License 1.1
+Anybody  |  Tyler Finck  |  SIL Open Font License 1.1
+AR One Sans  |  Niteesh Yadav  |  SIL Open Font License 1.1
+Arapey  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Arbutus  |  Karolina Lach  |  SIL Open Font License 1.1
+Arbutus Slab  |  Karolina Lach  |  SIL Open Font License 1.1
+Architects Daughter  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Archivo  |  Omnibus-Type  |  SIL Open Font License 1.1
+Archivo Black  |  Omnibus-Type  |  SIL Open Font License 1.1
+Archivo Narrow  |  Omnibus-Type  |  SIL Open Font License 1.1
+Are You Serious  |  Robert Leuschke  |  SIL Open Font License 1.1
+Arima  |  Natanael Gama, Joana Correia, Rosalie Wagner  |  SIL Open Font License 1.1
+Arimo  |  Steve Matteson  |  SIL Open Font License 1.1
+Arizonia  |  Robert Leuschke  |  SIL Open Font License 1.1
+Armata  |  Viktoriya Grabowska  |  SIL Open Font License 1.1
+Arsenal  |  Andrij Shevchenko  |  SIL Open Font License 1.1
+Artifika  |  Cyreal  |  SIL Open Font License 1.1
+Arvo  |  Anton Koovit  |  SIL Open Font License 1.1
+Asap  |  Omnibus-Type  |  SIL Open Font License 1.1
+Asap Condensed  |  Omnibus-Type  |  SIL Open Font License 1.1
+Asap Sharp  |  Omnibus-Type  |  SIL Open Font License 1.1
+Asimovian  |  Carolina Short  |  SIL Open Font License 1.1
+Asset  |  Riccardo De Franceschi, Eben Sorkin  |  SIL Open Font License 1.1
+Astloch  |  Dan Rhatigan  |  SIL Open Font License 1.1
+Asul  |  Mariela Monsalve  |  SIL Open Font License 1.1
+Atkinson Hyperlegible  |  Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Linus Boman, Theod  |  SIL Open Font License 1.1
+Atkinson Hyperlegible Mono  |  Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Swede  |  SIL Open Font License 1.1
+Atkinson Hyperlegible Next  |  Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Swede  |  SIL Open Font License 1.1
+Atomic Age  |  James Grieshaber  |  SIL Open Font License 1.1
+Aubrey  |  Cyreal  |  SIL Open Font License 1.1
+Audiowide  |  Astigmatic  |  SIL Open Font License 1.1
+Autour One  |  Sorkin Type  |  SIL Open Font License 1.1
+Average  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Average Sans  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Averia Gruesa Libre  |  Dan Sayers  |  SIL Open Font License 1.1
+Averia Libre  |  Dan Sayers  |  SIL Open Font License 1.1
+Averia Sans Libre  |  Dan Sayers  |  SIL Open Font License 1.1
+Averia Serif Libre  |  Dan Sayers  |  SIL Open Font License 1.1
+Azeret Mono  |  Displaay, Martin Vácha  |  SIL Open Font License 1.1
+B612  |  Nicolas Chauveau, Thomas Paillot, Jonathan Favre-Lamarine, Jean-Luc Vinot  |  SIL Open Font License 1.1
+B612 Mono  |  Nicolas Chauveau, Thomas Paillot, Jonathan Favre-Lamarine, Jean-Luc Vinot  |  SIL Open Font License 1.1
+Babylonica  |  Robert Leuschke  |  SIL Open Font License 1.1
+Bacasime Antique  |  The DocRepair Project, Claus Eggers Sørensen  |  SIL Open Font License 1.1
+Bad Script  |  Gaslight  |  SIL Open Font License 1.1
+Bahiana  |  Omnibus-Type  |  SIL Open Font License 1.1
+Bahianita  |  Omnibus-Type  |  SIL Open Font License 1.1
+Ballet  |  Omnibus-Type, Maximiliano Sproviero  |  SIL Open Font License 1.1
+Balsamiq Sans  |  Michael Angeles  |  SIL Open Font License 1.1
+Balthazar  |  Dario Manuel Muhafara  |  SIL Open Font License 1.1
+Bangers  |  Vernon Adams  |  SIL Open Font License 1.1
+Barlow  |  Jeremy Tribby  |  SIL Open Font License 1.1
+Barlow Condensed  |  Jeremy Tribby  |  SIL Open Font License 1.1
+Barlow Semi Condensed  |  Jeremy Tribby  |  SIL Open Font License 1.1
+Barriecito  |  Omnibus-Type  |  SIL Open Font License 1.1
+Barrio  |  Omnibus-Type  |  SIL Open Font License 1.1
+Basic  |  Magnus Gaarde  |  SIL Open Font License 1.1
+Baskervville  |  ANRT  |  SIL Open Font License 1.1
+Baumans  |  Cyreal  |  SIL Open Font License 1.1
+Be Vietnam Pro  |  Lâm Bảo, Tony Le, ViệtAnh Nguyễn  |  SIL Open Font License 1.1
+Beau Rivage  |  Robert Leuschke  |  SIL Open Font License 1.1
+Bebas Neue  |  Ryoichi Tsunekawa  |  SIL Open Font License 1.1
+Belanosima  |  The DocRepair Project, Santiago Orozco  |  SIL Open Font License 1.1
+Belgrano  |  LatinoType  |  SIL Open Font License 1.1
+Bellefair  |  Nick Shinn, Liron Lavi Turkenic  |  SIL Open Font License 1.1
+Belleza  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Bellota  |  Kemie Guaida  |  SIL Open Font License 1.1
+Bellota Text  |  Kemie Guaida  |  SIL Open Font License 1.1
+BenchNine  |  Vernon Adams  |  SIL Open Font License 1.1
+Berkshire Swash  |  Astigmatic  |  SIL Open Font License 1.1
+Besley  |  Owen Earl  |  SIL Open Font License 1.1
+Betania Patmos  |  Carolina Giovagnoli  |  SIL Open Font License 1.1
+Betania Patmos Guide Line  |  Carolina Giovagnoli  |  SIL Open Font License 1.1
+Betania Patmos In  |  Carolina Giovagnoli  |  SIL Open Font License 1.1
+Beth Ellen  |  Rob Jelinski, Alyson Fraser Diaz  |  SIL Open Font License 1.1
+Bevan  |  Vernon Adams  |  SIL Open Font License 1.1
+Bhavuka  |  Multiple Designers  |  SIL Open Font License 1.1
+Big Shoulders  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Display  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Inline  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Inline Display  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Inline Text  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Stencil  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Stencil Display  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Stencil Text  |  Patric King  |  SIL Open Font License 1.1
+Big Shoulders Text  |  Patric King  |  SIL Open Font License 1.1
+Bigelow Rules  |  Astigmatic  |  SIL Open Font License 1.1
+Bigshot One  |  Gesine Todt  |  SIL Open Font License 1.1
+Bilbo  |  Robert Leuschke  |  SIL Open Font License 1.1
+Bilbo Swash Caps  |  TypeSETit  |  SIL Open Font License 1.1
+BioRhyme  |  Aoife Mooney  |  SIL Open Font License 1.1
+BioRhyme Expanded  |  Aoife Mooney  |  SIL Open Font License 1.1
+Birthstone  |  Robert Leuschke  |  SIL Open Font License 1.1
+Birthstone Bounce  |  Robert Leuschke  |  SIL Open Font License 1.1
+Bitter  |  Sol Matas  |  SIL Open Font License 1.1
+Black Ops One  |  James Grieshaber, Eben Sorkin  |  SIL Open Font License 1.1
+Blinker  |  Juergen Huber  |  SIL Open Font License 1.1
+Bodoni Moda  |  Owen Earl  |  SIL Open Font License 1.1
+Boldonse  |  Universitype  |  SIL Open Font License 1.1
+Bona Nova  |  Capitalics, Mateusz Machalski, Andrzej Heidrich  |  SIL Open Font License 1.1
+Bonbon  |  Cyreal  |  SIL Open Font License 1.1
+Bonheur Royale  |  Robert Leuschke  |  SIL Open Font License 1.1
+Boogaloo  |  John Vargas Beltrán  |  SIL Open Font License 1.1
+Borel  |  Rosalie Wagner  |  SIL Open Font License 1.1
+Bowlby One  |  Vernon Adams  |  SIL Open Font License 1.1
+Brawler  |  Cyreal  |  SIL Open Font License 1.1
+Bree Serif  |  TypeTogether  |  SIL Open Font License 1.1
+Bricolage Grotesque  |  Mathieu Triay  |  SIL Open Font License 1.1
+Briem Hand  |  Gunnlaugur SE Briem, Eben Sorkin  |  SIL Open Font License 1.1
+Bruno Ace  |  Astigmatic  |  SIL Open Font License 1.1
+Brygada 1918  |  Capitalics, Mateusz Machalski, Borys Kosmynka, Ania Wieluńska, Przemysław Hoffer  |  SIL Open Font License 1.1
+Bubblegum Sans  |  Sudtipos  |  SIL Open Font License 1.1
+Bubbler One  |  Brenda Gallo  |  SIL Open Font License 1.1
+Buda  |  Adèle Antignac  |  SIL Open Font License 1.1
+Buenard  |  Gustavo Ibarra  |  SIL Open Font License 1.1
+Bungee  |  David Jonathan Ross  |  SIL Open Font License 1.1
+Bungee Hairline  |  David Jonathan Ross  |  SIL Open Font License 1.1
+Bungee Inline  |  David Jonathan Ross  |  SIL Open Font License 1.1
+Bungee Outline  |  David Jonathan Ross  |  SIL Open Font License 1.1
+Bungee Shade  |  David Jonathan Ross  |  SIL Open Font License 1.1
+Butcherman  |  Typomondo  |  SIL Open Font License 1.1
+Butterfly Kids  |  Tart Workshop  |  SIL Open Font License 1.1
+Bytesized  |  Baltdev  |  SIL Open Font License 1.1
+Caacupe One  |  Magdalena Alonso Rebollo  |  SIL Open Font License 1.1
+Cabin  |  Impallari Type, Rodrigo Fuenzalida  |  SIL Open Font License 1.1
+Cabin Condensed  |  Impallari Type  |  SIL Open Font License 1.1
+Cabin Sketch  |  Impallari Type  |  SIL Open Font License 1.1
+Caesar Dressing  |  Open Window  |  SIL Open Font License 1.1
+Cagliostro  |  MADType  |  SIL Open Font License 1.1
+Cal Sans  |  Mark Davis, Cal.com Inc.  |  SIL Open Font License 1.1
+Cal Sans Text UI  |  Mark Davis, Cal.com Inc.  |  SIL Open Font License 1.1
+Caladea  |  HT Fonts, Carolina Giovagnoli, Andrés Torresi  |  SIL Open Font License 1.1
+Calistoga  |  Yvonne Schüttler, Sorkin Type, Eben Sorkin  |  SIL Open Font License 1.1
+Calligraffitti  |  Open Window  |  Apache License 2.0
+Cambo  |  HT Fonts, Carolina Giovagnoli, Andres Torresi  |  SIL Open Font License 1.1
+Candal  |  Vernon Adams  |  SIL Open Font License 1.1
+Cantarell  |  Dave Crossland  |  SIL Open Font License 1.1
+Cantata One  |  Joana Correia  |  SIL Open Font License 1.1
+Cantora One  |  Impallari Type  |  SIL Open Font License 1.1
+Caprasimo  |  The DocRepair Project, Phaedra Charles, Flavia Zimbardi  |  SIL Open Font License 1.1
+Capriola  |  Viktoriya Grabowska  |  SIL Open Font License 1.1
+Caramel  |  Robert Leuschke  |  SIL Open Font License 1.1
+Carattere  |  Robert Leuschke  |  SIL Open Font License 1.1
+Cardo  |  David Perry  |  SIL Open Font License 1.1
+Carlito  |  Łukasz Dziedzic  |  SIL Open Font License 1.1
+Carrois Gothic  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Carter One  |  Vernon Adams  |  SIL Open Font License 1.1
+Cascadia Code  |  Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich  |  SIL Open Font License 1.1
+Cascadia Mono  |  Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich  |  SIL Open Font License 1.1
+Castoro  |  Tiro Typeworks, John Hudson, Paul Hanslow, Kaja Słojewska  |  SIL Open Font License 1.1
+Castoro Titling  |  Tiro Typeworks, John Hudson  |  SIL Open Font License 1.1
+Caudex  |  Nidud  |  SIL Open Font License 1.1
+Cause  |  Saurabh Sharma  |  SIL Open Font License 1.1
+Caveat  |  Impallari Type  |  SIL Open Font License 1.1
+Caveat Brush  |  Impallari Type  |  SIL Open Font License 1.1
+Cedarville Cursive  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Ceviche One  |  Miguel Hernandez  |  SIL Open Font License 1.1
+Changa  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Changa One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Chango  |  Fontstage  |  SIL Open Font License 1.1
+Charis SIL  |  SIL International  |  SIL Open Font License 1.1
+Chau Philomene One  |  Vicente Lamónaca  |  SIL Open Font License 1.1
+Chela One  |  Miguel Hernandez  |  SIL Open Font License 1.1
+Chelsea Market  |  Tart Workshop  |  SIL Open Font License 1.1
+Cherish  |  Robert Leuschke  |  SIL Open Font License 1.1
+Cherry Cream Soda  |  Font Diner  |  Apache License 2.0
+Cherry Swash  |  Nataliya Kasatkina  |  SIL Open Font License 1.1
+Chewy  |  Sideshow  |  Apache License 2.0
+Chicle  |  Sudtipos  |  SIL Open Font License 1.1
+Chivo  |  Omnibus-Type  |  SIL Open Font License 1.1
+Chivo Mono  |  Omnibus-Type  |  SIL Open Font License 1.1
+Cinzel  |  Natanael Gama  |  SIL Open Font License 1.1
+Cinzel Decorative  |  Natanael Gama  |  SIL Open Font License 1.1
+Clarity City  |  VMware, Chris Simpson  |  SIL Open Font License 1.1
+Clicker Script  |  Astigmatic  |  SIL Open Font License 1.1
+Climate Crisis  |  Daniel Coull, Eino Korkala  |  SIL Open Font License 1.1
+Coda  |  Vernon Adams  |  SIL Open Font License 1.1
+Codystar  |  Neapolitan  |  SIL Open Font License 1.1
+Coiny  |  Marcelo Magalhães  |  SIL Open Font License 1.1
+Combo  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Comfortaa  |  Johan Aakerlund  |  SIL Open Font License 1.1
+Comforter  |  Robert Leuschke  |  SIL Open Font License 1.1
+Comforter Brush  |  Robert Leuschke  |  SIL Open Font License 1.1
+Comic Neue  |  Craig Rozynski, Hrant Papazian  |  SIL Open Font License 1.1
+Comic Relief  |  Jeff Davis  |  SIL Open Font License 1.1
+Coming Soon  |  Open Window  |  Apache License 2.0
+Comme  |  Vernon Adams  |  SIL Open Font License 1.1
+Commissioner  |  Kostas Bartsokas  |  SIL Open Font License 1.1
+Concert One  |  Johan Kallas, Mihkel Virkus  |  SIL Open Font License 1.1
+Condiment  |  Sudtipos  |  SIL Open Font License 1.1
+Contrail One  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Convergence  |  Nicolás Silva, John Vargas Beltrán  |  SIL Open Font License 1.1
+Cookie  |  Ania Kruk  |  SIL Open Font License 1.1
+Copse  |  Dan Rhatigan  |  SIL Open Font License 1.1
+Coral Pixels  |  Tanukizamurai  |  SIL Open Font License 1.1
+Corben  |  Vernon Adams  |  SIL Open Font License 1.1
+Corinthia  |  Robert Leuschke  |  SIL Open Font License 1.1
+Cormorant  |  Christian Thalmann  |  SIL Open Font License 1.1
+Cormorant Garamond  |  Christian Thalmann  |  SIL Open Font License 1.1
+Cormorant Infant  |  Christian Thalmann  |  SIL Open Font License 1.1
+Cormorant Unicase  |  Christian Thalmann  |  SIL Open Font License 1.1
+Cormorant Upright  |  Christian Thalmann  |  SIL Open Font License 1.1
+Cossette Texte  |  Cossette  |  SIL Open Font License 1.1
+Cossette Titre  |  Cossette  |  SIL Open Font License 1.1
+Courgette  |  Karolina Lach  |  SIL Open Font License 1.1
+Courier Prime  |  Alan Dague-Greene  |  SIL Open Font License 1.1
+Cousine  |  Steve Matteson  |  SIL Open Font License 1.1
+Coustard  |  Vernon Adams  |  SIL Open Font License 1.1
+Covered By Your Grace  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Crafty Girls  |  Tart Workshop  |  Apache License 2.0
+Creepster  |  Sideshow  |  SIL Open Font License 1.1
+Creepster Caps  |  Sideshow  |  Apache License 2.0
+Crete Round  |  TypeTogether  |  SIL Open Font License 1.1
+Crimson Pro  |  Jacques Le Bailly  |  SIL Open Font License 1.1
+Crimson Text  |  Sebastian Kosch  |  SIL Open Font License 1.1
+Croissant One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Crushed  |  Astigmatic  |  Apache License 2.0
+Cuprum  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Cutive  |  Vernon Adams  |  SIL Open Font License 1.1
+Cutive Mono  |  Vernon Adams  |  SIL Open Font License 1.1
+Damion  |  Vernon Adams  |  SIL Open Font License 1.1
+Dancing Script  |  Impallari Type  |  SIL Open Font License 1.1
+Danfo  |  Afrotype, Seyi Olusanya, Eyiyemi Adegbite, David Udoh, Mirko Velimirović  |  SIL Open Font License 1.1
+Darker Grotesque  |  Gabriel Lam, ViệtAnh Nguyễn  |  SIL Open Font License 1.1
+Datatype  |  Frank Tisellano  |  SIL Open Font License 1.1
+Dawning of a New Day  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Days One  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Delicious Handrawn  |  Agung Rohmat  |  SIL Open Font License 1.1
+Delius  |  Natalia Raices  |  SIL Open Font License 1.1
+Delius Swash Caps  |  Natalia Raices  |  SIL Open Font License 1.1
+Delius Unicase  |  Natalia Raices  |  SIL Open Font License 1.1
+Della Respira  |  Nathan Willis  |  SIL Open Font License 1.1
+Denk One  |  Sorkin Type  |  SIL Open Font License 1.1
+Devonshire  |  Astigmatic  |  SIL Open Font License 1.1
+Dhyana  |  Vernon Adams  |  SIL Open Font License 1.1
+Didact Gothic  |  Daniel Johnson, Cyreal  |  SIL Open Font License 1.1
+Digital Numbers  |  Stephan Ahlf  |  SIL Open Font License 1.1
+Diplomata  |  Eduardo Tunni  |  SIL Open Font License 1.1
+DM Mono  |  Colophon Foundry  |  SIL Open Font License 1.1
+DM Sans  |  Colophon Foundry  |  SIL Open Font License 1.1
+DM Serif Display  |  Colophon Foundry  |  SIL Open Font License 1.1
+DM Serif Text  |  Colophon Foundry  |  SIL Open Font License 1.1
+Domine  |  Impallari Type  |  SIL Open Font License 1.1
+Donegal One  |  Gary Lonergan  |  SIL Open Font License 1.1
+Doppio One  |  Szymon Celej  |  SIL Open Font License 1.1
+Dorsa  |  Santiago Orozco  |  SIL Open Font License 1.1
+Dosis  |  Impallari Type  |  SIL Open Font License 1.1
+Doto  |  Óliver Lalan  |  SIL Open Font License 1.1
+Dr Sugiyama  |  Sudtipos  |  SIL Open Font License 1.1
+Duru Sans  |  Onur Yazıcıgil  |  SIL Open Font License 1.1
+Dynalight  |  Astigmatic  |  SIL Open Font License 1.1
+DynaPuff  |  Toshi Omagari, Jennifer Daniel  |  SIL Open Font License 1.1
+Eagle Lake  |  Astigmatic  |  SIL Open Font License 1.1
+Eater  |  Typomondo  |  SIL Open Font License 1.1
+EB Garamond  |  Georg Duffner, Octavio Pardo  |  SIL Open Font License 1.1
+Economica  |  Vicente Lamónaca  |  SIL Open Font License 1.1
+Edu AU VIC WA NT Hand  |  Tina Anderson, Corey Anderson  |  SIL Open Font License 1.1
+Edu AU VIC WA NT Pre  |  Tina Anderson, Corey Anderson  |  SIL Open Font License 1.1
+Electrolize  |  Gaslight  |  SIL Open Font License 1.1
+Elms Sans  |  Amarachi Nwauwa, Gida Type Studio  |  SIL Open Font License 1.1
+Elsie  |  Alejandro Inler  |  SIL Open Font License 1.1
+Elsie Swash Caps  |  Alejandro Inler  |  SIL Open Font License 1.1
+Emblema One  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Emilys Candy  |  Neapolitan  |  SIL Open Font License 1.1
+Encode Sans  |  Impallari Type, Andres Torresi, Jacques Le Bailly  |  SIL Open Font License 1.1
+Encode Sans Condensed  |  Impallari Type, Andres Torresi, Jacques Le Bailly  |  SIL Open Font License 1.1
+Encode Sans Expanded  |  Impallari Type, Andres Torresi, Jacques Le Bailly  |  SIL Open Font License 1.1
+Encode Sans Semi Condensed  |  Impallari Type, Andres Torresi, Jacques Le Bailly  |  SIL Open Font License 1.1
+Encode Sans Semi Expanded  |  Impallari Type, Andres Torresi, Jacques Le Bailly  |  SIL Open Font License 1.1
+Engagement  |  Astigmatic  |  SIL Open Font License 1.1
+Englebert  |  Astigmatic  |  SIL Open Font License 1.1
+Enriqueta  |  FontFuror  |  SIL Open Font License 1.1
+Ephesis  |  Robert Leuschke  |  SIL Open Font License 1.1
+Epilogue  |  Tyler Finck, ETC  |  SIL Open Font License 1.1
+Epunda Sans  |  Typofactur  |  SIL Open Font License 1.1
+Epunda Slab  |  Typofactur  |  SIL Open Font License 1.1
+Erica One  |  Miguel Hernandez  |  SIL Open Font License 1.1
+Esteban  |  Angélica Díaz  |  SIL Open Font License 1.1
+Estonia  |  Robert Leuschke  |  SIL Open Font License 1.1
+Euphoria Script  |  Sabrina Mariela Lopez  |  SIL Open Font License 1.1
+Ewert  |  Johan Kallas, Mihkel Virkus  |  SIL Open Font License 1.1
+Exile  |  Bartłomiej Rózga  |  SIL Open Font License 1.1
+Exo  |  Natanael Gama, Robin Mientjes  |  SIL Open Font License 1.1
+Exo 2  |  Natanael Gama  |  SIL Open Font License 1.1
+Expletus Sans  |  Designtown  |  SIL Open Font License 1.1
+Explora  |  Robert Leuschke  |  SIL Open Font License 1.1
+Faculty Glyphic  |  Koto Studio  |  SIL Open Font License 1.1
+Familjen Grotesk  |  Familjen STHLM AB  |  SIL Open Font License 1.1
+Fanwood Text  |  Barry Schwartz  |  SIL Open Font License 1.1
+Farro  |  Grayscale  |  SIL Open Font License 1.1
+Fascinate  |  Astigmatic  |  SIL Open Font License 1.1
+Fascinate Inline  |  Astigmatic  |  SIL Open Font License 1.1
+Faster One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Fauna One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Faustina  |  Omnibus-Type  |  SIL Open Font License 1.1
+Federant  |  Cyreal  |  SIL Open Font License 1.1
+Federo  |  Cyreal  |  SIL Open Font License 1.1
+Felipa  |  Fontstage  |  SIL Open Font License 1.1
+Fenix  |  Fernando Díaz  |  SIL Open Font License 1.1
+Festive  |  Robert Leuschke  |  SIL Open Font License 1.1
+Figtree  |  Erik Kennedy  |  SIL Open Font License 1.1
+Finger Paint  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Finlandica  |  Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen  |  SIL Open Font License 1.1
+Finlandica Headline  |  Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen  |  SIL Open Font License 1.1
+Finlandica Text  |  Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen  |  SIL Open Font License 1.1
+Fira Code  |  The Mozilla Foundation, Telefonica S.A., Nikita Prokopov  |  SIL Open Font License 1.1
+Fira Mono  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Fira Sans  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Fira Sans Condensed  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Fira Sans Extra Condensed  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Fjalla One  |  Sorkin Type, Irina Smirnova  |  SIL Open Font License 1.1
+Fjord One  |  Viktoriya Grabowska  |  SIL Open Font License 1.1
+Flamenco  |  LatinoType  |  SIL Open Font License 1.1
+Flavors  |  Sideshow  |  SIL Open Font License 1.1
+Fleur De Leah  |  Robert Leuschke  |  SIL Open Font License 1.1
+Foldit  |  Sophia Tai  |  SIL Open Font License 1.1
+Fondamento  |  Astigmatic  |  SIL Open Font License 1.1
+Fontdiner Swanky  |  Font Diner  |  Apache License 2.0
+Forum  |  Denis Masharov  |  SIL Open Font License 1.1
+Fragment Mono  |  Wei Huang, URW Design Studio  |  SIL Open Font License 1.1
+Francois One  |  Vernon Adams  |  SIL Open Font License 1.1
+Fraunces  |  Undercase Type, Phaedra Charles, Flavia Zimbardi  |  SIL Open Font License 1.1
+Freckle Face  |  Astigmatic  |  SIL Open Font License 1.1
+Fredericka the Great  |  Tart Workshop  |  SIL Open Font License 1.1
+Fredoka  |  Milena Brandão, Hafontia  |  SIL Open Font License 1.1
+Freeman  |  Rodrigo Fuenzalida, Aoife Mooney, Vernon Adams  |  SIL Open Font License 1.1
+Fresca  |  Fontstage  |  SIL Open Font License 1.1
+Frijole  |  Sideshow  |  SIL Open Font License 1.1
+Fruktur  |  Viktoriya Grabowska, Eben Sorkin  |  SIL Open Font License 1.1
+Fugaz One  |  LatinoType  |  SIL Open Font License 1.1
+Fuggles  |  Robert Leuschke  |  SIL Open Font License 1.1
+Funnel Display  |  NORD ID, Kristian Möller  |  SIL Open Font License 1.1
+Funnel Sans  |  NORD ID, Kristian Möller  |  SIL Open Font License 1.1
+Fuzzy Bubbles  |  Robert Leuschke  |  SIL Open Font License 1.1
+Ga Maamli  |  Afotey Clement Nii Odai, Ama Diaka, David Abbey-Thompson  |  SIL Open Font License 1.1
+Gabarito  |  Naipe Foundry, Leandro Assis, Álvaro Franca, Felipe Casaprima  |  SIL Open Font License 1.1
+Gabriela  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Gafata  |  Lautaro Hourcade  |  SIL Open Font License 1.1
+Galdeano  |  Dario Manuel Muhafara  |  SIL Open Font License 1.1
+Galindo  |  Astigmatic  |  SIL Open Font License 1.1
+Gantari  |  Lafontype  |  SIL Open Font License 1.1
+Geist  |  Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana  |  SIL Open Font License 1.1
+Geist Mono  |  Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana  |  SIL Open Font License 1.1
+Geist Pixel  |  Andrés Briganti, Evil Rabbit, Guillermo Rauch  |  SIL Open Font License 1.1
+Geist Serif  |  Andrés Briganti, Mark Davis, Evil Rabbit, Guillermo Rauch  |  SIL Open Font License 1.1
+Gelasio  |  Eben Sorkin  |  SIL Open Font License 1.1
+Genos  |  Robert Leuschke  |  SIL Open Font License 1.1
+Gentium Book Plus  |  SIL International  |  SIL Open Font License 1.1
+Gentium Plus  |  SIL International  |  SIL Open Font License 1.1
+Geo  |  Ben Weiner  |  SIL Open Font License 1.1
+Geologica  |  Monokrom, Sindre Bremnes, Frode Helland  |  SIL Open Font License 1.1
+Geom  |  Thanos Poulakidas  |  SIL Open Font License 1.1
+Geomini  |  FontBob  |  SIL Open Font License 1.1
+Georama  |  Production Type  |  SIL Open Font License 1.1
+Geostar  |  Joe Prince  |  SIL Open Font License 1.1
+Geostar Fill  |  Joe Prince  |  SIL Open Font License 1.1
+Germania One  |  John Vargas Beltrán  |  SIL Open Font License 1.1
+GFS Didot  |  Greek Font Society  |  SIL Open Font License 1.1
+GFS Neohellenic  |  Greek Font Society  |  SIL Open Font License 1.1
+Gideon Roman  |  Robert Leuschke  |  SIL Open Font License 1.1
+Gidole  |  Andreas Larsen  |  SIL Open Font License 1.1
+Gilda Display  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Girassol  |  Liam Spradlin  |  SIL Open Font License 1.1
+Give You Glory  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Glass Antiqua  |  Denis Masharov  |  SIL Open Font License 1.1
+Glegoo  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Gloock  |  Duarte Pinto  |  SIL Open Font License 1.1
+Gloria Hallelujah  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Glory  |  Robert Leuschke  |  SIL Open Font License 1.1
+Gluten  |  Tyler Finck, ETC  |  SIL Open Font License 1.1
+Goblin One  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Gochi Hand  |  HT Fonts  |  SIL Open Font License 1.1
+Goldman  |  Jaikishan Patel  |  SIL Open Font License 1.1
+Golos Text  |  Alexandra Korolkova, Vitaly Kuzmin  |  SIL Open Font License 1.1
+Google Sans  |  Google  |  SIL Open Font License 1.1
+Google Sans Code  |  Google, Universal Thirst  |  SIL Open Font License 1.1
+Google Sans Flex  |  Google  |  SIL Open Font License 1.1
+Gorditas  |  Gustavo Dipre  |  SIL Open Font License 1.1
+Goudy Bookletter 1911  |  Barry Schwartz  |  SIL Open Font License 1.1
+Graduate  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Grand Hotel  |  Astigmatic  |  SIL Open Font License 1.1
+Grandstander  |  Tyler Finck, ETC  |  SIL Open Font License 1.1
+Grape Nuts  |  Robert Leuschke  |  SIL Open Font License 1.1
+Gravitas One  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Great Vibes  |  Robert Leuschke  |  SIL Open Font License 1.1
+Grechen Fuemen  |  Robert Leuschke  |  SIL Open Font License 1.1
+Grenze  |  Omnibus-Type  |  SIL Open Font License 1.1
+Grenze Gotisch  |  Omnibus-Type  |  SIL Open Font License 1.1
+Grey Qo  |  Robert Leuschke  |  SIL Open Font License 1.1
+Griffy  |  Neapolitan  |  SIL Open Font License 1.1
+Gruppo  |  Vernon Adams  |  SIL Open Font License 1.1
+Gudea  |  Agustina Mingote  |  SIL Open Font License 1.1
+Gupter  |  Octavio Pardo  |  SIL Open Font License 1.1
+Gwendolyn  |  Robert Leuschke  |  SIL Open Font License 1.1
+Habibi  |  Magnus Gaarde  |  SIL Open Font License 1.1
+Hammersmith One  |  Nicole Fally  |  SIL Open Font License 1.1
+Hanalei  |  Astigmatic  |  SIL Open Font License 1.1
+Hanalei Fill  |  Astigmatic  |  SIL Open Font License 1.1
+Handjet  |  Rosetta, David Březina  |  SIL Open Font License 1.1
+Handlee  |  Joe Prince  |  SIL Open Font License 1.1
+Hanken Grotesk  |  Alfredo Marco Pradil, Hanken Design Co.  |  SIL Open Font License 1.1
+Happy Monkey  |  Brenda Gallo  |  SIL Open Font License 1.1
+Headland One  |  Gary Lonergan  |  SIL Open Font License 1.1
+Hedvig Letters Sans  |  Kanon Foundry, Alexander Örn, Tor Weibull, Hedvig  |  SIL Open Font License 1.1
+Hedvig Letters Serif  |  Kanon Foundry, Alexander Örn, Tor Weibull, Hedvig  |  SIL Open Font License 1.1
+Henny Penny  |  Brownfox  |  SIL Open Font License 1.1
+Hepta Slab  |  Mike LaGattuta  |  SIL Open Font License 1.1
+Hermeneus One  |  Impallari Type  |  SIL Open Font License 1.1
+Herr Von Muellerhoff  |  Sudtipos  |  SIL Open Font License 1.1
+Hind Colombo  |  Indian Type Foundry  |  SIL Open Font License 1.1
+Hind Jalandhar  |  Indian Type Foundry  |  SIL Open Font License 1.1
+Hind Kochi  |  Indian Type Foundry  |  SIL Open Font License 1.1
+Holtwood One SC  |  Vernon Adams  |  SIL Open Font License 1.1
+Homemade Apple  |  Font Diner  |  Apache License 2.0
+Homenaje  |  Constanza Artigas Preller, Agustina Mingote  |  SIL Open Font License 1.1
+Honk  |  Ek Type  |  SIL Open Font License 1.1
+Host Grotesk  |  Element Type, Doğukan Karapınar, İbrahim Kaçtıoğlu  |  SIL Open Font License 1.1
+Hubot Sans  |  Tobias Bjerrome Ahlin, GitHub, Degarism Studio, Sebastian Carewe  |  SIL Open Font License 1.1
+Hurricane  |  Robert Leuschke  |  SIL Open Font License 1.1
+Ibarra Real Nova  |  José María Ribagorda, Octavio Pardo  |  SIL Open Font License 1.1
+IBM Plex Mono  |  Mike Abbink, Bold Monday  |  SIL Open Font License 1.1
+IBM Plex Sans  |  Mike Abbink, Bold Monday  |  SIL Open Font License 1.1
+IBM Plex Sans Condensed  |  Mike Abbink, Bold Monday  |  SIL Open Font License 1.1
+IBM Plex Serif  |  Mike Abbink, Bold Monday  |  SIL Open Font License 1.1
+Iceberg  |  Cyreal  |  SIL Open Font License 1.1
+Iceland  |  Cyreal  |  SIL Open Font License 1.1
+IM Fell Double Pica  |  Igino Marini  |  SIL Open Font License 1.1
+IM Fell DW Pica  |  Igino Marini  |  SIL Open Font License 1.1
+IM Fell English  |  Igino Marini  |  SIL Open Font License 1.1
+IM Fell French Canon  |  Igino Marini  |  SIL Open Font License 1.1
+IM Fell Great Primer  |  Igino Marini  |  SIL Open Font License 1.1
+Imbue  |  Tyler Finck, ETC  |  SIL Open Font License 1.1
+Imperial Script  |  Robert Leuschke  |  SIL Open Font License 1.1
+Imprima  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Inclusive Sans  |  Olivia King  |  SIL Open Font License 1.1
+Inconsolata  |  Raph Levien  |  SIL Open Font License 1.1
+Inder  |  Sorkin Type  |  SIL Open Font License 1.1
+Indie Flower  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Ingrid Darling  |  Robert Leuschke  |  SIL Open Font License 1.1
+Inika  |  Constanza Artigas  |  SIL Open Font License 1.1
+Inria Sans  |  Grégori Vincens, Jérémie Hornus  |  SIL Open Font License 1.1
+Inria Serif  |  Grégori Vincens, Jérémie Hornus  |  SIL Open Font License 1.1
+Inspiration  |  Robert Leuschke  |  SIL Open Font License 1.1
+Instrument Sans  |  Rodrigo Fuenzalida, Jordan Egstad  |  SIL Open Font License 1.1
+Instrument Serif  |  Rodrigo Fuenzalida, Jordan Egstad  |  SIL Open Font License 1.1
+Intel One Mono  |  Intel Corporation, Frere-Jones Type  |  SIL Open Font License 1.1
+Inter  |  Rasmus Andersson  |  SIL Open Font License 1.1
+Inter Tight  |  Rasmus Andersson  |  SIL Open Font License 1.1
+Iosevka Charon  |  Juliette Pluto  |  SIL Open Font License 1.1
+Iosevka Charon Mono  |  Juliette Pluto  |  SIL Open Font License 1.1
+Irish Grover  |  Sideshow  |  Apache License 2.0
+Island Moments  |  Robert Leuschke  |  SIL Open Font License 1.1
+Isometra  |  Ben Dunkle  |  SIL Open Font License 1.1
+Istok Web  |  Andrey V. Panov  |  SIL Open Font License 1.1
+Italiana  |  Santiago Orozco  |  SIL Open Font License 1.1
+Italianno  |  Robert Leuschke  |  SIL Open Font License 1.1
+Jacquard 12  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jacquard 12 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jacquard 24  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jacquard 24 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jacquarda Bastarda 9  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jacquarda Bastarda 9 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jacques Francois  |  Cyreal  |  SIL Open Font License 1.1
+Jacques Francois Shadow  |  Cyreal  |  SIL Open Font License 1.1
+Jaro  |  Agyei Archer, Céline Hurka, Mirko Velimirović  |  SIL Open Font License 1.1
+Jersey 10  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 10 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 15  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 15 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 20  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 20 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 25  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Jersey 25 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+JetBrains Mono  |  JetBrains, Philipp Nurullin, Konstantin Bulenkov  |  SIL Open Font License 1.1
+Jim Nightshade  |  Astigmatic  |  SIL Open Font License 1.1
+Joan  |  Paolo Biagini  |  SIL Open Font License 1.1
+Jockey One  |  TypeTogether  |  SIL Open Font License 1.1
+Jolly Lodger  |  Font Diner  |  SIL Open Font License 1.1
+Josefin Sans  |  Santiago Orozco  |  SIL Open Font License 1.1
+Josefin Slab  |  Santiago Orozco  |  SIL Open Font License 1.1
+Jost  |  Owen Earl  |  SIL Open Font License 1.1
+Joti One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Judson  |  Daniel Johnson  |  SIL Open Font License 1.1
+Julee  |  Julián Tunni  |  SIL Open Font License 1.1
+Julius Sans One  |  Luciano Vergara  |  SIL Open Font License 1.1
+Junge  |  Cyreal  |  SIL Open Font License 1.1
+Jura  |  Daniel Johnson, Cyreal  |  SIL Open Font License 1.1
+Just Another Hand  |  Astigmatic  |  Apache License 2.0
+Just Me Again Down Here  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Kablammo  |  Vectro Type Foundry, Travis Kochel, Lizy Gershenzon, Daria Cohen, Ethan Cohen  |  SIL Open Font License 1.1
+Kalnia  |  Frida Medrano  |  SIL Open Font License 1.1
+Kalnia Glaze  |  Frida Medrano  |  SIL Open Font License 1.1
+Kameron  |  Vernon Adams  |  SIL Open Font License 1.1
+Karla  |  Jonny Pinhorn  |  SIL Open Font License 1.1
+Kaushan Script  |  Impallari Type  |  SIL Open Font License 1.1
+Kavoon  |  Viktoriya Grabowska  |  SIL Open Font License 1.1
+Keania One  |  Julia Petretta  |  SIL Open Font License 1.1
+Kedebideri  |  SIL International  |  SIL Open Font License 1.1
+Kelly Slab  |  Denis Masharov  |  SIL Open Font License 1.1
+Kenia  |  Julia Petretta  |  SIL Open Font License 1.1
+Kings  |  Robert Leuschke  |  SIL Open Font License 1.1
+Kite One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Knewave  |  Tyler Finck  |  SIL Open Font License 1.1
+Kode Mono  |  Isa Ozler  |  SIL Open Font License 1.1
+Kolker Brush  |  Robert Leuschke  |  SIL Open Font License 1.1
+Kotta One  |  Ania Kruk  |  SIL Open Font License 1.1
+Kranky  |  Sideshow  |  Apache License 2.0
+Kreon  |  Julia Petretta  |  SIL Open Font License 1.1
+Kristi  |  Birgit Pulk  |  SIL Open Font License 1.1
+Krona One  |  Yvonne Schüttler  |  SIL Open Font License 1.1
+Kulim Park  |  Dale Sattler  |  SIL Open Font License 1.1
+Kumar One Outline  |  Indian Type Foundry  |  SIL Open Font License 1.1
+Kumbh Sans  |  Saurabh Sharma  |  SIL Open Font License 1.1
+La Belle Aurore  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Labrada  |  Mercedes Jáuregui, Omnibus-Type  |  SIL Open Font License 1.1
+Lacquer  |  Niki Polyocan, Eli Block  |  SIL Open Font License 1.1
+Lancelot  |  Marion Kadi  |  SIL Open Font License 1.1
+Lato  |  Łukasz Dziedzic  |  SIL Open Font License 1.1
+Lavishly Yours  |  Robert Leuschke  |  SIL Open Font License 1.1
+League Gothic  |  Tyler Finck, Caroline Hadilaksono, Micah Rich  |  SIL Open Font License 1.1
+League Spartan  |  Matt Bailey, Tyler Finck  |  SIL Open Font License 1.1
+Leckerli One  |  Gesine Todt  |  SIL Open Font License 1.1
+Ledger  |  Denis Masharov  |  SIL Open Font License 1.1
+Lekton  |  ISIA Urbino  |  SIL Open Font License 1.1
+Lemon  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Lexend  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Deca  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Exa  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Giga  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Mega  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Peta  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Tera  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Lexend Zetta  |  Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion  |  SIL Open Font License 1.1
+Libertinus Mono  |  Philipp H. Poll  |  SIL Open Font License 1.1
+Libertinus Sans  |  Philipp H. Poll  |  SIL Open Font License 1.1
+Libertinus Serif  |  Philipp H. Poll  |  SIL Open Font License 1.1
+Libertinus Serif Display  |  Philipp H. Poll  |  SIL Open Font License 1.1
+Libre Baskerville  |  Impallari Type  |  SIL Open Font License 1.1
+Libre Bodoni  |  Pablo Impallari, Rodrigo Fuenzalida  |  SIL Open Font License 1.1
+Libre Caslon Condensed  |  Pablo Impallari, Rodrigo Fuenzalida, Ertekin Erdin  |  SIL Open Font License 1.1
+Libre Caslon Display  |  Impallari Type  |  SIL Open Font License 1.1
+Libre Caslon Text  |  Pablo Impallari  |  SIL Open Font License 1.1
+Libre Franklin  |  Impallari Type  |  SIL Open Font License 1.1
+Licorice  |  Robert Leuschke  |  SIL Open Font License 1.1
+Life Savers  |  Impallari Type  |  SIL Open Font License 1.1
+Lilex  |  Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Mikhael Khrustik  |  SIL Open Font License 1.1
+Lilita One  |  Juan Montoreano  |  SIL Open Font License 1.1
+Lily Script One  |  Julia Petretta  |  SIL Open Font License 1.1
+Limelight  |  Nicole Fally, Sorkin Type  |  SIL Open Font License 1.1
+Linden Hill  |  Barry Schwartz  |  SIL Open Font License 1.1
+Liter  |  Anton Skugarov, Alexandr Ivanin  |  SIL Open Font License 1.1
+Literata  |  TypeTogether  |  SIL Open Font License 1.1
+Livvic  |  LV=, Jacques Le Bailly  |  SIL Open Font License 1.1
+Lobster  |  Impallari Type  |  SIL Open Font License 1.1
+Lobster Two  |  Impallari Type  |  SIL Open Font License 1.1
+Londrina Outline  |  Marcelo Magalhães  |  SIL Open Font License 1.1
+Londrina Shadow  |  Marcelo Magalhães  |  SIL Open Font License 1.1
+Londrina Sketch  |  Marcelo Magalhães  |  SIL Open Font License 1.1
+Londrina Solid  |  Marcelo Magalhães  |  SIL Open Font License 1.1
+Lora  |  Cyreal  |  SIL Open Font License 1.1
+Love Light  |  Robert Leuschke  |  SIL Open Font License 1.1
+Love Ya Like A Sister  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Loved by the King  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Lovers Quarrel  |  Robert Leuschke  |  SIL Open Font License 1.1
+Luckiest Guy  |  Astigmatic  |  Apache License 2.0
+Lugrasimo  |  The DocRepair Project, Astigmatic  |  SIL Open Font License 1.1
+Lumanosimo  |  The DocRepair Project, Eduardo Tunni  |  SIL Open Font License 1.1
+Lunasima  |  The DocRepair Project, Google  |  SIL Open Font License 1.1
+Lusitana  |  Ana Paula Megda  |  SIL Open Font License 1.1
+Lustria  |  MADType  |  SIL Open Font License 1.1
+Luxurious Roman  |  Robert Leuschke  |  SIL Open Font License 1.1
+Luxurious Script  |  Robert Leuschke  |  SIL Open Font License 1.1
+M PLUS Code Latin  |  Coji Morishita  |  SIL Open Font License 1.1
+Macondo  |  John Vargas Beltrán  |  SIL Open Font License 1.1
+Macondo Swash Caps  |  John Vargas Beltrán  |  SIL Open Font License 1.1
+Madimi One  |  Taurai Valerie Mtake, Mirko Velimirović  |  SIL Open Font License 1.1
+Magra  |  FontFuror  |  SIL Open Font License 1.1
+Maiden Orange  |  Astigmatic  |  Apache License 2.0
+Major Mono Display  |  Emre Parlak  |  SIL Open Font License 1.1
+Mako  |  Vernon Adams  |  SIL Open Font License 1.1
+Manrope  |  Mikhail Sharanda  |  SIL Open Font License 1.1
+Mansalva  |  Carolina Short  |  SIL Open Font License 1.1
+Manuale  |  Omnibus-Type  |  SIL Open Font License 1.1
+Manufacturing Consent  |  Fredrick Brennan  |  SIL Open Font License 1.1
+Marcellus  |  Astigmatic  |  SIL Open Font License 1.1
+Marck Script  |  Denis Masharov  |  SIL Open Font License 1.1
+Margarine  |  Astigmatic  |  SIL Open Font License 1.1
+Marko One  |  Cyreal  |  SIL Open Font License 1.1
+Marmelad  |  Cyreal, Manvel Shmavonyan  |  SIL Open Font License 1.1
+Martian Mono  |  Roman Shamin, Evil Martians  |  SIL Open Font License 1.1
+Marvel  |  Carolina Trebol  |  SIL Open Font License 1.1
+Mate  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Matemasie  |  Adam Yeo  |  SIL Open Font License 1.1
+Maven Pro  |  Joe Prince  |  SIL Open Font License 1.1
+McLaren  |  Astigmatic  |  SIL Open Font License 1.1
+Mea Culpa  |  Robert Leuschke  |  SIL Open Font License 1.1
+Meddon  |  Vernon Adams  |  SIL Open Font License 1.1
+MedievalSharp  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Medula One  |  LatinoType  |  SIL Open Font License 1.1
+Megrim  |  Daniel Johnson  |  SIL Open Font License 1.1
+Meie Script  |  Johan Kallas, Mihkel Virkus  |  SIL Open Font License 1.1
+Meow Script  |  Robert Leuschke  |  SIL Open Font License 1.1
+Merge One  |  Kosal Sen  |  SIL Open Font License 1.1
+Merienda  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Merriweather  |  Sorkin Type  |  SIL Open Font License 1.1
+Merriweather Sans  |  Sorkin Type  |  SIL Open Font License 1.1
+Mervale Script  |  Astigmatic  |  SIL Open Font License 1.1
+Metal Mania  |  Open Window  |  SIL Open Font License 1.1
+Metamorphous  |  James Grieshaber  |  SIL Open Font License 1.1
+Metrophobic  |  Vernon Adams  |  SIL Open Font License 1.1
+Metropolitan Line  |  Cyreal, Alexei Vanyashin, Michael Voronin  |  SIL Open Font License 1.1
+Miama  |  Linus Romer  |  SIL Open Font License 1.1
+Michroma  |  Vernon Adams  |  SIL Open Font License 1.1
+Micro 5  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Micro 5 Charted  |  Sarah Cadigan-Fried  |  SIL Open Font License 1.1
+Milonga  |  Impallari Type  |  SIL Open Font License 1.1
+Miltonian  |  Impallari Type  |  SIL Open Font License 1.1
+Miltonian Tattoo  |  Impallari Type  |  SIL Open Font License 1.1
+Miniver  |  Open Window  |  SIL Open Font License 1.1
+Miranda Sans  |  Max Thunberg  |  SIL Open Font License 1.1
+Miss Fajardose  |  Sudtipos  |  SIL Open Font License 1.1
+Modern Antiqua  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Moderustic  |  Tural Alisoy  |  SIL Open Font License 1.1
+Mohave  |  Gumpita Rahayu  |  SIL Open Font License 1.1
+Molengo  |  Denis Jacquerye  |  SIL Open Font License 1.1
+Molle  |  Elena Albertoni  |  SIL Open Font License 1.1
+Momo Signature  |  Type Associates  |  SIL Open Font License 1.1
+Momo Trust Display  |  Type Associates  |  SIL Open Font License 1.1
+Momo Trust Sans  |  Type Associates  |  SIL Open Font License 1.1
+Mona Sans  |  Tobias Bjerrome Ahlin, GitHub, Degarism Studio, Sebastian Carewe  |  SIL Open Font License 1.1
+Monda  |  Vernon Adams  |  SIL Open Font License 1.1
+Monofett  |  Vernon Adams  |  SIL Open Font License 1.1
+Monoton  |  Vernon Adams  |  SIL Open Font License 1.1
+Monsieur La Doulaise  |  Sudtipos  |  SIL Open Font License 1.1
+Montaga  |  Alejandra Rodriguez  |  SIL Open Font License 1.1
+Montagu Slab  |  Florian Karsten  |  SIL Open Font License 1.1
+MonteCarlo  |  Robert Leuschke  |  SIL Open Font License 1.1
+Montenegrin Gothic One  |  Žarko Banović  |  SIL Open Font License 1.1
+Montez  |  Astigmatic  |  Apache License 2.0
+Montserrat  |  Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly  |  SIL Open Font License 1.1
+Montserrat Alternates  |  Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly  |  SIL Open Font License 1.1
+Montserrat Subrayada  |  Julieta Ulanovsky  |  SIL Open Font License 1.1
+Montserrat Underline  |  Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly  |  SIL Open Font License 1.1
+Moo Lah Lah  |  Robert Leuschke  |  SIL Open Font License 1.1
+Mooli  |  Vernon Adams  |  SIL Open Font License 1.1
+Moon Dance  |  Robert Leuschke  |  SIL Open Font License 1.1
+Mountains of Christmas  |  Tart Workshop  |  Apache License 2.0
+Mouse Memoirs  |  Astigmatic  |  SIL Open Font License 1.1
+Mozilla Headline  |  Studio DRAMA  |  SIL Open Font License 1.1
+Mozilla Text  |  Studio DRAMA  |  SIL Open Font License 1.1
+Mr Bedfort  |  Sudtipos  |  SIL Open Font License 1.1
+Mr Dafoe  |  Sudtipos  |  SIL Open Font License 1.1
+Mr De Haviland  |  Sudtipos  |  SIL Open Font License 1.1
+Mrs Saint Delafield  |  Sudtipos  |  SIL Open Font License 1.1
+Mrs Sheppards  |  Sudtipos  |  SIL Open Font License 1.1
+Ms Madi  |  Robert Leuschke  |  SIL Open Font License 1.1
+Mulish  |  Vernon Adams, Cyreal, Jacques Le Bailly  |  SIL Open Font License 1.1
+MuseoModerno  |  Omnibus-Type  |  SIL Open Font License 1.1
+My Soul  |  Robert Leuschke  |  SIL Open Font License 1.1
+Mynerve  |  Carolina Short  |  SIL Open Font License 1.1
+Mystery Quest  |  Sideshow  |  SIL Open Font License 1.1
+Nabla  |  Arthur Reinders Folmer, Just van Rossum  |  SIL Open Font License 1.1
+Nata Sans  |  Daniel Uzquiano  |  SIL Open Font License 1.1
+National Park  |  Andrea Herstowski, Ben Hoepner, Jeremy Shellhorn  |  SIL Open Font License 1.1
+Neonderthaw  |  Robert Leuschke  |  SIL Open Font License 1.1
+Nerko One  |  Nermin Kahrimanovic  |  SIL Open Font License 1.1
+Neucha  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Neuton  |  Brian Zick  |  SIL Open Font License 1.1
+Nevermind  |  lan  |  SIL Open Font License 1.1
+New Amsterdam  |  Vladimir Nikolic  |  SIL Open Font License 1.1
+New Rocker  |  Impallari Type  |  SIL Open Font License 1.1
+News Cycle  |  Nathan Willis  |  SIL Open Font License 1.1
+Newsreader  |  Production Type  |  SIL Open Font License 1.1
+Niconne  |  Vernon Adams  |  SIL Open Font License 1.1
+Nixie One  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Nobile  |  Vernon Adams  |  SIL Open Font License 1.1
+Norican  |  Vernon Adams  |  SIL Open Font License 1.1
+Nosifer  |  Typomondo  |  SIL Open Font License 1.1
+Nosifer Caps  |  Typomondo  |  SIL Open Font License 1.1
+Notable  |  Eli Block, Hana Tanimura, Noemie Le Coz  |  SIL Open Font License 1.1
+Nothing You Could Do  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Noticia Text  |  JM Solé  |  SIL Open Font License 1.1
+Nova Cut  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Flat  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Mono  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Oval  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Round  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Script  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Slim  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Nova Square  |  Wojciech Kalinowski  |  SIL Open Font License 1.1
+Numans  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Nunito  |  Vernon Adams, Cyreal, Jacques Le Bailly  |  SIL Open Font License 1.1
+Nunito Sans  |  Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin  |  SIL Open Font License 1.1
+Odibee Sans  |  James Barnard  |  SIL Open Font License 1.1
+Offside  |  Eduardo Tunni  |  SIL Open Font License 1.1
+OFL Sorts Mill Goudy TT  |  Barry Schwartz  |  SIL Open Font License 1.1
+Oi  |  Kostas Bartsokas  |  SIL Open Font License 1.1
+Ojuju  |  Ụdị Foundry, Chisaokwu Joboson, Mirko Velimirović  |  SIL Open Font License 1.1
+Old Standard TT  |  Alexey Kryukov  |  SIL Open Font License 1.1
+Oldenburg  |  Nicole Fally  |  SIL Open Font License 1.1
+Ole  |  Robert Leuschke  |  SIL Open Font License 1.1
+Oleo Script  |  soytutype fonts  |  SIL Open Font License 1.1
+Oleo Script Swash Caps  |  soytutype fonts  |  SIL Open Font License 1.1
+Onest  |  Dmitri Voloshin, Andrey Kudryavtsev  |  SIL Open Font License 1.1
+Oooh Baby  |  Robert Leuschke  |  SIL Open Font License 1.1
+Open Sans  |  Steve Matteson  |  SIL Open Font License 1.1
+Oranienbaum  |  Oleg Pospelov, Jovanny Lemonad  |  SIL Open Font License 1.1
+Orbitron  |  Matt McInerney  |  SIL Open Font License 1.1
+Oregano  |  Astigmatic  |  SIL Open Font License 1.1
+Orelega One  |  Haruki Wakamatsu  |  SIL Open Font License 1.1
+Orienta  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Original Surfer  |  Astigmatic  |  SIL Open Font License 1.1
+Oswald  |  Vernon Adams, Kalapi Gajjar, Cyreal  |  SIL Open Font License 1.1
+Outfit  |  Smartsheet Inc, Rodrigo Fuenzalida  |  SIL Open Font License 1.1
+Over the Rainbow  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Overlock  |  Dario Manuel Muhafara  |  SIL Open Font License 1.1
+Overpass  |  Delve Withrington, Dave Bailey, Thomas Jockin  |  SIL Open Font License 1.1
+Overpass Mono  |  Delve Withrington, Dave Bailey, Thomas Jockin  |  SIL Open Font License 1.1
+Ovo  |  Nicole Fally  |  SIL Open Font License 1.1
+Oxanium  |  Severin Meyer  |  SIL Open Font License 1.1
+Oxygen  |  Vernon Adams  |  SIL Open Font License 1.1
+Oxygen Mono  |  Vernon Adams  |  SIL Open Font License 1.1
+Pacifico  |  Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova  |  SIL Open Font License 1.1
+Pangolin  |  Kevin Burke  |  SIL Open Font License 1.1
+Paprika  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Parisienne  |  Astigmatic  |  SIL Open Font License 1.1
+Parkinsans  |  Red Stone  |  SIL Open Font License 1.1
+Passero One  |  Viktoriya Grabowska  |  SIL Open Font License 1.1
+Passion One  |  Fontstage  |  SIL Open Font License 1.1
+Passions Conflict  |  Robert Leuschke  |  SIL Open Font License 1.1
+Pathway Extreme  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Pathway Gothic One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Patrick Hand  |  Patrick Wagesreiter  |  SIL Open Font License 1.1
+Patua One  |  LatinoType  |  SIL Open Font License 1.1
+Paytone One  |  Vernon Adams  |  SIL Open Font License 1.1
+Peralta  |  Astigmatic  |  SIL Open Font License 1.1
+Permanent Marker  |  Font Diner  |  Apache License 2.0
+Petemoss  |  Robert Leuschke  |  SIL Open Font License 1.1
+Petit Formal Script  |  Impallari Type  |  SIL Open Font License 1.1
+Petrona  |  Ringo R. Seeber  |  SIL Open Font License 1.1
+Philosopher  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Phudu  |  Dương Trần  |  SIL Open Font License 1.1
+Piazzolla  |  Juan Pablo del Peral, HT Fonts  |  SIL Open Font License 1.1
+Piedra  |  Sudtipos  |  SIL Open Font License 1.1
+Pinyon Script  |  Nicole Fally  |  SIL Open Font License 1.1
+Pirata One  |  Rodrigo Fuenzalida, Nicolas Massi  |  SIL Open Font License 1.1
+Pixelify Sans  |  Stefie Justprince  |  SIL Open Font License 1.1
+Plaster  |  Sorkin Type  |  SIL Open Font License 1.1
+Platypi  |  David Sargent  |  SIL Open Font License 1.1
+Play  |  Jonas Hecksher  |  SIL Open Font License 1.1
+Playball  |  Robert Leuschke  |  SIL Open Font License 1.1
+Playfair  |  Claus Eggers Sørensen  |  SIL Open Font License 1.1
+Playfair Display  |  Claus Eggers Sørensen  |  SIL Open Font License 1.1
+Playpen Sans  |  TypeTogether, Laura Meseguer, Veronika Burian, José Scaglione, Kostas Bartsokas, Vera Evst  |  SIL Open Font License 1.1
+Pliant  |  Non Foundry, Jona Saucedo  |  SIL Open Font License 1.1
+Plus Jakarta Sans  |  Tokotype  |  SIL Open Font License 1.1
+Podkova  |  Cyreal  |  SIL Open Font License 1.1
+Poetsen One  |  Rodrigo Fuenzalida, Pablo Impallari  |  SIL Open Font License 1.1
+Poiret One  |  Denis Masharov  |  SIL Open Font License 1.1
+Poller One  |  Yvonne Schüttler  |  SIL Open Font License 1.1
+Poltawski Nowy  |  Adam Półtawski, Mateusz Machalski, Borys Kosmynka, Ania Wieluńska  |  SIL Open Font License 1.1
+Poly  |  Nicolás Silva  |  SIL Open Font License 1.1
+Pompiere  |  Karolina Lach  |  SIL Open Font License 1.1
+Pontano Sans  |  Vernon Adams  |  SIL Open Font License 1.1
+Port Lligat Sans  |  Tipo  |  SIL Open Font License 1.1
+Port Lligat Slab  |  Tipo  |  SIL Open Font License 1.1
+Porter Sans Block  |  Tyler Finck  |  SIL Open Font License 1.1
+Praise  |  Robert Leuschke  |  SIL Open Font License 1.1
+Prata  |  Cyreal  |  SIL Open Font License 1.1
+Press Start 2P  |  CodeMan38  |  SIL Open Font License 1.1
+Princess Sofia  |  Tart Workshop  |  SIL Open Font License 1.1
+Prociono  |  Barry Schwartz  |  SIL Open Font License 1.1
+Prosto One  |  Jovanny Lemonad, Pavel Emelyanov  |  SIL Open Font License 1.1
+Protest Guerrilla  |  Octavio Pardo  |  SIL Open Font License 1.1
+Protest Revolution  |  Octavio Pardo  |  SIL Open Font License 1.1
+Protest Riot  |  Octavio Pardo  |  SIL Open Font License 1.1
+Protest Strike  |  Octavio Pardo  |  SIL Open Font License 1.1
+Proza Libre  |  Jasper de Waard  |  SIL Open Font License 1.1
+PT Mono  |  ParaType  |  SIL Open Font License 1.1
+PT Sans  |  ParaType  |  SIL Open Font License 1.1
+PT Sans Caption  |  ParaType  |  SIL Open Font License 1.1
+PT Sans Narrow  |  ParaType  |  SIL Open Font License 1.1
+PT Serif  |  ParaType  |  SIL Open Font License 1.1
+PT Serif Caption  |  ParaType  |  SIL Open Font License 1.1
+Public Sans  |  USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida  |  SIL Open Font License 1.1
+Puppies Play  |  Robert Leuschke  |  SIL Open Font License 1.1
+Puritan  |  Ben Weiner  |  SIL Open Font License 1.1
+Purple Purse  |  Astigmatic  |  SIL Open Font License 1.1
+Quando  |  Joana Correia  |  SIL Open Font License 1.1
+Quantico  |  MADType  |  SIL Open Font License 1.1
+Quattrocento  |  Impallari Type  |  SIL Open Font License 1.1
+Quattrocento Sans  |  Impallari Type  |  SIL Open Font License 1.1
+Questrial  |  Joe Prince, Laura Meseguer  |  SIL Open Font License 1.1
+Quicksand  |  Andrew Paglinawan  |  SIL Open Font License 1.1
+Quintessential  |  Astigmatic  |  SIL Open Font License 1.1
+Qwigley  |  Robert Leuschke  |  SIL Open Font License 1.1
+Qwitcher Grypen  |  Robert Leuschke  |  SIL Open Font License 1.1
+Racing Sans One  |  Impallari Type  |  SIL Open Font License 1.1
+Radio Canada  |  Charles Daoud, Coppers and Brasses, Alexandre Saumier Demers, Jacques Le Bailly  |  SIL Open Font License 1.1
+Radio Canada Big  |  Étienne Aubert Bonn  |  SIL Open Font License 1.1
+Radley  |  Vernon Adams  |  SIL Open Font License 1.1
+Raleway  |  Matt McInerney, Pablo Impallari, Rodrigo Fuenzalida  |  SIL Open Font License 1.1
+Raleway Dots  |  Matt McInerney, Pablo Impallari, Rodrigo Fuenzalida, Brenda Gallo  |  SIL Open Font License 1.1
+Rambla  |  Martin Sommaruga  |  SIL Open Font License 1.1
+Rammetto One  |  Vernon Adams  |  SIL Open Font License 1.1
+Ranchers  |  Impallari Type  |  SIL Open Font License 1.1
+Rancho  |  Sideshow  |  Apache License 2.0
+Rationale  |  Cyreal  |  SIL Open Font License 1.1
+Recursive  |  Arrow Type, Stephen Nixon  |  SIL Open Font License 1.1
+Red Hat Display  |  MCKL  |  SIL Open Font License 1.1
+Red Hat Mono  |  MCKL  |  SIL Open Font License 1.1
+Red Hat Text  |  MCKL  |  SIL Open Font License 1.1
+Red Rose  |  Jaikishan Patel  |  SIL Open Font License 1.1
+Redaction  |  MCKL  |  SIL Open Font License 1.1
+Redaction 10  |  MCKL  |  SIL Open Font License 1.1
+Redaction 100  |  MCKL  |  SIL Open Font License 1.1
+Redaction 20  |  MCKL  |  SIL Open Font License 1.1
+Redaction 35  |  MCKL  |  SIL Open Font License 1.1
+Redaction 50  |  MCKL  |  SIL Open Font License 1.1
+Redaction 70  |  MCKL  |  SIL Open Font License 1.1
+Reddit Mono  |  Stephen Hutchings, OrangeRed  |  SIL Open Font License 1.1
+Reddit Sans  |  Stephen Hutchings, OrangeRed  |  SIL Open Font License 1.1
+Reddit Sans Condensed  |  Stephen Hutchings, OrangeRed  |  SIL Open Font License 1.1
+Redressed  |  Astigmatic  |  Apache License 2.0
+Reenie Beanie  |  James Grieshaber  |  SIL Open Font License 1.1
+REM  |  Octavio Pardo  |  SIL Open Font License 1.1
+Rethink Sans  |  Hans Thiessen  |  SIL Open Font License 1.1
+Revalia  |  Johan Kallas, Mihkel Virkus  |  SIL Open Font License 1.1
+Rhodium Libre  |  James Puckett  |  SIL Open Font License 1.1
+Ribeye  |  Astigmatic  |  SIL Open Font License 1.1
+Ribeye Marrow  |  Astigmatic  |  SIL Open Font License 1.1
+Righteous  |  Astigmatic  |  SIL Open Font License 1.1
+Risque  |  Astigmatic  |  SIL Open Font License 1.1
+Road Rage  |  Robert Leuschke  |  SIL Open Font License 1.1
+Roboto  |  Christian Robertson, ParaType, Font Bureau  |  SIL Open Font License 1.1
+Roboto Condensed  |  Christian Robertson  |  SIL Open Font License 1.1
+Roboto Flex  |  Font Bureau, David Berlow, Santiago Orozco, Irene Vlachou, Ilya Ruderman, Yury Ostromentsk  |  SIL Open Font License 1.1
+Roboto Mono  |  Christian Robertson  |  SIL Open Font License 1.1
+Roboto Serif  |  Commercial Type, Greg Gazdowicz  |  SIL Open Font License 1.1
+Roboto Slab  |  Christian Robertson  |  Apache License 2.0
+Rochester  |  Sideshow  |  Apache License 2.0
+Rock Salt  |  Sideshow  |  Apache License 2.0
+Rokkitt  |  Vernon Adams  |  SIL Open Font License 1.1
+Romanesco  |  Astigmatic  |  SIL Open Font License 1.1
+Ropa Sans  |  Botjo Nikoltchev  |  SIL Open Font License 1.1
+Rosario  |  Omnibus-Type  |  SIL Open Font License 1.1
+Rosarivo  |  Pablo Ugerman  |  SIL Open Font License 1.1
+Rouge Script  |  Sabrina Mariela Lopez  |  SIL Open Font License 1.1
+Rowdies  |  Jaikishan Patel  |  SIL Open Font License 1.1
+Rubik  |  Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani  |  SIL Open Font License 1.1
+Rubik 80s Fade  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Beastly  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Broken Fax  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Bubbles  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Burned  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Dirt  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Distressed  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Doodle Shadow  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Doodle Triangles  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Gemstones  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Glitch  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Glitch Pop  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Iso  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Lines  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Maps  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Marker Hatch  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Maze  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Microbe  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Mono One  |  Hubert and Fischer  |  SIL Open Font License 1.1
+Rubik Moonrocks  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik One  |  Hubert and Fischer  |  SIL Open Font License 1.1
+Rubik Pixels  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Puddles  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Scribble  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Spray Paint  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Storm  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Vinyl  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Rubik Wet Paint  |  NaN, Luke Prowse  |  SIL Open Font License 1.1
+Ruda  |  Mariela Monsalve, Angelina Sanchez  |  SIL Open Font License 1.1
+Rufina  |  Martin Sommaruga  |  SIL Open Font License 1.1
+Ruge Boogie  |  Robert Leuschke  |  SIL Open Font License 1.1
+Ruluko  |  Ana Sanfelippo, Angélica Díaz, Meme Hernández  |  SIL Open Font License 1.1
+Rum Raisin  |  Astigmatic  |  SIL Open Font License 1.1
+Ruslan Display  |  Oleg Snarsky, Denis Masharov, Vladimir Rabdu  |  SIL Open Font License 1.1
+Russo One  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Ruthie  |  Robert Leuschke  |  SIL Open Font License 1.1
+Rye  |  Nicole Fally  |  SIL Open Font License 1.1
+Sacramento  |  Astigmatic  |  SIL Open Font License 1.1
+Sail  |  Miguel Hernandez  |  SIL Open Font License 1.1
+Saira  |  Omnibus-Type  |  SIL Open Font License 1.1
+Saira Condensed  |  Omnibus-Type  |  SIL Open Font License 1.1
+Saira Extra Condensed  |  Omnibus-Type  |  SIL Open Font License 1.1
+Saira Semi Condensed  |  Omnibus-Type  |  SIL Open Font License 1.1
+Saira Stencil  |  Hector Gatti, Omnibus-Type  |  SIL Open Font License 1.1
+Saira Stencil One  |  Hector Gatti, Omnibus-Type  |  SIL Open Font License 1.1
+Salsa  |  John Vargas Beltrán  |  SIL Open Font License 1.1
+Sanchez  |  Daniel Hernandez  |  SIL Open Font License 1.1
+Sancreek  |  Vernon Adams  |  SIL Open Font License 1.1
+Sankofa Display  |  Batsirai Madzonga  |  SIL Open Font License 1.1
+Sansation  |  Bernd Montag  |  SIL Open Font License 1.1
+Sansita  |  Omnibus-Type  |  SIL Open Font License 1.1
+Sansita One  |  Omnibus-Type  |  SIL Open Font License 1.1
+Sansita Swashed  |  Omnibus-Type  |  SIL Open Font License 1.1
+Sarina  |  James Grieshaber  |  SIL Open Font License 1.1
+Sassy Frass  |  Robert Leuschke  |  SIL Open Font License 1.1
+Satisfy  |  Sideshow  |  Apache License 2.0
+Savate  |  Plomb Type, Max Esnée  |  SIL Open Font License 1.1
+Scada  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Schibsted Grotesk  |  Bakken & Bæck, Henrik Kongsvoll  |  SIL Open Font License 1.1
+Schoolbell  |  Font Diner  |  Apache License 2.0
+Science Gothic  |  Thomas Phinney, Vassil Kateliev, Brandon Buerkle  |  SIL Open Font License 1.1
+Scope One  |  Dalton Maag  |  SIL Open Font License 1.1
+Scoutie Sans  |  Tyler Finck  |  SIL Open Font License 1.1
+Seaweed Script  |  Neapolitan  |  SIL Open Font License 1.1
+Sedan  |  Sebastián Salazar  |  SIL Open Font License 1.1
+Sedgwick Ave  |  Pedro Vergani, Kevin Burke  |  SIL Open Font License 1.1
+Sedgwick Ave Display  |  Pedro Vergani, Kevin Burke  |  SIL Open Font License 1.1
+Sekuya  |  SEKUYA  |  SIL Open Font License 1.1
+Sen  |  Kosal Sen  |  SIL Open Font License 1.1
+Send Flowers  |  Robert Leuschke  |  SIL Open Font License 1.1
+Sevillana  |  Brownfox  |  SIL Open Font License 1.1
+Seymour One  |  Vernon Adams  |  SIL Open Font License 1.1
+Shadows Into Light  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Shadows Into Light Two  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Shalimar  |  Robert Leuschke  |  SIL Open Font License 1.1
+Shantell Sans  |  Shantell Martin, Arrow Type, Anya Danilova  |  SIL Open Font License 1.1
+Shanti  |  Vernon Adams  |  SIL Open Font License 1.1
+Share  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Share Tech  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Share Tech Mono  |  Carrois Apostrophe  |  SIL Open Font License 1.1
+Shojumaru  |  Astigmatic  |  SIL Open Font License 1.1
+Short Stack  |  James Grieshaber  |  SIL Open Font License 1.1
+Sigmar  |  Vernon Adams  |  SIL Open Font License 1.1
+Sigmar One  |  Vernon Adams  |  SIL Open Font License 1.1
+Signika  |  Anna Giedryś  |  SIL Open Font License 1.1
+Signika Negative  |  Anna Giedryś  |  SIL Open Font License 1.1
+Silkscreen  |  Jason Kottke  |  SIL Open Font License 1.1
+Simonetta  |  Brownfox  |  SIL Open Font License 1.1
+Sintony  |  Eduardo Rodriguez Tunni  |  SIL Open Font License 1.1
+Sirin Stencil  |  Cyreal  |  SIL Open Font License 1.1
+Sistype  |  Florencia Sisti  |  SIL Open Font License 1.1
+Six Caps  |  Vernon Adams  |  SIL Open Font License 1.1
+Skranji  |  Neapolitan  |  SIL Open Font License 1.1
+Slabo 13px  |  John Hudson  |  SIL Open Font License 1.1
+Slabo 27px  |  John Hudson  |  SIL Open Font License 1.1
+Slackey  |  Sideshow  |  Apache License 2.0
+Smokum  |  Astigmatic  |  Apache License 2.0
+Smooch  |  Robert Leuschke  |  SIL Open Font License 1.1
+Smooch Sans  |  Robert Leuschke  |  SIL Open Font License 1.1
+Smythe  |  Vernon Adams  |  SIL Open Font License 1.1
+SN Pro  |  Tobias Whetton, Supernotes  |  SIL Open Font License 1.1
+Sniglet  |  Multiple Designers  |  SIL Open Font License 1.1
+Snippet  |  Gesine Todt  |  SIL Open Font License 1.1
+Snowburst One  |  Annet Stirling  |  SIL Open Font License 1.1
+Sofadi One  |  Botjo Nikoltchev  |  SIL Open Font License 1.1
+Sofia  |  LatinoType  |  SIL Open Font License 1.1
+Sofia Sans  |  Lettersoup, Botio Nikoltchev, Ani Petrova  |  SIL Open Font License 1.1
+Sofia Sans Condensed  |  Lettersoup, Botio Nikoltchev, Ani Petrova  |  SIL Open Font License 1.1
+Sofia Sans Extra Condensed  |  Lettersoup, Botio Nikoltchev, Ani Petrova  |  SIL Open Font License 1.1
+Sofia Sans Semi Condensed  |  Lettersoup, Botio Nikoltchev, Ani Petrova  |  SIL Open Font License 1.1
+Solway  |  Mariya Lish, The Northern Block  |  SIL Open Font License 1.1
+Sometype Mono  |  Ryoichi Tsunekawa  |  SIL Open Font License 1.1
+Sono  |  Tyler Finck  |  SIL Open Font License 1.1
+Sonsie One  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Sora  |  Jonathan Barnbrook, Julián Moncada  |  SIL Open Font License 1.1
+Sorts Mill Goudy  |  Barry Schwartz  |  SIL Open Font License 1.1
+Sour Gummy  |  Stefie Justprince  |  SIL Open Font License 1.1
+Source Code Pro  |  Paul D. Hunt  |  SIL Open Font License 1.1
+Source Sans 3  |  Paul D. Hunt  |  SIL Open Font License 1.1
+Source Serif 4  |  Frank Grießhammer  |  SIL Open Font License 1.1
+Space Grotesk  |  Florian Karsten  |  SIL Open Font License 1.1
+Space Mono  |  Colophon Foundry  |  SIL Open Font License 1.1
+Special Elite  |  Astigmatic  |  Apache License 2.0
+Special Gothic  |  Alistair McCready  |  SIL Open Font License 1.1
+Special Gothic Condensed One  |  Alistair McCready  |  SIL Open Font License 1.1
+Special Gothic Expanded One  |  Alistair McCready  |  SIL Open Font License 1.1
+Spectral  |  Production Type  |  SIL Open Font License 1.1
+Spicy Rice  |  Astigmatic  |  SIL Open Font License 1.1
+Spinnaker  |  Elena Albertoni  |  SIL Open Font License 1.1
+Spirax  |  Brenda Gallo  |  SIL Open Font License 1.1
+Splash  |  Robert Leuschke  |  SIL Open Font License 1.1
+Spline Sans  |  Eben Sorkin, Mirko Velimirović  |  SIL Open Font License 1.1
+Spline Sans Mono  |  Eben Sorkin, Mirko Velimirović  |  SIL Open Font License 1.1
+Squada One  |  Joe Prince  |  SIL Open Font License 1.1
+Square Peg  |  Robert Leuschke  |  SIL Open Font License 1.1
+Staatliches  |  Brian LaRossa, Erica Carras  |  SIL Open Font License 1.1
+Stack Sans Headline  |  Koto  |  SIL Open Font License 1.1
+Stack Sans Notch  |  Koto  |  SIL Open Font License 1.1
+Stack Sans Text  |  Koto  |  SIL Open Font License 1.1
+Stalemate  |  Astigmatic  |  SIL Open Font License 1.1
+Stalinist One  |  Alexey Maslov, Jovanny Lemonad  |  SIL Open Font License 1.1
+Stardos Stencil  |  Vernon Adams  |  SIL Open Font License 1.1
+Stick No Bills  |  Mooniak  |  SIL Open Font License 1.1
+Stint Ultra Condensed  |  Astigmatic  |  SIL Open Font License 1.1
+Stint Ultra Expanded  |  Astigmatic  |  SIL Open Font License 1.1
+STIX Two Text  |  Tiro Typeworks, Ross Mills, John Hudson, Paul Hanslow  |  SIL Open Font License 1.1
+Stoke  |  Nicole Fally  |  SIL Open Font License 1.1
+Story Script  |  Lana Roulhac, Ben Buysse  |  SIL Open Font License 1.1
+Strait  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Strichpunkt Sans  |  René Bieder  |  SIL Open Font License 1.1
+Strong  |  Gaslight  |  SIL Open Font License 1.1
+Style Script  |  Robert Leuschke  |  SIL Open Font License 1.1
+Sue Ellen Francisco  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Sulphur Point  |  Dale Sattler  |  SIL Open Font License 1.1
+Sunshiney  |  Sideshow  |  Apache License 2.0
+Supermercado One  |  James Grieshaber  |  SIL Open Font License 1.1
+SUSE  |  René Bieder  |  SIL Open Font License 1.1
+SUSE Mono  |  René Bieder  |  SIL Open Font License 1.1
+Swanky and Moo Moo  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Syncopate  |  Astigmatic  |  Apache License 2.0
+Syne  |  Bonjour Monde, Lucas Descroix, George Triantafyllakos  |  SIL Open Font License 1.1
+Syne Mono  |  Bonjour Monde, Lucas Descroix  |  SIL Open Font License 1.1
+Syne Tactile  |  Bonjour Monde, Lucas Descroix  |  SIL Open Font License 1.1
+Tac One  |  Afrotype, Seyi Olusanya, Eyiyemi Adegbite, David Udoh, Mirko Velimirović  |  SIL Open Font License 1.1
+Tagesschrift  |  Yanone  |  SIL Open Font License 1.1
+Tangerine  |  Toshi Omagari  |  SIL Open Font License 1.1
+Tapestry  |  Robert Leuschke  |  SIL Open Font License 1.1
+TASA Explorer  |  Local Remote, Weizhong Zhang  |  SIL Open Font License 1.1
+TASA Orbiter  |  Local Remote, Weizhong Zhang  |  SIL Open Font License 1.1
+Tauri  |  Yvonne Schüttler  |  SIL Open Font License 1.1
+Teachers  |  Alfredo Marco Pradil, Chank Diesel  |  SIL Open Font License 1.1
+Tektur  |  Adam Jagosz  |  SIL Open Font License 1.1
+Telex  |  HT Fonts, Andres Torresi  |  SIL Open Font License 1.1
+Tenor Sans  |  Denis Masharov  |  SIL Open Font License 1.1
+Text Me One  |  Julia Petretta  |  SIL Open Font License 1.1
+Texturina  |  Guillermo Torres, Omnibus-Type  |  SIL Open Font License 1.1
+Thabit  |  Khaled Hosny  |  SIL Open Font License 1.1
+The Girl Next Door  |  Kimberly Geswein  |  SIL Open Font License 1.1
+The Nautigal  |  Robert Leuschke  |  SIL Open Font License 1.1
+Tienne  |  Vernon Adams  |  SIL Open Font License 1.1
+TikTok Sans  |  Grilli Type, Contrast Foundry, Type Network  |  SIL Open Font License 1.1
+Tilt Neon  |  Andy Clymer  |  SIL Open Font License 1.1
+Tilt Prism  |  Andy Clymer  |  SIL Open Font License 1.1
+Tilt Warp  |  Andy Clymer  |  SIL Open Font License 1.1
+Tinos  |  Steve Matteson  |  SIL Open Font License 1.1
+Tiny5  |  Stefan Schmidt  |  SIL Open Font License 1.1
+Tiny5 Duo  |  Stefan Schmidt  |  SIL Open Font License 1.1
+Titan One  |  Rodrigo Fuenzalida  |  SIL Open Font License 1.1
+Titillium Web  |  Accademia di Belle Arti di Urbino  |  SIL Open Font License 1.1
+Tomorrow  |  Tony de Marco, Monica Rizzolli  |  SIL Open Font License 1.1
+Tourney  |  Tyler Finck, ETC  |  SIL Open Font License 1.1
+Trade Winds  |  Sideshow  |  SIL Open Font License 1.1
+Trispace  |  Tyler Finck, ETC  |  SIL Open Font License 1.1
+Trocchi  |  Vernon Adams  |  SIL Open Font License 1.1
+Trochut  |  Andreu Balius  |  SIL Open Font License 1.1
+Truculenta  |  Omnibus-Type  |  SIL Open Font License 1.1
+Trykker  |  Magnus Gaarde  |  SIL Open Font License 1.1
+Tuffy  |  Thatcher Ulrich  |  SIL Open Font License 1.1
+Tulpen One  |  Naima Ben Ayed  |  SIL Open Font License 1.1
+Turret Road  |  Dale Sattler  |  SIL Open Font License 1.1
+Twinkle Star  |  Robert Leuschke  |  SIL Open Font License 1.1
+Ubuntu  |  Dalton Maag  |  Ubuntu Font Licence 1.0
+Ubuntu Condensed  |  Dalton Maag  |  Ubuntu Font Licence 1.0
+Ubuntu Mono  |  Dalton Maag  |  Ubuntu Font Licence 1.0
+Ubuntu Sans  |  Dalton Maag, David Jonathan Ross, Dual Type  |  Ubuntu Font Licence 1.0
+Ubuntu Sans Mono  |  Dalton Maag  |  Ubuntu Font Licence 1.0
+Ultra  |  Astigmatic  |  Apache License 2.0
+Unbounded  |  NaN  |  SIL Open Font License 1.1
+Uncial Antiqua  |  Astigmatic  |  SIL Open Font License 1.1
+Underdog  |  Sergey Steblina, Jovanny Lemonad  |  SIL Open Font License 1.1
+Unica One  |  Eduardo Tunni  |  SIL Open Font License 1.1
+UnifrakturCook  |  j. 'mach' wust  |  SIL Open Font License 1.1
+UnifrakturMaguntia  |  j. 'mach' wust  |  SIL Open Font License 1.1
+Unkempt  |  Sideshow  |  Apache License 2.0
+Unlock  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Unna  |  Omnibus-Type  |  SIL Open Font License 1.1
+Updock  |  Robert Leuschke  |  SIL Open Font License 1.1
+Urbanist  |  Corey Hu  |  SIL Open Font License 1.1
+Valley Sans  |  Niklas Ekholm, Lari Mörö  |  SIL Open Font License 1.1
+Vampiro One  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Varela  |  Joe Prince  |  SIL Open Font License 1.1
+Varela Round  |  Joe Prince  |  SIL Open Font License 1.1
+Varta  |  Joana Correia, Viktoriya Grabowska, Eben Sorkin  |  SIL Open Font License 1.1
+Vast Shadow  |  Nicole Fally  |  SIL Open Font License 1.1
+Vend Sans  |  Bloom Type Foundry, Baptiste Guesnon  |  SIL Open Font License 1.1
+Viaoda Libre  |  Gydient, ViệtAnh Nguyễn  |  SIL Open Font License 1.1
+Vibur  |  Johan Kallas  |  SIL Open Font License 1.1
+Victor Mono  |  Rune Bjørnerås  |  SIL Open Font License 1.1
+Vidaloka  |  Cyreal  |  SIL Open Font License 1.1
+Viga  |  Fontstage  |  SIL Open Font License 1.1
+Vina Sans  |  Nguyen Type  |  SIL Open Font License 1.1
+Voces  |  Ana Paula Megda, Pablo Ugerman  |  SIL Open Font License 1.1
+Volkhov  |  Cyreal  |  SIL Open Font License 1.1
+Vollkorn  |  Friedrich Althausen  |  SIL Open Font License 1.1
+Voltaire  |  Yvonne Schüttler  |  SIL Open Font License 1.1
+VT323  |  Peter Hull  |  SIL Open Font License 1.1
+Vujahday Script  |  Robert Leuschke  |  SIL Open Font License 1.1
+Waiting for the Sunrise  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Wallpoet  |  Lars Berggren  |  SIL Open Font License 1.1
+Walter Turncoat  |  Sideshow  |  Apache License 2.0
+Warnes  |  Eduardo Tunni  |  SIL Open Font License 1.1
+Water Brush  |  Robert Leuschke  |  SIL Open Font License 1.1
+Waterfall  |  Robert Leuschke  |  SIL Open Font License 1.1
+Wellfleet  |  Riccardo De Franceschi  |  SIL Open Font License 1.1
+Wendy One  |  Alejandro Inler  |  SIL Open Font License 1.1
+Whisper  |  Robert Leuschke  |  SIL Open Font License 1.1
+WindSong  |  Robert Leuschke  |  SIL Open Font License 1.1
+Winky Rough  |  Typofactur  |  SIL Open Font License 1.1
+Winky Sans  |  Typofactur  |  SIL Open Font License 1.1
+Wire One  |  Cyreal  |  SIL Open Font License 1.1
+Wittgenstein  |  Jörg Drees  |  SIL Open Font License 1.1
+Wix Madefor Display  |  Dalton Maag  |  SIL Open Font License 1.1
+Wix Madefor Text  |  Dalton Maag  |  SIL Open Font License 1.1
+Work Sans  |  Wei Huang  |  SIL Open Font License 1.1
+Workbench  |  Jens Kutílek  |  SIL Open Font License 1.1
+Xanh Mono  |  Yellow Type, Lâm Bảo, Duy Dao  |  SIL Open Font License 1.1
+Xmind  |  lan  |  SIL Open Font License 1.1
+Yaldevi Colombo  |  Mooniak  |  SIL Open Font License 1.1
+Yanone Kaffeesatz  |  Yanone, Cyreal  |  SIL Open Font License 1.1
+Yellowtail  |  Astigmatic  |  Apache License 2.0
+Yeseva One  |  Jovanny Lemonad  |  SIL Open Font License 1.1
+Yesteryear  |  Astigmatic  |  SIL Open Font License 1.1
+Young Serif  |  Bastien Sozeau  |  SIL Open Font License 1.1
+Yrsa  |  Rosetta, Anna Giedryś, David Březina  |  SIL Open Font License 1.1
+Ysabeau  |  Christian Thalmann  |  SIL Open Font License 1.1
+Ysabeau Infant  |  Christian Thalmann  |  SIL Open Font License 1.1
+Ysabeau Office  |  Christian Thalmann  |  SIL Open Font License 1.1
+Yuyu  |  Julia García López  |  SIL Open Font License 1.1
+Yuyu Short  |  Julia García López  |  SIL Open Font License 1.1
+Zalando Sans  |  Jakob Ekelund, KH Type, Zalando  |  SIL Open Font License 1.1
+Zalando Sans Expanded  |  Jakob Ekelund, KH Type, Zalando  |  SIL Open Font License 1.1
+Zalando Sans SemiExpanded  |  Jakob Ekelund, KH Type, Zalando  |  SIL Open Font License 1.1
+Zen Dots  |  Yoshimichi Ohira  |  SIL Open Font License 1.1
+Zen Loop  |  Yoshimichi Ohira  |  SIL Open Font License 1.1
+Zen Tokyo Zoo  |  Yoshimichi Ohira  |  SIL Open Font License 1.1
+Zeyada  |  Kimberly Geswein  |  SIL Open Font License 1.1
+Zilla Slab  |  Typotheque  |  SIL Open Font License 1.1
+Zilla Slab Highlight  |  Typotheque  |  SIL Open Font License 1.1
