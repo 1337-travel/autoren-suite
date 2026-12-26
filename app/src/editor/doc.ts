@@ -2,7 +2,7 @@ import * as Y from 'yjs';
 import { api, fromB64, toB64 } from '../api';
 import { flushers, get, reloaders, run, set } from '../store';
 
-/** Lebendes Szenendokument. Mehrere Editoren (geteilte Ansicht) teilen sich eines. */
+/** Living scene document. Several editors (divided view) share one. */
 export class SceneDoc {
   static all = new Map<string, SceneDoc>();
   static open(id: string) {
@@ -81,7 +81,7 @@ export class SceneDoc {
   }
   close() {
     if (--this.refs > 0) return;
-    // Kurz warten: beim Umschalten der Ansicht wird oft gleich wieder geöffnet
+    // Short wait: when switching the view is often immediately opened again
     setTimeout(async () => {
       if (this.refs > 0) return;
       await run(this.flush);
@@ -94,7 +94,7 @@ export class SceneDoc {
 }
 let pend: Record<string, any> = {};
 let ct: number | undefined;
-/** Wortzahlen gesammelt in den Binder übernehmen, damit Tippen nicht die ganze Oberfläche neu zeichnet. */
+/** Apply word numbers collected in the binder so that typing does not re-dramat the entire surface. */
 function counts(id: string, r: any) {
   pend[id] = r;
   ct ??= window.setTimeout(() => {

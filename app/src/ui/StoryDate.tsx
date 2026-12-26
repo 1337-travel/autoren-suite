@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { daysIn, PRESETS, useCal, weekday, yearLength, type Cal } from '../kalender';
+import { daysIn, PRESETS, useCal, weekday, yearLength, type Cal } from '../calendar';
 import { num, t } from '../i18n';
 import { get, put, useStore } from '../store';
 import { Check, closeModal, Edit, F, IB, Modal, Num } from './kit';
 
-/** Datum in der Geschichte: Kalenderfeld oder, bei eigener Zeitrechnung, Tag, Monat und Jahr. */
+/** Date in history: calendar field or, for own time, day, month and year. */
 export function StoryDate({ value, onSave, label, style }: { value?: string | null; onSave: (v: string) => void; label?: string; style?: React.CSSProperties }) {
   const c = useCal();
   const m = /^(-?\d+)-(\d+)-(\d+)/.exec(value ?? '');
@@ -18,7 +18,7 @@ export function StoryDate({ value, onSave, label, style }: { value?: string | nu
     <select value={d.m} aria-label={t('Monat')} onChange={(e) => save({ ...d, m: e.target.value })}>{c.months.map((x, i) => <option key={i} value={i + 1}>{x.name}</option>)}</select>
     <input inputMode="numeric" value={d.y} placeholder={t('Jahr')} aria-label={t('Jahr')} onChange={(e) => setD({ ...d, y: e.target.value.replace(/[^\d-]/g, '') })} onBlur={() => save(d)} onKeyDown={(e) => e.key === 'Enter' && save(d)} /></span>;
 }
-/** Eigene Zeitrechnung einrichten. */
+/** Set up your own time calculation. */
 export function CalendarDialog() {
   const saved = useStore((s) => s.settings.kalender) as Cal | undefined;
   const c: Cal = saved ?? { months: [] };

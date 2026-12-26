@@ -5,15 +5,15 @@ import { newId } from '../editor/suggest';
 import { dt, num, t } from '../i18n';
 import { find, flushAll, get, manuscript, patch, placeOf, put, run, set, setPrefs, sumWords, toast, useStore, walk, type BNode, type View } from '../store';
 import { Head, IB } from '../ui/kit';
-import { jumpTo, openCodex, tasks, useOpen, type Aufgabe } from '../ui/Seite';
-import { STEPS } from '../views';
+import { jumpTo, openCodex, tasks, useOpen, type Aufgabe } from '../ui/Page';
+import { STEPS } from '.';
 import { useScenes } from './Plot';
 
 type Punkt = { k: string; l: string; ok: boolean; info?: string; teil?: number; los: () => void; was: string; kann?: boolean };
 const goV = (view: View) => () => set({ view });
 const goP = (seite: string) => () => set({ view: 'ausgabe', seite });
 const inspect = (inspector: string) => () => set({ view: 'schreiben', inspector });
-/** Der Stand des ganzen Buchs, Schritt für Schritt aus dem Projekt gelesen. */
+/** The status of the whole book, read step by step from the project. */
 export function usePlan(): Record<string, Punkt[]> {
   const sc = useScenes();
   const S = useStore((s) => s.settings);
@@ -101,7 +101,7 @@ export function Plan() {
         {book && <form onSubmit={(e) => { e.preventDefault(); if (v.trim()) { void patch(book.id, { aufgaben: [...tasks(book), { id: newId().slice(0, 10), t: v.trim() }] }); setV(''); } }}><Plus size={15} aria-hidden /><input value={v} placeholder={t('Aufgabe hinzufügen')} aria-label={t('Aufgabe hinzufügen')} onChange={(e) => setV(e.target.value)} /></form>}</div></section>
   </div>;
 }
-// ---------- Widersprüche ----------
+// ----------- Contradictions --------
 type Fund = { art: string; k: string; figur?: string; name?: string; wert: string[]; stellen: { scene?: string; titel?: string; block?: number; from?: number; to?: number; satz?: string; wort?: string; codex?: string }[] };
 const TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 const say = (x: Fund): [string, string] => {

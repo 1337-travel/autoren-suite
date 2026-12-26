@@ -3,23 +3,23 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, openExternal, pick } from '../api';
 import { groesse, t } from '../i18n';
 import { act, flushAll, get, put, set, setPrefs, toast, useStore } from '../store';
-import { allowed, ensure, face, fail, GENRES, loadLib, takeToBook, useLib, watchDownloads, type NewFile } from '../laeden';
-import { WRITE_FONTS } from '../papier';
+import { allowed, ensure, face, fail, GENRES, loadLib, takeToBook, useLib, watchDownloads, type NewFile } from '../shops';
+import { WRITE_FONTS } from '../paper';
 import { closeModal, confirm, Modal } from './kit';
-import { askNet, NetzFrage } from './Netz';
+import { askNet, NetzFrage } from './Network';
 
 type E = { id: string; n: string; d: string; l: string; k: string; f: string; z: Record<string, number>; g: Record<string, number>; x: number; b: number; kb: number; F: [string, number, number, number][]; j: string };
 const USE: [string, string][] = [['', 'Alle'], ['text', 'Für den Text'], ['titel', 'Titel und Umschlag'], ['sans', 'Klare Überschriften'], ['hand', 'Handschrift'], ['maschine', 'Schreibmaschine'], ['leicht', 'Leicht lesbar'], ['schule', 'Schulschrift']];
-/** Nur diese Gattungen haben eigene Schriftlisten. */
+/** Only these genera have their own font lists. */
 const MOOD: Record<string, string> = { krimi: 'krimi', thriller: 'krimi', liebe: 'liebe', historisch: 'historisch', fantasy: 'fantasy', scifi: 'scifi', horror: 'grusel', humor: 'humor', kinder: 'kinder', sach: 'sach', biografie: 'sach' };
 const LIC: Record<string, [string, string]> = { OFL: ['SIL Open Font License 1.1', 'https://openfontlicense.org'], APACHE2: ['Apache-Lizenz 2.0', 'https://www.apache.org/licenses/LICENSE-2.0'], UFL: ['Ubuntu Font Licence 1.0', 'https://ubuntu.com/legal/font-licence'] };
-/** Bewährte Paare: Textschrift und was darüber gut aussieht. */
+/** Proven pairs: Text writing and what looks good about it. */
 const PAIR: Record<string, string[]> = {
   'EB Garamond': ['Cormorant', 'Cinzel', 'Alegreya Sans'], Literata: ['Playfair Display', 'Source Sans 3', 'Josefin Sans'], 'Crimson Pro': ['Work Sans', 'Oswald', 'Cinzel'], 'Crimson Text': ['Montserrat', 'Playfair Display', 'Oswald'], 'Libre Caslon Text': ['Libre Caslon Display', 'Josefin Sans', 'Libre Franklin'], 'Cormorant Garamond': ['Cinzel', 'Montserrat', 'Great Vibes'], 'Source Serif 4': ['Source Sans 3', 'Bebas Neue', 'Archivo Narrow'], Newsreader: ['Libre Franklin', 'DM Serif Display', 'Barlow Condensed'], Lora: ['Montserrat', 'Oswald', 'Dancing Script'], 'Libre Baskerville': ['Abril Fatface', 'Raleway', 'Libre Franklin'], Vollkorn: ['Fira Sans', 'Bebas Neue', 'Yeseva One'], Alegreya: ['Alegreya Sans', 'Almendra', 'Marcellus'], Spectral: ['Work Sans', 'Forum', 'Josefin Sans'], 'PT Serif': ['PT Sans', 'Fjalla One', 'Oswald'], Merriweather: ['Merriweather Sans', 'Oswald', 'Montserrat'], Bitter: ['Barlow Condensed', 'Fjalla One', 'Archivo Narrow'], 'Gentium Book Plus': ['Cinzel', 'Marcellus', 'Open Sans'], Cardo: ['Josefin Sans', 'Cinzel', 'Forum'],
 };
 const PAGE = 48;
 
-/** Schriften suchen, mit dem eigenen Text ansehen und holen. */
+/** Search, view and fetch fonts with your own text. */
 export function FontShop({ data }: { data?: any }) {
   const [tab, setTab] = useState<string>(data?.tab ?? 'finden');
   const [cat, setCat] = useState<E[]>([]);
@@ -96,7 +96,7 @@ export function FontShop({ data }: { data?: any }) {
   </div></Modal>;
 }
 const BUILTIN = new Set(WRITE_FONTS.flatMap((x) => x[1].map((y) => y[0])));
-/** Ein kurzer Satz aus der offenen Szene, sonst ein Beispiel mit allem, was Deutsch braucht. */
+/** A short sentence from the open scene, otherwise an example with everything that German needs. */
 async function sentence(): Promise<string> {
   const std = t('„Möchtest du süßen Tee?“, fragte Zoë. Es war 23:45 Uhr, und draußen fiel Schnee.');
   try {
@@ -104,14 +104,14 @@ async function sentence(): Promise<string> {
     if (!get().path || !f) return std;
     await flushAll();
     const plain = (n: any): string => (n.text ?? '') + (n.content ?? []).map(plain).join(['paragraph', 'heading'].includes(n.type) ? '' : ' ');
-    // Nur ganze Sätze, nicht das Ende eines langen
+    // Only whole sentences, not the end of a long
     const s = plain(await api('scene.node', { id: f })).split(/(?<=[.!?…][“”"«]?)\s+(?=[„»"“]?\p{Lu})/u).map((x) => x.trim()).filter((x) => x.length >= 30 && x.length <= 130 && /^[„»"“]?\p{Lu}/u.test(x));
     return s.find((x) => /[äöüß]/i.test(x)) ?? s[0] ?? std;
   } catch { return std; }
 }
 let queue: { id: string; ok: (d: string) => void; no: (e: Error) => void }[] = [];
 let timer = 0;
-/** Proben bündeln: viele Karten auf einmal, eine Anfrage. */
+/** Bundle samples: many cards at once, one request. */
 const sampleFont = (id: string) => face(`p:${id}`, async () => [{ w: '400', it: false, data: await new Promise<string>((ok, no) => {
   queue.push({ id, ok, no });
   clearTimeout(timer);
@@ -158,7 +158,7 @@ function Detail({ e, text, net, have, busy, take, close, go, open }: { e: E; tex
     <p className="klein leise">{t('Gestaltet von {0}', e.d)}{e.j ? `, ${t('seit {0} in der Sammlung', e.j)}` : ''}</p>
   </aside>;
 }
-/** Was man mit einer Schrift gleich tun kann. */
+/** What you can do with a font like that. */
 export function UseIt({ family, open }: { family: string; open: boolean }) {
   const font = useStore((s) => s.prefs.font ?? 'Literata');
   const l = useStore((s) => s.settings.layout) as any;

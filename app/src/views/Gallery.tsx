@@ -5,7 +5,7 @@ import { run } from '../store';
 import { openFonts } from '../ui/FontShop';
 import { Modal } from '../ui/kit';
 
-/** Lädt nacheinander, was im Bild ist: 22 Gestaltungen auf einmal würden den Rechner blockieren. */
+/** Loads one after another what is in the picture: 22 designs at once would block the computer. */
 let queue: Promise<unknown> = Promise.resolve();
 const later = <T,>(f: () => Promise<T>): Promise<T> => { const p = queue.then(f, f); queue = p.catch(() => {}); return p; };
 function useSeen() {
@@ -25,7 +25,7 @@ function PrintCard({ x, on, pick }: { x: Tpl; on: boolean; pick: () => void }) {
     <span className="doppel" style={{ aspectRatio: `${x.layout.width * 2} / ${x.layout.height}` }}>{r?.pages?.map((p: string, i: number) => <span key={i} dangerouslySetInnerHTML={{ __html: p }} />)}</span>
     <b>{t(x.name)}</b><span className="klein leise">{x.layout.font}, {cm(x.layout.width)} × {cm(x.layout.height)} cm</span></button>;
 }
-/** Alle Gestaltungen des gedruckten Buchs, gesetzt mit dem eigenen Text. */
+/** All designs of the printed book, set with your own text. */
 export function PrintGallery({ tpl, cur, pick, close }: { tpl: Tpl[]; cur: string; pick: (id: string) => void; close: () => void }) {
   useEffect(() => { shots.clear(); }, []);
   return <Modal wide title={t('Gestaltungen')} onClose={close}><p className="leise" style={{ marginBottom: 14 }}>{t('So sieht dein erstes Kapitel in jeder Gestaltung aus. Danach kannst du alles einzeln ändern.')}</p><div className="galerie">{tpl.filter((x) => x.layout.template !== 'drehbuch').map((x) => <PrintCard key={x.id} x={x} on={x.id === cur} pick={() => { pick(x.id); close(); }} />)}</div></Modal>;
@@ -43,14 +43,14 @@ export function ThemeGallery({ opts, pick, close }: { opts: any; pick: (id: stri
   return <Modal wide title={t('Aussehen des E-Books')} onClose={close}><p className="leise" style={{ marginBottom: 14 }}>{t('Leser stellen Schrift und Größe selbst ein. Kapitelanfänge, Abstände und Trenner bleiben so, wie du sie hier wählst.')}</p><div className="galerie schmal">{l.map((k) => <ThemeCard key={k} id={k} opts={opts} on={opts.theme === k} pick={() => { pick(k); close(); }} />)}</div></Modal>;
 }
 
-/** Geräte mit ihrer sichtbaren Lesefläche in CSS-Punkten. */
+/** Devices with their visible read area in CSS points. */
 const DEVICES: { id: string; name: string; w: number; h: number; ink?: boolean; r: number; rand: [number, number, number, number]; font: string; size: number }[] = [
   { id: 'kindle', name: 'Kindle', w: 340, h: 454, ink: true, r: 14, rand: [26, 24, 48, 24], font: '"Literata", Georgia, serif', size: 16 },
   { id: 'tolino', name: 'tolino', w: 340, h: 454, ink: true, r: 20, rand: [24, 22, 56, 22], font: '"Source Serif 4", Georgia, serif', size: 16 },
   { id: 'handy', name: 'Handy', w: 300, h: 600, r: 38, rand: [16, 11, 16, 11], font: '"Literata", Georgia, serif', size: 17 },
   { id: 'tablet', name: 'Tablet', w: 520, h: 690, r: 26, rand: [22, 22, 22, 22], font: '"Literata", Georgia, serif', size: 19 },
 ];
-/** Das E-Book auf einem Gerät: blättern, Schrift ändern, Nachtmodus. */
+/** The e-book on a device: scroll, change font, night mode. */
 export function Device({ version }: { version: number }) {
   const [dev, setDev] = useState('kindle');
   const [spine, setSpine] = useState<{ href: string; title: string }[]>([]);
@@ -90,10 +90,10 @@ export function Device({ version }: { version: number }) {
   </div>;
 }
 
-/** Wofür sich eine Schrift eignet. Alle mitgelieferten stehen unter der SIL Open Font License. */
+/** What a font is suitable for. All supplied are under the SIL Open Font License. */
 const TITEL = 'Titel und Umschlag';
 const USE: Record<string, string> = { 'Alfa Slab One': TITEL, 'Amatic SC': TITEL, Anton: TITEL, 'DM Serif Display': TITEL, Limelight: TITEL, Marcellus: TITEL, Orbitron: TITEL, 'Poiret One': TITEL, Righteous: TITEL, 'Special Elite': 'Alte Schreibmaschine', Kalam: 'Handschrift für Briefe und Titel', 'IBM Plex Mono': 'Schreibmaschine', OpenDyslexic: 'Gut lesbar bei Leseschwäche',  'Playfair Display': 'Titel und Umschlag', Oswald: 'Titel und Umschlag', Cinzel: 'Titel und Umschlag', 'Josefin Sans': 'Titel und Umschlag', 'Great Vibes': 'Titel und Umschlag', 'Bebas Neue': 'Titel und Umschlag', 'Abril Fatface': 'Titel und Umschlag', Caveat: 'Handschrift für Briefe und Titel', Montserrat: 'Titel und Umschlag', 'Source Sans 3': 'Sachbuch, Überschriften', 'Atkinson Hyperlegible': 'Gut lesbar bei Sehschwäche', 'Courier Prime': 'Drehbuch', 'Noto Naskh Arabic': 'Arabische Texte', 'Noto Serif Hebrew': 'Hebräische Texte', 'Liberation Serif': 'Normseite' };
-/** Schriften ohne lateinische Buchstaben zeigen einen Satz in ihrer eigenen Schrift. */
+/** Writings without Latin letters show a sentence in their own writing. */
 const PROBE: Record<string, string> = { 'Noto Naskh Arabic': 'توقفت الحافلة عند المحطة الأخيرة، وكانت هي الوحيدة التي نزلت.', 'Noto Serif Hebrew': 'האוטובוס עצר בתחנה האחרונה, והיא הייתה היחידה שירדה.' };
 function FontCard({ f, own, on, pick }: { f: string; own: boolean; on: boolean; pick: () => void }) {
   const [ref, seen] = useSeen();

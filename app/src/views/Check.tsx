@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import { faults, shown as shownRep } from '../editor/grammar';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { komma, num, t } from '../i18n';
 import { buchszenen, chapterName, find, flushAll, get, parentOf, project, run, scenes, set, setPrefs, useStore, type BNode, placeOf } from '../store';
 import { Sel } from '../ui/kit';
@@ -9,7 +9,7 @@ import { CAT, styleOpts } from './StylePanel';
 import { useScenes } from './Plot';
 import { Script } from './Script';
 
-/** Prüfungen über das ganze Buch. */
+/** Tests on the whole book. */
 export function Check() {
   const [tab, setTab] = useState(project().archetype === 'drehbuch' ? 'drehbuch' : 'uebersicht');
   const film = project().archetype === 'drehbuch';
@@ -17,7 +17,7 @@ export function Check() {
   return <><div className="ansicht-kopf"><h2>{t('Alle Berichte')}</h2><nav className="reiter" role="tablist" style={{ height: 34 }}>{T.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{t(l)}</button>)}</nav></div>
     <div className="ansicht" key={tab}>{tab === 'drehbuch' ? <Script /> : tab === 'uebersicht' ? <Heat /> : tab === 'haeufig' ? <Freq /> : tab === 'sprache' ? <Lt /> : <Ready />}</div></>;
 }
-/** Stufen der Lesbarkeit nach Flesch, je Sprache schon passend gerechnet. */
+/** Levels of readability according to Flesch, depending on the language. */
 const EASE = ['sehr leicht', 'leicht', 'mittel', 'schwer', 'sehr schwer'];
 const ease = (f: number) => (f >= 80 ? 0 : f >= 62 ? 1 : f >= 47 ? 2 : f >= 32 ? 3 : 4);
 function Heat() {
@@ -38,7 +38,7 @@ function Heat() {
   type R = (typeof rows)[number];
   const chapters: { id: string; ch: string; l: R[] }[] = [];
   for (const x of rows) { const p = parentOf(x.s.n.id)?.id ?? ''; if (chapters.at(-1)?.id !== p) chapters.push({ id: p, ch: chapterName(x.s.n.id) || x.s.ch, l: [] }); chapters.at(-1)!.l.push(x); }
-  // Lange Bücher: eine Zeile je Teil oder je zwanzig Kapitel, sonst wird jede Kachel ein Strich
+  // Long books: one line per part or twenty chapters, otherwise each tile will be a stroke
   const bands: { name: string; l: typeof chapters; w: number }[] = [];
   const many = chapters.length > 16;
   const parted = many && chapters.filter((c) => parentOf(c.id)?.kind === 'part').length > chapters.length / 2;
@@ -59,7 +59,7 @@ function Heat() {
   const fit = (v: number) => Math.max(0.04, Math.min(1, v));
   const tint = (x: R) => fit(see === 'lesbar' ? (85 - x.m.flesch) / 60 : see === 'satz' ? (x.m.avg_sentence - 5) / 22 : see === 'dialog' ? (x.m.dialogue <= 1 ? x.m.dialogue : x.m.dialogue / 100) : dens(x) / max);
   const say = (x: R) => (see === 'lesbar' ? t(EASE[ease(x.m.flesch)]) : see === 'satz' ? t('{0} Wörter je Satz', x.m.avg_sentence.toFixed(1).replace('.', komma())) : see === 'dialog' ? t('{0} % Dialog', pc(x.m.dialogue)) : t('{0} Hinweise je 1.000 Wörter', dens(x).toFixed(0)));
-  // Erst zeigen, wenn alles gezählt ist: Halbe Summen sehen aus wie falsche
+  // Only show when everything is counted: half sums look like wrong
   if (done < all) return <div className="stapel" role="status" style={{ maxWidth: 420, gap: 8 }}><p className="leise">{t('Prüfe Szene {0} von {1}', num(done), num(all))}</p><span className="balken" style={{ width: '100%' }}><i style={{ width: `${(done / all) * 100}%` }} /></span></div>;
   if (!all) return <div className="leer-hinweis"><h3>{t('Noch kein Text')}</h3><p className="leise">{t('Sobald du etwas geschrieben hast, siehst du hier Satzlängen, Dialog und Lesbarkeit je Szene.')}</p></div>;
   return (
@@ -82,7 +82,7 @@ function Freq() {
   const rest = l.filter((x) => !x.name && !names.has(x.word.toLowerCase()));
   const total = l.length ? Math.round((l[0].count / Math.max(1e-9, l[0].per10k)) * 10000) : 0;
   const short = total < 3000;
-  // Ein Wort, das dreimal vorkommt, sagt nichts. Je länger das Buch, desto öfter muss es sein
+  // A word that occurs three times does not say anything. The longer the book, the more often it must be
   const least = Math.max(5, Math.round(total / 8000));
   const odd = short ? [] : rest.filter((x) => x.count >= least && x.score > 15 && (x.ratio ?? 0) >= 3).sort((a, b) => b.score - a.score);
   const show = by === 'auffaellig' ? odd : [...rest].sort((a, b) => b.count - a.count).slice(0, 300);
@@ -105,7 +105,7 @@ function Lt() {
   const [pick, setPick] = useState(get().focus && sc.some((n) => n.id === get().focus) ? get().focus! : sc[0]?.id ?? '');
   const lang0 = String(project().lang ?? 'de');
   const en = lang0.startsWith('en');
-  // Deutsch und Englisch prüft das Programm selbst, ohne Internet und ohne Server
+  // The program checks German and English itself, without Internet or server
   const own = en || lang0.startsWith('de');
   const [eng, setEng] = useState(own ? 'eigen' : 'lt');
   const cancel = useRef(false);
@@ -146,7 +146,7 @@ function Lt() {
       }
     } finally { setState(''); }
   });
-  // Beim Öffnen gleich die offene Szene prüfen, statt eine leere Seite zu zeigen. Nur, solange nichts ins Netz geht
+  // When opening, check the open scene instead of showing an empty page. Only as long as nothing goes into the net
   if (!erst.current && pick && eng === 'eigen') { erst.current = true; setTimeout(() => void go([pick]), 0); }
   const list = (res ?? []).filter((m) => !only || (only === 'WORT' ? m.rule === 'WORT' : m.rule !== 'WORT'));
   return <div className="stapel" style={{ maxWidth: 860 }}>
@@ -183,7 +183,7 @@ function Ready() {
   const [late, setLate] = useState<string[]>([]);
   useEffect(() => { void run(async () => { const w = await api<Record<string, Record<string, number>>>('codex.where'); const o = scenes(get().binder).map((n) => n.id); setEnds(Object.values(get().codex).some((e: any) => (e.states ?? []).some((x: any) => x.end))); setLate(Object.entries(get().codex).filter(([i, e]) => { const k = Math.max(-1, ...(e.states ?? []).filter((x: any) => x.end).map((x: any) => o.indexOf(x.from))); return k >= 0 && o.slice(k + 1).some((s) => w[s]?.[i]); }).map(([, e]) => e.name)); }); }, []);
   const [old, setOld] = useState<BNode[]>([]);
-  useEffect(() => { void run(async () => { const { stale } = await import('../verzeichnis'); setOld(await stale()); }); }, []);
+  useEffect(() => { void run(async () => { const { stale } = await import('../directory'); setOld(await stale()); }); }, []);
   const goals = useMemo(() => sc.filter((s) => s.n.target && s.n.words < s.n.target * 0.9), [sc]);
   const words = sc.reduce((a, s) => a + (s.n.compile === false ? 0 : s.n.words), 0);
   const L: [boolean, string, (() => void)?, string?][] = [
@@ -196,7 +196,7 @@ function Ready() {
     [!rest.length, rest.length ? rest.length === 1 ? t('Eine Merkstelle oder ein doppeltes Leerzeichen im Text') : t('{0} Merkstellen oder doppelte Leerzeichen im Text', rest.length) : t('Keine Merkstellen wie TODO oder ???'), rest.length ? () => { const h = rest[0]; set({ view: 'schreiben', sel: [h.scene], focus: h.scene, jump: { scene: h.scene, block: h.block, from: h.from, to: h.to, n: Math.random() } }); } : undefined], ...(sc.some((s) => s.n.target) ? [[!goals.length, goals.length ? t('{0} Szenen liegen unter ihrem Wortziel', goals.length) : t('Alle Szenen haben ihr Wortziel erreicht'), goals.length ? () => set({ view: 'schreiben', sel: [goals[0].n.id], focus: goals[0].n.id }) : undefined] as [boolean, string, (() => void)?]] : []),
   ];
   if (!ch) return <p className="leise">{t('Prüfe …')}</p>;
-  // Ohne Text gibt es keine offenen Stellen. Das ist kein Verdienst und bekommt keinen Haken
+  // Without text there are no vacancies. This is no merit and does not get a catch
   if (!words) L.splice(0, L.length, ...L.filter((x) => !x[0] || x[1] === t('Titel und Name sind eingetragen') || x[1] === t('Urheber und Jahr sind eingetragen (Copyright)') || x[1] === t('ISBN ist eingetragen (nötig für den Buchhandel)') || x[1] === t('Beschreibung ist eingetragen')));
   return <div className="stapel" style={{ maxWidth: 640 }}><h3>{t('{0} von {1} Punkten sind erledigt', L.filter((x) => x[0]).length, L.length)}</h3><div className="liste">{L.map(([ok, l, f], i) => <div key={i} className="eintrag" style={{ cursor: 'default' }}><b style={{ color: ok ? 'var(--gruen)' : 'var(--p3)', width: 16 }}>{ok ? '✓' : '○'}</b><span className="fuell">{l}</span>{!ok && f && <button className="btn" onClick={f}>{t('Ansehen')}</button>}</div>)}</div><button className="btn haupt" style={{ justifySelf: 'start' }} onClick={() => set({ view: 'ausgabe' })}>{t('Zur Ausgabe')}</button></div>;
 }

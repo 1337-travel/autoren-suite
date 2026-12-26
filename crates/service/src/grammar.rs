@@ -1,4 +1,4 @@
-//! Grammatik absatzweise und ohne Internet: Deutsch mit `suite-german`, Englisch mit `suite-english`.
+//! Grammar in place and without internet: German with `suite-german`, English with `suite-english`.
 use crate::{App, A};
 use anyhow::{bail, Result};
 use serde_json::{json, Value};
@@ -15,7 +15,7 @@ impl App {
         let lang = a.so("lang").unwrap_or("de");
         match cmd {
             "status" => Ok(json!({"ready": lang.starts_with("en") || lang.starts_with("de") && german().is_some()})),
-            // Je Absatz eine Liste: von, bis, Meldung, Vorschläge, Regel
+            // One list per paragraph: from, to, notification, proposals, rule
             "check" => {
                 let names = self.names();
                 let off: Vec<&str> = a.0["off"].as_array().map(|v| v.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
@@ -35,7 +35,7 @@ impl App {
                     suite_english::check(t, lang != "en-GB")["matches"].as_array().into_iter().flatten().filter_map(|m| {
                         let (f, l) = (m["offset"].as_u64()? as usize, m["length"].as_u64()? as usize);
                         let rule = m["rule"]["id"].as_str()?;
-                        // Unbekannte Wörter meldet die Rechtschreibung
+                        // Unknown words report spelling
                         if rule == "Spelling" || off.contains(&rule) || named(f, f + l) {
                             return None;
                         }
@@ -43,7 +43,7 @@ impl App {
                     }).collect()
                 };
                 let blocks: Vec<&str> = a.0["blocks"].as_array().map(|b| b.iter().map(|t| t.as_str().unwrap_or("")).collect()).unwrap_or_default();
-                // Lange Bücher auf alle Kerne verteilen
+                // Spread long books over all cores
                 let n = std::thread::available_parallelism().map_or(2, |n| n.get()).min(8);
                 let size = blocks.len().div_ceil(n).max(1);
                 let hits: Vec<Vec<Value>> = if blocks.len() < 8 { blocks.iter().map(|t| one(t)).collect() } else {

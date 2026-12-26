@@ -1,5 +1,5 @@
-//! Eingebaute Vorlesestimme. Rechnet auf diesem Rechner, ohne Internet und ohne fremde Programme.
-//! Modell: Supertonic 3 (Supertone Inc., OpenRAIL-M), vier Teilnetze und zehn Stimmen in einem Ordner.
+//! Built-in reading voice. Calculates on this computer, without Internet and without foreign programs.
+//! Model: Supertonic 3 (Supertone Inc., OpenRAIL-M), four subnets and ten voices in one folder.
 use anyhow::{anyhow, bail, Context, Result};
 use rten::{Model, ModelOptions, ValueOrView};
 use rten_tensor::{prelude::*, NdTensor, Tensor};
@@ -8,7 +8,7 @@ use unicode_normalization::UnicodeNormalization;
 pub mod text;
 
 pub const RATE: u32 = 44_100;
-/// Ein Schritt im verdeckten Raum sind 512 mal 6 Abtastwerte.
+/// One step in the hidden room is 512 times 6 sampling values.
 const CHUNK: usize = 512 * 6;
 const LATENT: usize = 24 * 6;
 pub const LANGS: &[&str] = &["en", "ko", "ja", "ar", "bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hi", "hr", "hu", "id", "it", "lt", "lv", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi"];
@@ -23,7 +23,7 @@ pub struct Voice {
     style: Vec<f32>,
     dims: [usize; 6],
 }
-/// Wo die Stimme liegt: neben dem Programm, im Linux-Paket oder im Entwicklungsordner.
+/// Where the voice lies: next to the program, in the Linux package or in the development folder.
 pub fn find() -> Option<PathBuf> {
     [std::env::var_os("SUITE_STIMME").map(PathBuf::from), std::env::current_exe().ok().and_then(|e| Some(e.parent()?.join("Stimme"))), Some(PathBuf::from("/usr/share/autoren-suite/Stimme"))].into_iter().flatten().find(|d| FILES.iter().all(|f| d.join(f).is_file()))
 }
@@ -33,7 +33,7 @@ fn run(m: &Model, inputs: Vec<(&str, ValueOrView)>, out: &str) -> Result<Tensor<
     let [x] = m.run_n(v, [id(out)?], None).map_err(|e| anyhow!("{e}"))?;
     x.try_into().map_err(|_| anyhow!("unerwartete Ausgabe"))
 }
-/// Zufall mit festem Anfang: Derselbe Satz klingt jedes Mal gleich.
+/// Chance with a fixed beginning: The same sentence sounds the same every time.
 struct Noise(u64);
 impl Noise {
     fn next(&mut self) -> f64 {
@@ -46,7 +46,7 @@ impl Noise {
         ((-2.0 * self.next().max(1e-12).ln()).sqrt() * (self.next() * std::f64::consts::TAU).cos()) as f32
     }
 }
-/// Stille am Anfang und Ende auf ein kurzes Atemholen kürzen, damit Sätze natürlich aufeinander folgen.
+/// Shorten silence at the beginning and end to a short breath, so that sentences naturally follow one another.
 fn trim(w: Vec<f32>) -> Vec<f32> {
     let loud = |x: &f32| x.abs() > 0.008;
     let (Some(a), Some(b)) = (w.iter().position(loud), w.iter().rposition(loud)) else { return w };
@@ -74,7 +74,7 @@ impl Voice {
     pub fn count(&self) -> usize {
         self.dims[0]
     }
-    /// Spricht einen Text, der schon durch `text::speakable` gegangen ist.
+    /// Synthesize text already normalized by text::speakable.
     pub fn say(&self, text: &str, lang: &str, who: usize, speed: f32, steps: usize) -> Result<Vec<f32>> {
         let mut out = vec![];
         for p in text::pieces(text, 280) {
@@ -123,17 +123,17 @@ impl Voice {
         Ok(trim(w.iter().copied().take(len).collect()))
     }
 }
-/// Angaben, die Abspielprogramme zu einer Hördatei zeigen.
+/// Information showing playback programs to a listening file.
 pub struct Tag<'a> {
     pub title: &'a str,
     pub album: &'a str,
     pub artist: &'a str,
     pub track: usize,
 }
-/// MP3 mit Titelangaben, während des Sprechens Stück für Stück geschrieben.
+/// MP3 with titles written while speaking piece by piece.
 pub struct Mp3<W: std::io::Write + std::io::Seek> {
     out: W,
-    /// Wo das erste Paket mit der Längenangabe steht: Es wird am Ende überschrieben
+    /// Where the first package with the length is written: It will be overwritten at the end
     head: u64,
     enc: rusty_mp3::Mp3Encoder,
 }
@@ -141,7 +141,7 @@ impl<W: std::io::Write + std::io::Seek> Mp3<W> {
     pub fn new(mut out: W, tag: &Tag) -> Result<Self> {
         let mut f = vec![];
         for (id, v) in [("TIT2", tag.title), ("TALB", tag.album), ("TPE1", tag.artist), ("TRCK", &tag.track.to_string())] {
-            // ID3v2.3: Text in UTF-16 mit Kennung
+            // ID3v2.3: Text in UTF-16 with identifier
             let mut b = vec![1u8, 0xff, 0xfe];
             b.extend(v.encode_utf16().flat_map(u16::to_le_bytes));
             f.extend(id.bytes());
@@ -178,7 +178,7 @@ impl<W: std::io::Write + std::io::Seek> Mp3<W> {
         Ok(self.out)
     }
 }
-/// WAV-Datei, 16 Bit, ein Kanal.
+/// WAV file, 16 bits, one channel.
 pub fn wav(s: &[f32]) -> Vec<u8> {
     let n = s.len() as u32 * 2;
     let mut f = Vec::with_capacity(44 + n as usize);

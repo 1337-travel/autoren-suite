@@ -7,10 +7,10 @@ import { SETTINGS } from '../commands';
 import { rescan } from '../editor/layers';
 import { regrammar } from '../editor/grammar';
 import { QUOTES } from '../editor/typo';
-import { click } from '../editor/klang';
-import { allow, allowed, ensure, fail, loadLib, useLib } from '../laeden';
-import { loadShelf, useShelf } from '../lernen';
-import { MOODS, openDesk, wear } from '../papier';
+import { click } from '../editor/sound';
+import { allow, allowed, ensure, fail, loadLib, useLib } from '../shops';
+import { loadShelf, useShelf } from '../practice';
+import { MOODS, openDesk, wear } from '../paper';
 import { VIEWS } from '../views';
 import { Backup, BrowserLink, Goals, Lists, Move, Polish, SpellSettings, Sync, VoicePick } from './Dialogs';
 import { openBooks } from './BookShop';
@@ -22,7 +22,7 @@ import { UpdateSettings } from './Update';
 import { Check, confirm, Edit, F, Modal, Sel, Weekdays } from './kit';
 
 const BOOK_LANGS = ['fr', 'es', 'it', 'pt', 'nl', 'da', 'sv', 'nb', 'fi', 'pl', 'cs', 'sk', 'hu', 'ro', 'hr', 'sl', 'tr', 'el', 'ru', 'uk', 'bg', 'ar', 'he'];
-/** Vorlieben je Abschnitt: Sie lassen sich zurücksetzen, und ein Punkt zeigt, wo etwas geändert ist. */
+/** Preferences per section: You can reset, and a point shows where something is changed. */
 const KEYS: Record<string, string[]> = {
   aussehen: ['theme', 'papier', 'papierStark', 'papierHell', 'tisch', 'tinte', 'lampe', 'stapel', 'font', 'size', 'leading', 'width'],
   schreiben: ['typo', 'indent', 'schreibmaschine', 'codexZeigen', 'klang', 'pause', 'schreibzeit'], hilfen: ['zoom', 'glas', 'abstand', 'ruhig', 'erklaeren'], tasten: ['kuerzel'],
@@ -30,7 +30,7 @@ const KEYS: Record<string, string[]> = {
 };
 const DEF: Record<string, unknown> = { theme: 'loeschblatt', papier: 'werk', papierStark: 100, papierHell: false, tisch: 'glas', tinte: 'schwarz', lampe: false, stapel: true, font: 'Literata', size: 18, leading: 1.6, width: 38, indent: true, schreibmaschine: false, codexZeigen: true, klang: '', pause: 0, zoom: 100, glas: true, abstand: 0, ruhig: false, erklaeren: true, grammatik: true, tempo: 1, backup: true, backup_minutes: 30, downloadsAus: false };
 export const changed = (tab: string, p: Record<string, any>) => (KEYS[tab] ?? []).some((k) => { const v = p[k]; return v !== undefined && v !== null && v !== '' && v !== DEF[k] && !(typeof v === 'object' && !Object.keys(v).length); });
-/** Frühere Namen der Abschnitte, auf die Hilfe und Suche noch zeigen. */
+/** Previous names of the sections to which help and search still point. */
 const OLD: Record<string, string> = { typo: 'schreiben', browser: 'daten', update: 'programm' };
 
 export function Settings({ data }: { data?: any }) {
@@ -39,7 +39,7 @@ export function Settings({ data }: { data?: any }) {
   const [tab, setTab_] = useState<string>(OLD[data?.tab] ?? data?.tab ?? (open ? 'buch' : 'aussehen'));
   const setTab = (k: string) => setTab_(OLD[k] ?? k);
   const pr = useStore((s) => s.settings.project) ?? {};
-  // Offenes Buch: eigene Auswahl. Sonst die Vorgabe für alle Bücher
+  // Open book: own selection. Otherwise the default for all books
   const away: string[] = (open ? pr.aus : undefined) ?? p.aus ?? [];
   const hide = (l: string[]) => void (open ? put('settings', 'project', { aus: l }) : setPrefs({ aus: l }));
   const P = (k: string, l: string, area = false, ph = '') => <F l={l}><Edit area={area} rows={3} value={pr[k]} placeholder={ph} onSave={(v) => put('settings', 'project', { [k]: v })} /></F>;
@@ -133,12 +133,12 @@ export function Settings({ data }: { data?: any }) {
     </div></div></Modal>;
 }
 const bookLangs = (): [string, string][] => [['de', t('Deutsch')], ['de-AT', t('Deutsch (Österreich)')], ['de-CH', t('Deutsch (Schweiz)')], ['en', t('Englisch (USA)')], ['en-GB', t('Englisch (Großbritannien)')], ...BOOK_LANGS.map((l) => [l, new Intl.DisplayNames([get().prefs.lang ?? 'de'], { type: 'language' }).of(l) ?? l] as [string, string])];
-/** Ein Stück Seite, das jede Änderung sofort zeigt. */
+/** A piece of page that shows every change immediately. */
 function Sample() {
   const p = useStore((s) => s.prefs);
   return <div className="vorschau-blatt" aria-label={t('Vorschau')} role="img"><p style={{ fontSize: p.size ?? 18, lineHeight: p.leading ?? 1.6, letterSpacing: `${(p.abstand ?? 0) / 100}em` }}>{t('Der Regen hatte aufgehört, als Greta die Brücke erreichte. „Wer ist da?“, rief sie. Niemand antwortete, nur das Wasser.')}</p></div>;
 }
-/** Fertige und eigene Stimmungen. Die eigenen speichern Farben, Papier, Unterlage, Licht, Tinte und Schrift. */
+/** Finished and own moods. The own store colors, paper, background, light, ink and writing. */
 export const MOOD_KEYS = ['theme', 'papier', 'papierStark', 'papierHell', 'tisch', 'tinte', 'lampe', 'font', 'size', 'leading'];
 export function Moods() {
   const own = (useStore((s) => s.prefs.stimmungen) ?? []) as { name: string; p: Record<string, unknown> }[];
@@ -169,7 +169,7 @@ function Storage() {
   if (!s) return null;
   return <section className="stapel" style={{ gap: 6 }}><h3>{t('Ablage für geholte Schriften und Bücher')}</h3><span className="klein leise" style={{ overflowWrap: 'anywhere' }}>{s.ort}</span><span className="klein">{t('Schriften {0}, Bücher {1}', groesse(s.schriften), groesse(s.buecher))}</span><div className="zeile"><button className="btn" disabled={busy} onClick={async () => { const d = await pick({ mode: 'folder', title: t('Ablage für geholte Schriften und Bücher') }); if (!d) return; setBusy(true); const r = await run(() => api('einstellungen.umziehen', { dir: d })); if (r) { setS(r); await setPrefs({ lager: r.ort }); toast(t('Umgezogen')); } setBusy(false); }}><FolderOpen size={15} />{busy ? t('Kopiere …') : t('An einen anderen Ort legen …')}</button><button className="btn leicht" onClick={() => void showInFolder(s.ort)}>{t('Im Ordner zeigen')}</button></div></section>;
 }
-/** Mit wem hat das Programm wirklich gesprochen? */
+/** Who did the program really talk to? */
 function Contacts() {
   const p = useStore((s) => s.prefs);
   const [l, setL] = useState<Record<string, { n: number; ts: number; zweck: string }>>({});
@@ -179,7 +179,7 @@ function Contacts() {
   return <section className="stapel" style={{ gap: 8 }}><h3>{t('Schriften und Bücher holen')}</h3><Check l={t('Schriften aus dem Internet holen dürfen')} v={allowed('schriften')} on={(v) => void allow('schriften', v)} /><Check l={t('Bücher aus dem Internet holen dürfen')} v={allowed('buecher')} on={(v) => void allow('buecher', v)} />
     {e.length > 0 && <><p className="klein leise">{t('Mit diesen Rechnern hat das Programm dafür gesprochen:')}</p><table className="tabelle"><thead><tr><th>{t('Rechner')}</th><th>{t('Wofür')}</th><th>{t('Zuletzt')}</th><th>{t('Anzahl')}</th></tr></thead><tbody>{e.map(([h, x]) => <tr key={h}><td>{h}</td><td>{t(x.zweck)}</td><td>{dt(x.ts)}</td><td>{x.n}</td></tr>)}</tbody></table><div><button className="btn leicht" onClick={() => void api('netz.leeren').then(load)}>{t('Liste leeren')}</button></div></>}{!!p && <span hidden />}</section>;
 }
-/** Alles Persönliche in einer Datei auf den nächsten Rechner mitnehmen. */
+/** Take everything personal in one file to the next computer. */
 function Transfer() {
   const [miss, setMiss] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);

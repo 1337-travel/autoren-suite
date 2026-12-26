@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { dt, num, t } from '../i18n';
 import { get, manuscript, put, set, sumWords, useStore } from '../store';
 import { Check, closeModal, F, Modal, Num } from './kit';
-import { click } from '../editor/klang';
+import { click } from '../editor/sound';
 import { views } from '../editor/SceneEditor';
 
 type Lauf = { ts: number; min: number; woerter: number; ziel: number };
@@ -14,7 +14,7 @@ function start(min: number, ziel: number, vor: boolean, zen: boolean) {
   setTimeout(() => { const v = views.get(get().focus ?? ''); if (v && !v.hasFocus()) v.focus(); }, 250);
   void put('settings', 'sprints', { letzte: { min, ziel, vor, zen } });
 }
-/** Beenden und Ergebnis zeigen. Unter einer Minute zählt es nicht. */
+/** Finish and show results. It doesn't count under a minute. */
 async function stop() {
   const s = get().sprint;
   if (!s) return;
@@ -28,12 +28,12 @@ async function stop() {
   if (get().prefs.klang) click('maschine', true);
   set({ modal: { name: 'sprint', data: { fertig: l } } });
 }
-/** In der Fußleiste: Start, dann Restzeit und Wörter. */
+/** In the footbar: Start, then rest time and words. */
 export function SprintPill({ total: now }: { total: number }) {
   const s = useStore((x) => x.sprint);
   const [, tick] = useState(0);
   useEffect(() => { if (!s) return; const i = setInterval(() => { if (Date.now() >= s.end) void stop(); else tick((x) => x + 1); }, 1000); return () => clearInterval(i); }, [s]);
-  // „Nur vorwärts“: Löschen ruht, bis die Zeit um ist
+  // "Just forward: Deleting rests until time is up
   useEffect(() => { if (!s?.vor) return; const k = (e: KeyboardEvent) => { if ((e.target as HTMLElement).closest?.('.ProseMirror') && (['Backspace', 'Delete'].includes(e.key) || ((e.ctrlKey || e.metaKey) && ['z', 'x'].includes(e.key.toLowerCase())))) { e.preventDefault(); e.stopPropagation(); } }; document.addEventListener('keydown', k, true); return () => document.removeEventListener('keydown', k, true); }, [s]);
   if (!s) return <button onClick={() => set({ modal: { name: 'sprint' } })}>{t('Schreibsprint')}</button>;
   const r = Math.max(0, Math.round((s.end - Date.now()) / 1000));

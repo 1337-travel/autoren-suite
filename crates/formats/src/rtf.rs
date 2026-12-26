@@ -1,4 +1,4 @@
-//! RTF lesen, so weit Scrivener und Textverarbeitungen es für Prosa brauchen.
+//! Read RTF as far as Scrivener and word processors need it for prose.
 use suite_core::{Mark, Node};
 
 const CP1252: [char; 32] = ['€', '\u{81}', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\u{8d}', 'Ž', '\u{8f}', '\u{90}', '‘', '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', '\u{9d}', 'ž', 'Ÿ'];
@@ -191,7 +191,7 @@ pub fn read(src: &[u8]) -> Node {
                             let v = arg.unwrap_or(63);
                             pend.push(if v < 0 { (v + 65536) as u16 } else { v as u16 });
                             skipn = top.uc;
-                            // Ersatzzeichen überspringen
+                            // Skip replacement characters
                             while skipn > 0 && i < n {
                                 if src[i] == b'\\' && i + 3 < n && src[i + 1] == b'\'' {
                                     i += 4;
@@ -246,7 +246,7 @@ pub fn read(src: &[u8]) -> Node {
                             i += 1;
                         }
                         b'\n' | b'\r' => {
-                            // Maskierter Zeilenumbruch ist ein Absatz (so schreibt es macOS)
+                            // Masked line break is a paragraph (so writes macOS)
                             flush_u!();
                             if !st.last().unwrap().skip {
                                 let mut q = Node::new("paragraph").children(std::mem::take(&mut cur));

@@ -1,4 +1,4 @@
-//! Kleiner XML-Baum. Keine externen Entitäten, keine DTD, begrenzte Tiefe und Größe.
+//! Small XML tree. No external entities, no DTD, limited depth and size.
 use anyhow::{anyhow, bail, Result};
 use quick_xml::events::Event;
 use std::io::Read;
@@ -54,7 +54,7 @@ impl El {
     }
 }
 
-/// Text kommt in Stücken (vor und nach „&amp;“): zu einem Stück zusammenfügen.
+/// Text comes in pieces (before and after "&amp; such as:) to form a piece.
 fn add(e: &mut El, t: &str) {
     if let Some(X::T(x)) = e.kids.last_mut() {
         x.push_str(t);

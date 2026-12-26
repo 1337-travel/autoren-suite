@@ -1,19 +1,19 @@
 import { Download, X } from 'lucide-react';
-import { ensure, loadLib, useLib } from '../laeden';
+import { ensure, loadLib, useLib } from '../shops';
 import { openFonts } from './FontShop';
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n';
 import { setPrefs, useStore } from '../store';
-import { DESKS, INKS, MOODS, moodOf, PAPERS, paperOf, tile, wear, WRITE_FONTS } from '../papier';
+import { DESKS, INKS, MOODS, moodOf, PAPERS, paperOf, tile, wear, WRITE_FONTS } from '../paper';
 import { Check, closeModal, F, IB } from './kit';
 
-/** Kleines Stück Papier oder Tisch als Probe. */
+/** Small piece of paper or table as a sample. */
 function Swatch({ bild, color, line, size = 300, alpha }: { bild?: string; color: string; line?: boolean; size?: number; alpha: number }) {
   const [u, setU] = useState('');
   useEffect(() => { let off = false; if (bild) void tile(bild, color, alpha).then((x) => !off && setU(x)).catch(() => {}); return () => { off = true; }; }, [bild, color, alpha]);
   return <span className="probe-p" style={{ background: `${line ? 'linear-gradient(90deg, transparent 13px, rgb(200 60 70 / .5) 13px 14px, transparent 14px), repeating-linear-gradient(transparent 0 11px, rgb(70 110 190 / .35) 11px 12px), ' : ''}${u ? `url(${u}) 0 0 / ${size}px, ` : ''}${color}` }} />;
 }
-/** Papier, Schrift, Tinte und Tisch. Liegt neben dem Text, damit jede Wahl sofort zu sehen ist. */
+/** Paper, writing, ink and table. Located next to the text so that every choice can be seen immediately. */
 export function Desk() {
   const p = useStore((s) => s.prefs) as Record<string, any>;
   const ref = useRef<HTMLElement>(null);
@@ -23,7 +23,7 @@ export function Desk() {
   const night = dark && !p.papierHell;
   const mood = moodOf(p);
   const zeile = useStore((s) => s.stand?.zeile ?? 0) as number;
-  // Woanders gibt es kein Papier zu sehen, dort wäre die Leiste nur im Weg
+  // Where else there is no paper to see, there the bar would only be in the way
   const view = useStore((s) => (s.path ? s.view : 'schreiben'));
   useEffect(() => { if (!['schreiben', 'karten', 'recherche'].includes(view)) closeModal(); }, [view]);
   useEffect(() => { const old = document.activeElement as HTMLElement | null; ref.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.focus({ preventScroll: true }); return () => old?.focus?.(); }, []);

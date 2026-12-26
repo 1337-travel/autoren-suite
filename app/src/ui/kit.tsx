@@ -2,7 +2,7 @@ import { ArrowLeft, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { get, set, useStore } from '../store';
 import { getLang, t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 
 export function IB({ title, on, children, ...p }: { title: string; on?: boolean; children: ReactNode } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return <button type="button" className={`ib${on ? ' an' : ''}`} title={title} aria-label={title} aria-pressed={on} onMouseDown={(e) => e.preventDefault()} {...p}>{children}</button>;
@@ -30,7 +30,7 @@ export function MenuHost() {
     el.style.top = `${Math.max(6, Math.min(m.y, innerHeight - r.height - 8))}px`;
     el.querySelector<HTMLElement>('button:not(:disabled)')?.focus({ preventScroll: true });
     const off = (e: Event) => { if (!el.contains(e.target as Node)) setM(null); };
-    // Esc schließt auch dann, wenn der Fokus woanders liegt
+    // Esc closes even if the focus is elsewhere
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !el.contains(e.target as Node)) { e.stopPropagation(); setM(null); } };
     const t0 = setTimeout(() => addEventListener('mousedown', off));
     document.addEventListener('keydown', esc, true);
@@ -66,13 +66,13 @@ export function Modal({ title, children, foot, wide, onClose = closeModal }: { t
     const old = document.activeElement as HTMLElement | null;
     const first = ref.current?.querySelector<HTMLElement>('[autofocus], .inhalt input, .inhalt textarea, .inhalt select, .inhalt button') ?? ref.current;
     first?.focus();
-    // Verschwindet der fokussierte Knopf, landet der Fokus auf der Seite. Esc muss trotzdem schließen.
+    // If the focused button disappears, the focus lands on the page. Esc still has to close.
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && document.activeElement === document.body) { e.stopPropagation(); close.current(); } };
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('keydown', esc); old?.focus?.(); };
   }, []);
   const key = (e: React.KeyboardEvent) => {
-    // Schließt die Eingabetaste das Fenster, soll sie nicht noch den Knopf auslösen, der den Fokus zurückbekommt
+    // If the input key closes the window, it should not trigger the button that gets the focus back
     if (e.key === 'Enter' && (e.target as HTMLElement).matches('input') && !(e.target as HTMLElement).closest('form')) e.preventDefault();
     if (e.key === 'Escape') { e.stopPropagation(); onClose(); }
     if (e.key !== 'Tab') return;
@@ -90,23 +90,23 @@ export function Modal({ title, children, foot, wide, onClose = closeModal }: { t
     </div>
   );
 }
-/** Ein einzelner Name wird abgefragt. */
+/** A single name is queried. */
 export function Ask({ data }: { data: any }) {
   const [v, setV] = useState<string>(data.value ?? '');
   const go = () => { if (v.trim()) { closeModal(); data.run(v.trim()); } };
   return <Modal title={data.title} foot={<><button className="btn" onClick={closeModal}>{t('Abbrechen')}</button><button className="btn haupt" disabled={!v.trim()} onClick={go}>{data.ok}</button></>}><label className="feld"><span>{data.label}</span><input value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && go()} /></label></Modal>;
 }
-/** Rückfrage vor Endgültigem. */
+/** Question before final. */
 export const confirm = (title: string, text: string, label: string, run: () => void) => set({ modal: { name: 'frage', data: { title, text, label, run } } });
 export function Confirm({ data }: { data: any }) {
   return <Modal title={data.title} foot={<><button className="btn" onClick={closeModal}>{t('Abbrechen')}</button><button className="btn haupt" onClick={() => { closeModal(); data.run(); }}>{data.label}</button></>}><p>{data.text}</p></Modal>;
 }
-/** Inhalt einer Seite in lesbarer Breite. Der Rollbalken bleibt dabei am Rand. */
+/** Content of a page in legible width. The scroll bar remains at the edge. */
 export const breit = (px: number) => ({ '--breit': `${px}px` }) as CSSProperties;
 export function F({ l, children, hint, schmal }: { l: string; children: ReactNode; hint?: string; schmal?: boolean }) {
   return <label className={schmal ? 'feld schmal' : 'feld'}><span>{l}</span>{children}{hint && <span className="klein">{hint}</span>}</label>;
 }
-/** Textfeld, das beim Verlassen oder nach kurzer Pause speichert. */
+/** Text field that saves when leaving or after a short break. */
 export function Edit({ value, onSave, area, rows, ...p }: { value: string | undefined | null; onSave: (v: string) => void; area?: boolean; rows?: number; placeholder?: string; className?: string; style?: CSSProperties; type?: string; 'aria-label'?: string; list?: string; readOnly?: boolean }) {
   const [v, setV] = useState(value ?? '');
   const cur = useRef(v);
@@ -138,7 +138,7 @@ export function Check({ l, v, on, off }: { l: string; v: boolean; on: (v: boolea
 export function Sel({ v, on, o, ...p }: { v: string; on: (v: string) => void; o: [string, string][] } & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange'>) {
   return <select value={v} onChange={(e) => on(e.target.value)} {...p}>{o.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>;
 }
-/** `leer`: Null heißt hier „nichts eingetragen“, dann bleibt das Feld leer und zeigt diesen Hinweis. */
+/** With leer, display the placeholder instead of a zero value. */
 export function Num({ v, on, min, max, step, l, leer }: { v: number; on: (v: number) => void; min?: number; max?: number; step?: number; l?: string; leer?: string }) {
   const show = (x: number) => (leer !== undefined && !x ? '' : String(x));
   const [s, setS] = useState(show(v));
@@ -154,19 +154,19 @@ export function Checks({ v }: { v: [string, string][] }) {
   return <div className="pruef klein">{v.map(([k, x], i) => <div key={i}><b className={k} aria-label={k}>{I[k]}</b><span>{te(x)}</span></div>)}</div>;
 }
 
-/** Kürzel und Farbe für Mitarbeitende: gleicher Name, gleiche Farbe auf allen Geräten. */
+/** Acronym and colour for employees: same name, same color on all devices. */
 export const initials = (n: string) => (n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((x) => [...x][0].toUpperCase()).join('');
 export const tone = (n: string) => `var(--p${([...(n || '?')].reduce((a, c) => (a * 31 + c.codePointAt(0)!) >>> 0, 7) % 5) + 1})`;
-/** Wochentage zum Anklicken, Montag zuerst. */
+/** Weekdays to click on, Monday first. */
 export function Weekdays({ v, on }: { v: number[]; on: (v: number[]) => void }) {
   const n = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i, 12));
   return <div className="tage">{n.map((d, i) => <button key={i} type="button" aria-pressed={v.includes(i)} title={d.toLocaleDateString(getLang(), { weekday: 'long' })} onClick={() => on(v.includes(i) ? v.filter((x) => x !== i) : [...v, i])}>{d.toLocaleDateString(getLang(), { weekday: 'short' }).slice(0, 2)}</button>)}</div>;
 }
 
-/** Überschrift einer Seite mit einem Satz, wozu sie da ist. */
+/** Title of a page with a sentence for which it is there. */
 export const Head = ({ h, p }: { h: string; p: string }) => <div className="seitenkopf"><h2>{h}</h2><p className="leise">{p}</p></div>;
 
-/** Überschrift mit Weg zurück zur Übersicht: „← Recherche › Ein Ort“ */
+/** Headline with way back to overview: "← Research › A place */
 export function Pfad({ root, back, name, children }: { root: string; back: () => void; name?: string; children?: ReactNode }) {
   return <div className="pfad"><button className="btn" onClick={back} title={t('Zurück zur Übersicht')}><ArrowLeft size={16} />{root}</button>{name && <h2 className="kurz">{name}</h2>}{children}</div>;
 }

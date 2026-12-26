@@ -1,4 +1,4 @@
-//! Datei für Testleser: eine einzelne HTML-Seite, ohne Server. Rückmeldungen kommen als kleine Datei zurück.
+//! Test reader file: a single HTML page, without server. Feedback comes back as a small file.
 use crate::{import::root, write_file, App, A};
 use anyhow::{anyhow, bail, Context, Result};
 use serde_json::{json, Value};
@@ -69,7 +69,7 @@ impl R {
         }
     }
 }
-/// AES-256-GCM, weil Browser genau das ohne Zusatz können. `was` trennt Buch und Antwort.
+/// Browsers support AES-256-GCM natively. The was field distinguishes a book from a reply.
 fn lock(k: &[u8; 32], was: &str, b: &[u8]) -> Result<Vec<u8>> {
     use aes_gcm::{aead::{Aead, Payload}, Aes256Gcm, KeyInit, Nonce};
     let n: [u8; 12] = crate::sync::rnd()?;
@@ -90,9 +90,9 @@ fn portal_of(v: &Value) -> Result<crate::remote::Portal> {
     let s = |k: &str| v[k].as_str().unwrap_or("").to_string();
     crate::remote::Portal::new(&s("server"), s("id"), s("zugang"))
 }
-const PAGE: &str = include_str!("testleser.html");
+const PAGE: &str = include_str!("beta_reader.html");
 
-/// n-ter Textblock als veränderliche Referenz
+/// n-ter Textblock as variable reference
 fn nth<'a>(n: &'a mut Node, k: &mut usize, want: &dyn Fn(usize, &Node) -> bool) -> Option<&'a mut Node> {
     if n.is_textblock() {
         let i = *k;
@@ -115,7 +115,7 @@ impl App {
                 write_file(Path::new(a.s("path")?), page.as_bytes())?;
                 Ok(json!({"path": a.s("path")?, "size": page.len(), "words": words}))
             }
-            // Leseprobe verschlüsselt auf den eigenen Server legen
+            // Set read sample encrypted on your own server
             "publish" => {
                 let (page, words) = self.reader_page(a, true)?;
                 let r = crate::remote::portal_create(a.s("server")?, a.so("invite").unwrap_or(""))?;
@@ -132,7 +132,7 @@ impl App {
                 let pid = self.with(|p| Ok(p.meta("project_id").unwrap_or_default()))?;
                 Ok(json!(self.prefs()["portale"][&pid].as_array().into_iter().flatten().map(|v| json!({"id": v["id"], "name": v["name"], "datum": v["datum"], "woerter": v["woerter"], "antworten": v["anzahl"].as_u64().unwrap_or(0), "link": format!("{}/l/{}#{}", v["server"].as_str().unwrap_or(""), v["id"].as_str().unwrap_or(""), v["schluessel"].as_str().unwrap_or(""))})).collect::<Vec<_>>()))
             }
-            // Neue Rückmeldungen aller Leseproben holen
+            // Get new feedback from all reading samples
             "fetch" => {
                 let pid = self.with(|p| Ok(p.meta("project_id").unwrap_or_default()))?;
                 let mut all = self.prefs()["portale"][&pid].as_array().cloned().unwrap_or_default();
@@ -144,7 +144,7 @@ impl App {
                         if v["gelesen"].as_array().is_some_and(|g| g.contains(&json!(n))) {
                             continue;
                         }
-                        // Den Link kennt jeder Leser: Unlesbares wird übersprungen, nicht gemeldet
+                        // Every reader knows the link: Unreadables are skipped, not reported
                         if let Some(x) = open(&k, "antwort", &r.answer(&n)?).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) {
                             if let Ok(y) = self.reader_take(&x) {
                                 out.push(y);
@@ -217,7 +217,7 @@ impl App {
                 }
                 r.out.push_str("</section>\n");
                 let qs: Vec<String> = a.so("questions").unwrap_or("").lines().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect();
-                // `</` in eingebetteten Daten entschärfen
+                // Escape closing tags in embedded data.
                 let data = json!({"project": pid, "title": b.title, "author": b.author, "questions": qs, "portal": portal, "round": chrono::Local::now().format("%Y-%m-%d").to_string()}).to_string().replace("</", "<\\/");
                 let page = PAGE.replace("%LANG%", &e(&b.lang)).replace("%TITEL%", &e(&b.title)).replace("%AUTOR%", &e(&b.author)).replace("%GRUSS%", &e(a.so("greeting").unwrap_or("")).replace('\n', "<br>")).replace("%HINWEIS%", if portal { "Deine Anmerkungen bleiben in diesem Browser, bis du auf „Rückmeldung senden“ klickst. Dann gehen sie verschlüsselt an die Autorin oder den Autor." } else { "Deine Anmerkungen bleiben in diesem Browser gespeichert, bis du sie am Ende als Datei zurückschickst. Es wird nichts ins Internet übertragen." }).replace("%NAV%", &nav).replace("%DATEN%", &data).replace("%TEXT%", &r.out);
                 Ok((page, b.words() as usize))
@@ -250,7 +250,7 @@ impl App {
                     for (s, l) in by {
                         let mut node = p.scene_node(&s)?;
                         for x in l {
-                            // Gleicher Wortlaut zuerst, sonst gleiche Stelle
+                            // Same wording first, otherwise same place
                             let hash = x.1.clone();
                             let same = nth(&mut node, &mut 0, &|_, b| h(&b.plain()) == hash).is_some();
                             let bn = x.0;
@@ -267,7 +267,7 @@ impl App {
                         texts.push((s, node));
                     }
                     p.set_scenes("Rückmeldung einlesen", texts)?;
-                    // Antworten auf Fragen und Verwaistes in eine Notiz
+                    // Answers to questions and orphans in a note
                     let mut note = vec![];
                     for q in v["answers"].as_array().into_iter().flatten() {
                         if let (Some(f), Some(t)) = (q["question"].as_str(), q["text"].as_str().filter(|t| !t.trim().is_empty())) {

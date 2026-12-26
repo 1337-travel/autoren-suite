@@ -4,7 +4,7 @@ import { t } from '../i18n';
 import { get, scenes, set, useStore, walk } from '../store';
 import { Check, Sel } from './kit';
 
-/** Eingabefenster an Fußnoten, Belegen, Registereinträgen, Querverweisen und Bildern. */
+/** Input windows on footnotes, receipts, register entries, cross references and images. */
 export function Atoms() {
   const [a, setA] = useState<{ view: EditorView; pos: number } | null>(null);
   const [v, setV] = useState<any>({});

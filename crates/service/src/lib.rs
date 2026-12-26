@@ -1,32 +1,45 @@
-//! Dienst: `App::call("befehl", {…})` bedient Desktop-Programm und Testserver gleich.
+//! The desktop app and test server share the App::call("befehl", {…}) interface.
 mod bridge;
+#[path = "books.rs"]
 pub mod buecher;
 mod export;
 mod grammar;
+#[path = "phone.rs"]
 mod handy;
 mod import;
+#[path = "catalog.rs"]
 mod katalog;
+#[path = "store.rs"]
 mod laden;
+#[path = "read.rs"]
 pub mod lesen;
+#[path = "more.rs"]
 mod mehr;
+#[path = "open_projects.rs"]
 mod offen;
+#[path = "message.rs"]
 mod meldung;
+#[path = "writing_log.rs"]
 mod protokoll;
 mod reader;
 mod remote;
 mod recover;
 pub mod report;
+#[path = "fonts.rs"]
 mod schriften;
 mod series;
 mod spell;
 mod sync;
 pub mod thes;
+#[path = "migration.rs"]
 mod umzug;
 mod update;
 pub mod extra;
 mod voice;
+#[path = "preview.rs"]
 mod vorschau;
 mod web;
+#[path = "workbench.rs"]
 mod werkbank;
 
 use anyhow::{anyhow, bail, Context, Result};
@@ -41,12 +54,12 @@ use suite_core::{diff, Node};
 #[derive(Default)]
 pub struct State {
     pub p: Option<Project>,
-    /// Word-Rückgabe, die auf Bestätigung wartet
+    /// Word return waiting for confirmation
     pub word: Option<import::Pending>,
 }
 pub struct App {
     st: Mutex<State>,
-    /// Letzter Satzlauf für die Vorschau
+    /// Last movement run for the preview
     set: Mutex<Vec<suite_typeset::pdf::Set>>,
     cfg: PathBuf,
     prefs: Mutex<Value>,
@@ -54,16 +67,16 @@ pub struct App {
     up: update::Progress,
     sp: spell::Spell,
     publisher: String,
-    /// Dieses laufende Programm
+    /// This current programme
     run_id: String,
     held: Mutex<offen::Held>,
     ph: handy::Phone,
-    /// Zuletzt gebautes E-Book für die Gerätevorschau
+    /// Last built e-book for the device preview
     ebook: Mutex<Vec<u8>>,
     regal: buecher::Regal,
 }
 
-/// Bequemer Zugriff auf Argumente.
+/// Comfortable access to arguments.
 pub struct A<'a>(pub &'a Value);
 impl<'a> A<'a> {
     pub fn s(&self, k: &str) -> Result<&'a str> {
@@ -122,11 +135,11 @@ impl App {
     pub fn new(cfg: &Path) -> App {
         App::signed_by(cfg, update::PUBLISHER)
     }
-    /// Wie `new`, aber mit einem anderen Herausgeber-Schlüssel (für Tests).
+    /// Like new, with a publisher key override for tests.
     pub fn signed_by(cfg: &Path, publisher: &str) -> App {
         std::fs::create_dir_all(cfg).ok();
         report::watch(cfg);
-        if let Ok(d) = std::fs::read_to_string(cfg.join("druckdaten.json")) {
+        if let Ok(d) = std::fs::read_to_string(cfg.join("print_data.json")) {
             suite_typeset::layout::set_print_data(&d);
         }
         let prefs = std::fs::read(cfg.join("einstellungen.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(json!({}));
@@ -159,7 +172,7 @@ impl App {
     fn remember(&self, dir: &Path, title: &str) -> Result<()> {
         let mut r = self.prefs()["recent"].as_array().cloned().unwrap_or_default();
         let d = dir.to_string_lossy().to_string();
-        // Was das Regal schon über das Buch weiß, bleibt erhalten
+        // What the shelf already knows about the book remains
         let mut e = r.iter().position(|x| x["path"] == json!(d)).map(|i| r.remove(i)).filter(Value::is_object).unwrap_or(json!({}));
         e["path"] = json!(d);
         e["title"] = json!(title);
@@ -197,9 +210,9 @@ impl App {
             "backup_dir": self.backup_dir(p).to_string_lossy(),
         }))
     }
-    /// Vor dem Schließen des Programms: Tagesstand und Sicherung.
+    /// Before closing the program: day stand and backup.
     pub fn shutdown(&self) {
-        // Last resort when the OS is already shutting down.
+        // Last resort when the OS is already shutdown down.
         let _ = self.shutdown_checked(false);
     }
     pub fn shutdown_checked(&self, skip_backup: bool) -> Result<()> {
@@ -220,7 +233,7 @@ impl App {
         Ok(())
     }
 
-    /// Eingeladene für Lektorat und Kommentare ändern weder Gliederung noch Einstellungen.
+    /// Invited for review and comments do not change any layout or settings.
     fn guest(&self, cmd: &str, a: &A) -> Result<()> {
         let writes = matches!(cmd, "werkbank.mischen" | "node.create" | "node.update" | "node.move" | "node.trash" | "node.purge" | "node.duplicate" | "undo" | "redo" | "scene.set" | "scene.split" | "scene.merge" | "scene.resolve" | "snap.restore" | "recover.take" | "katalog.more" | "pass.resolve" | "sync.setup" | "sync.password" | "sync.renew" | "sync.invite" | "sync.uninvite")
             || (matches!(cmd, "coll.put" | "coll.delete") && a.so("name") != Some("comments") && a.so("id") != Some("local"))
@@ -239,10 +252,10 @@ impl App {
         let ok = Ok(json!(true));
         self.guest(cmd, &a)?;
         match cmd {
-            // ---------- Programm ----------
+            // ---------- Programme ---------
             "app.info" => Ok(json!({"version": env!("CARGO_PKG_VERSION"), "prefs": self.prefs(), "open": self.lock().p.is_some(), "home": home(), "os": std::env::consts::OS})),
             "app.prefs" => self.set_prefs(args),
-            // Fehlerprotokoll: nur lokal, ohne Textinhalte
+            // Error protocol: only local, without text content
             "report.add" => {
                 report::add(&self.cfg.join("fehler.log"), &format!("Oberfläche {}  {}", a.so("where").unwrap_or("").chars().take(300).collect::<String>(), report::scrub(a.s("what")?)));
                 ok
@@ -260,7 +273,7 @@ impl App {
                 std::fs::remove_file(self.cfg.join("fehler.log")).ok();
                 ok
             }
-            // ---------- Projekt ----------
+            // ----------- Project ---------
             "project.create" => {
                 let title = a.s("title")?.trim();
                 if title.is_empty() {
@@ -280,12 +293,12 @@ impl App {
                 self.open_set(p)
             }
             "project.demo" => self.demo(&a),
-            // Berichte ohne Buchtext: die Oberfläche schickt die Bausteine
+            // Reports without book text: the interface sends the building blocks
             "export.report" => {
                 write_file(Path::new(a.s("path")?), &suite_typeset::report::report(&args["doc"])?)?;
                 ok
             }
-            // Fertigen Text der Oberfläche speichern (Codex als Webseite)
+            // Save finished text of the interface (codex as web page)
             "export.file" => {
                 write_file(Path::new(a.s("path")?), a.s("text")?.as_bytes())?;
                 ok
@@ -332,7 +345,7 @@ impl App {
                 }
                 Ok(o)
             }
-            // Startseite: Stand des offenen Buchs merken, Buch aus dem Regal nehmen (die Dateien bleiben)
+            // Home: Stand of the open book remember, remove book from the shelf (the files remain)
             "shelf.put" => {
                 let d = self.lock().p.as_ref().map(|p| p.dir.to_string_lossy().to_string()).ok_or_else(|| anyhow!("Kein Projekt geöffnet."))?;
                 let mut r = self.prefs()["recent"].as_array().cloned().unwrap_or_default();
@@ -366,7 +379,7 @@ impl App {
                 v.sort_by_key(|x| -x["ts"].as_i64().unwrap_or(0));
                 Ok(json!(v))
             }
-            // Alle Sicherungen, auch ohne geöffnetes Projekt. Zuerst die, deren Name zum Ordner passt.
+            // All backups, even without an open project. First the one whose name matches the folder.
             "backup.find" => {
                 let dir = a.so("dir").unwrap_or("");
                 let folder = Path::new(dir).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
@@ -391,7 +404,7 @@ impl App {
                 project::restore_backup(&f, &dir)?;
                 self.open_set(Project::open(&dir)?)
             }
-            // Projektordner umziehen: kopieren, prüfen, öffnen. Der alte Ordner bleibt liegen.
+            // Move project folder: copy, check, open. The old folder remains in place.
             "project.move" => {
                 let parent = PathBuf::from(a.s("parent")?);
                 if let Some(c) = project::cloud_folder(&parent) {
@@ -413,7 +426,7 @@ impl App {
                 let d = PathBuf::from(a.s("dir")?);
                 Ok(json!({"files": self.with(|p| p.write_mirror(&d))?}))
             }
-            // ---------- Binder ----------
+            // ------------ Binders --------
             "node.create" => self.with(|p| Ok(json!(p.node_create(a.so("parent"), a.0.get("index").and_then(|i| i.as_u64()).map(|i| i as usize), a.s("kind")?, a.so("title").unwrap_or(""), a.v("extra"))?))),
             "node.update" => self.with(|p| p.node_update(&a.ids("ids"), a.v("patch"))).and(ok),
             "node.move" => self.with(|p| p.node_move(&a.ids("ids"), a.so("parent"), a.i("index", 0) as usize)).and(ok),
@@ -422,12 +435,12 @@ impl App {
             "node.duplicate" => self.with(|p| import::duplicate(p, a.s("id")?)).map(|i| json!(i)),
             "undo" => self.with(|p| p.undo()).map(|v| json!(v)),
             "redo" => self.with(|p| p.redo()).map(|v| json!(v)),
-            // ---------- Text ----------
+            // ---------- Text ---------
             "scene.state" => self.with(|p| Ok(json!(B64.encode(p.scene_state(a.s("id")?, None)?)))),
             "scene.update" => {
                 let d = a.data("data")?;
                 self.with(|p| {
-                    // Gäste ändern den Text nicht selbst: Lektorat schlägt vor, Kommentierende lassen ihn ganz in Ruhe
+                    // Guests don't change the text themselves: Lektorat suggests, commentators leave him alone
                     let role = p.meta("rolle").unwrap_or_default();
                     if matches!(role.as_str(), "lektorat" | "kommentar") {
                         let id = a.s("id")?;
@@ -454,7 +467,7 @@ impl App {
             }
             "scene.split" => self.with(|p| Ok(json!(p.scene_split(a.s("id")?, a.i("block", 0) as usize, a.so("title").unwrap_or(""))?))),
             "scene.merge" => self.with(|p| p.scene_merge(&a.ids("ids"))).and(ok),
-            // Vorgeschlagene Änderungen annehmen oder ablehnen
+            // Accept or reject proposed changes
             "scene.resolve" => self.with(|p| {
                 let mut only = a.list("only");
                 let acc = a.b("accept");
@@ -483,7 +496,7 @@ impl App {
                 }
                 Ok(Value::Object(o))
             }),
-            // Offene Vorschläge nach Person
+            // Open proposals by person
             "scene.authors" => self.with(|p| {
                 let mut o: std::collections::BTreeMap<String, (usize, Vec<String>)> = Default::default();
                 for (_, m) in p.manuscript(false)? {
@@ -496,11 +509,11 @@ impl App {
                 }
                 Ok(json!(o.into_iter().map(|(n, c)| json!({"name": n, "count": c.0, "scenes": c.1})).collect::<Vec<_>>()))
             }),
-            // ---------- Sammlungen ----------
+            // ---------- Collections ---------
             "coll.get" => self.with(|p| Ok(p.collection(a.s("name")?))),
             "coll.put" => self.with(|p| Ok(json!(p.collection_put(a.s("name")?, a.so("id").unwrap_or(""), a.v("patch"), a.b("replace"))?))),
             "coll.delete" => self.with(|p| p.collection_delete(a.s("name")?, &a.ids("ids"))).and(ok),
-            // ---------- Codex ----------
+            // ---------- Codex ---------
             "codex.scan" => self.with(|p| {
                 let m = Matcher::new(&p.collection("codex"));
                 let mut o = Map::new();
@@ -527,11 +540,11 @@ impl App {
                 }
                 Ok(Value::Object(o))
             }),
-            // Letzte Nennung vor einer Szene
+            // Last mention before a scene
             "codex.last" => self.with(|p| {
                 let want = a.s("id")?;
                 let all = p.collection("codex");
-                // Nur dieser Eintrag, sonst wäre die Suche in langen Büchern träge
+                // Only this entry, otherwise the search would be sluggish in long books
                 let mut one = Map::new();
                 one.insert(want.to_string(), all[want].clone());
                 let m = Matcher::new(&Value::Object(one));
@@ -549,7 +562,7 @@ impl App {
                 }
                 Ok(Value::Null)
             }),
-            // Jede Nennung eines Eintrags mit Umfeld und dem Wortlaut, in der Reihenfolge des Buchs
+            // Any mention of an entry with environment and wording, in the order of the book
             "codex.mentions" => self.with(|p| {
                 let want = a.s("id")?;
                 let all = p.collection("codex");
@@ -576,10 +589,10 @@ impl App {
                 }
                 Ok(json!({"hits": o, "forms": forms}))
             }),
-            // ---------- Suche und Ersetzen ----------
+            // ---------- Search and replace ---------
             "search" => self.with(|p| p.search(a.s("q")?, a.i("limit", 60) as usize)),
             "refactor" => self.with(|p| p.refactor(a.s("find")?, a.so("replace").unwrap_or(""), a.b("regex"), a.b("case"), a.b("whole"), a.b("meta"), a.list("scenes"), a.b("apply"))),
-            // ---------- Stände ----------
+            // ----------- Stands --------
             "snap.create" => self.with(|p| Ok(json!(p.snapshot_create(a.so("scene"), a.so("name").unwrap_or(""), a.so("kind").unwrap_or("hand"))?))),
             "snap.list" => self.with(|p| p.snapshots(a.so("scene"))),
             "snap.data" => self.with(|p| p.snapshot_data(a.s("id")?)),
@@ -599,7 +612,7 @@ impl App {
                 Ok(serde_json::to_value(diff::docs(&x, &y))?)
             }),
             "diff.words" => Ok(serde_json::to_value(diff::words(a.s("a")?, a.s("b")?))?),
-            // ---------- Medien ----------
+            // ----------- Media ---------
             "media.add" => {
                 let (name, d) = match a.so("path") {
                     Some(f) => (Path::new(f).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), std::fs::read(f).context("Datei kann nicht gelesen werden")?),
@@ -615,7 +628,7 @@ impl App {
             }
             "media.list" => self.with(|p| Ok(json!(p.media_list()?.into_iter().map(|(s, n, m, z)| json!({"sha": s, "name": n, "mime": m, "size": z})).collect::<Vec<_>>()))),
             "index.text" => self.with(|p| p.index_text(a.s("ref")?, a.so("kind").unwrap_or("datei"), a.so("title").unwrap_or(""), a.s("body")?)).and(ok),
-            // ---------- Stil ----------
+            // ---------- Style ---------
             "style.focus" => {
                 let lang = a.so("lang").unwrap_or("de").to_string();
                 let kind = a.s("kind")?.to_string();
@@ -630,7 +643,7 @@ impl App {
             }
             "style.analyze" => {
                 let mut o: suite_style::Opts = serde_json::from_value(a.v("opts").clone()).unwrap_or_default();
-                // Namen aus dem Codex sind keine Wiederholungsfehler
+                // Names from the codex are not repeat errors
                 for e in self.with(|p| Ok(p.collection("codex")))?.as_object().into_iter().flat_map(|m| m.values()) {
                     for w in [&e["name"], &e["aliases"]].iter().filter_map(|x| x.as_str()).flat_map(|s| s.split([' ', ',', ';'])).filter(|w| w.chars().count() > 2) {
                         let w = w.to_lowercase();
@@ -654,7 +667,7 @@ impl App {
                 for (f, x) in r.findings.iter().zip(v["findings"].as_array_mut().unwrap()) {
                     let u: Vec<u16> = blocks[f.block].encode_utf16().skip(f.from).take((f.to - f.from).min(120)).collect();
                     x["word"] = json!(String::from_utf16_lossy(&u));
-                    // Der Satz ringsum, damit man die Stelle in einer Liste versteht
+                    // The sentence all around to understand the place in a list
                     let all: Vec<u16> = blocks[f.block].encode_utf16().collect();
                     let (a, b) = (f.from.min(all.len()), f.to.min(all.len()));
                     let vor = String::from_utf16_lossy(&all[a.saturating_sub(70)..a]);
@@ -677,7 +690,7 @@ impl App {
                 let lang = a.so("lang").unwrap_or("de");
                 let mut l = suite_style::frequencies(&t, lang, a.i("top", 200) as usize);
                 if let Some(d) = grammar::german().filter(|_| lang.starts_with("de")) {
-                    // Namen kennt das Lexikon nicht, und sie stehen meist ohne Artikel: „Natalie ging“, aber „die Taschenuhr“
+                    // Names do not know the lexicon, and they usually stand without an article: "Natalie went, but "the pocket watch"
                     let mut n: std::collections::HashMap<String, (usize, usize)> = l.iter().filter(|x| !x.name && x.word.starts_with(char::is_uppercase) && d.unbekannt(&x.word) && d.unbekannt(&x.word.to_lowercase())).map(|x| (x.word.clone(), (0, 0))).collect();
                     for x in &t {
                         let mut davor = String::new();
@@ -694,7 +707,7 @@ impl App {
                 }
                 Ok(json!(l))
             }
-            // Farbe eines Überarbeitungsdurchgangs entfernen, der Text bleibt
+            // Remove color of a revision run, the text remains
             "pass.clear" => self.with(|p| {
                 let lv = a.i("level", 0);
                 let mut v = vec![];
@@ -716,7 +729,7 @@ impl App {
                 p.set_scenes("Durchgang abschließen", v)?;
                 Ok(json!(c))
             }),
-            // Stellen aller Durchgänge, je Szene
+            // Places of all passages, per scene
             "pass.list" => self.with(|p| {
                 let mut o = vec![];
                 for (_, m) in p.manuscript(false)? {
@@ -728,7 +741,7 @@ impl App {
                 }
                 Ok(json!(o))
             }),
-            // Annehmen: Farbe weg. Verwerfen: Text weg. `spots`: Nummern in einer Szene, sonst ganze Durchgänge
+            // Accept to clear color or reject to delete text. spots identifies positions in a scene, otherwise process entire passes.
             "pass.resolve" => self.with(|p| {
                 let (lv, acc) = (a.i("level", 0), a.b("accept"));
                 let only: Option<Vec<(usize, String)>> = a.0["spots"].as_array().map(|v| v.iter().map(|x| (x["index"].as_u64().unwrap_or(u64::MAX) as usize, x["text"].as_str().unwrap_or("").to_string())).collect());
@@ -736,7 +749,7 @@ impl App {
                 for i in a.ids("ids") {
                     let n = p.scene_node(&i)?;
                     let r = suite_core::revise::resolve_passes(&n, &|k, s| match &only {
-                        // Der Text muss noch derselbe sein, sonst hat sich die Szene inzwischen geändert
+                        // The text must still be the same, otherwise the scene has changed by now
                         Some(o) => o.iter().any(|x| x.0 == k && x.1 == s.text).then_some(acc),
                         None => (lv == 0 || s.level == lv).then_some(acc),
                     });

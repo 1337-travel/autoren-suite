@@ -1,5 +1,5 @@
-//! Berichte als PDF: Fortschritt, Szenenanalyse, Figurenblätter, Schreibnachweis.
-//! Die Oberfläche schickt einfache Bausteine, hier entsteht daraus eine gesetzte A4-Seite.
+//! Reports as PDF: progress, scene analysis, figure sheets, proof of writing.
+//! The surface sends simple building blocks, here a set A4 page is created.
 use crate::markup::q;
 use crate::world::W;
 use anyhow::{anyhow, Result};

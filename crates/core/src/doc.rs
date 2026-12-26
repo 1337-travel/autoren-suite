@@ -1,5 +1,5 @@
-//! Dokumentmodell: dieselbe Struktur wie ProseMirror-JSON.
-//! Alle Exporte, Importe und Analysen arbeiten auf diesem Modell.
+//! Document model: the same structure as ProseMirror-JSON.
+//! All exports, imports and analyses work on this model.
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use unicode_segmentation::UnicodeSegmentation;
@@ -92,11 +92,11 @@ impl Node {
     pub fn get_mark(&self, k: &str) -> Option<&Mark> {
         self.marks.iter().find(|m| m.kind == k)
     }
-    /// Block, dessen Inhalt Inline-Knoten sind.
+    /// Block whose contents are inline nodes.
     pub fn is_textblock(&self) -> bool {
         matches!(self.kind.as_str(), "paragraph" | "heading" | "code_block" | "screenplay" | "verse" | "message")
     }
-    /// Sichtbarer Text ohne vorgeschlagene Löschungen, Blöcke mit \n getrennt.
+    /// Visible text without proposed deletions, blocks with \n separated.
     pub fn plain(&self) -> String {
         let mut s = String::new();
         self.collect(&mut s, false);
@@ -105,7 +105,7 @@ impl Node {
         }
         s
     }
-    /// Text einschließlich vorgeschlagener Löschungen.
+    /// Text including proposed deletions.
     pub fn plain_all(&self) -> String {
         let mut s = String::new();
         self.collect(&mut s, true);
@@ -114,8 +114,7 @@ impl Node {
         }
         s
     }
-    /// Text mit gleichen Stellen wie `plain_all`, aber vorgeschlagene Löschungen sind geschwärzt: Sie zählen
-    /// nicht als Wörter und lösen keine Hinweise aus.
+    /// Keep plain_all offsets intact while masking proposed deletions.
     pub fn plain_masked(&self) -> String {
         let mut n = self.clone();
         n.walk_mut(&mut |x| if x.kind == "text" && x.has_mark("del") {
@@ -155,7 +154,7 @@ impl Node {
             c.walk_mut(f);
         }
     }
-    /// Alle Textblöcke in Lesereihenfolge.
+    /// All text blocks in read order.
     pub fn textblocks(&self) -> Vec<&Node> {
         let mut v = Vec::new();
         fn go<'a>(n: &'a Node, v: &mut Vec<&'a Node>) {
@@ -170,7 +169,7 @@ impl Node {
         go(self, &mut v);
         v
     }
-    /// Benachbarte Textknoten mit gleichen Auszeichnungen zusammenfassen.
+    /// Merge adjacent text nodes with the same awards.
     pub fn normalize(&mut self) {
         for c in &mut self.content {
             c.normalize();

@@ -1,4 +1,4 @@
-//! DOCX lesen: Text, Formatierung, Änderungen, Verschiebungen, Kommentare, Notizen, Tabellen, Bilder, Anker.
+//! Read DOCX: text, formatting, changes, shifts, comments, notes, tables, images, anchors.
 use crate::xml::{El, Package, X};
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
@@ -55,7 +55,7 @@ struct R<'a> {
     nums: HashMap<(String, i64), bool>,
     rels: HashMap<String, String>,
     pkg: &'a mut Package,
-    /// Text und, wenn das Lektorat ihn geändert hat, neuer Text mit Angaben zur Änderung
+    /// Text and, if the editor has changed it, new text with details of amendment
     notes: HashMap<(bool, String), (String, Option<(String, Mark)>)>,
     out: Imported,
     open: Vec<(String, String)>,
@@ -201,7 +201,7 @@ pub fn read(bytes: &[u8]) -> Result<Imported> {
         }
     }
     r.comments.clear();
-    // Kommentare
+    // Comments
     let mut ex: HashMap<String, (Option<String>, bool)> = HashMap::new();
     for e in comx.iter().flat_map(|c| c.els()) {
         ex.insert(e.attr("paraId").unwrap_or("").into(), (e.attr("paraIdParent").map(String::from), matches!(e.attr("done"), Some("1" | "true"))));
@@ -341,7 +341,7 @@ impl R<'_> {
         } else {
             Role::Text
         };
-        // Bilder stehen als eigene Blöcke
+        // Pictures stand as their own blocks
         let mut imgs = vec![];
         c.retain(|n| {
             if n.kind == "image" || n.kind == "page_break" {
@@ -376,7 +376,7 @@ impl R<'_> {
                 c.drain(..2);
             }
         }
-        // Marken, die nur aus der Formatvorlage der Überschrift stammen, nicht übernehmen
+        // Don't take over marks that come only from the heading format template
         let jc = ppr.and_then(|x| x.find("w:jc")).and_then(|v| v.attr("val")).unwrap_or("");
         let align = match jc {
             "center" => "center",
@@ -419,7 +419,7 @@ impl R<'_> {
                 n.attrs.insert("fmt_change".into(), v);
             }
         }
-        // Liste?
+        // List?
         let np = ppr.and_then(|x| x.find("w:numPr"));
         let num = np.and_then(|x| {
             let id = x.find("w:numId").and_then(|v| v.attr("val")).unwrap_or("0").to_string();
@@ -462,7 +462,7 @@ impl R<'_> {
         }
     }
 
-    /// Absätze zu Listen, Zitaten und Kästen zusammenfassen.
+    /// Recapitulate paragraphs to lists, quotations and boxes.
     fn flush(&mut self) {
         let v = std::mem::take(&mut self.pending);
         let mut i = 0;
@@ -741,7 +741,7 @@ impl R<'_> {
                         n
                     };
                     let mut n = mk(&t);
-                    // Im Lektorat geänderte Notiz: alte gestrichen, neue eingefügt, beides einzeln entscheidbar
+                    // Note modified in the review: old deleted, new inserted, both individually decisive
                     if let Some((new, who)) = change.filter(|_| n.marks.is_empty()) {
                         let as_kind = |k: &str| Mark { kind: k.into(), attrs: who.attrs.clone() };
                         n.marks.push(as_kind("del"));

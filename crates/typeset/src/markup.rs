@@ -1,4 +1,4 @@
-//! Buch → Typst-Quelltext.
+//! Book → Typest source text.
 use std::collections::BTreeMap;
 use crate::layout::Layout;
 use suite_core::book::Book;
@@ -21,7 +21,7 @@ pub fn q(s: &str) -> String {
     o
 }
 
-/// Sortierschlüssel nach DIN 5007 (1: Lexikon ä=a, 2: Telefonbuch ä=ae).
+/// Sorting keys according to DIN 5007 (1: Encyclopedia ä=a, 2: Phone book ä=ae).
 pub fn sort_key(s: &str, variant: &str) -> String {
     let two = variant.ends_with('2');
     let mut o = String::new();
@@ -42,7 +42,7 @@ pub fn sort_key(s: &str, variant: &str) -> String {
             _ => {}
         }
     }
-    // Bei Gleichstand entscheidet das Original (ä nach a)
+    // In case of balance, the original (e.g. a) decides
     format!("{}\u{1}{}", o.trim(), s)
 }
 
@@ -57,18 +57,18 @@ struct G<'a> {
     cited: bool,
     indexed: bool,
     figs: usize,
-    /// letzte Überschriftenebene und Ebene des Kapitels
+    /// last heading level and chapter level
     hl: i64,
     sp: bool,
     speech: Option<(String, String)>,
-    /// Seitensperre: Block → Seitennummern, die dort beginnen
+    /// Sideblock: Block → Page numbers that start there
     locks: std::collections::HashMap<usize, Vec<String>>,
-    /// Drehbuch: Kennung der laufenden Szene für die Blockanker
+    /// Screenplay: ID of the current scene for the block anchors
     unit: String,
     top: i64,
     de: bool,
     pub warn: Vec<String>,
-    /// Satz in Stücken: Verzeichnisse werden selbst geführt
+    /// Set in pieces: directories are kept themselves
     seg: bool,
     print: bool,
     verse: usize,
@@ -78,14 +78,14 @@ struct G<'a> {
     heads: Vec<Head>,
     pics: Vec<Head>,
 }
-/// Eintrag für Inhalts- und Abbildungsverzeichnis: Ebene, Text, Marke
+/// Entry for content and image directory: level, text, brand
 #[derive(Debug, Clone, PartialEq)]
 pub struct Head {
     pub level: i64,
     pub text: String,
     pub mark: String,
 }
-/// Eintrag aus dem Register eines anderen Stücks oder Bands
+/// Entry from the register of another piece or volume
 #[derive(Debug, Clone, PartialEq)]
 pub struct Reg {
     pub t: String,
@@ -95,35 +95,35 @@ pub struct Reg {
     pub m: bool,
     pub see: String,
     pub r: String,
-    /// Band und Seite
+    /// Volume and page
     pub p: (u32, u32),
 }
-/// Was beim Satz eines Stücks über den Rest des Werks bekannt ist.
+/// What is known in the movement of a piece about the rest of the work.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Known {
-    /// Marke → (Band, Seite)
+    /// Mark → (band, page)
     pub pages: std::collections::HashMap<String, (u32, u32)>,
     pub regs: Vec<Reg>,
 }
-/// Angaben zum Band
+/// Information on the volume
 #[derive(Debug, Clone, Default)]
 pub struct BandInfo {
     pub nr: u32,
     pub of: u32,
     pub title: String,
-    /// Fremde Register aufnehmen
+    /// Record foreign registers
     pub index_all: bool,
     pub index_own: bool,
-    /// Register, die es im ganzen Werk gibt
+    /// Registers that exist throughout the work
     pub regs: Vec<String>,
-    /// Bände mit Titel und Kapiteln für den Überblick
+    /// Volumes with titles and chapters for the overview
     pub overview: Vec<(u32, String, Vec<Head>)>,
 }
 pub struct Part {
     pub src: String,
-    /// Marken, auf die dieses Stück verweist
+    /// Trademarks to which this piece refers
     pub refs: Vec<String>,
-    /// Fußnoten und Abbildungen davor
+    /// Footnotes and figures before
     pub notes: usize,
     pub caps: usize,
     pub index: bool,
@@ -241,7 +241,7 @@ impl G<'_> {
         }
         s
     }
-    /// Überschrift für das Inhaltsverzeichnis vormerken; gibt die Marke im Text zurück.
+    /// Note title for the table of contents; returns the mark in the text.
     fn head(&mut self, level: i64, text: String) -> String {
         let mark = format!("h-{}", self.heads.len());
         self.heads.push(Head { level, text, mark: mark.clone() });
@@ -285,7 +285,7 @@ impl G<'_> {
             }
             "heading" => {
                 let s = self.inline(&n.content);
-                // Ebenen für Lesezeichen und Tags ohne Lücke zählen, Aussehen nach der Ebene im Text
+                // Count levels for bookmarks and tags without a gap, look after the layer in text
                 let style = n.attr_i("level", 2).clamp(2, 5);
                 let lv = (style - 1 + self.top).min(self.hl + 1);
                 self.hl = lv;
@@ -381,7 +381,7 @@ impl G<'_> {
                 }
             }
             "screenplay" => {
-                // Überarbeitete Zeilen: Sternchen am rechten Rand wie im Produktionsdrehbuch
+                // Revised lines: Asterisk on the right as in production script
                 let mut s = self.inline(&n.content);
                 if self.sp && n.content.iter().any(|c| c.has_mark("revision")) {
                     s.push_str("#sternchen");
@@ -403,13 +403,13 @@ impl G<'_> {
             _ => self.blocks(&n.content, false),
         }
     }
-    /// Rede einer Figur als Einheit: Bei Seitenwechsel stehen (MEHR) und der Name mit (FORTS.).
+    /// Speech of a figure as unit: When changing sides (Mehr) and the name with (FORTS.).
     fn close_speech(&mut self) {
         if let Some((n, b)) = self.speech.take() {
             self.out.push_str(&if b.is_empty() { format!("#sp-figur[{n}]\n\n") } else { format!("#sp-rede([{n}], [{b}])\n\n") });
         }
     }
-    /// Kapitelanfang mit Initiale oder Kapitälchen.
+    /// Chapter beginning with initials or capitules.
     fn opening(&mut self, n: &Node) -> String {
         let mut c = n.content.clone();
         let Some(f) = c.first_mut().filter(|f| f.kind == "text" && f.marks.is_empty()) else { return self.inline(&n.content) };
@@ -422,7 +422,7 @@ impl G<'_> {
                     break;
                 }
             }
-            // Der erste Textlauf muss zwei Zeilen neben der Initiale füllen können
+            // The first run must be able to fill two lines next to the initials
             if t.chars().count() > 230 {
                 let cap = t[..e].to_string();
                 let w: Vec<String> = t[e..].split(' ').map(q).collect();
@@ -474,7 +474,7 @@ impl G<'_> {
 }
 
 pub struct Out {
-    /// Vorspann mit allen Festlegungen, gilt für jedes Stück
+    /// The preamble with all the provisions shall apply to each piece.
     pub head: String,
     pub parts: Vec<Part>,
     pub heads: Vec<Head>,
@@ -490,14 +490,14 @@ pub struct Geo {
     pub bottom: f64,
     pub bleed: f64,
     pub print: bool,
-    /// Leere Seiten am Ende
+    /// Empty pages at the end
     pub fill: u32,
-    /// Seiten im Ganzen, für ein Bild über den Farbschnitt
+    /// Pages as a whole, for an image about the color section
     pub total: u32,
-    /// Seiten in den Bänden davor
+    /// Pages in the volumes before
     pub start: u32,
 }
-/// Farbe für Typst: im Druck CMYK, sonst wie angegeben.
+/// Type color: CMYK in print, otherwise as specified.
 fn color(hex: &str, print: bool) -> Option<String> {
     let v = u32::from_str_radix(hex.strip_prefix('#')?, 16).ok().filter(|_| hex.len() == 7)?;
     if !print {
@@ -508,7 +508,7 @@ fn color(hex: &str, print: bool) -> Option<String> {
     let f = |x: f64| if k >= 1.0 { 0.0 } else { (1.0 - x - k) / (1.0 - k) * 100.0 };
     Some(format!("cmyk({:.0}%, {:.0}%, {:.0}%, {:.0}%)", f(c[0]), f(c[1]), f(c[2]), k * 100.0))
 }
-/// Hilfen für Verweise und Verzeichnisse. Stehen hinter `fern`, `regfern` und `band`, weil sie diese Werte festhalten.
+/// Define reference and index helpers after fern, regfern and band so they capture their values.
 const TAIL: &str = r##"#let zahl(p) = if p == 0 { "000" } else { str(p) }
 #let verweis(z, v, t) = context {
   let a = query(label(z))
@@ -557,7 +557,7 @@ pub(crate) fn prelude(p: &Part, band: u32, known: &Known, regs: &[Reg], skip: bo
     o
 }
 impl Out {
-    /// Alles in einem Dokument
+    /// All in one document
     pub fn main(&self) -> String {
         let mut o = self.head.clone();
         o.push_str("#let fern = (:)\n#let regfern = ()\n#let band = 0\n");
@@ -569,7 +569,7 @@ impl Out {
     }
 }
 
-/// Vor diesen Blöcken kann im Drehbuch eine Seite beginnen (nicht mitten in einer Rede).
+/// Before these blocks a page can start in the script (not in the middle of a speech).
 pub(crate) fn anchors(n: &Node) -> bool {
     !(n.kind == "screenplay" && matches!(n.attr("kind"), "dialogue" | "paren"))
 }
@@ -578,7 +578,7 @@ fn script_head(l: &Layout) -> String {
     if l.locked.is_empty() {
         return format!("context {{ if counter(page).get().first() > 1 {{ [#{rev} #h(1fr) #counter(page).display().] }} }}");
     }
-    // Seitennummern der gesperrten Fassung: Überhang wird 12A, 12B; Weggefallenes 12-13. Zwischen 12 und 12A liegt A12A. I und O bleiben aus.
+    // Page numbers of the blocked version: Overhang will be 12A, 12B; fallen away 12-13. Between 12 and 12A is A12A. I and O remain out.
     format!(
         r##"context {{
   let m = query(<gs>)
@@ -607,7 +607,7 @@ fn script_head(l: &Layout) -> String {
 }}"##
     )
 }
-/// Prüfsumme eines Blocks (FNV-1a über Art und Text).
+/// checksum of a block (FNV-1a about type and text).
 pub(crate) fn mark_of(n: &Node) -> u32 {
     let mut h = 0x811c9dc5u32;
     for b in n.attr("kind").bytes().chain([0]).chain(n.plain().trim().bytes()) {
@@ -615,21 +615,21 @@ pub(crate) fn mark_of(n: &Node) -> u32 {
     }
     h
 }
-/// Gesperrte Seitenanfänge im heutigen Text wiederfinden. Weggefallene Seiten gehen an die Stelle davor.
+/// Find locked page beginnings in today's text. Fallen pages go to the place before it.
 ///
-/// Überschriften und Namen wiederholen sich im Drehbuch ständig. Deshalb zählt nicht die Zeile allein, sondern was danach kommt.
+/// Headlines and names are repeated in the script all the time. That's why it doesn't count on the line alone, but what comes after that.
 fn find_locks(b: &Book, l: &Layout) -> BTreeMap<String, std::collections::HashMap<usize, Vec<String>>> {
     let mut o: BTreeMap<String, std::collections::HashMap<usize, Vec<String>>> = BTreeMap::new();
     let mut known: std::collections::HashMap<u32, u32> = Default::default();
     for h in l.locked.iter().flat_map(|k| k.blocks.iter()) {
         *known.entry(*h).or_default() += 1;
     }
-    // Als Beleg zählt nur Text, der in der gesperrten Fassung genau einmal steht („ANNA“ beweist nichts)
+    // Only text that stands exactly once in the blocked version counts as proof ("ANNA" proves nothing)
     let once = |h: &u32| known.get(h) == Some(&1);
     let now: BTreeMap<&str, (usize, Vec<u32>)> = b.units.iter().enumerate().map(|(i, u)| (u.id.as_str(), (i, u.node.content.iter().map(mark_of).collect()))).collect();
     let words = |s: &str| s.split_whitespace().map(|w| w.to_lowercase()).collect::<Vec<_>>();
     let mut last: Option<(String, usize)> = None;
-    // Verschiebung durch Einschübe davor, je Szene: (nächster freier Block, alter Index, neuer Index)
+    // Shifting by inserts before, per scene: (next free block, old index, new index)
     let mut run: BTreeMap<&str, (usize, usize, usize)> = BTreeMap::new();
     let mut at_unit = 0;
     for k in &l.locked {
@@ -638,14 +638,14 @@ fn find_locks(b: &Book, l: &Layout) -> BTreeMap<String, std::collections::HashMa
             let (from, old, new) = run.get(k.unit.as_str()).copied().unwrap_or((0, 0, 0));
             let want_at = (k.index + new).saturating_sub(old) as f64;
             let far = |i: usize| (i as f64 - want_at).abs() * 0.001;
-            // Wie viele der nächsten alten Blöcke stehen noch hinter dieser Stelle?
+            // How many of the next old blocks are still behind this spot?
             let follow = |i: usize, skip: usize| k.blocks.iter().skip(skip).filter(|h| once(h)).take(4).filter(|h| m[i.min(m.len())..].iter().take(12).any(|x| x == *h)).count();
             let pick = |v: Vec<(f64, usize)>| v.into_iter().fold(None, |a: Option<(f64, usize)>, x| if a.is_none_or(|a| x.0 > a.0) { Some(x) } else { a }).map(|x| x.1);
             let free = || c.iter().enumerate().skip(from).filter(|(_, n)| anchors(n));
-            // 1. Derselbe Block, gefolgt vom selben Text
+            // 1. Same block followed by the same text
             let need = (k.blocks.iter().skip(1).any(once) && !k.blocks.first().is_some_and(once)) as usize;
             let same = pick(free().filter(|(i, _)| Some(&m[*i]) == k.blocks.first()).filter(|(i, _)| follow(*i + 1, 1) >= need).map(|(i, _)| (follow(i + 1, 1) as f64 - far(i), i)).collect());
-            // 2. Der Block wurde umgeschrieben: neuer Text, ähnlich, mit dem alten Text dahinter
+            // 2. The block was rewritten: new text, similar, with the old text behind it
             let want = words(&k.text);
             let edited = || {
                 pick(free().filter(|(i, _)| !known.contains_key(&m[*i])).filter_map(|(i, n)| {
@@ -655,9 +655,9 @@ fn find_locks(b: &Book, l: &Layout) -> BTreeMap<String, std::collections::HashMa
                     (like > 0.45 && (f > 0 || !k.blocks.iter().skip(1).any(once))).then_some((like + f as f64 - far(i), i))
                 }).collect())
             };
-            // 3. Der Anfang ist weg: beim ersten übrig gebliebenen Block dieser Seite weitermachen
+            // 3. The beginning is gone: continue with the first remaining block of this page
             let rest = || k.blocks.iter().enumerate().skip(1).find_map(|(q, h)| pick(free().filter(|(i, _)| m[*i] == *h && (once(h) || follow(*i + 1, q + 1) > 0)).map(|(i, _)| (-far(i), i)).collect()).map(|mut i| {
-                // Ersetzte Blöcke direkt davor gehören zu dieser Seite, höchstens so viele, wie fehlen
+                // Replaced blocks directly before belong to this page, at most as many as are missing
                 for _ in 0..q {
                     if i > from && !known.contains_key(&m[i - 1]) && anchors(&c[i - 1]) {
                         i -= 1;
@@ -678,7 +678,7 @@ fn find_locks(b: &Book, l: &Layout) -> BTreeMap<String, std::collections::HashMa
             }
             (None, Some((u, i))) => o.get_mut(u).and_then(|m| m.get_mut(i)).map(|v| v.extend(k.labels.iter().cloned())).unwrap_or(()),
             (None, None) => {
-                // Der Anfang wurde ersetzt: Seite 1 bleibt am ersten Block
+                // The beginning has been replaced: page 1 remains on the first block
                 if let Some((u, i)) = b.units.iter().find_map(|u| u.node.content.iter().position(anchors).map(|i| (u, i))) {
                     o.entry(u.id.clone()).or_default().insert(i, k.labels.clone());
                     run.insert(u.id.as_str(), (i + 1, k.index, i));
@@ -692,7 +692,7 @@ fn find_locks(b: &Book, l: &Layout) -> BTreeMap<String, std::collections::HashMa
 pub fn build(b: &Book, l: &Layout, g: &Geo) -> Out {
     build_parts(b, l, g, 0, None)
 }
-/// `words`: Stücke mit ungefähr so vielen Wörtern, geteilt wird nur vor Kapiteln und Teilen. 0 = ein Stück.
+/// Split near the requested word count at chapter or part boundaries only. Zero keeps one piece.
 pub fn build_parts(b: &Book, l: &Layout, g: &Geo, words: usize, band: Option<&BandInfo>) -> Out {
     let seg = words > 0;
     let de = b.lang.starts_with("de");
@@ -791,7 +791,7 @@ pub fn build_parts(b: &Book, l: &Layout, g: &Geo, words: usize, band: Option<&Ba
         leading = l.leading, title = q(&b.title), author = q(&b.author), w = l.width, h = l.height, inner = g.inner, outer = g.outer, top = g.top, bottom = g.bottom, bleed = g.bleed,
         font = q(&l.font), hf = q(hf), size = l.size, lang = q(&b.lang.chars().take(2).collect::<String>()), hyph = l.hyphenate, lead = lead, spacing = if l.indent == 0.0 { lead + l.leading * 0.5 } else { lead }, indent = l.indent, just = l.justify,
     ));
-    // Kapitelköpfe
+    // Chapter heads
     p.push_str(&format!("#show heading: set text(font: ({}, \"EB Garamond\", \"Source Sans 3\", \"Noto Naskh Arabic\", \"Noto Serif Hebrew\"), hyphenate: false)\n#show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.5em)\n", q(hf)));
     p.push_str(&format!(r##"#let zwischen(stil, ebene, b) = {{
   show heading: it => block(above: {}pt, below: {}pt, sticky: true, text(size: (1.22em, 1.08em, 1em, 1em).at(stil - 2), weight: if stil < 4 {{ "bold" }} else {{ "regular" }}, style: if stil >= 4 {{ "italic" }} else {{ "normal" }}, it.body))
@@ -817,7 +817,7 @@ pub fn build_parts(b: &Book, l: &Layout, g: &Geo, words: usize, band: Option<&Ba
     ));
     p.push_str(&format!("#let kapitelkopf(n, t, sink: {}mm) = {{ v(sink, weak: false); block(width: 100%, below: {}pt, align({al}, [#set text(font: ({}, \"EB Garamond\", \"Source Sans 3\", \"Noto Naskh Arabic\", \"Noto Serif Hebrew\"), hyphenate: false)\n#set par(first-line-indent: 0pt, justify: false, leading: 0.45em)\n{body}])) }}\n", l.sink,  l.leading * 2.0 + lead, q(hf)));
     p.push_str("#show heading.where(level: 1): none\n#show heading.where(level: 2): none\n");
-    // Kopf- und Fußzeilen
+    // Headers and footers
     let running = match band {
         Some(v) if v.nr > 0 => format!("{}, {} {}", b.title, if de { "Band" } else { "Volume" }, roman(v.nr)),
         _ => b.title.clone(),
@@ -926,7 +926,7 @@ HINTERGRUND#set page(header: kopf(), footer: fuss(), background: hintergrund(), 
         p.push_str("#let sp-szene(x) = block(above: 1.4em, sticky: true, strong(upper(x)))\n#let sp-handlung(x) = block(x)\n#let sp-figur(x) = block(sticky: true, below: 0.4em, inset: (left: 30%), upper(x))\n#let sp-dialog(x) = block(inset: (left: 12%, right: 12%), x)\n#let sp-klammer(x) = block(sticky: true, below: 0.4em, inset: (left: 20%, right: 20%), x)\n#let sp-uebergang(x) = block(width: 100%, align(right, upper(x)))\n");
     }
 
-    // Titelei
+    // Title
     let mut t = String::new();
     if sp {
         t.push_str(&format!("#page(header: none)[#v(1fr) #align(center)[#upper({}) \\ \\ {} \\ #{}] #v(2fr) #{}]\n#counter(page).update(1)\n", q(&b.title), if de { "von" } else { "by" }, q(&b.author), q(&b.contact)));
@@ -990,7 +990,7 @@ HINTERGRUND#set page(header: kopf(), footer: fuss(), background: hintergrund(), 
                 ("chapter", "wort", n) => Some(format!("{} {}", if de { "Kapitel" } else { "Chapter" }, if de { words_de(n).to_string() } else { words_en(n) })),
                 _ => None,
             };
-            // „Kapitel 3“ nicht doppelt setzen
+            // ‘Do not double set Chapter 3
             let auto = {
                 let t = u.title.trim().to_lowercase();
                 t.strip_prefix("kapitel ").or(t.strip_prefix("chapter ")).is_some_and(|x| x.chars().all(|c| c.is_ascii_digit()))
@@ -1057,9 +1057,9 @@ HINTERGRUND#set page(header: kopf(), footer: fuss(), background: hintergrund(), 
     if let Some(v) = band.filter(|v| l.band_end && v.nr > 0 && v.nr < v.of) {
         s.out.push_str(&format!("#v(2 * zeile)\n#align(center, emph({}))\n\n", q(&if de { format!("Ende von Band {}", roman(v.nr)) } else { format!("End of Volume {}", roman(v.nr)) })));
     }
-    // Anhang
+    // Annex
     let head = |t: &str| format!("{brk}#[#metadata(\"\") <frei>]\n#[#metadata({0}) <kopftitel>]\n#heading(level: 1)[#{0}]\n#kapitelkopf(none, [#{0}])\n", q(t));
-    // Im Satz aus Stücken kommt der Eintrag für das Inhaltsverzeichnis dazu
+    // In the set of pieces, the entry for the table of contents is added
     let note = |s: &mut G, t: &str| {
         if seg {
             let m = s.head(1, t.to_string());
@@ -1183,7 +1183,7 @@ HINTERGRUND#set page(header: kopf(), footer: fuss(), background: hintergrund(), 
         files.push((format!("m/{sha}"), d.clone()));
     }
     done.push(Part { src: std::mem::take(&mut s.out), refs: std::mem::take(&mut s.refs), notes: notes0, caps: caps0, index });
-    // Titelei mit eigenen Verzeichnissen vor das erste Stück
+    // Titleei with own directories before the first piece
     if seg && !sp {
         let lines = |v: &[Head], refs: &mut Vec<String>, t: &mut String| {
             t.push_str("#[#set par(first-line-indent: 0pt, justify: false)\n");
@@ -1204,7 +1204,7 @@ HINTERGRUND#set page(header: kopf(), footer: fuss(), background: hintergrund(), 
                 t.push_str(&format!("#block(above: 1.6em, below: 0.4em, sticky: true, strong({}))\n", q(&format!("{} {}{}", if de { "Band" } else { "Volume" }, roman(*nr), if title.is_empty() { String::new() } else { format!(": {title}") }))));
                 for x in heads {
                     refs.push(x.mark.clone());
-                    // Der Band steht schon in der Überschrift
+                    // The band is already in the headline
                     t.push_str(&format!("#verz(2, {}, if {1} in fern {{ zahl(fern.at({1}).at(1)) }})\n", q(&x.text), q(&x.mark)));
                 }
             }

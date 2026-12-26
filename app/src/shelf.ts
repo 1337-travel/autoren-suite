@@ -1,16 +1,16 @@
 import { api, mediaUrl } from './api';
 
 import { buchszenen, find, get, manuscript, project, sumWords } from './store';
-/** Was die Startseite über ein Buch wissen muss, ohne es zu öffnen. */
+/** What the home page needs to know about a book without opening it. */
 export type Book = { path: string; title: string; ts: number; author?: string; words?: number; goal?: number; last?: { title: string; text: string; id: string }; today?: number; plan?: number; cover?: string; coverOf?: string };
 const TONES = ['#24366e', '#7a1f3d', '#1f5a4c', '#8a5f14', '#51406f', '#9a3f28', '#255d78', '#3d3f4d'];
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.codePointAt(0)!) >>> 0, 7);
 export const cloth = (title: string) => TONES[hash(title) % TONES.length];
-/** Jedes dritte Buch ist in Leder gebunden, die anderen in Leinen. */
+/** Every third book is bound in leather, the others in linen. */
 export const leather = (title: string) => hash(`${title}l`) % 3 === 0;
 export const height = (title: string) => 196 + (hash(`${title}h`) % 5) * 7;
 let was = '';
-/** Verkleinertes Titelbild für das Regal. */
+/** Reduced cover for the shelf. */
 async function thumb(sha: string): Promise<string> {
   const i = new Image();
   i.src = await mediaUrl(sha);
@@ -21,12 +21,12 @@ async function thumb(sha: string): Promise<string> {
   c.getContext('2d')!.drawImage(i, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.8);
 }
-/** Stand des offenen Buchs für die Startseite merken. */
+/** Stand of the open book for the start page remember. */
 export async function noteShelf(today = 0, plan = 0): Promise<void> {
   const s = get();
   if (!s.path) return;
   const m = manuscript(s.binder);
-  // Notizen aus der Recherche zählen nicht: „Weiterschreiben“ meint das Buch
+  // Notes from the research do not count: "Continue writing" means the book
   const im = !!s.focus && buchszenen(s.binder).some((n) => n.id === s.focus);
   const id = im && find(s.focus!)?.words ? s.focus : null;
   let last: Book['last'];

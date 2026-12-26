@@ -1,4 +1,4 @@
-//! Netzzugriffe. Alle passieren nur auf ausdrücklichen Wunsch des Nutzers.
+//! Network accesses. All happen only at the express request of the user.
 use crate::{App, A};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -8,7 +8,7 @@ use std::time::Duration;
 fn agent(secs: u64) -> ureq::Agent {
     crate::web::net().timeout_global(Some(Duration::from_secs(secs))).user_agent("Mozilla/5.0 (Autoren-Suite)").build().into()
 }
-/// Verbindungen mit dem Zertifikatsspeicher des Betriebssystems, damit auch Virenscanner und Firmennetze funktionieren.
+/// Connections with the certificate memory of the operating system, so that also virus scanners and company networks work.
 pub(crate) fn net() -> ureq::config::ConfigBuilder<ureq::typestate::AgentScope> {
     ureq::Agent::config_builder().tls_config(ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
 }
@@ -25,7 +25,7 @@ fn decode(ct: &str, b: &[u8]) -> String {
     }
     String::from_utf8_lossy(b).into_owned()
 }
-/// Liegt der Rechner im eigenen Netz? Eine fremde Seite darf uns nicht dorthin schicken.
+/// Is the computer in its own network? A foreign side may not send us there.
 pub(crate) fn private(u: &url::Url) -> bool {
     use std::net::{IpAddr, ToSocketAddrs};
     let Some(h) = u.host_str() else { return true };
@@ -35,7 +35,7 @@ pub(crate) fn private(u: &url::Url) -> bool {
         IpAddr::V6(i) => i.is_loopback() || i.is_unspecified() || (i.segments()[0] & 0xfe00) == 0xfc00 || (i.segments()[0] & 0xffc0) == 0xfe80 || i.to_ipv4_mapped().is_some_and(|v| v.is_loopback() || v.is_private() || v.is_link_local()),
     })
 }
-/// Eine Seite als eine einzige Datei: Bilder, Schriften und Gestaltung eingebettet, Skripte und Formulare entfernt.
+/// A page as a single file: images, fonts and design embedded, scripts and forms removed.
 struct Archive {
     home: Option<String>,
     left: usize,
@@ -82,7 +82,7 @@ impl Archive {
         let (ct, b) = self.load(u)?;
         let mut mime = ct.split(';').next().unwrap_or("").trim().to_lowercase();
         if !(mime.starts_with("image/") || mime.starts_with("font/") || mime.contains("font")) {
-            // Manche Server nennen Schriften und Bilder nur „octet-stream“
+            // Some servers call fonts and images only "octet-stream"
             mime = match u.path().rsplit('.').next().unwrap_or("") {
                 "woff2" => "font/woff2", "woff" => "font/woff", "ttf" => "font/ttf", "otf" => "font/otf",
                 "png" => "image/png", "jpg" | "jpeg" => "image/jpeg", "gif" => "image/gif", "webp" => "image/webp", "svg" => "image/svg+xml", "avif" => "image/avif", "ico" => "image/x-icon",
@@ -132,7 +132,7 @@ impl Archive {
                 _ => { o.push_str(r); break }
             }
         }
-        // Ein „</style“ im Stylesheet darf die Seite nicht aufbrechen
+        // A "</style" in the stylesheet must not break the page
         o.replace("</", "<\\/")
     }
     fn page(&mut self, html: &str, base: &url::Url) -> String {
@@ -158,7 +158,7 @@ impl Archive {
             n.set_html(c);
         }
         for n in d.select("img, source, input[type=image]").iter() {
-            // Nachgeladene Bilder stehen oft nur in data-src oder srcset
+            // Reloaded images are often only available in data-src or srcset
             let set = |v: &str| v.split(", ").filter_map(|x| { let mut p = x.split_whitespace(); Some((p.next()?.to_string(), p.next().and_then(|w| w.trim_end_matches(['w', 'x']).parse::<f64>().ok()).unwrap_or(1.0))) }).filter(|x| x.1 <= 1600.0).fold(None, |a: Option<(String, f64)>, x| if a.as_ref().is_none_or(|a| x.1 > a.1) { Some(x) } else { a }).map(|x| x.0);
             let src = n.attr("data-src").or(n.attr("src")).map(|s| s.to_string()).filter(|s| !s.is_empty() && !s.starts_with("data:")).or_else(|| n.attr("srcset").or(n.attr("data-srcset")).and_then(|s| set(&s)));
             if n.is("source") {
@@ -201,13 +201,13 @@ impl Archive {
 impl App {
     pub(crate) fn web(&self, cmd: &str, a: &A) -> Result<Value> {
         match cmd {
-            // Seite lesbar machen und samt Bildern im Projekt ablegen
+            // Make page readable and save pictures in the project
             "clip" => {
                 let u = url::Url::parse(a.s("url")?.trim()).or_else(|_| url::Url::parse(&format!("https://{}", a.s("url").unwrap_or("").trim()))).context("Das ist keine gültige Adresse.")?;
                 if !matches!(u.scheme(), "http" | "https") {
                     bail!("Nur Webadressen (http, https) werden gespeichert.");
                 }
-                // Aus der Browser-Erweiterung kommt die Seite fertig mit, so wie sie dort zu sehen war
+                // From the browser extension, the page is finished as it was seen there
                 let (ct, b) = match a.so("html") {
                     Some(h) => ("text/html; charset=utf-8".to_string(), h.as_bytes().to_vec()),
                     None => get(u.as_str(), 30_000_000)?,
@@ -218,7 +218,7 @@ impl App {
                     return Ok(json!({"pdf": sha, "title": name, "url": u.as_str()}));
                 }
                 let html = decode(&ct, &b);
-                // Vollständige Kopie der Seite neben dem Artikeltext
+                // Full copy of the page next to the article text
                 let mut full = Value::Null;
                 let mut missed = 0;
                 if a.b("full") {
@@ -238,7 +238,7 @@ impl App {
                     Err(_) => bail!("Auf dieser Seite wurde kein Artikeltext gefunden."),
                 };
                 let mut content = art.content.to_string();
-                // Bilder mitnehmen
+                // Take pictures with you
                 let mut n = 0;
                 let mut out = String::new();
                 while let Some(i) = content.find("<img") {
@@ -261,7 +261,7 @@ impl App {
                 out.push_str(&content);
                 Ok(json!({"full": full, "missed": missed, "title": art.title, "byline": art.byline, "site": art.site_name, "html": out, "text": art.text_content.to_string(), "url": u.as_str(), "date": chrono::Local::now().format("%Y-%m-%d").to_string()}))
             }
-            // LanguageTool: lokaler Server oder vom Nutzer eingetragene Adresse
+            // LanguageTool: local server or user registered address
             "languagetool" => {
                 let base = a.s("url")?.trim_end_matches('/').to_string();
                 let (t, l) = (a.s("text")?, a.so("lang").unwrap_or("de-DE"));
@@ -275,7 +275,7 @@ impl App {
                 })?;
                 Ok(serde_json::from_slice(&r.body_mut().with_config().limit(50_000_000).read_to_vec()?)?)
             }
-            // Laufendes Zotero auf diesem Rechner: Better BibTeX, sonst die eingebaute Schnittstelle
+            // Running Zotero on this computer: Better BibTeX, otherwise the built-in interface
             "zotero" => {
                 let mut last = String::new();
                 for u in ["http://127.0.0.1:23119/better-bibtex/export/library?/1/library.biblatex", "http://127.0.0.1:23119/api/users/0/items/top?format=biblatex&limit=100"] {
@@ -341,7 +341,7 @@ mod tests {
             let s = String::from_utf8_lossy(&v).into_owned();
             let mut a = Archive { home: None, left: 0, bytes: 0, until: std::time::Instant::now(), cache: Default::default(), missed: 0 };
             let o = a.page(&s, &base);
-            // Noch einmal gelesen, wie es ein Browser täte: nichts Ausführbares übrig
+            // Read again how a browser would do: nothing executable left
             for n in dom_query::Document::from(o.as_str()).select("*").iter() {
                 assert!(!n.is("script, iframe, object, embed"), "{s}");
                 for x in n.attrs() {
@@ -379,7 +379,7 @@ mod tests {
         let mut a = Archive { home: Some("127.0.0.1".into()), left: 50, bytes: 1_000_000, until: std::time::Instant::now() + Duration::from_secs(20), cache: Default::default(), missed: 0 };
         let o = a.page(html, &u);
         println!("{o}");
-        // Am gelesenen Baum prüfen: im Stylesheet-Kommentar darf „<script“ als Text stehen
+        // Check on the tree read: in the stylesheet comment, "<script
         let d = dom_query::Document::from(o.as_str());
         assert!(d.select("script, iframe").is_empty() && d.select("p").text().contains("Hällo"));
         assert!(!o.contains("onload") && !o.contains("javascript:") && !o.contains("geheim"));

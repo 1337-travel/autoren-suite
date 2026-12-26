@@ -1,5 +1,5 @@
-//! Updates aus dem Programm heraus: signierte Beschreibung holen, Installer laden, prüfen, starten.
-//! Übertragen wird nur der Aufruf der Adresse mit Version und Betriebssystem. Alles ist abschaltbar.
+//! Updates from the program: get signed description, load installer, check, start.
+//! Only the call of the address with version and operating system is transferred. Everything can be switched off.
 use crate::{write_file, App, A};
 use anyhow::{anyhow, bail, Context, Result};
 use ed25519_dalek::{Signature, VerifyingKey};
@@ -9,12 +9,12 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
-/// Öffentlicher Schlüssel des Herausgebers. Der geheime Teil liegt nur beim Herausgeber.
-pub const PUBLISHER: &str = include_str!("../../../installer/schluessel.pub");
+/// Public key of the editor. The secret part lies only with the publisher.
+pub const PUBLISHER: &str = include_str!("../../../installer/publisher.pub");
 pub const ADDRESS: &str = "https://github.com/1337-travel/autoren-suite/releases/latest/download/stand.json";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// Signierter Text: `{"inhalt": "<json als text>", "signatur": "<hex>"}`. Signiert ist genau der Text, nichts wird umformatiert.
+/// Sign the exact text of the inhalt field and store the hexadecimal signature in signatur.
 pub fn open_signed(b: &[u8], key: &str) -> Result<Value> {
     let bad = || anyhow!("Die Signatur stimmt nicht. Die Datei wird nicht benutzt.");
     let v: Value = serde_json::from_slice(b).map_err(|_| bad())?;
@@ -24,7 +24,7 @@ pub fn open_signed(b: &[u8], key: &str) -> Result<Value> {
     VerifyingKey::from_bytes(&k).map_err(|_| bad())?.verify_strict(t.as_bytes(), &Signature::from_bytes(&s)).map_err(|_| bad())?;
     serde_json::from_str(t).map_err(|_| bad())
 }
-/// Größer im Sinne von 2.10.0 > 2.9.1
+/// Greater than 2,10.0 > 2.9.1
 pub fn newer(a: &str, b: &str) -> bool {
     let n = |s: &str| s.split('.').map(|x| x.parse::<u32>().unwrap_or(0)).chain([0, 0, 0]).take(3).collect::<Vec<_>>();
     n(a) > n(b)
@@ -55,17 +55,17 @@ pub fn sha_file(p: &Path) -> Result<String> {
     Ok(hex::encode(h.finalize()))
 }
 impl App {
-    /// Druckdaten reisen in der signierten Beschreibung mit und gelten sofort.
+    /// Print data travel in the signed description and apply immediately.
     fn take_print_data(&self, v: &Value) {
         let d = &v["druckdaten"];
         if d.is_object() && suite_typeset::layout::set_print_data(&d.to_string()) {
-            write_file(&self.cfg.join("druckdaten.json"), d.to_string().as_bytes()).ok();
+            write_file(&self.cfg.join("print_data.json"), d.to_string().as_bytes()).ok();
         }
     }
     fn up_dir(&self) -> PathBuf {
         self.cfg.join("updates")
     }
-    /// Stufenweise Verteilung: jedes Gerät hat eine feste Zufallszahl von 0 bis 99.
+    /// Gradual distribution: each device has a fixed random number from 0 to 99.
     fn bucket(&self) -> Result<u64> {
         if let Some(n) = self.prefs()["update_los"].as_u64() {
             return Ok(n);
@@ -76,7 +76,7 @@ impl App {
         self.set_prefs(&json!({"update_los": n}))?;
         Ok(n)
     }
-    /// Der geladene Installer, noch einmal geprüft. Erst danach darf er gestartet werden.
+    /// The loaded installer, checked again. Only then can it be started.
     pub fn update_ready(&self) -> Result<PathBuf> {
         let d = self.up_dir();
         let v = open_signed(&std::fs::read(d.join("stand.json")).map_err(|_| anyhow!("Es ist kein Update geladen."))?, &self.publisher)?;
@@ -86,7 +86,7 @@ impl App {
         }
         Ok(f)
     }
-    /// Für das Schließen des Fensters: nur wenn geladen, geprüft und nicht abgeschaltet.
+    /// To close the window: only when loaded, checked and not switched off.
     pub fn update_on_close(&self) -> Option<PathBuf> {
         (self.prefs()["update_beim_schliessen"] != json!(false)).then(|| self.update_ready().ok()).flatten()
     }
@@ -96,7 +96,7 @@ impl App {
             "check" => {
                 let mut r = match get(&addr, 200_000, 20) {
                     Ok(r) => r,
-                    // Die tägliche Prüfung im Hintergrund meldet fehlendes Netz nicht als Fehler
+                    // The daily background check does not report missing network as error
                     Err(e) if !a.b("now") => return Ok(json!({"new": false, "version": VERSION, "offline": e.to_string()})),
                     Err(e) => return Err(e),
                 };
@@ -105,12 +105,12 @@ impl App {
                 self.take_print_data(&v);
                 let ver = v["version"].as_str().unwrap_or("").to_string();
                 self.set_prefs(&json!({"update_zuletzt": chrono::Local::now().timestamp_millis()}))?;
-                // Beim Knopf „Jetzt suchen“ zählt die Verteilstufe nicht
+                // With the button "Search Now" the distribution level does not count
                 let turn = a.b("now") || self.bucket()? < v["anteil"].as_u64().unwrap_or(100);
                 if !newer(&ver, VERSION) || !turn {
                     return Ok(json!({"new": false, "version": VERSION}));
                 }
-                // Unter Linux kümmert sich die Paketverwaltung oder der Nutzer ums Einspielen
+                // Under Linux, the package management or user takes care of inserting
                 if !cfg!(windows) && !a.b("probe") && v[std::env::consts::OS].is_object() {
                     return Ok(json!({"new": true, "manual": v[std::env::consts::OS]["seite"], "version": ver, "notes": v["notizen"], "date": v["datum"], "current": VERSION}));
                 }
@@ -156,7 +156,7 @@ impl App {
             _ => bail!("Unbekannter Befehl: update.{cmd}"),
         }
     }
-    /// Lizenzdatei prüfen. Welche Stufe was kostet und was sie öffnet, steht noch nicht fest: Bis dahin schaltet nichts davon etwas ab.
+    /// Check the license file. Which level costs what and what it opens is not yet clear: Until then, none of this will turn off anything.
     pub(crate) fn license(&self, cmd: &str, a: &A) -> Result<Value> {
         let f = self.cfg.join("lizenz.json");
         match cmd {

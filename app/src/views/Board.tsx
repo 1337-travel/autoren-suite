@@ -5,16 +5,16 @@ import { newId } from '../editor/suggest';
 import { getLang, t } from '../i18n';
 import { create, del, find, flushers, get, guest, manuscript, put, reloadScenes, run, scenes, set, toast, useStore } from '../store';
 import { confirm, Edit, IB, menuAt, Pfad } from '../ui/kit';
-import { openCodex } from '../ui/Seite';
+import { openCodex } from '../ui/Page';
 import { WorldMap } from './Map';
 import { BookImage, BookOpen, Copy, Ellipsis, FileText, ImagePlus, Map as MapIcon, Mountain, Plus, Search, Trash2, User } from 'lucide-react';
-import { AVATARE, BAUSTEINE, DINGE, FIGUREN, ORTE, svgText, WESEN, type Bild } from '../bilder';
-import { Gruppen, passt, Zeichnung } from '../ui/Bilder';
-import { dateien, free, fresh, kueste, LINIEN, linie, mitBildern, neueKueste, newTies, refArt, refCard, refText, stein, TAFELN, wandeln, zeichnung, type Tafel } from '../tafel';
+import { AVATARE, BAUSTEINE, DINGE, FIGUREN, ORTE, svgText, WESEN, type Bild } from '../illustrations';
+import { Gruppen, passt, Zeichnung } from '../ui/Images';
+import { dateien, free, fresh, kueste, LINIEN, linie, mitBildern, neueKueste, newTies, refArt, refCard, refText, stein, TAFELN, wandeln, zeichnung, type Tafel } from '../board';
 import { KIND, Pic } from './Codex';
 
 (window as any).EXCALIDRAW_ASSET_PATH = new URL('./excalidraw/', document.baseURI).href;
-/** Kleines Bild einer Tafel, ohne den Zeichner zu laden. */
+/** Small picture of a board without loading the draftsman. */
 export function Mini({ el }: { el: readonly any[] }) {
   const l = el.filter((e) => !e.isDeleted).slice(0, 260);
   if (!l.length) return <svg viewBox="0 0 200 120" aria-hidden />;
@@ -27,7 +27,7 @@ export function Mini({ el }: { el: readonly any[] }) {
     : e.points ? <path key={i} transform={`translate(${e.x} ${e.y})`} d={e.roundness === null || e.points.length < 3 ? `M${e.points.map((q: number[]) => q.join(' ')).join('L')}` : glatt(e.points)} fill={e.type === 'line' && e.backgroundColor && e.backgroundColor !== 'transparent' ? e.backgroundColor : 'none'} stroke={e.strokeColor ?? '#495057'} strokeWidth={Math.max(e.strokeWidth ?? 2, (x1 - x0) / 420)} />
     : e.type === 'rectangle' || e.type === 'diamond' ? <rect key={i} x={e.x} y={e.y} width={e.width} height={e.height} rx={10} fill={e.backgroundColor ?? '#fff'} stroke={e.strokeColor ?? '#495057'} strokeWidth={Math.max(2, (x1 - x0) / 420)} /> : e.type === 'ellipse' ? <ellipse key={i} cx={e.x + e.width / 2} cy={e.y + e.height / 2} rx={e.width / 2} ry={e.height / 2} fill={e.backgroundColor ?? 'none'} stroke={e.strokeColor} strokeWidth="3" /> : null)}</svg>;
 }
-/** Eine Tafel als Bild vorn ins Buch stellen, zum Beispiel die Landkarte. */
+/** Put a panel in front of the book, for example the map. */
 const insBuch = (name: string, bild: () => Promise<string>) => run(async () => {
   const sha = await bild();
   const id = await create('front', manuscript()!.id, name, 0);
@@ -37,7 +37,7 @@ const insBuch = (name: string, bild: () => Promise<string>) => run(async () => {
   set({ view: 'schreiben', sel: [id], focus: id });
   toast(t('„{0}“ steht jetzt vorn im Buch.', name));
 });
-/** Tafeln und Landkarten: erst die Übersicht, dann die einzelne Tafel. */
+/** Tables and maps: first the overview, then the individual table. */
 export function Board() {
   const boards = useStore((s) => s.boards);
   const theme = useStore((s) => s.prefs.theme);
@@ -72,7 +72,7 @@ export function Board() {
     </>
   );
 }
-/** Die Kartenschrift muss da sein, sonst werden Zeilen falsch umbrochen. */
+/** The card font must be there, otherwise lines are broken wrongly. */
 const font = async () => { for (let i = 0; i < 25; i++) { if ([...document.fonts].some((f) => f.family.includes('Nunito'))) break; await new Promise((k) => setTimeout(k, 80)); } await Promise.race([document.fonts.load('15px Nunito', 'Aäß'), new Promise((k) => setTimeout(k, 2500))]).catch(() => {}); };
 function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; side: '' | 'steine' | 'buch'; theme: string }) {
   const ed = useRef<any>(null);
@@ -89,7 +89,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     known.current = { ...(b.files ?? {}) };
     last.current = b.elements ?? '[]';
     const files: any = {};
-    for (const [f, m] of Object.entries(known.current)) { try { const d = await api('media.get', { sha: m.sha }); files[f] = { id: f, mimeType: m.mime, dataURL: `data:${m.mime};base64,${d.data}`, created: 1 }; } catch { /* Bild fehlt */ } }
+    for (const [f, m] of Object.entries(known.current)) { try { const d = await api('media.get', { sha: m.sha }); files[f] = { id: f, mimeType: m.mime, dataURL: `data:${m.mime};base64,${d.data}`, created: 1 }; } catch { /* Image missing */ } }
     const el = JSON.parse(last.current);
     const f = fresh(b.roh ? wandeln(await import('@excalidraw/excalidraw'), el) : el);
     redo.current = f.changed;
@@ -113,18 +113,18 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     await put('boards', id, { elements: j, files: known.current, roh: null, neu: null });
   };
   useEffect(() => { flushers.add(save); return () => { void save(); flushers.delete(save); }; }, []); // eslint-disable-line
-  // Beim Anlegen war die Schrift noch nicht geladen: Zeilen in den Karten einmal neu umbrechen
+  // When creating, the font was not loaded yet: Break lines in the cards once again
   const settle = async () => {
     const m = await import('@excalidraw/excalidraw');
     for (let i = 0; i < 100 && !ed.current?.getSceneElements().length; i++) await new Promise((k) => setTimeout(k, 100));
     await font();
-    // Noch nichts geladen: nichts anfassen, sonst würde eine leere Tafel gespeichert
+    // Nothing loaded yet: nothing touching, otherwise an empty board would be saved
     if (!ed.current?.getSceneElements().length) return;
     ed.current.updateScene({ elements: m.restoreElements(ed.current.getSceneElements().map((e: any) => (e.type === 'text' && e.containerId && e.originalText ? { ...e, text: e.originalText } : e)), null, { refreshDimensions: true, repairBindings: true }), captureUpdate: m.CaptureUpdateAction.NEVER });
     ed.current.scrollToContent(undefined, { fitToViewport: true, viewportZoomFactor: get().boards[id]?.art === 'karte' ? 0.97 : 0.85, maxZoom: 1 });
     
   };
-  // Beim Öffnen die ganze Tafel zeigen, nicht nur einen Ausschnitt
+  // When opening show the whole board, not just a cut-out
   const whole = async () => { for (let i = 0; i < 60 && !ed.current?.getSceneElements().length; i++) await new Promise((k) => setTimeout(k, 100)); if (ed.current?.getSceneElements().length) ed.current.scrollToContent(undefined, { fitToViewport: true, viewportZoomFactor: 0.85, maxZoom: 1 }); };
   useEffect(() => { void init.then(() => { if (redo.current || get().boards[id]?.neu) void settle(); else void whole(); }); }, []); // eslint-disable-line
   const place = async (ref: string, at?: { clientX: number; clientY: number }) => {
@@ -141,7 +141,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     ed.current.updateScene({ elements: [...ed.current.getSceneElements(), ...el], captureUpdate: m.CaptureUpdateAction.IMMEDIATELY });
     if (!at && (el[0].x < view.x || el[0].y < view.y || el[0].x + el[0].width > view.x + view.w || el[0].y + el[0].height > view.y + view.h)) ed.current.scrollToContent(undefined, { fitToViewport: true, viewportZoomFactor: 0.85, maxZoom: 1, animate: true });
   };
-  /** Baustein, Linie oder Fläche einsetzen: an der Mausstelle oder in der Mitte. */
+  /** Use block, line or surface: at the mouse point or in the middle. */
   const setze = async (k: string, at?: { clientX: number; clientY: number }) => {
     const m = await import('@excalidraw/excalidraw');
     const s = ed.current.getAppState();
@@ -153,7 +153,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     const roh = k === 'land' ? linie(k, p.x, p.y, kueste(Math.random() * 1e6, 260 / z, 170 / z), { roundness: null }) : l ? linie(k, p.x - 125, p.y - 80) : stein(k, p.x, p.y, b?.frei ? undefined : 120);
     const el = wandeln(m, [roh]);
     const old = ed.current.getSceneElements();
-    // Flächen gehören unter alles, was schon steht, aber über den Hintergrund
+    // Surfaces belong under everything that already stands, but over the background
     const base = l?.flaeche ? old.filter((e: any) => e.locked || (e.type === 'line' && e.backgroundColor !== 'transparent')) : old;
     ed.current.updateScene({ elements: l?.flaeche ? [...base, ...el, ...old.filter((e: any) => !base.includes(e))] : [...old, ...el], appState: { selectedElementIds: { [el[0].id]: true } }, captureUpdate: m.CaptureUpdateAction.IMMEDIATELY });
   };
@@ -173,7 +173,7 @@ function Canvas({ id, Ex, dark, side }: { id: string; Ex: any; dark: boolean; si
     {ties.length > 0 && <div className="tafelhinweis"><span>{ties.length === 1 ? t('{0} und {1} sind hier verbunden, im Codex noch nicht.', get().codex[ties[0].a]?.name, get().codex[ties[0].b]?.name) : t('{0} Verbindungen stehen noch nicht im Codex.', ties.length)}</span><button className="btn klein" onClick={() => void (async () => { for (const x of ties) await put('relations', newId(), x); setTies([]); toast(t('Als Beziehung im Codex eingetragen')); })()}>{t('Eintragen')}</button></div>}
     <Ex excalidrawAPI={(a: any) => { ed.current = a; if ('__s' in window) Object.assign(window, { __tafel: a }); setTimeout(() => document.querySelector('.main-menu-trigger')?.setAttribute('aria-label', t('Menü')), 400); }} onLinkOpen={visit} initialData={init} langCode={getLang() === 'en' ? 'en' : 'de-DE'} theme={dark && get().boards[id]?.art !== 'karte' ? 'dark' : 'light'} onChange={(el: readonly any[], _s: any, files: any) => { if (!there.current && !el.length && last.current !== '[]') return; there.current = true; pend.current = { el, files }; look(el); tm.current ??= window.setTimeout(save, 1200); }} UIOptions={{ canvasActions: { loadScene: false, export: { saveFileToDisk: true }, toggleTheme: false } }} /></div>{side === 'buch' ? <FromBook on={on} place={(r) => void place(r)} /> : side === 'steine' ? <Steine nimm={(k) => void setze(k)} karte={get().boards[id]?.art === 'karte'} /> : null}</div>;
 }
-/** Alles zum Hineinziehen: Landschaft, Bauten, Wege, Zeichen, Figuren, Wesen und Dinge. */
+/** Everything to move in: landscape, buildings, paths, signs, figures, beings and things. */
 function Steine({ nimm, karte }: { nimm: (k: string) => void; karte: boolean }) {
   const [tab, setTab] = useState(karte ? 'karte' : 'figur');
   const [q, setQ] = useState('');
@@ -191,7 +191,7 @@ function Steine({ nimm, karte }: { nimm: (k: string) => void; karte: boolean }) 
     {groups.map((g) => <section key={g}><h4>{t(g)}</h4><div className="steinfeld">{l.filter((b) => b.g === g).map((b) => <button key={b.id} {...zieh(b.id)}><Zeichnung b={b} size={62} rund={!b.frei} /><span>{t(b.name)}</span></button>)}</div></section>)}
     {!l.length && <p className="leise">{t('Nichts gefunden.')}</p>}</aside>;
 }
-/** Szenen und Codex-Einträge zum Hinüberziehen. */
+/** Scenes and codex entries to move over. */
 function FromBook({ on, place }: { on: string[]; place: (r: string) => void }) {
   const codex = useStore((s) => s.codex);
   const binder = useStore((s) => s.binder);

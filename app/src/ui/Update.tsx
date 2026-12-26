@@ -3,10 +3,10 @@ import { api, inApp, invokeApp, openExternal } from '../api';
 import { dt, getLang, t } from '../i18n';
 import { flushAll, get, run, setPrefs, useStore } from '../store';
 
-/** Solange noch keine Fassung im Internet liegt, fragt das Programm dort auch nicht nach. Mit der ersten Veröffentlichung auf `true` stellen. */
+/** Enable online checks only once a release is available. */
 export const UPDATES_IM_NETZ = false;
 const an = () => UPDATES_IM_NETZ || !!get().prefs.update_adresse;
-/** Updates: im Hintergrund suchen und laden, eingespielt wird beim Schließen oder auf Knopfdruck. */
+/** Updates: Find and load in the background, play when closing or at the touch of a button. */
 type Up = { step: 'ruhe' | 'sucht' | 'aktuell' | 'laedt' | 'bereit'; version?: string; notes?: Record<string, string>; part?: number; manual?: string };
 let st: Up = { step: 'ruhe' };
 const subs = new Set<() => void>();
@@ -28,9 +28,9 @@ export async function lookForUpdate(now = false) {
     put({ step: 'bereit', version: r.version, notes: r.notes });
   };
   if (now) { if ((await run(async () => { await go(); return true; })) === undefined) put({ step: 'ruhe' }); }
-  else try { await go(); } catch { put({ step: 'ruhe' }); /* ohne Netz still bleiben, morgen wieder */ }
+  else try { await go(); } catch { put({ step: 'ruhe' }); /* Stay still without net, tomorrow again */ }
 }
-/** Nach dem Start und dann alle paar Stunden, höchstens einmal am Tag. */
+/** After the start and then every few hours, at most once a day. */
 export function watchUpdates() {
   const f = () => { const p = get().prefs; if (an() && p.updates !== false && Date.now() - (p.update_zuletzt ?? 0) > 20 * 3600_000 && st.step !== 'bereit') void lookForUpdate(); };
   const a = setTimeout(f, 8000);

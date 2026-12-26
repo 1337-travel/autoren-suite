@@ -1,4 +1,4 @@
-//! Satzlauf mit Bundsteg-Schleife, Druck-PDF (PDF/X-1a:2001, PDF/X-3:2002) und Prüfung.
+//! Set run with hem, print PDF (PDF/X-1a:2001, PDF/X-3:2002) and test.
 use crate::layout::{min_gutter, min_outer, rules, spine, spine_estimated, Layout};
 use crate::markup::{build, build_parts, prelude, BandInfo, Geo, Head, Known, Out, Reg};
 use crate::world::W;
@@ -22,7 +22,7 @@ pub struct Report {
     pub cover_width: Option<f64>,
     pub cover_height: Option<f64>,
     pub millis: u64,
-    /// (Stufe: fehler, warnung, ok; Text)
+    /// (Level: error, warning, ok; text)
     pub checks: Vec<(String, String)>,
 }
 impl Report {
@@ -34,7 +34,7 @@ impl Report {
     }
 }
 
-/// Ein gesetztes Stück. `skip`: Leerseite am Anfang, die nur die Seitenlage herstellt. `pad`: leere Seiten danach.
+/// Typeset segment with a leading alignment page (skip) and trailing blank pages (pad).
 pub struct Seg {
     pub doc: Arc<PagedDocument>,
     pub skip: usize,
@@ -49,11 +49,11 @@ pub struct Set {
     pub segs: Vec<Seg>,
     pub report: Report,
     pub geo: Geo,
-    /// Überschriften mit Seite ab 0, für Lesezeichen
+    /// Headings with page from 0, for bookmarks
     pub heads: Vec<(Head, usize)>,
-    /// Marken und Registereinträge mit gedruckter Seitenzahl
+    /// Marks and register entries with printed page numbers
     pub known: Known,
-    /// Seiten davor, wenn die Zählung aus dem Band davor weiterläuft
+    /// Pages before, if the count from the tape continues
     pub offset: u32,
 }
 impl Set {
@@ -61,19 +61,19 @@ impl Set {
         self.segs.iter().map(Seg::len).sum()
     }
 }
-/// Zusätze für den Satz eines Bands.
+/// Additions to the set of a volume.
 #[derive(Default, Clone)]
 pub struct Extra {
     pub offset: u32,
     pub band: Option<BandInfo>,
-    /// Marken und Register aus den anderen Bänden
+    /// Marks and registers from other volumes
     pub known: Known,
-    /// Wörter je Stück; 0 = selbst entscheiden
+    /// words per piece; 0 = decide for yourself
     pub words: usize,
-    /// Alles in einem Dokument (nötig für ein barrierefreies PDF, braucht viel Speicher)
+    /// Everything in one document (needs for a barrier-free PDF, needs a lot of memory)
     pub whole: bool,
 }
-/// Fertig gesetzte Stücke. Unveränderte Kapitel müssen nach einer Änderung nicht neu gesetzt werden.
+/// Finished pieces. Unchanged chapters do not have to be reset after a change.
 type Shelf = std::collections::HashMap<u128, (Arc<PagedDocument>, u64)>;
 static SHELF: std::sync::LazyLock<std::sync::Mutex<(Shelf, u64)>> = std::sync::LazyLock::new(Default::default);
 fn set_piece(src: String, files: &[(String, Vec<u8>)], fonts: &[(String, String, bool, Vec<u8>)], tag: &str) -> Result<Arc<PagedDocument>> {
@@ -88,21 +88,21 @@ fn set_piece(src: String, files: &[(String, Vec<u8>)], fonts: &[(String, String,
         }
     }
     let d = Arc::new(W::with_fonts(src, used.into_iter().cloned().collect(), fonts)?.compile()?);
-    // Ohne das wächst der Speicher mit jedem Stück weiter
+    // Without that, the memory continues to grow with each piece
     typst::comemo::evict(0);
     let mut g = SHELF.lock().unwrap_or_else(|e| e.into_inner());
     let t = g.1;
     g.0.insert(key, (d.clone(), t));
     Ok(d)
 }
-/// Stücke wegwerfen, die in den letzten `keep` Läufen niemand brauchte.
+/// Discard segments unused in the last keep passes.
 pub fn shelf_turn(keep: u64) {
     let mut g = SHELF.lock().unwrap_or_else(|e| e.into_inner());
     g.1 += 1;
     let t = g.1;
     g.0.retain(|_, v| v.1 + keep >= t);
 }
-/// Marken und Registereinträge eines Stücks mit gedruckter Seitenzahl.
+/// Marks and register entries of a piece with printed page number.
 fn scan(d: &PagedDocument, shift: i64, band: u32) -> Known {
     use typst::foundations::Value;
     use typst::introspection::{Introspector, MetadataElem};
@@ -124,13 +124,13 @@ fn scan(d: &PagedDocument, shift: i64, band: u32) -> Known {
     }
     k
 }
-/// Setzt die Stücke eines Buchs, bis alle Verweise stimmen.
+/// Set the pieces of a book until all references are correct.
 fn set_parts(o: &Out, l: &Layout, x: &Extra, fonts: &[(String, String, bool, Vec<u8>)], tag: &str) -> Result<(Vec<Seg>, Known, u32)> {
     let band = x.band.as_ref().map(|b| b.nr).unwrap_or(0);
     let mut known = x.known.clone();
     let mut last: Option<(Vec<Seg>, Known)> = None;
     let mut rounds = 0;
-    // Ändert sich durch die Verweise der Umbruch, folgt höchstens noch eine Handvoll Runden
+    // Changes due to the references of the upheaval, at most a handful of rounds will follow
     while rounds < 6 {
         rounds += 1;
         let mut segs: Vec<Seg> = vec![];
@@ -139,7 +139,7 @@ fn set_parts(o: &Out, l: &Layout, x: &Extra, fonts: &[(String, String, bool, Vec
         let regs: Vec<Reg> = known.regs.clone();
         for (i, p) in o.parts.iter().enumerate() {
             let skip = (at % 2) as usize;
-            // Eigene Einträge dieses Stücks liest das Register selbst
+            // Own entries of this piece reads the register itself
             let foreign: Vec<Reg> = if p.index { regs.iter().filter(|r| r.p.0 != band).cloned().chain(own.regs.iter().cloned()).collect() } else { vec![] };
             let src = format!("{}{}{}", o.head, prelude(p, band, &known, &foreign, skip == 1, at), p.src);
             let doc = set_piece(src, &o.files, fonts, tag)?;
@@ -169,7 +169,7 @@ fn set_parts(o: &Out, l: &Layout, x: &Extra, fonts: &[(String, String, bool, Vec
     Ok((s, k, rounds))
 }
 
-/// Bilder auf Weiß legen, bei Schwarzweiß in Graustufen wandeln, Auflösung prüfen.
+/// Place images on white, convert black and white to grayscales, check resolution.
 fn prepare_images(b: &Book, l: &Layout, print: bool, r: &mut Report) -> Result<Book> {
     let mut o = b.clone();
     if b.media.is_empty() {
@@ -224,7 +224,7 @@ fn prepare_images(b: &Book, l: &Layout, print: bool, r: &mut Report) -> Result<B
         }
         o.media.insert(sha.clone(), ("image/png".into(), buf.into_inner()));
     }
-    // Viele Bilder ergeben eine Meldung, die schlechtesten zuerst
+    // Many pictures give a message, the worst first
     let list = |v: &mut Vec<(f64, String)>| {
         v.sort_by(|a, b| a.0.total_cmp(&b.0));
         v.iter().take(6).map(|(d, n)| format!("{n} ({d:.0} dpi)")).collect::<Vec<_>>().join(", ") + if v.len() > 6 { ", …" } else { "" }
@@ -238,11 +238,11 @@ fn prepare_images(b: &Book, l: &Layout, print: bool, r: &mut Report) -> Result<B
     Ok(o)
 }
 
-/// Setzt das Buch. Der Bundsteg richtet sich nach der echten Seitenzahl.
+/// Set the book. The bungee depends on the real number of pages.
 pub fn typeset(book: &Book, l: &Layout, print: bool) -> Result<Set> {
     typeset_with(book, l, print, &Extra::default())
 }
-/// Ab dieser Länge wird in Stücken gesetzt: Der Speicherbedarf eines einzelnen Dokuments wächst schneller als seine Länge.
+/// From this length onwards it is set in pieces: The storage requirement of a single document grows faster than its length.
 const PIECES_FROM: usize = 110_000;
 const PIECE: usize = 40_000;
 pub fn typeset_with(book: &Book, l: &Layout, print: bool, x: &Extra) -> Result<Set> {
@@ -269,7 +269,7 @@ pub fn typeset_with(book: &Book, l: &Layout, print: bool, x: &Extra) -> Result<S
     let mut n = doc.pages().len() as u32;
     let mut pass = 1;
     if !sp {
-        // Fixpunkt: nur wachsen lassen, dann pendelt nichts (größerer Bundsteg gewinnt)
+        // Fix point: just let grow, then nothing commutes (larger Bundsteg wins)
         for _ in 0..3 {
             let need = inner_for(n);
             if need <= geo.inner + 0.001 && !(pass == 1 && need < geo.inner - 0.001) {
@@ -304,7 +304,7 @@ pub fn typeset_with(book: &Book, l: &Layout, print: bool, x: &Extra) -> Result<S
 #[allow(clippy::too_many_arguments)]
 fn set_long(b: &Book, l: &Layout, print: bool, x: &Extra, words: usize, mut geo: Geo, mut rep: Report, inner_for: &dyn Fn(u32) -> f64, t0: std::time::Instant) -> Result<Set> {
     let ru = rules(l);
-    // Bilder sind für den Druck umgerechnet, deshalb gehört die Art zur Kennung des Stücks
+    // Pictures are converted for printing, therefore the species belongs to the identification of the piece
     let tag = format!("{print}{}{}", l.color, b.fonts.iter().map(|f| format!("{}{}{}{}", f.0, f.1, f.2, f.3.len())).collect::<String>());
     let mut pass = 0;
     let (o, mut segs, known) = loop {
@@ -321,7 +321,7 @@ fn set_long(b: &Book, l: &Layout, print: bool, x: &Extra, words: usize, mut geo:
         geo.total = n as u32;
     };
     let count = |s: &[Seg]| s.iter().map(Seg::len).sum::<usize>() as u32;
-    // Läuft die Zählung im nächsten Band weiter, muss er rechts beginnen
+    // If the count continues in the next band, it must start to the right
     let m = if print { ru.multiple } else { 1 }.max(if x.band.is_some() { 2 } else { 1 });
     if let Some(s) = segs.last_mut() {
         s.pad = 0;
@@ -338,7 +338,7 @@ fn set_long(b: &Book, l: &Layout, print: bool, x: &Extra, words: usize, mut geo:
     rep.millis = t0.elapsed().as_millis() as u64;
     Ok(Set { segs, report: rep, geo, heads, known, offset: x.offset })
 }
-/// Maße und Druckvorgaben in den Prüfbericht schreiben.
+/// Write dimensions and print specifications in the test report.
 fn judge(rep: &mut Report, l: &Layout, print: bool, geo: &Geo, ru: &crate::layout::Rules, n: u32, pass: u32) {
     rep.pages = n;
     rep.passes = pass;
@@ -388,11 +388,11 @@ let tip = if n > ru.max { " Teile das Buch in Bände, oder nimm ein größeres F
     }
 }
 
-/// Seite je Einheit (gedruckte Zählung) für die `page-list` im E-Book.
+/// Use printed page numbers for the ebook page-list.
 pub fn unit_pages(s: &Set) -> BTreeMap<String, u32> {
     s.known.pages.iter().filter_map(|(k, p)| k.strip_prefix("u-").map(|k| (k.to_string(), p.1))).collect()
 }
-/// Drehbuch: hält fest, mit welchem Block jede Seite beginnt, samt ihrer jetzigen Nummer.
+/// Screenplay: Determines which block each page starts with, including its current number.
 pub fn lock_pages(s: &Set, b: &Book) -> Vec<crate::layout::Lock> {
     use typst::introspection::{Introspector, MetadataElem};
     let Some(doc) = s.segs.first().map(|x| x.doc.clone()) else { return vec![] };
@@ -419,7 +419,7 @@ pub fn lock_pages(s: &Set, b: &Book) -> Vec<crate::layout::Lock> {
     let Some(start) = first.keys().next().copied() else { return vec![] };
     let mut out: Vec<crate::layout::Lock> = vec![];
     for p in start..=doc.pages().len() {
-        // Eine zusammengelegte Seite „12-13“ behält beide Nummern
+        // A combined page "12-13" keeps both numbers
         let name = names.get(&p).cloned().unwrap_or_else(|| (p - start + 1).to_string());
         if let Some((u, n)) = first.get(&p) {
             let text = b.units.iter().find(|x| &x.id == u).and_then(|x| x.node.content.get(*n)).map(|x| x.plain().chars().take(400).collect()).unwrap_or_default();
@@ -428,7 +428,7 @@ pub fn lock_pages(s: &Set, b: &Book) -> Vec<crate::layout::Lock> {
             l.labels.push(name);
         }
     }
-    // Zu jeder Stelle die Blöcke bis zur nächsten, höchstens bis zum Ende der Szene
+    // At each point the blocks to the next, at most until the end of the scene
     for q in 0..out.len() {
         let end = out.get(q + 1).filter(|n| n.unit == out[q].unit).map(|n| n.index);
         if let Some(u) = b.units.iter().find(|u| u.id == out[q].unit) {
@@ -438,7 +438,7 @@ pub fn lock_pages(s: &Set, b: &Book) -> Vec<crate::layout::Lock> {
     }
     out
 }
-/// Zitierstile, die Typst mitbringt: (Kürzel, Name)
+/// Cite styles that bring typest: (cutle, name)
 pub fn cite_styles() -> Vec<(String, String)> {
     let mut v: Vec<(String, String)> = hayagriva::archive::ArchivedStyle::all().iter().map(|s| (s.names()[0].to_string(), s.display_name().to_string())).collect();
     v.sort_by_key(|x| x.1.to_lowercase());
@@ -448,7 +448,7 @@ pub fn cite_styles() -> Vec<(String, String)> {
 pub fn svg_of(d: &PagedDocument) -> Option<String> {
     d.pages().first().map(|p| typst_svg::svg(p, &Default::default()))
 }
-/// Seite `i` als SVG. Eine Leerseite ist eine leere Zeichnung.
+/// Render page i as SVG. Blank pages produce empty drawings.
 pub fn svg_page(s: &Set, mut i: usize) -> Option<String> {
     for g in &s.segs {
         if i < g.len() {
@@ -467,7 +467,7 @@ pub fn svg_page(s: &Set, mut i: usize) -> Option<String> {
 fn pdf_err(e: impl IntoIterator<Item = typst::diag::SourceDiagnostic>) -> anyhow::Error {
     anyhow!("PDF: {}", e.into_iter().map(|x| x.message.to_string()).collect::<Vec<_>>().join("; "))
 }
-/// Rohes PDF, bei mehreren Stücken zu einer Datei verbunden.
+/// Raw PDF, connected to a file for several pieces.
 fn raw_pdf(s: &Set, o: impl Fn() -> Result<typst_pdf::PdfOptions>, lines: bool) -> Result<Vec<u8>> {
     if let [g] = s.segs.as_slice() {
         if g.skip == 0 && (g.pad == 0 || lines) {
@@ -475,7 +475,7 @@ fn raw_pdf(s: &Set, o: impl Fn() -> Result<typst_pdf::PdfOptions>, lines: bool) 
         }
     }
     let mut out = Document::with_version("1.4");
-    // PDF/X kennt nur die klassische Verweistabelle
+    // PDF/X only knows the classic reference table
     out.reference_table.cross_reference_type = lopdf::xref::XrefType::CrossReferenceTable;
     let root = out.new_object_id();
     let mut kids: Vec<Object> = vec![];
@@ -488,7 +488,7 @@ fn raw_pdf(s: &Set, o: impl Fn() -> Result<typst_pdf::PdfOptions>, lines: bool) 
         let ids: Vec<ObjectId> = d.get_pages().into_values().collect();
         let mut size = Object::Null;
         for (i, id) in ids.iter().enumerate() {
-            // Vom Seitenbaum geerbte Angaben an die Seite holen
+            // Bring inherited information to the page
             for k in [b"MediaBox".as_slice(), b"Resources"] {
                 if !d.get_dictionary(*id).is_ok_and(|p| p.has(k)) {
                     let v = d.get_dictionary(*id).ok().and_then(|p| p.get(b"Parent").ok()).and_then(|r| r.as_reference().ok()).and_then(|r| d.get_dictionary(r).ok()).and_then(|p| p.get(k).ok()).cloned();
@@ -515,7 +515,7 @@ fn raw_pdf(s: &Set, o: impl Fn() -> Result<typst_pdf::PdfOptions>, lines: bool) 
         }
     }
     let pages = kids.clone();
-    // Seitenbaum in Ästen, sonst werden Tausende Seiten in einem Feld langsam
+    // Side tree in branches, otherwise thousands of pages in a field will be slow
     let count = kids.len() as i64;
     if kids.len() > 64 {
         let mut branches: Vec<Object> = vec![];
@@ -552,7 +552,7 @@ fn pdf_text(s: &str) -> Object {
     }
     Object::String(v, lopdf::StringFormat::Hexadecimal)
 }
-/// Lesezeichen in zwei Ebenen.
+/// Bookmark in two levels.
 fn outline(d: &mut Document, heads: &[(Head, usize)], pages: &[Object]) -> ObjectId {
     let root = d.new_object_id();
     let mut tree: Vec<(ObjectId, &Head, usize, Vec<(ObjectId, &Head, usize)>)> = vec![];
@@ -590,7 +590,7 @@ fn outline(d: &mut Document, heads: &[(Head, usize)], pages: &[Object]) -> Objec
     root
 }
 
-/// Bildschirm-PDF mit Lesezeichen und Tags (PDF/UA-1, wenn möglich).
+/// Screen PDF with bookmarks and tags (PDF/UA-1, if possible).
 pub fn screen_pdf(s: &Set, ua: bool) -> Result<Vec<u8>> {
     let long = s.segs.len() > 1 || s.segs.iter().any(|g| g.skip > 0);
     raw_pdf(s, || {
@@ -599,7 +599,7 @@ pub fn screen_pdf(s: &Set, ua: bool) -> Result<Vec<u8>> {
     }, true)
 }
 
-/// Druck-PDF nach PDF/X-1a:2001 (oder X-3:2002). Schritt 3 bis 5 aus dem Masterplan.
+/// Print PDF according to PDF/X-1a:2001 (or X-3:2002). Steps 3 to 5 from the master plan.
 pub fn print_pdf(s: &mut Set, b: &Book, l: &Layout, x3: bool) -> Result<Vec<u8>> {
     let raw = raw_pdf(s, || {
         let st = typst_pdf::PdfStandards::new(&[typst_pdf::PdfStandard::V_1_4]).map_err(|e| anyhow!("{}", e.message()))?;
@@ -616,7 +616,7 @@ const ICC_270: &[u8] = include_bytes!("../../../assets/icc/f270.icc");
 const ICC_300: &[u8] = include_bytes!("../../../assets/icc/f300.icc");
 const ICC_RGB: &[u8] = include_bytes!("../../../assets/icc/sRGB.icc");
 
-/// Eigenes Druckprofil: CMYK-Ausgabeprofil nach ICC Version 2, mehr erlaubt PDF 1.3 nicht. Gibt den Namen zurück.
+/// Own print profile: CMYK output profile according to ICC version 2, no more PDF 1.3 is allowed. Returns the name.
 pub fn check_icc(d: &[u8]) -> Result<String> {
     if d.len() < 200 || d.len() > 20 << 20 || &d[36..40] != b"acsp" {
         anyhow::bail!("Das ist kein ICC-Profil.");
@@ -628,7 +628,7 @@ pub fn check_icc(d: &[u8]) -> Result<String> {
         anyhow::bail!("Das Profil hat ICC-Version {}. PDF/X-1a verlangt Version 2.", d[8]);
     }
     moxcms::ColorProfile::new_from_slice(d).map_err(|e| anyhow!("Das Profil kann nicht gelesen werden: {e:?}"))?;
-    // Name aus dem Eintrag „desc“
+    // Name from the entry "desc"
     let n = u32::from_be_bytes(d[128..132].try_into()?) as usize;
     for i in 0..n.min(100) {
         let Some(t) = d.get(132 + i * 12..144 + i * 12) else { break };
@@ -642,7 +642,7 @@ pub fn check_icc(d: &[u8]) -> Result<String> {
     }
     Ok("Eigenes Profil".into())
 }
-/// sRGB → CMYK (FOGRA39), Rückgabe 4 Byte je Pixel.
+/// sRGB → CMYK (FOGRA39), return 4 bytes per pixel.
 pub fn rgb_to_cmyk(rgb: &[u8], ink: u32, own: Option<&[u8]>) -> Result<Vec<u8>> {
     use moxcms::{ColorProfile, Layout as L, RenderingIntent, TransformOptions};
     let src = ColorProfile::new_from_slice(ICC_RGB).map_err(|e| anyhow!("{e:?}"))?;
@@ -652,7 +652,7 @@ pub fn rgb_to_cmyk(rgb: &[u8], ink: u32, own: Option<&[u8]>) -> Result<Vec<u8>> 
         .map_err(|e| anyhow!("Farbumwandlung: {e:?}"))?;
     let mut out = vec![0u8; rgb.len() / 3 * 4];
     t.transform(rgb, &mut out).map_err(|e| anyhow!("Farbumwandlung: {e:?}"))?;
-    // Farbauftrag hart begrenzen und Unbunt schwarz halten
+    // Limit color application hard and keep unbunt black
     let max = ink as f32 * 2.55;
     for (p, q) in rgb.chunks_exact(3).zip(out.chunks_exact_mut(4)) {
         if p[0] == p[1] && p[1] == p[2] && p[0] < 12 {
@@ -701,7 +701,7 @@ fn cs_name(d: &Document, o: &Object) -> String {
 pub fn to_pdfx(raw: &[u8], title: &str, x3: bool, ink: u32, own: Option<&[u8]>, trim: Option<(f64, f64, f64)>, marks: bool, rep: &mut Report) -> Result<Vec<u8>> {
     let mut d = Document::load_mem(raw).map_err(|e| anyhow!("PDF lesen: {e}"))?;
     let ids: Vec<ObjectId> = d.objects.keys().copied().collect();
-    // Katalog säubern: Tags, Metadaten, Aktionen, Links
+    // Clean catalog: tags, metadata, actions, links
     let cat = d.trailer.get(b"Root").and_then(|r| r.as_reference()).map_err(|_| anyhow!("PDF ohne Katalog"))?;
     {
         let c = d.get_dictionary_mut(cat).map_err(|e| anyhow!("{e}"))?;
@@ -711,7 +711,7 @@ pub fn to_pdfx(raw: &[u8], title: &str, x3: bool, ink: u32, own: Option<&[u8]>, 
     }
     let (mut rgb_images, mut transparent) = (0, 0);
     for id in &ids {
-        // Farbräume in Ressourcen auflösen
+        // Dissolve color spaces into resources
         let Ok(obj) = d.get_object(*id).cloned() else { continue };
         let dict = match &obj {
             Object::Dictionary(x) => x.clone(),
@@ -794,7 +794,7 @@ pub fn to_pdfx(raw: &[u8], title: &str, x3: bool, ink: u32, own: Option<&[u8]>, 
                 s.dict.remove(b"StructParents");
             }
         }
-        // Transparenz in ExtGState
+        // Transparency in ExtGState
         if dict.has(b"ca") || dict.has(b"CA") || dict.has(b"SMask") || dict.has(b"BM") {
             let one = |k: &[u8]| dict.get(k).ok().and_then(|x| x.as_float().ok()).unwrap_or(1.0) >= 0.999;
             let none = dict.get(b"SMask").map(|s| s.as_name().is_ok_and(|n| n == b"None")).unwrap_or(true);
@@ -807,12 +807,12 @@ pub fn to_pdfx(raw: &[u8], title: &str, x3: bool, ink: u32, own: Option<&[u8]>, 
                 }
             }
         }
-        // Benannte Farbräume auf Gerätefarben umstellen
+        // Change named color rooms to device colors
         for holder in [b"ColorSpace".as_slice(), b"Resources".as_slice()] {
             let _ = holder;
         }
     }
-    // Farbraum-Ressourcen (auch verschachtelt) ersetzen
+    // Replace color space resources (also nested)
     let snapshot = d.clone();
     let mut rgb_vec = 0;
     for id in &ids {
@@ -825,7 +825,7 @@ pub fn to_pdfx(raw: &[u8], title: &str, x3: bool, ink: u32, own: Option<&[u8]>, 
             fix_cs(di, &snapshot, &mut rgb_vec);
         }
     }
-    // Metadaten und Ausgabebedingung
+    // Metadata and output condition
     let now = chrono::Utc::now().format("D:%Y%m%d%H%M%S+00'00'").to_string();
     let lit = |s: &str| {
         if s.is_ascii() {
@@ -896,7 +896,7 @@ fn fix_cs(di: &mut Dictionary, s: &Document, rgb: &mut usize) {
                 *rgb += 1;
             }
             if c.starts_with("Device") {
-                // Ressourcen dürfen Gerätefarbräume als Namen führen
+                // Resources are allowed to name device color spaces
                 m.set(n, Object::Name(c.into_bytes()));
             }
         }
@@ -962,7 +962,7 @@ fn unpredict(d: &[u8], row: usize, bpp: usize) -> Vec<u8> {
     out
 }
 
-/// Eigene Prüfung der fertigen Datei. Ersetzt keine unabhängige Prüfung durch Acrobat Preflight.
+/// Own check of the finished file. Does not replace independent check by Acrobat Preflight.
 pub fn check_pdfx(pdf: &[u8], x3: bool, rep: &mut Report) -> Result<()> {
     let d = Document::load_mem(pdf).map_err(|e| anyhow!("{e}"))?;
     let mut bad: Vec<String> = vec![];
@@ -1013,7 +1013,7 @@ pub fn check_pdfx(pdf: &[u8], x3: bool, rep: &mut Report) -> Result<()> {
             bad.push("Seite ohne TrimBox".into());
         }
         let c = d.get_page_content(id);
-        // RGB-Operatoren im Seiteninhalt
+        // RGB operators in page content
         if let Ok(ct) = lopdf::content::Content::decode(&c) {
             for op in ct.operations {
                 if matches!(op.operator.as_str(), "rg" | "RG") {

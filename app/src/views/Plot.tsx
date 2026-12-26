@@ -7,13 +7,13 @@ import { lines } from '../ui/Inspector';
 import { Sel } from '../ui/kit';
 import { api } from '../api';
 import { Plus } from 'lucide-react';
-import { Auftritte } from './Auftritte';
-import { Stationen } from './Stationen';
-import { Straenge } from './Straenge';
+import { Auftritte } from './Appearances';
+import { Stationen } from './Beats';
+import { Straenge } from './Storylines';
 
-/** Mitgelieferte und eigene Modelle. Eigene liegen in den Einstellungen des Programms und gelten für alle Bücher. */
+/** Included and own models. Own are in the settings of the program and apply to all books. */
 export const models = (): Model[] => [...((get().prefs.modelle as Model[]) ?? []), ...MODELS];
-/** Plotmodell aus einer JSON-Datei: {"name": "...", "beats": [{"at": 25, "title": "...", "hint": "..."}]} */
+/** Plot model from a JSON file: {"name": "...", "beats": [{"at": 25, "title": "...", "hint": "..."}]} */
 export async function importModel(f: File) {
   await run(async () => {
     let j: any;
@@ -26,7 +26,7 @@ export async function importModel(f: File) {
     toast(t('Plotmodell „{0}“ eingelesen', m.name));
   });
 }
-/** Stationen eines Plotmodells ins Projekt übernehmen. */
+/** Take over stations of a plot model into the project. */
 export async function applyModel(id: string) {
   const m = models().find((x) => x.id === id);
   if (!m) return;
@@ -45,7 +45,7 @@ export function useScenes(): { n: BNode; from: number; to: number; ch: string }[
     const o: { n: BNode; from: number; to: number; ch: string }[] = [];
     let ch = '';
     if (m) walk(m.children, (n) => { if (n.trashed) return false; if (n.kind === 'chapter') ch = n.title; if (n.kind === 'scene') o.push({ n, from: 0, to: 0, ch }); });
-    // Szenen ohne Text zählen mit ihrem Ziel oder dem Durchschnitt
+    // Scenes without text count with their goal or average
     const w = o.map((x) => sumWords(x.n) || x.n.target || 0);
     const avg = w.filter(Boolean).reduce((a, b) => a + b, 0) / Math.max(1, w.filter(Boolean).length) || 1000;
     const tot = w.reduce((a, b) => a + (b || avg), 0) || 1;
@@ -81,7 +81,7 @@ function Curve({ sc }: { sc: ReturnType<typeof useScenes> }) {
     </div></div>
   );
 }
-/** Planen: Stränge und Stationen. Auswerten: Spannungskurve und Auftritte. */
+/** Planing: strands and stations. Evaluate: voltage curve and performances. */
 export function Plot() {
   const sc = useScenes();
   useStore((s) => s.plot);

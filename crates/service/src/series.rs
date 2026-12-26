@@ -1,4 +1,4 @@
-//! Buchreihen: gemeinsamer Codex, Ersetzen in allen Bänden, Sammelband.
+//! Book series: common codex, replacement in all volumes, collection volume.
 use crate::{App, A};
 use anyhow::{bail, Context, Result};
 use serde_json::{json, Map, Value};
@@ -11,7 +11,7 @@ impl App {
     fn pid(&self) -> Result<String> {
         self.with(|p| Ok(p.meta("project_id").unwrap_or_default()))
     }
-    /// Verbundene Bände ohne den geöffneten, in Reihenfolge. Der eigene Platz steht als `null`.
+    /// List linked volumes in order, using null for the current book.
     fn books(&self) -> Result<Vec<Option<PathBuf>>> {
         let id = self.pid()?;
         let here = self.with(|p| Ok(p.dir.clone()))?;
@@ -28,7 +28,7 @@ impl App {
         if !r.is_object() {
             r = json!({});
         }
-        // Jeder Band kennt die ganze Reihe
+        // Every band knows the whole series
         r[self.pid()?] = json!(paths);
         for p in v.iter().flatten() {
             if let Ok(q) = Project::open(p) {
@@ -71,7 +71,7 @@ impl App {
                 self.save_books(&v)?;
                 self.series("list", a)
             }
-            // Gemeinsame Einträge: je Feld gewinnt der zuletzt geänderte Eintrag
+            // Common entries: per field wins the last changed entry
             "codex" => {
                 let paths: Vec<PathBuf> = self.books()?.into_iter().flatten().collect();
                 let mut others = vec![];
@@ -94,7 +94,7 @@ impl App {
                     let mut write = |p: &mut Project| -> Result<()> {
                         let have = p.collection("codex");
                         for (id, e) in &all {
-                            // Bilder und Lage im Beziehungsnetz bleiben je Band eigen
+                            // Images and situation in the relationship network remain their own
                             let mut e = e.clone();
                             for k in ["image", "x", "y"] {
                                 match have[id].get(k) {
@@ -134,7 +134,7 @@ impl App {
             _ => bail!("Unbekannter Befehl: series.{cmd}"),
         }
     }
-    /// Alle Bände in einem Buch.
+    /// All volumes in one book.
     pub(crate) fn boxset(&self, title: &str) -> Result<Book> {
         let mut out: Option<Book> = None;
         let mut vols = vec![];

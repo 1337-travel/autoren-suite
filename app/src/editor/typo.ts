@@ -2,11 +2,11 @@ import { InputRule, inputRules } from 'prosemirror-inputrules';
 import { schema } from './schema';
 import { get, project } from '../store';
 
-/** Anführungszeichen: [öffnend, schließend, einfach öffnend, einfach schließend] */
+/** Quotation marks: [opening, closing, simply opening, simply closing] */
 export const QUOTES: Record<string, [string, string, string, string]> = {
   de: ['„', '“', '‚', '‘'], buch: ['»', '«', '›', '‹'], ch: ['«', '»', '‹', '›'], en: ['“', '”', '‘', '’'], uk: ['‘', '’', '“', '”'], fr: ['«\u202F', '\u202F»', '‹\u202F', '\u202F›'], pl: ['„', '”', '«', '»'], sv: ['”', '”', '’', '’'], nl: ['“', '”', '‘', '’'],
 };
-/** Übliche Zeichen je Buchsprache */
+/** Common characters per book language */
 const BY_LANG: Record<string, string> = { fr: 'fr', es: 'ch', it: 'ch', pt: 'ch', el: 'ch', ru: 'ch', uk: 'ch', nb: 'ch', ar: 'ch', nl: 'nl', tr: 'en', he: 'en', pl: 'pl', ro: 'pl', hu: 'pl', hr: 'pl', sv: 'sv', fi: 'sv', da: 'buch' };
 export const typo = () => {
   const p = get().prefs.typo ?? {};
@@ -28,23 +28,23 @@ export const rules = inputRules({
     rule(/(^|[\s\S])"$/, (m) => m[1] + QUOTES[typo().quotes][opens(m[1]) ? 0 : 1]),
     rule(/(^|[\s\S])'$/, (m) => {
       const q = QUOTES[typo().quotes];
-      // Offenes einfaches Zeichen im Absatz: schließen, sonst Apostroph
+      // Open simple character in paragraph: close, otherwise apostrophe
       const s = (m.input ?? '').slice(0, -1);
       const open = q[2] !== q[3] && s.lastIndexOf(q[2]) > s.lastIndexOf(q[3]);
       if (/[\p{L}\p{N}]/u.test(m[1])) return m[1] + (open && q[3] !== '’' ? q[3] : '’');
       return m[1] + q[opens(m[1]) ? 2 : 3];
     }),
-    // „Geht’s“: war doch ein Apostroph
+    // "Gott such: was an apostrophe
     rule(/([\p{L}])[‘›‹](\p{Ll})$/u, (m) => `${m[1]}’${m[2]}`),
     rule(/ß$/, () => (project().lang === 'de-CH' ? 'ss' : null)),
     rule(/(^|[^-])---$/, (m) => (typo().dashes ? m[1] + '—' : null)),
     rule(/–-$/, () => (typo().dashes ? '—' : null)),
     rule(/([^-\s]|\s)--$/, (m) => (typo().dashes ? m[1] + '–' : null)),
     rule(/(^|[^.])\.\.\.$/, (m) => (typo().ellipsis ? m[1] + '…' : null)),
-    // Geschütztes, schmales Leerzeichen in Abkürzungen und vor Einheiten
+    // Protected, narrow space in abbreviations and before units
     rule(/\b(z|d|u|i|o|v|s) ?\. ?(B|h|a|d|A|R|T|E|ä|o|u|U)\.$/, (m) => (typo().nbsp && (project().lang ?? 'de').startsWith('de') ? `${m[1]}.\u202F${m[2]}.` : null)),
     rule(/(\d) (€|%|km|cm|mm|kg|m|g|°C|Uhr) $/, (m) => (typo().nbsp ? `${m[1]}\u202F${m[2]} ` : null)),
-    // Kurzbefehle am Zeilenanfang
+    // Shortcuts at the beginning of lines
     wrap(/^(\*\*\*|###|\* \* \*)$/, (st, a) => {
       const $p = st.doc.resolve(a);
       if ($p.parent.type !== N.paragraph) return null;
@@ -69,7 +69,7 @@ function list(st: any, a: number, b: number, type: any, attrs: any = null) {
   return r ? tr.wrap(r, [{ type, attrs }, { type: N.list_item }]) : null;
 }
 
-/** Ganzen Text auf die gewählte Typografie bringen. */
+/** Bring whole text to the selected typography. */
 export function polish(text: string, prev = ''): string {
   const q = QUOTES[typo().quotes];
   let o = '';

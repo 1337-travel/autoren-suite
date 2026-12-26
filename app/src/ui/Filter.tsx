@@ -6,7 +6,7 @@ import { figures, places } from './Inspector';
 import { labels, statuses } from './Binder';
 import { Check, menu, Sel } from './kit';
 
-/** `text`: auch im Szenentext suchen, `body` sind die Treffer dazu. `ids`: von Hand zusammengestellt. */
+/** text enables scene searches, body contains the matches and ids is a manual selection. */
 export type Filter = { q?: string; status?: string; label?: string; pov?: string; place?: string; keyword?: string; state?: string; text?: boolean; body?: string[]; ids?: string[] };
 export type Saved = { name: string; f: Filter };
 const STATE: Record<string, (n: BNode) => boolean> = {
@@ -19,7 +19,7 @@ export const active = (f: Filter) => Object.entries(f).some(([k, v]) => !['text'
 export const hits = (f: Filter): BNode[] => { const o: BNode[] = []; walk(get().binder, (n) => { if (n.trashed) return false; if (n.kind !== 'manuscript' && matches(n, f) && (f.q || f.ids || n.kind === 'scene')) o.push(n); }); return o; };
 export const collections = (): Saved[] => get().settings.filter?.list ?? [];
 const store = (list: Saved[]) => put('settings', 'filter', { list }, true);
-/** Szenen von Hand in eine Sammlung legen, eine neue oder eine vorhandene. */
+/** Place scenes by hand in a collection, a new one or an existing one. */
 export const collect = (ids: string[], name?: string) => {
   const l = collections();
   const go = (n: string) => { const i = l.findIndex((x) => x.name === n && x.f.ids); void store(i >= 0 ? l.map((x, k) => (k === i ? { ...x, f: { ids: [...new Set([...x.f.ids!, ...ids])] } } : x)) : [...l, { name: n, f: { ids } }]); };
@@ -27,7 +27,7 @@ export const collect = (ids: string[], name?: string) => {
 };
 const clean = ({ body: _b, ...f }: Filter): Filter => { void _b; return f; };
 const same = (a: Filter, b: Filter) => JSON.stringify(clean(a)) === JSON.stringify(clean(b));
-/** Gemerkte Suchen und Sammlungen über der Gliederung. */
+/** Noted searches and collections about the structure. */
 export function Collections({ f, on }: { f: Filter | null; on: (f: Filter | null) => void }) {
   const list = useStore((s) => s.settings.filter?.list) as Saved[] | undefined;
   if (!list?.length) return null;
@@ -37,7 +37,7 @@ export function Collections({ f, on }: { f: Filter | null; on: (f: Filter | null
     { label: t('Sammlung löschen'), run: () => { if (cur) on(null); void store(list.filter((_, k) => k !== i)); } },
   ])}>{x.name}</button>; })}</div>;
 }
-/** Suche in der Gliederung nach Titel, Text und Eigenschaften, mit gemerkten Filtern. */
+/** Search in the layout by title, text and properties, with marked filters. */
 export function FilterBox({ f, on, close }: { f: Filter; on: (f: Filter) => void; close: () => void }) {
   const saved = (useStore((s) => s.settings.filter?.list) as Saved[] | undefined) ?? [];
   const binder = useStore((s) => s.binder);
@@ -46,7 +46,7 @@ export function FilterBox({ f, on, close }: { f: Filter; on: (f: Filter) => void
   cur.current = f;
   const keys = new Set<string>();
   walk(binder, (n) => (n.keywords ?? []).forEach((k) => keys.add(k)));
-  // Im Szenentext sucht der Kern, die Treffer hängen am Filter
+  // In the scene text the core searches, the hits hang on the filter
   useEffect(() => {
     if (!f.text || !f.q || f.q.length < 2) return;
     let off = false;

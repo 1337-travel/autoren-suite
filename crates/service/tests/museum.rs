@@ -1,5 +1,4 @@
-//! Projektdateien früherer Fassungen müssen sich immer öffnen lassen. Neue Fassung mit
-//! `MUSEUM_NEU=1 cargo test -p suite-service --test museum` anlegen, wenn sich das Format ändert. Alte nie löschen.
+//! Older projects must remain readable. Generate a fixture with MUSEUM_NEU=1 cargo test --test museum.
 use serde_json::{json, Value};
 use suite_service::App;
 
@@ -41,7 +40,7 @@ fn alte_projekte_oeffnen() {
         let s = call(&a, "snap.list", json!({"scene": l[1]["id"]}));
         assert!(s.to_string().contains("Erster"), "{s}");
         assert_eq!(call(&a, "coll.get", json!({"name": "codex"}))["f1"]["name"], "Anna");
-        // Weiterarbeiten geht
+        // Continue work
         call(&a, "scene.set", json!({"id": l[1]["id"], "doc": suite_core::Node::doc(vec![suite_core::Node::para("Dritter Stand.")])}));
         assert_eq!(node(1).plain(), "Dritter Stand.");
         n += 1;

@@ -1,9 +1,9 @@
-//! Ablage für verschlüsselte Abgleich-Pakete.
+//! File for encrypted sync packages.
 //!
-//! Der Server kennt weder Passwort noch Projektschlüssel. Er sieht: Raumkennung, Dateinamen (Prüfsummen), Größen, Zeiten, IP-Adressen.
+//! The server knows neither password nor project key. He sees: room identifier, file name (check totals), sizes, times, IP addresses.
 //!
-//! `POST /v1/raum` legt einen Raum an (Kopf `x-einladung`, falls verlangt) und liefert `{raum, schluessel}`.
-//! `GET /v1/<raum>/` listet, `GET|PUT /v1/<raum>/<pfad>` liest und schreibt. Zugang über `Authorization: Bearer <schluessel>`.
+//! POST /v1/raum creates a room and returns {raum, schluessel}. Supply x-einladung when required.
+//! GET /v1/<raum>/ lists files. GET and PUT /v1/<raum>/<pfad> read and write files using bearer authentication.
 use anyhow::{anyhow, Result};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -17,14 +17,14 @@ use tiny_http::{Header, Method, Request, Response, Server};
 #[derive(Clone)]
 pub struct Config {
     pub dir: PathBuf,
-    /// Leer: jeder darf einen Raum anlegen
+    /// Empty: everyone may create a room
     pub invite: String,
     pub max_file: u64,
     pub max_room: u64,
 }
 struct State {
     cfg: Config,
-    /// Fehlversuche je Absender: gegen Durchprobieren
+    /// Mistry per sender: against trying through
     bad: Mutex<HashMap<String, (u32, Instant)>>,
     write: Mutex<()>,
 }
@@ -43,7 +43,7 @@ fn rnd(n: usize) -> Result<String> {
 fn same(a: &[u8], b: &[u8]) -> bool {
     a.len() == b.len() && a.iter().zip(b).fold(0, |x, (a, b)| x | (a ^ b)) == 0
 }
-/// Nur die Namen, die der Abgleich benutzt. Alles andere, auch „..“, wird abgelehnt.
+/// Only the names used by the comparison, everything else, also ".." is rejected.
 pub fn path_ok(p: &str) -> bool {
     let name = |s: &str| s.len() <= 120 && s.ends_with(".bin") && !s.starts_with('.') && s.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'.' || c == b'-') && !s.contains("..");
     p == "abgleich.json" || p == "projekt.bin" || p.strip_prefix("t/").or(p.strip_prefix("m/")).is_some_and(name)
@@ -66,7 +66,7 @@ fn hexy(s: &str) -> bool {
     s.len() == 32 && s.bytes().all(|c| c.is_ascii_hexdigit())
 }
 impl State {
-    /// Leseproben. Lesen und Antworten braucht nur die (nicht erratbare) Kennung, alles andere den Schlüssel der Autorin.
+    /// Read samples. Reading and answers only need the (non-fathomable) identifier, everything else the key of the author.
     fn readers(&self, r: &mut Request, rest: &str, invite: &str, auth: &str, fail: &dyn Fn(u16, &str) -> Out) -> Result<Out> {
         let root = self.cfg.dir.join("leser");
         if rest.is_empty() {
@@ -102,7 +102,7 @@ impl State {
             (Method::Post, "antwort") => {
                 let Some(b) = read(r, 2_000_000)? else { return Ok(err(413, "Datei ist zu groß.")) };
                 let _g = self.write.lock().unwrap_or_else(|e| e.into_inner());
-                // Grenze gegen Zumüllen: der Link kann weitergegeben worden sein
+                // Border against waste: the link may have been passed on
                 if std::fs::read_dir(d.join("a"))?.count() >= 500 {
                     return Ok(err(507, "Hier sind schon sehr viele Rückmeldungen."));
                 }
@@ -130,7 +130,7 @@ impl State {
     }
     fn handle(&self, r: &mut Request) -> Result<Out> {
         let head = |r: &Request, k: &str| r.headers().iter().find(|h| h.field.as_str().as_str().eq_ignore_ascii_case(k)).map(|h| h.value.as_str().to_string()).unwrap_or_default();
-        // Hinter einem Reverse-Proxy steht der echte Absender im Kopf; nur dem eigenen Rechner glauben
+        // Behind a reverse proxy stands the real sender in the head; only believe your own computer
         let peer = r.remote_addr().map(|a| a.ip()).filter(|i| !i.is_loopback()).map(|i| i.to_string()).unwrap_or_else(|| head(r, "x-forwarded-for").rsplit(',').next().unwrap_or("").trim().to_string());
         {
             let mut b = self.bad.lock().unwrap_or_else(|e| e.into_inner());
@@ -159,7 +159,7 @@ impl State {
             return Ok(js(200, json!({"raum": id, "schluessel": key})));
         }
         if let Some(id) = url.strip_prefix("/l/") {
-            // Immer dieselbe Seite: ob es die Leseprobe gibt, zeigt erst der Abruf
+            // Always the same page: if there is a reading sample, only the retrieval shows
             return Ok(if hexy(id) { (200, "text/html; charset=utf-8", include_bytes!("portal.html").to_vec()) } else { err(404, "Nicht gefunden.") });
         }
         if let Some(rest) = url.strip_prefix("/v1/leser") {
@@ -172,7 +172,7 @@ impl State {
         let d = self.cfg.dir.join(id);
         let auth = head(r, "authorization");
         let given = hex::encode(Sha256::digest(auth.strip_prefix("Bearer ").unwrap_or("").as_bytes()));
-        // Falscher Raum und falscher Schlüssel antworten gleich
+        // False space and false key answer equal
         if !std::fs::read(d.join("zugang")).is_ok_and(|k| same(&k, given.as_bytes())) {
             return Ok(fail(403, "Kein Zugang zu diesem Abgleich."));
         }
@@ -205,7 +205,7 @@ impl State {
                 if l.iter().map(|x| x.1).sum::<u64>() - old + b.len() as u64 > self.cfg.max_room {
                     return Ok(err(507, "Der Platz für diesen Abgleich ist voll."));
                 }
-                // Erst daneben schreiben, dann umbenennen: nie halbe Dateien
+                // First write next to it, then rename: never half files
                 let tmp = f.with_extension("neu");
                 let mut h = std::fs::File::create(&tmp)?;
                 h.write_all(&b)?;
@@ -218,7 +218,7 @@ impl State {
         }
     }
 }
-/// Startet den Server und kehrt sofort zurück. Der Rückgabewert nennt den belegten Port.
+/// Starts the server and returns immediately. The return value indicates the used port.
 pub fn start(addr: &str, cfg: Config) -> Result<(Arc<Server>, u16)> {
     std::fs::create_dir_all(&cfg.dir)?;
     let s = Arc::new(Server::http(addr).map_err(|e| anyhow!("{e}"))?);

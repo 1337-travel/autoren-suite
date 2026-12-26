@@ -1,9 +1,9 @@
-//! Ein Buchprojekt: Ordner mit `projekt.db` (SQLite, WAL) und `media/`.
+//! Each project folder contains projekt.db (SQLite in WAL mode) and media/.
 //!
-//! Regeln (siehe Masterplan 7.4):
-//! 1. Loro bestimmt, welche Szenen es gibt. Text ohne Baumknoten wird wiederhergestellt, nie gelöscht.
-//! 2. Jede Änderung wird vor der Rückmeldung in SQLite geschrieben.
-//! 3. Aktionen über beide CRDTs laufen in einer Transaktion und sind als Ganzes rückgängig zu machen.
+//! Rules (see Masterplan 7.4):
+//! 1. Loro determines what scenes there are. Text without tree node is restored, never deleted.
+//! 2. Each change is written in SQLite before the feedback.
+//! 3. Actions via both CRDTs run in one transaction and are to be undone as a whole.
 use crate::doc::{count, Node, Stats};
 use crate::ydoc;
 use anyhow::{anyhow, bail, Context, Result};
@@ -29,7 +29,7 @@ pub fn new_id() -> String {
 #[derive(Default)]
 struct UndoStep {
     loro: bool,
-    /// (Szene, Inhalt vorher, Inhalt nachher)
+    /// (scene, content before, content after)
     scenes: Vec<(String, Node, Node)>,
     label: String,
 }
@@ -45,7 +45,7 @@ pub struct Project {
     done: Vec<UndoStep>,
     undone: Vec<UndoStep>,
     pub read_only: bool,
-    /// Auf eigenen Wunsch nur zum Lesen geöffnet
+    /// On your own request only open for reading
     viewing: bool,
     last_backup: i64,
 }
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS day_words(day TEXT PRIMARY KEY, start INTEGER NOT NUL
 CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, action TEXT NOT NULL);
 ";
 
-/// Erkennt Ordner bekannter Cloud-Dienste.
+/// Recognizes folders of known cloud services.
 pub fn cloud_folder(p: &Path) -> Option<&'static str> {
     for c in p.components() {
         let s = c.as_os_str().to_string_lossy().to_lowercase();
@@ -134,7 +134,7 @@ impl Project {
         Ok(p)
     }
 
-    /// Leeres Projekt für ein zweites Gerät; der Inhalt kommt aus dem Abgleich.
+    /// Empty project for a second device; the content comes from sync.
     pub fn create_blank(dir: &Path) -> Result<Project> {
         if dir.join("projekt.db").exists() {
             bail!("In diesem Ordner liegt schon ein Projekt.");
@@ -163,7 +163,7 @@ impl Project {
         let _: String = db.query_row(&format!("PRAGMA journal_mode={mode}"), [], |r| r.get(0))?;
         db.execute_batch("PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA temp_store=MEMORY;")?;
         if !fresh {
-            // Lieber gleich auf die Sicherung zeigen als mit halben Daten weiterarbeiten
+            // Better to point right at the backup than continue working with half data
             let ok: String = db.query_row("PRAGMA quick_check(1)", [], |r| r.get(0))?;
             if ok != "ok" {
                 bail!("Die Projektdatei ist beschädigt: {ok}");
@@ -239,7 +239,7 @@ impl Project {
         Ok(())
     }
 
-    // ---------- Metadaten ----------
+    // --------- Metadata ---------
     pub fn meta(&self, k: &str) -> Option<String> {
         self.db.query_row("SELECT value FROM meta WHERE key=?1", [k], |r| r.get(0)).ok()
     }
@@ -248,7 +248,7 @@ impl Project {
         Ok(())
     }
 
-    // ---------- Struktur ----------
+    // ---------- Structure ---------
     fn tree(&self) -> LoroTree {
         self.loro.get_tree("binder")
     }
@@ -293,7 +293,7 @@ impl Project {
         Ok(())
     }
 
-    /// Führt eine Änderung an der Struktur aus und speichert sie als einen Rückgängig-Schritt.
+    /// Performs a change to the structure and saves it as an undo step.
     fn change<T>(&mut self, label: &str, f: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
         self.change_with(label, vec![], f)
     }
@@ -341,7 +341,7 @@ impl Project {
     fn removed(&self) -> HashSet<String> {
         self.meta("entfernt").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default()
     }
-    /// Nach einem Fehler mitten in einer Aktion: Struktur wieder so laden, wie sie gespeichert ist.
+    /// After an error in the middle of an action: load structure back as it is saved.
     fn reload_structure(&mut self) -> Result<()> {
         let loro = LoroDoc::new();
         loro.get_tree("binder").enable_fractional_index(0);
@@ -384,7 +384,7 @@ impl Project {
         }
         self.persist_loro()?;
         self.reindex_ids();
-        // Bewusst Rückgängiggemachtes gilt beim nächsten Öffnen nicht als verlorene Szene
+        // Conscious Undo is not considered a lost scene at the next opening
         let mut gone = self.removed();
         let n = gone.len();
         gone.extend(had.into_iter().filter(|i| !self.ids.contains_key(i)));
@@ -467,7 +467,7 @@ impl Project {
                 let t = p.tid(id)?;
                 let kids = tree.children(par).unwrap_or_default();
                 let cur = kids.iter().position(|k| *k == t);
-                // Index bezieht sich auf die Liste mit dem alten Eintrag
+                // Index refers to the list with the old entry
                 let target = match cur {
                     Some(c) if c < idx => idx - 1,
                     _ => idx,
@@ -479,12 +479,12 @@ impl Project {
             Ok(())
         })
     }
-    /// In den Papierkorb: bleibt 30 Tage erhalten.
+    /// In the recycle bin: remains for 30 days.
     pub fn node_trash(&mut self, ids: &[String], on: bool) -> Result<()> {
         let v = if on { json!(now()) } else { Value::Null };
         self.node_update(ids, &json!({ "trashed": v }))
     }
-    /// Endgültig entfernen, nur aus dem Papierkorb. Der letzte Text bleibt als Snapshot erhalten.
+    /// Definitely remove, only from Recycle Bin. The last text is retained as a snapshot.
     pub fn purge_trash(&mut self, older_than_days: i64) -> Result<usize> {
         let limit = now() - older_than_days * 86_400_000;
         let mut gone = vec![];
@@ -529,7 +529,7 @@ impl Project {
         }
     }
 
-    /// Ganzer Binder als verschachteltes JSON mit Wortzahlen.
+    /// Whole binder as a nested JSON with word numbers.
     pub fn binder(&self) -> Result<Value> {
         let mut stats: HashMap<String, (i64, i64, i64)> = HashMap::new();
         let mut st = self.db.prepare("SELECT scene,words,chars,updated FROM scene_state")?;
@@ -556,7 +556,7 @@ impl Project {
         Ok(Value::Array(go(self, TreeParentId::Root, &stats)))
     }
 
-    /// Alle nicht gelöschten Knoten in Lesereihenfolge: (Tiefe, Metadaten).
+    /// All undeleted nodes in read order: (depth, metadata).
     pub fn linear(&self, only_compile: bool) -> Result<Vec<(usize, Map<String, Value>)>> {
         fn go(v: &[Value], d: usize, only: bool, out: &mut Vec<(usize, Map<String, Value>)>) {
             for n in v {
@@ -578,7 +578,7 @@ impl Project {
         Ok(out)
     }
 
-    /// Knoten des Manuskripts (ohne Notizen/Recherche), in Lesereihenfolge.
+    /// Nodes of the manuscript (without notes/research), in reading order.
     pub fn manuscript(&self, only_compile: bool) -> Result<Vec<(usize, Map<String, Value>)>> {
         let all = self.linear(only_compile)?;
         let mut out = vec![];
@@ -595,7 +595,7 @@ impl Project {
         Ok(out)
     }
 
-    /// Text ohne Knoten bekommt einen neuen Platz unter „Wiederhergestellte Szenen“.
+    /// Text without nodes gets a new place under "Restored scenes" .
     fn recover_orphans(&mut self) -> Result<()> {
         let mut st = self.db.prepare("SELECT DISTINCT scene FROM scene_updates UNION SELECT scene FROM scene_state")?;
         let have: Vec<String> = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
@@ -623,7 +623,7 @@ impl Project {
         Ok(())
     }
 
-    // ---------- Sammlungen (Codex, Plot, Quellen, Kommentare …) ----------
+    // ---------- Collections (Codex, Plot, Sources, Comments...) ----------
     pub fn collection(&self, name: &str) -> Value {
         self.loro.get_map(format!("c:{name}").as_str()).get_deep_value().to_json_value()
     }
@@ -658,7 +658,7 @@ impl Project {
         })
     }
 
-    // ---------- Szenentext ----------
+    // ----------- Scene text ---------
     fn load_scene(&self, id: &str) -> Result<Doc> {
         let d = ydoc::new_doc();
         if let Some(Some(b)) = self.db.query_row("SELECT data FROM scene_state WHERE scene=?1", [id], |r| r.get::<_, Option<Vec<u8>>>(0)).optional()? {
@@ -680,7 +680,7 @@ impl Project {
         }
         Ok(&self.scenes[id])
     }
-    /// Vollständiger Zustand für den Editor. `sv`: bekannter Stand des Editors.
+    /// Return editor state relative to the editor's last known version sv.
     pub fn scene_state(&mut self, id: &str, sv: Option<&[u8]>) -> Result<Vec<u8>> {
         use yrs::updates::decoder::Decode;
         let d = self.scene(id)?;
@@ -691,8 +691,8 @@ impl Project {
         let u = d.transact().encode_state_as_update_v1(&sv);
         Ok(u)
     }
-    /// Änderung aus dem Editor: erst speichern, dann bestätigen.
-    /// Wie die Szene nach dieser Änderung aussähe, ohne sie anzunehmen.
+    /// Change from editor: save first, then confirm.
+    /// How the scene would look after this change without accepting it.
     pub fn scene_preview(&mut self, id: &str, update: &[u8]) -> Result<Node> {
         let d = ydoc::new_doc();
         ydoc::apply(&d, &ydoc::full_state(self.scene(id)?))?;
@@ -749,7 +749,7 @@ impl Project {
         self.index_scene(id)?;
         Ok(())
     }
-    /// Texte mehrerer Szenen ersetzen, als ein Rückgängig-Schritt.
+    /// Replace texts of multiple scenes as an undo step.
     pub fn set_scenes(&mut self, label: &str, texts: Vec<(String, Node)>) -> Result<()> {
         for (id, _) in &texts {
             self.tid(id)?;
@@ -757,7 +757,7 @@ impl Project {
         self.change_with(label, texts, |_| Ok(()))
     }
 
-    /// Szene an einem Block teilen. Der Rest wandert in eine neue Szene direkt dahinter.
+    /// Share scene on a block. The rest wanders into a new scene right behind it.
     pub fn scene_split(&mut self, id: &str, block: usize, title: &str) -> Result<String> {
         let n = self.scene_node(id)?;
         if block == 0 || block >= n.content.len() {
@@ -784,7 +784,7 @@ impl Project {
             Ok(nid)
         })
     }
-    /// Szenen zusammenführen: alles in die erste, die übrigen in den Papierkorb.
+    /// Merge scenes: everything into the first, the rest into the trash.
     pub fn scene_merge(&mut self, ids: &[String]) -> Result<()> {
         if ids.len() < 2 {
             bail!("Zum Zusammenführen braucht es mindestens zwei Szenen.");
@@ -805,9 +805,8 @@ impl Project {
             Ok(())
         })
     }
-    /// Mehrere neue Knoten mit Text in einem Schritt (Import).
-    /// Eintrag: (Elternindex in dieser Liste oder None, Art, Titel, Extra, Text)
-    /// Eingelesener Text ist nicht heute geschrieben: Er zählt nicht zum Tagesziel.
+    /// Several new nodes with text in one step (import).
+    /// Entry: (parent index in this list or none, type, title, extra, text) Read-in text is not written today: it does not count to the daily destination.
     pub fn import_nodes(&mut self, parent: Option<&str>, items: Vec<(Option<usize>, String, String, Value, Option<Node>)>) -> Result<Vec<String>> {
         self.track_day().ok();
         let before = self.total_words()?;
@@ -835,7 +834,7 @@ impl Project {
         })
     }
 
-    // ---------- Snapshots ----------
+    // ----------- Snapshots ---------
     pub fn snapshot_create(&mut self, scene: Option<&str>, name: &str, kind: &str) -> Result<String> {
         self.writable()?;
         let id = new_id();
@@ -891,7 +890,7 @@ impl Project {
         self.set_scenes("Stand wiederherstellen", vec![(scene.to_string(), n)])
     }
 
-    // ---------- Suche ----------
+    // ---------- Search ---------
     pub fn search(&self, q: &str, limit: usize) -> Result<Value> {
         let words: Vec<String> = q.split_whitespace().map(|w| format!("\"{}\"*", w.replace('"', "\"\""))).collect();
         if words.is_empty() {
@@ -913,7 +912,7 @@ impl Project {
         Ok(())
     }
 
-    // ---------- Medien ----------
+    // ----------- Media ---------
     pub fn media_add(&self, name: &str, mime: &str, data: &[u8]) -> Result<String> {
         self.writable()?;
         let sha = hex::encode(Sha256::digest(data));
@@ -941,7 +940,7 @@ impl Project {
         Ok(v)
     }
 
-    // ---------- Export-Basisstände ----------
+    // ----------- Export base levels ----------
     pub fn export_save(&self, kind: &str, data: &Value) -> Result<String> {
         let id = new_id();
         self.db.execute("INSERT INTO exports VALUES(?1,?2,?3,?4)", params![id, kind, now(), compress(&serde_json::to_vec(data)?)?])?;
@@ -955,7 +954,7 @@ impl Project {
         self.db.query_row("SELECT id FROM exports WHERE kind=?1 ORDER BY ts DESC, rowid DESC LIMIT 1", [kind], |r| r.get(0)).ok()
     }
 
-    // ---------- Schreibstatistik ----------
+    // ----------- Writing statistics --------
     pub fn total_words(&self) -> Result<i64> {
         Ok(self.manuscript(false)?.iter().map(|(_, m)| m.get("words").and_then(|w| w.as_i64()).unwrap_or(0)).sum())
     }
@@ -977,8 +976,8 @@ impl Project {
         Ok(json!({"total": w, "days": v}))
     }
 
-    // ---------- Suchen und Ersetzen im ganzen Projekt ----------
-    /// `apply=false` liefert nur die Vorschau.
+    // ---------- Search and replace in the whole project ---------
+    /// Set apply=false to preview the result.
     pub fn refactor(&mut self, find: &str, replace: &str, regex: bool, case: bool, whole: bool, with_meta: bool, scenes: Option<Vec<String>>, apply: bool) -> Result<Value> {
         if find.is_empty() {
             bail!("Der Suchtext ist leer.");
@@ -1075,8 +1074,8 @@ impl Project {
         Ok(json!({"count": total, "hits": hits, "applied": apply}))
     }
 
-    // ---------- Sicherung ----------
-    /// Vollständige, geprüfte Sicherung als ZIP. Räumt alte Sicherungen auf.
+    // ---------- Backup --------
+    /// Complete, tested fuse as ZIP. Cleans up old fuses.
     pub fn backup(&mut self, target: &Path, keep_all: bool) -> Result<PathBuf> {
         std::fs::create_dir_all(target)?;
         let title = self.collection_get("settings", "project").get("title").and_then(|t| t.as_str()).unwrap_or("Projekt").to_string();
@@ -1127,7 +1126,7 @@ impl Project {
         now() - self.last_backup > minutes * 60_000
     }
 
-    // ---------- Lesbarer Spiegel ----------
+    // ----------- Readable mirror -------
     pub fn mirror_files(&mut self) -> Result<Vec<(String, String)>> {
         let mut out = vec![];
         let mut path: Vec<String> = vec![];
@@ -1180,10 +1179,10 @@ impl Project {
         Ok(files.len())
     }
 
-    // ---------- Abgleich (Grundlage für Sync) ----------
-    /// Fingerabdruck einer Szene: ändert sich nur, wenn der Text sich ändert.
+    // ----------- Synchronization (basis for sync) ----------
+    /// Fingerprint of a scene: only changes when the text changes.
     pub fn scene_mark(&mut self, id: &str) -> Result<Vec<u8>> {
-        // Zustandsvektor allein genügt nicht: reine Löschungen ändern ihn nicht
+        // State vector alone is not enough: pure deletions do not change it
         let n = self.scene_node(id)?;
         if n.content.is_empty() && self.scene(id)?.transact().state_vector() == StateVector::default() {
             return Ok(vec![]);
@@ -1196,7 +1195,7 @@ impl Project {
     pub fn structure_export(&self) -> Result<Vec<u8>> {
         self.loro.export(ExportMode::Snapshot).map_err(|e| anyhow!("{e}"))
     }
-    /// Änderungen eines anderen Geräts übernehmen.
+    /// Apply changes to another device.
     pub fn merge_remote(&mut self, structure: &[u8], scenes: &[(String, Vec<u8>)]) -> Result<Vec<String>> {
         self.writable()?;
         self.db.execute_batch("SAVEPOINT aktion")?;
@@ -1208,7 +1207,7 @@ impl Project {
             let before = self.scene(id)?.transact().snapshot();
             ydoc::apply(self.scene(id)?, u)?;
             if self.scene(id)?.transact().snapshot() != before {
-                // Schreiben gewinnt gegen Löschen: Szene kommt aus dem Papierkorb zurück
+                // Writing wins against deletion: scene comes back from Recycle Bin
                 if let Ok(t) = self.tid(id) {
                     if self.node_meta(t).get("trashed").is_some_and(|v| !v.is_null()) {
                         self.tree().get_meta(t).map_err(|e| anyhow!("{e}"))?.delete("trashed").ok();
@@ -1233,7 +1232,7 @@ impl Project {
     }
 }
 
-/// Ersetzt innerhalb eines Textblocks auch über Auszeichnungsgrenzen hinweg.
+/// Replaces within a text block also across award boundaries.
 fn replace_in_blocks(n: &mut Node, re: &fancy_regex::Regex, rep: &str, blk: &mut usize, on: &mut dyn FnMut(&str, &str, &str, &str, (usize, usize, usize))) -> Result<()> {
     if !n.is_textblock() {
         for c in &mut n.content {
@@ -1243,7 +1242,7 @@ fn replace_in_blocks(n: &mut Node, re: &fancy_regex::Regex, rep: &str, blk: &mut
     }
     let me = *blk;
     *blk += 1;
-    // Inline-Atome (Fußnoten usw.) zählen als ein Platzhalterzeichen
+    // Inline atoms (footnotes, etc.) count as a wildcard character
     let mut s = String::new();
     let mut spans = vec![];
     for (i, c) in n.content.iter().enumerate() {
@@ -1262,7 +1261,7 @@ fn replace_in_blocks(n: &mut Node, re: &fancy_regex::Regex, rep: &str, blk: &mut
         cap.expand(rep, &mut new);
         let b: String = s[..m.start()].chars().rev().take(40).collect::<Vec<_>>().into_iter().rev().collect();
         let a: String = s[m.end()..].chars().take(40).collect();
-        // Position wie im Editor: UTF-16, Atome zählen nicht, Zeilenumbruch zählt eins
+        // Position as in editor: UTF-16, atoms don't count, line break counts one
         let u = |to: usize| -> usize { spans.iter().filter(|x| x.0 < to).map(|(st, en, i)| match n.content[*i].kind.as_str() { "text" => s[*st..to.min(*en)].encode_utf16().count(), "hard_break" => 1, _ => 0 }).sum() };
         on(&b, m.as_str(), &a, &new, (me, u(m.start()), u(m.end())));
         edits.push((m.start(), m.end(), new));
@@ -1286,7 +1285,7 @@ fn replace_in_blocks(n: &mut Node, re: &fancy_regex::Regex, rep: &str, blk: &mut
             if *a >= pos {
                 t.push_str(&s[pos..*a]);
             }
-            // Neuer Text bekommt die Auszeichnung des ersten getroffenen Stücks
+            // New text gets the award of the first hit piece
             if *a >= *st {
                 t.push_str(new);
             }
@@ -1303,7 +1302,7 @@ fn replace_in_blocks(n: &mut Node, re: &fancy_regex::Regex, rep: &str, blk: &mut
     Ok(())
 }
 
-/// Öffnet die Sicherung testweise und prüft die Datenbank.
+/// Opens the backup by test and checks the database.
 pub fn verify_backup(zipfile: &Path) -> Result<()> {
     let mut z = zip::ZipArchive::new(std::fs::File::open(zipfile)?)?;
     let tmp = std::env::temp_dir().join(format!("pruefung-{}.db", new_id()));
@@ -1359,7 +1358,7 @@ pub fn restore_backup(zipfile: &Path, target: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Behalten: alle vom letzten Tag je Stunde, dann täglich für 31 Tage, danach wöchentlich.
+/// Keep: all from the last day per hour, then daily for 31 days, thereafter weekly.
 fn prune_backups(dir: &Path, prefix: &str) -> Result<()> {
     let mut v: Vec<(chrono::NaiveDateTime, PathBuf)> = vec![];
     for e in std::fs::read_dir(dir)?.flatten() {

@@ -5,7 +5,7 @@ import { menu } from '../ui/kit';
 import { at, blocks, blockText } from './pos';
 import { paint, views } from './SceneEditor';
 
-/** Rechtschreibung mit eigenem Wörterbuch: prüft nur geänderte Absätze, das Wort unter der Schreibmarke bleibt in Ruhe. */
+/** Spelling with own dictionary: only checks changed paragraphs, the word under the mark remains calm. */
 const known = new Map<string, Map<string, [number, number][]>>();
 const timers = new Map<string, number>();
 export const spelling = () => get().prefs.woerterbuch === true && get().prefs.spell !== false;
@@ -31,7 +31,7 @@ async function check(id: string) {
   for (const x of texts) if (old.has(x)) now.set(x, old.get(x)!);
   known.set(id, now);
   const cur = blocks(v.state.doc);
-  // Wurde währenddessen weitergetippt, bleiben die alten Markierungen stehen, bis die nächste Prüfung durch ist
+  // If further typed, the old markings will stop until the next test is completed.
   if (cur.some((x) => !NO.includes(x.node.type.name) && blockText(x.node) && !now.has(blockText(x.node)))) return later(id, 300);
   const caret = v.hasFocus() && v.state.selection.empty ? v.state.selection.from : -1;
   const hits = cur.flatMap((x, block) => (now.get(blockText(x.node)) ?? []).filter(([, to]) => at(x, to, true) !== caret).map(([from, to]) => ({ block, from, to, cls: 'schreibfehler' })));
@@ -43,7 +43,7 @@ const later = (id: string, ms: number) => {
 };
 addEventListener('bereit', (e) => later((e as CustomEvent).detail, 120));
 addEventListener('getippt', (e) => later((e as CustomEvent).detail, 600));
-/** Wörterbuch bei Bedarf laden und die Prüfung einschalten. */
+/** Load dictionary if needed and turn on the test. */
 export async function spellOn(): Promise<boolean> {
   const l = lang();
   const st = await run(() => api('spell.status', { lang: l }));

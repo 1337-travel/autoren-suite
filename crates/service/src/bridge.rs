@@ -1,4 +1,4 @@
-//! Annahme von Seiten aus der Browser-Erweiterung. Hört nur auf 127.0.0.1 und nur, wenn es eingeschaltet ist.
+//! Acceptance of pages from the browser extension. Listens only to 127.0.0.1 and only when it is turned on.
 use crate::{App, A};
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
@@ -22,7 +22,7 @@ fn answer(r: &mut Request, token: &str, port: u16, inbox: &Mutex<Vec<Value>>) ->
     let head = |k: &str| r.headers().iter().find(|h| h.field.as_str().as_str().eq_ignore_ascii_case(k)).map(|h| h.value.as_str().to_string()).unwrap_or_default();
     let origin = head("origin");
     let no = |s: u16, t: &str| (s, json!({"fehler": t}), String::new());
-    // Host prüfen: sonst käme eine Webseite über einen umgebogenen Namen herein
+    // Check host: otherwise a web page would come in via a changed name
     if head("host") != format!("127.0.0.1:{port}") {
         return no(403, "Nur auf diesem Rechner.");
     }
@@ -114,7 +114,7 @@ impl App {
                 self.set_prefs(&json!({"bruecke": null}))?;
                 Ok(json!({"on": false}))
             }
-            // Nach dem Programmstart wieder anschalten, wenn es an war
+            // Turn on again after program start when it's on
             "resume" => {
                 let p = self.prefs()["bruecke"].clone();
                 if let Some(c) = p["code"].as_str() {

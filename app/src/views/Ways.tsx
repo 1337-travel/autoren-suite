@@ -5,7 +5,7 @@ import { num, t } from '../i18n';
 import { find, flushAll, guest, manuscript, project, run, set, sumWords, toast, useStore } from '../store';
 import { Check, Head } from '../ui/kit';
 
-/** Seiten des Schritts „Veröffentlichen“, gruppiert nach dem, was daraus wird. */
+/** Pages of the step "Publish", grouped according to what becomes of it. */
 export const PAGES: [string, [string, string, any][]][] = [
   ['', [['ueberblick', 'Überblick', Signpost]]],
   ['Gedruckt', [['druck', 'Gedrucktes Buch', BookOpen], ['umschlag', 'Umschlag', Image]]],
@@ -27,7 +27,7 @@ function Way({ icon: I, title, text, steps, main, run: go }: { icon: any; title:
     <ul>{steps.map(([ok, l, s]) => <li key={l}><span className="marke" role="img" data-ok={ok} aria-label={ok ? t('erledigt') : t('offen')}>{ok ? '✓' : ''}</span><button onClick={typeof s === 'string' ? () => show(s) : s}>{l}</button></li>)}</ul>
     <button className={`btn ${open ? '' : 'haupt'}`} style={{ marginTop: 'auto' }} onClick={go}>{main}</button></section>;
 }
-/** „Was soll aus deinem Buch werden?“: drei Wege mit dem, was noch fehlt. */
+/** "What shall become of your book?" "Three ways with what is missing." */
 export function Ways() {
   const s = useStore((x) => x.settings);
   const binder = useStore((x) => x.binder);
@@ -56,7 +56,7 @@ export function Ways() {
   );
 }
 const KIND: [string, string][] = [['epub', 'E-Book für alle Händler'], ['kindle', 'E-Book für Amazon'], ['tolino', 'E-Book für tolino'], ['apple', 'E-Book für Apple Books'], ['kobo', 'E-Book für Kobo'], ['pdf', 'Druck-PDF'], ['lesen', 'PDF zum Lesen'], ['docx', 'Word, Normseite'], ['md', 'Markdown']];
-/** Alle Bände einer Reihe nacheinander ausgeben, jeder mit seinen eigenen Einstellungen. */
+/** All volumes in a row, each with its own settings. */
 export function Catalogue() {
   const [l, setL] = useState<any[] | null>(null);
   const [on, setOn] = useState<string[]>([]);

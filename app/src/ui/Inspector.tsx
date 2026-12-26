@@ -5,7 +5,7 @@ import { api } from '../api';
 import { FieldCell, useFields } from './Fields';
 import { passNames } from '../editor/passes';
 import { Thesaurus } from './Thesaurus';
-import { InScene, Notes, OpenSpots } from './Seite';
+import { InScene, Notes, OpenSpots } from './Page';
 import { views } from '../editor/SceneEditor';
 import { SceneDoc } from '../editor/doc';
 import { author, newId } from '../editor/suggest';
@@ -14,13 +14,13 @@ import { act, del, find, flushAll, get, guest, patch, put, refresh, reloadScenes
 import { labels, statuses } from './Binder';
 import { Check, confirm, Edit, F, IB, initials, Num, Sel, tone } from './kit';
 
-/** Gefühlslage einer Szene von −5 (düster) bis +5 (hell). */
+/** Sensational position of a scene from −5 (dark) to +5 (light). */
 export const mood = (v?: number | null) => (v == null ? '–' : v < -2 ? t('düster') : v < 0 ? t('gedrückt') : v === 0 ? t('ausgeglichen') : v > 2 ? t('hell') : t('zuversichtlich'));
 export const figures = () => Object.entries(get().codex).filter(([, e]) => (e.kind ?? 'figur') === 'figur');
 export const places = () => Object.entries(get().codex).filter(([, e]) => e.kind === 'ort');
 export const lines = () => Object.entries(get().plot).filter(([, e]) => e.kind === 'strang').sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0));
 
-/** Mehrere Einträge auf einmal: nur was du änderst, wird überall gesetzt. */
+/** Multiple entries at once: only what you change will be set anywhere. */
 function Many({ l }: { l: BNode[] }) {
   useStore((s) => s.codex);
   const own = useFields();
@@ -31,7 +31,7 @@ function Many({ l }: { l: BNode[] }) {
   const pickAll = (k: string, o: [string, string][], to = ids) => { const v = same(k as keyof BNode); return <Sel v={v} on={(x) => x !== '*' && patch(to, { [k]: x || null })} o={[...(v === '*' ? [['*', t('verschieden')] as [string, string]] : []), ['', '–'], ...o]} />; };
   const words = [...new Set(l.flatMap((n) => n.keywords ?? []))].sort((a, b) => a.localeCompare(b));
   const setWords = async (w: string, on: boolean) => {
-    // Jeder Eintrag behält seine übrigen Schlagwörter
+    // Each entry retains its other keywords
     const groups = new Map<string, string[]>();
     for (const n of l) { const k = (n.keywords ?? []).filter((x) => x !== w); if (on) k.push(w); const key = JSON.stringify(k); groups.set(key, [...(groups.get(key) ?? []), n.id]); }
     for (const [k, i] of groups) await patch(i, { keywords: JSON.parse(k) });
@@ -101,7 +101,7 @@ function Comments() {
     addEventListener('kommentar', f);
     return () => removeEventListener('kommentar', f);
   }, []);
-  // Welche Kommentare stehen in welcher Szene?
+  // What are the comments in which scene?
   const [map, setMap] = useState<Record<string, { scene: string; block: number; from: number; to: number; text: string }>>({});
   useEffect(() => {
     let off = false;
@@ -181,7 +181,7 @@ function Snaps({ n }: { n: BNode }) {
   );
 }
 type Spot = { level: number; at: number; block: number; from: number; to: number; text: string };
-/** Überarbeitungsdurchgänge: filtern, anspringen, einzeln oder gesammelt annehmen und verwerfen. */
+/** Revision passes: filter, jump, accept and discard individually or collected. */
 function Passes() {
   const [l, setL] = useState<{ id: string; spots: Spot[] }[]>([]);
   const [lv, setLv] = useState(0);
@@ -220,7 +220,7 @@ function Changes() {
   const load = () => run(async () => { setC(await api('scene.changes')); setBy(await api('scene.authors')); });
   useEffect(() => { if (!saving) void load(); }, [focus, saving]); // eslint-disable-line
   const go = async (ids: string[], accept: boolean, who?: string) => { await flushAll(); const r = (await act('scene.resolve', { ids, accept, author: who })) as string[]; reloadScenes(r); await load(); await refresh(); toast(accept ? t('Änderungen angenommen') : t('Änderungen abgelehnt'), 'ok'); };
-  // Einzelne Änderung an der Schreibmarke
+  // Individual change in the mark
   const one = async (accept: boolean) => {
     const v = views.get(focus ?? '');
     if (!v) return;

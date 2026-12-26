@@ -1,4 +1,4 @@
-//! Meldungen in der Sprache des Programms: kurz und mit „du“.
+//! Messages in the language of the program: short and with "du".
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
@@ -10,7 +10,7 @@ const ENDE: &[(&str, &str)] = &[("meinten", "meintest"), ("meinen", "meinst"), (
 static NEBEN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b([Ww]enn|[Ff]alls|[Oo]b|[Dd]ass|[Ww]as|[Ww]ie) Sie ([^,.?!:]*?)(\p{Ll}+)([,.?!:)]|$)").unwrap());
 
 static EINFACH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(^|[\s(])'([^']{1,40})'").unwrap());
-/// Häufige Regeln bekommen einen kurzen, klaren Satz statt der ausführlichen Vorlage.
+/// Common rules get a short, clear sentence instead of the detailed template.
 const KURZ: &[(&str, &str)] = &[
     ("KOMMA_ZWISCHEN_HAUPT_UND_NEBENSATZ", "Vor dem Nebensatz fehlt ein Komma."),
     ("KOMMA_DASS", "Vor „dass“ steht ein Komma."),

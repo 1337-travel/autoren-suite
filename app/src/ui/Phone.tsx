@@ -5,7 +5,7 @@ import { chapterName, create, find, flushAll, get, manuscript, project, refresh,
 import { closeModal, Modal } from './kit';
 import { Qr } from './Qr';
 
-/** Das Buch in schlichter Form fürs Handy: Kapitel, Szenen, Absätze. */
+/** The book in simple form for the mobile phone: chapters, scenes, paragraphs. */
 async function book() {
   await flushAll();
   const l = scenes(get().binder).filter((n) => ['scene', 'front', 'back'].includes(n.kind));
@@ -18,7 +18,7 @@ async function book() {
 }
 const para = (x: string) => ({ type: 'paragraph', content: [{ type: 'text', text: x }] });
 const lines = (x: string) => x.split(/\n+/).map((y) => y.trim()).filter(Boolean);
-/** Was vom Handy kam, ins Buch legen: Notizen in den Ordner „Vom Handy“, Text ans Ende der Szene. */
+/** What came from the cell phone, put it in the book: Notes in the folder "From Mobile Phone," text to the end of the scene. */
 async function place(items: { kind: string; text: string; scene?: string }[]) {
   for (const x of items) {
     const n = x.kind === 'text' ? find(x.scene) : null;
@@ -58,7 +58,7 @@ export function Phone() {
     const h = setInterval(async () => {
       if (busy.current) return;
       busy.current = true;
-      try { const r = await api('phone.take'); setOn(r.connected); if (r.items.length) { await place(r.items); setN((x) => x + r.items.length); await api('phone.book', { book: await book() }); } } catch { /* beim nächsten Mal */ } finally { busy.current = false; }
+      try { const r = await api('phone.take'); setOn(r.connected); if (r.items.length) { await place(r.items); setN((x) => x + r.items.length); await api('phone.book', { book: await book() }); } } catch { /* next time */ } finally { busy.current = false; }
     }, 2500);
     return () => { off = true; clearInterval(h); void api('phone.take').then((r) => place(r.items)).finally(() => api('phone.stop')); };
   }, []);

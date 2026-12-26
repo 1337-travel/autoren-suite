@@ -4,7 +4,7 @@ import { t } from '../i18n';
 import { get, patch, put, useStore, type BNode } from '../store';
 import { Edit, IB, Modal, Num, Sel } from './kit';
 
-/** Eigene Felder je Szene, als Spalte in der Gliederung und in der Karteikarte. */
+/** Own fields per scene, as a column in the layout and tab. */
 export type Field = { id: string; name: string; type: 'text' | 'haken' | 'liste' | 'zahl' | 'datum' | 'codex'; options?: string };
 export const fields = (): Field[] => get().settings.felder?.list ?? [];
 export const useFields = () => { useStore((s) => s.settings.felder); return fields(); };

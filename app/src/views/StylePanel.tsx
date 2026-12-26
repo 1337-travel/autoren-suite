@@ -5,7 +5,7 @@ export const CAT: Record<string, string> = {
   fuellwort: 'Füllwörter', phrase: 'Phrasen', wiederholung: 'Wiederholungen', passiv: 'Passiv', partizip: 'Partizipien', adjektiv: 'Viele Adjektive', adverb: 'Adverbien', filterwort: 'Umweg über sah, hörte, wusste', nominalstil: 'Steife Hauptwörter', gleichzeitigkeit: 'Scheinbar gleichzeitig',
   satzlaenge: 'Lange Sätze', rhythmus: 'Gleichförmiger Rhythmus', dialoganteil: 'Dialoganteil', sprechverb: 'Auffällige Sprechverben', haeufigkeit: 'Häufige Wörter', lesbarkeit: 'Lesbarkeit',
 };
-/** Schwellen je Genre: ab wann ein Satz als lang gilt und wie weit Wiederholungen auseinanderliegen dürfen. */
+/** Thresholds per genre: when a sentence is considered to be long and how far repetitions may lie apart. */
 export const GENRE: Record<string, { name: string; opts: { long_sentence?: number; window?: number }; long: [number, number] }> = {
   '': { name: 'Ohne Vorgabe', opts: {}, long: [10, 18] },
   spannung: { name: 'Krimi, Thriller', opts: { long_sentence: 24, window: 300 }, long: [8, 14] },
@@ -16,7 +16,7 @@ export const GENRE: Record<string, { name: string; opts: { long_sentence?: numbe
   sachbuch: { name: 'Sachbuch, Ratgeber', opts: { long_sentence: 28, window: 180 }, long: [12, 19] },
   wissenschaft: { name: 'Wissenschaft', opts: { long_sentence: 38, window: 120 }, long: [16, 26] },
 };
-/** Satzlängen als Verlauf: Zacken heißen Abwechslung, eine flache Linie heißt Gleichtakt. */
+/** Set lengths as course: zapping hot variety, a flat line is called equal clock. */
 export function Rhythm({ l, avg }: { l: number[]; avg: number }) {
   if (l.length < 4) return null;
   const step = Math.max(1, Math.ceil(l.length / 140));
@@ -34,7 +34,7 @@ export const styleOpts = () => {
 };
 export type Finding = { cat: string; block: number; from: number; to: number; sev: number; hint: string; group?: string; word: string; vor?: [number, number, number]; um?: [string, string] };
 
-/** Warum das Programm eine Stelle zeigt, in einem Satz. */
+/** Why the program shows a position in one sentence. */
 export const WARUM: Record<string, string> = {
   fuellwort: 'Wörter, die meist fehlen dürfen: eigentlich, irgendwie, wohl.', phrase: 'Wendungen, die jeder schon oft gelesen hat.', wiederholung: 'Dasselbe Wort steht kurz davor schon einmal.', passiv: 'Man erfährt nicht, wer handelt. Oft ist die aktive Form lebendiger.', partizip: 'Formen wie „lächelnd“ oder „seufzend“ häufen sich leicht.',
   adjektiv: 'Mehrere Adjektive hintereinander. Meist reicht das stärkste.', adverb: 'Ein treffendes Verb sagt oft mehr als „sehr“ oder „schnell“.', filterwort: '„Sie sah, dass er ging“ rückt den Leser weg. „Er ging“ holt ihn heran.', nominalstil: 'Hauptwörter, in denen ein Verb steckt, machen Sätze schwer.', gleichzeitigkeit: 'Zwei Dinge passieren im Satz zugleich, die nur nacheinander gehen.',

@@ -1,5 +1,5 @@
 import type { Node as PM } from 'prosemirror-model';
-/** Textblöcke in derselben Reihenfolge und Zählweise wie `Node::textblocks` im Kern. */
+/** Match the order and numbering of Node::textblocks in the core. */
 export type Block = { pos: number; node: PM };
 export function blocks(doc: PM): Block[] {
   const o: Block[] = [];
@@ -17,7 +17,7 @@ export function blockText(n: PM): string {
   n.forEach((c) => { s += c.isText ? c.text : c.type.name === 'hard_break' ? '\n' : ''; });
   return s;
 }
-/** Zeichenposition im Block → Dokumentposition. */
+/** Character position in block → Document Position. */
 export function at(b: Block, off: number, end = false): number {
   let seen = 0;
   let r = b.pos + 1 + b.node.content.size;

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../i18n';
 import { toast } from '../store';
 
-/** QR-Code als Vektorbild, immer dunkel auf Weiß, damit ihn jede Kamera liest. */
+/** QR code as vector image, always dark on white so that every camera reads it. */
 export function Qr({ text, size = 190 }: { text: string; size?: number }) {
   const [n, d] = useMemo(() => {
     const q = qrcode(0, 'M');
@@ -21,7 +21,7 @@ async function decode(c: HTMLCanvasElement): Promise<string | null> {
   const i = c.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, c.width, c.height);
   return jsQR(i.data, i.width, i.height)?.data ?? null;
 }
-/** Verbindungscode mit der Kamera oder aus einem Bild lesen. */
+/** Read connection code with the camera or from an image. */
 export function QrRead({ on }: { on: (s: string) => void }) {
   const [cam, setCam] = useState(false);
   const video = useRef<HTMLVideoElement>(null);

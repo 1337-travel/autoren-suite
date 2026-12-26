@@ -1,4 +1,4 @@
-//! Testbücher: erzeugter Prosatext mit fester Zufallszahl, dazu ein Kapitel mit allen Bausteinen.
+//! Test books: created prose text with a fixed random number, with a chapter with all the building blocks.
 use crate::doc::{Mark, Node};
 use serde_json::{json, Value};
 
@@ -70,7 +70,7 @@ pub fn scene(r: &mut Rng, words: usize) -> Node {
     }
     Node::doc(v)
 }
-/// Roman mit Teilen, Kapiteln und Szenen, ungefähr `words` Wörter.
+/// Generate a novel with parts, chapters and scenes near the requested word count.
 pub fn novel(words: usize, seed: u64) -> Vec<Item> {
     let mut r = Rng(seed | 1);
     let mut v: Vec<Item> = vec![];
@@ -94,7 +94,7 @@ pub fn novel(words: usize, seed: u64) -> Vec<Item> {
     }
     v
 }
-/// Ein Kapitel, das jeden Baustein des Schemas benutzt.
+/// A chapter that uses every building block of the schema.
 pub fn everything(image: Option<&str>) -> Node {
     let p = |t: &str| Node::para(t);
     let cell = |k: &str, t: &str| Node::new(k).children(vec![Node::para(t)]);

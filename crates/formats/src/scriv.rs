@@ -1,4 +1,4 @@
-//! Scrivener-Projekte (Version 2 und 3) einlesen: Ordner `Name.scriv`.
+//! Import Scrivener 2 and 3 projects from a Name.scriv directory.
 use anyhow::{anyhow, Result};
 use serde_json::{json, Map, Value};
 use std::collections::HashMap;
@@ -15,11 +15,11 @@ pub struct Item {
 }
 pub struct Scriv {
     pub title: String,
-    /// Manuskript: erster Eintrag ist die Wurzel
+    /// Manuscript: first entry is the root
     pub draft: Vec<Item>,
-    /// Alles außerhalb des Manuskripts
+    /// Everything outside the manuscript
     pub other: Vec<Item>,
-    /// Name, Typ, Datei
+    /// Name, Type, File
     pub media: Vec<(String, String, PathBuf)>,
     pub labels: Vec<(String, String)>,
     pub statuses: Vec<String>,
@@ -92,7 +92,7 @@ struct C<'a> {
 }
 impl C<'_> {
     fn item(&self, b: &El, parent: Option<usize>, depth: usize, out: &mut Vec<Item>, s: &mut Scriv, draft: bool) {
-        // Kennungen stammen aus der Datei: nur harmlose Zeichen als Pfad zulassen
+        // Identifications come from the file: allow only harmless characters as path
         let id: String = if attr(b, "UUID").is_empty() { attr(b, "ID") } else { attr(b, "UUID") }.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
         let ty = attr(b, "Type");
         let title = t(b, &["Title"]);
@@ -127,7 +127,7 @@ impl C<'_> {
         }
         let kids: Vec<&El> = b.find("Children").iter().flat_map(|c| c.els()).filter(|c| c.name == "BinderItem").collect();
         if !matches!(ty, "Text" | "Folder" | "DraftFolder" | "ResearchFolder" | "Root" | "") {
-            // Bilder, PDFs und andere Dateien
+            // Pictures, PDFs and other files
             let d = if v3.is_dir() { std::fs::read_dir(&v3).ok().and_then(|r| r.flatten().map(|e| e.path()).find(|p| p.file_stem().is_some_and(|s| s == "content"))) } else { std::fs::read_dir(&v2).ok().and_then(|r| r.flatten().map(|e| e.path()).find(|p| p.file_stem().is_some_and(|s| s.to_string_lossy() == id))) };
             match d {
                 Some(p) => s.media.push((title.clone(), ty.into(), p)),

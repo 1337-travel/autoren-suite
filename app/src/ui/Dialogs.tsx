@@ -7,7 +7,7 @@ import { blocks, blockText } from '../editor/pos';
 import * as tts from '../editor/tts';
 import { schema } from '../editor/schema';
 import { dt, groesse, num, t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { act, find, get, opened, project, put, refresh, reloadScenes, ROLES, run, scenes, set, setPrefs, toast, useStore, placeOf } from '../store';
 import { labels, MoveTo, statuses } from './Binder';
 import { Check, closeModal, confirm, tone, Ask, Confirm, Edit, F, Modal, Num, Sel } from './kit';
@@ -28,13 +28,13 @@ import { Qr, QrRead } from './Qr';
 import { FieldsDialog } from './Fields';
 import { Series } from './Series';
 import { Settings } from './Settings';
-import { StrangDialog } from '../views/Straenge';
+import { StrangDialog } from '../views/Storylines';
 import { EreignisDialog } from '../views/Time';
-import { ModellWahl } from '../views/Stationen';
-const BildWahl = lazy(() => import('./Bilder').then((m) => ({ default: m.BildWahl })));
+import { ModellWahl } from '../views/Beats';
+const BildWahl = lazy(() => import('./Images').then((m) => ({ default: m.BildWahl })));
 import { Mix } from './Mix';
 import { SprintDialog } from './Sprint';
-import { Umfang } from './Umfang';
+import { Umfang } from './Length';
 import { Busy, Conflicts, Damaged, NewProject } from '../views/Start';
 
 export function WordBack({ data }: { data: any }) {
@@ -158,8 +158,8 @@ function Join() {
   );
 }
 
-// ---------- Einstellungen ----------
-/** Vorlesestimme wählen: mitgeliefert, vom Betriebssystem oder ein eigenes Programm. Mit Hörprobe. */
+// ---------- Settings ---------
+/** Select the reading voice: included, from the operating system or your own program. With audio sample. */
 export function VoicePick() {
   const v = useStore((s) => s.prefs.stimme) ?? '';
   const lang = useStore((s) => s.settings.project?.lang) ?? 'de';
@@ -182,7 +182,7 @@ export function Lists() {
     <h3>{t('Status')}</h3>{s.map((x, i) => <div key={i} className="zeile"><Edit value={x} aria-label={t('Name')} onSave={(v) => ss(s.map((y, k) => (k === i ? v : y)))} /><button className="btn weg" onClick={() => ss(s.filter((_, k) => k !== i))}>{t('Entfernen')}</button></div>)}<button className="btn" onClick={() => ss([...s, t('Neu')])}>{t('Status hinzufügen')}</button>
   </>;
 }
-/** Umfang des Buchs über die Zeit, mit Ziel und Hochrechnung aus den letzten vier Wochen. */
+/** Extent of the book on time, with aim and extrapolation from the last four weeks. */
 export function Goals() {
   const g = useStore((s) => s.settings.ziele) ?? {};
   const days = useStore((s) => s.days);
@@ -233,7 +233,7 @@ export function Move() {
   const cloud = useStore((s) => s.cloud);
   return <section className="stapel" style={{ gap: 6 }}><h3>{t('Ort des Projekts')}</h3><span className="klein leise">{path}</span>{cloud && <p>{t('Dieser Ordner wird von {0} abgeglichen. Dabei können Projektdateien beschädigt werden. Leg das Projekt in einen Ordner nur auf diesem Rechner und nimm für mehrere Geräte den eingebauten Abgleich.', cloud)}</p>}<button className="btn" style={{ justifySelf: 'start' }} onClick={async () => { const d = await pick({ mode: 'folder', title: t('Projekt verschieben nach') }); if (!d) return; const v = await act('project.move', { parent: d }); if (v) { opened(v); toast(t('Verschoben. Der alte Ordner liegt noch da, du kannst ihn löschen: {0}', v.old)); } }}>{t('Projekt verschieben …')}</button></section>;
 }
-/** Andere einladen: eigener Code je Person, mit Rolle. */
+/** Invite others: own code per person, with roll. */
 function People({ st }: { st: any }) {
   const [l, setL] = useState<any[]>([]);
   const [name, setName] = useState('');
@@ -325,7 +325,7 @@ export function BrowserLink() {
   </>;
 }
 let syncing = false;
-/** Absatz, in dem gerade geschrieben wird. Andere sehen daran, wo man ist. */
+/** Paragraph in which is just written. Others see where you are. */
 function whereAmI(id: string): number | null {
   const v = views.get(id);
   if (!v?.hasFocus()) return null;
@@ -334,7 +334,7 @@ function whereAmI(id: string): number | null {
   for (let i = l.length - 1; i >= 0; i--) if (l[i].pos <= p) return i;
   return null;
 }
-/** Absätze markieren, an denen andere gerade schreiben. */
+/** Mark paragraphs where others are writing. */
 function others(l: { name: string; scene: string | null; at?: number | null }[]) {
   views.forEach((v, id) => { const b = blocks(v.state.doc); paint(id, 'andere', l.filter((p) => p.scene === id && p.at != null && b[p.at]).map((p) => ({ block: p.at!, from: 0, to: blockText(b[p.at!].node).length, cls: 'andere', attrs: { style: `--wer: ${tone(p.name)}`, title: t('{0} schreibt hier', p.name || t('Unbekannt')) } }))); });
 }

@@ -1,4 +1,4 @@
-//! Englische Rechtschreibung und Grammatik ohne Internet, mit Harper (Apache-2.0). Ausgabe im Format von LanguageTool.
+//! English spelling and grammar without Internet, with Harper (Apache-2.0). Edition in LanguageTool format.
 use harper_core::linting::{LintGroup, LintKind, Linter, Suggestion};
 use harper_core::parsers::PlainEnglish;
 use harper_core::spell::FstDictionary;
@@ -9,7 +9,7 @@ pub fn check(text: &str, us: bool) -> Value {
     let doc = Document::new_curated(text, &PlainEnglish);
     let mut g = LintGroup::new_curated(FstDictionary::curated(), if us { Dialect::American } else { Dialect::British });
     let src = doc.get_source();
-    // Zeichenposition → UTF-16
+    // Character position → UTF-16
     let mut u = Vec::with_capacity(src.len() + 1);
     let mut n = 0;
     for c in src {
@@ -26,7 +26,7 @@ pub fn check(text: &str, us: bool) -> Value {
         if a < end {
             continue;
         }
-        // Stil und Satzlänge prüft die eigene Stilprüfung
+        // Style and set length checks your own style check
         if matches!(l.lint_kind, LintKind::Readability | LintKind::Style | LintKind::Enhancement | LintKind::WordChoice) {
             continue;
         }

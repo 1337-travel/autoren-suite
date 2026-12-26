@@ -3,38 +3,38 @@ import { useSyncExternalStore } from 'react';
 import { get, project, toast } from '../store';
 import { api, fromB64 } from '../api';
 import { t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { blocks, blockText, at } from './pos';
 import { activeView, paint, views } from './SceneEditor';
 
-/** Vorlesen Satz für Satz: mit den Stimmen des Betriebssystems oder einem eigenen Programm. */
+/** Read out Sentence by sentence: with the voices of the operating system or its own program. */
 let on = false;
 let turn: object = {};
 let paused = false;
 let sound: HTMLAudioElement | null = null;
-/** Mitgelieferte Stimmen, einmal beim Start gefragt */
+/** Contributing votes, once asked at the start */
 export type Builtin = { ready: boolean; langs: string[]; voices: { id: string; name: string; female: boolean }[] };
 let builtin: Builtin = { ready: false, langs: [], voices: [] };
 const asking = api<Builtin>('voice.list').then((x) => { builtin = x; say(); }).catch(() => {});
 export const useBuiltin = () => useSyncExternalStore((f) => (subs.add(f), () => void subs.delete(f)), () => builtin);
-/** Welche mitgelieferte Stimme spricht: die gewählte, sonst Clara, wenn sie die Sprache des Buchs kann. */
+/** Which included voice speaks: the chosen, or Clara, if she can speak the language of the book. */
 export const suiteVoice = (lang: string): string | null => {
   const p = get().prefs.stimme as string | undefined;
   if (!builtin.ready) return null;
   if (p?.startsWith('suite:')) return p;
   return !p && builtin.langs.includes(lang.slice(0, 2)) ? 'suite:1' : null;
 };
-/** Vom Programm berechneter Ton: mitgelieferte Stimme oder eigenes Vorleseprogramm (z. B. Piper) */
+/** Sound calculated by the program: included voice or own reading program (e.g. Piper) */
 const made = (lang: string) => (get().prefs.stimme === 'eigen' ? '' : suiteVoice(lang));
 let idle = 0;
-/** Ton als Blob: Adressen mit `data:` verbietet die Sicherheitsregel des Fensters. */
+/** Use a Blob URL for audio because the window security policy blocks data URLs. */
 const player = (b64: string) => {
   const u = URL.createObjectURL(new Blob([fromB64(b64) as BlobPart], { type: 'audio/wav' }));
   const a = new Audio(u);
   a.addEventListener('ended', () => URL.revokeObjectURL(u), { once: true });
   return a;
 };
-/** Eine Hörprobe der gewählten Stimme */
+/** A sample of the chosen voice */
 export async function sample(text: string, lang: string) {
   const v = made(lang);
   if (v === null) return false;
@@ -46,13 +46,13 @@ export async function sample(text: string, lang: string) {
 const subs = new Set<() => void>();
 const say = () => subs.forEach((f) => f());
 export const useTts = () => useSyncExternalStore((f) => (subs.add(f), () => void subs.delete(f)), () => (on ? (paused ? 'pause' : 'an') : 'aus'));
-/** Der Satz, der gerade gesprochen wird. */
+/** The sentence that's just being spoken. */
 export type Spoken = { id: string; block: number; from: number; to: number; text: string };
 let now: Spoken | null = null;
 export const useNow = () => useSyncExternalStore((f) => (subs.add(f), () => void subs.delete(f)), () => (on ? now : null));
 export const setRate = (r: number) => { if (sound) sound.playbackRate = r; };
 export const voices = () => ('speechSynthesis' in window ? speechSynthesis.getVoices() : []);
-/** Windows liefert die Stimmen erst kurz nach der ersten Frage. */
+/** Windows only delivers the votes shortly after the first question. */
 let asked: Promise<SpeechSynthesisVoice[]> | null = null;
 export function voicesReady(): Promise<SpeechSynthesisVoice[]> {
   if (voices().length || !('speechSynthesis' in window)) return Promise.resolve(voices());
@@ -71,7 +71,7 @@ export function stop() {
   speechSynthesis.cancel();
   sound?.pause();
   sound = null;
-  // Nach einer Weile gibt die Stimme ihren Speicher frei
+  // After a while, the voice releases its memory
   clearTimeout(idle);
   idle = window.setTimeout(() => { if (!on) void api('voice.free').catch(() => {}); }, 120_000);
   views.forEach((_v, id) => paint(id, 'vorlesen', []));
@@ -84,7 +84,7 @@ export function pause() {
   else speechSynthesis.resume();
   say();
 }
-/** Sätze eines Absatzes. „am 3. Mai“, „Dr. Meyer“ und „z. B.“ werden nicht zerrissen, auch wenn der Browser dort trennt. */
+/** Sentences of a paragraph. "On May 3rd," Dr. Meyer, and "e.g., are not torn apart even if the browser separates there. */
 const OPEN = /(?:^|[\s(„“"»])(?:\d{1,3}|\p{L}|Dr|Prof|Hr|Fr|Nr|St|Mr|Mrs|Ms|No|ca|bzw|vgl|evtl|geb|sog|Abs|Bd|Kap|[IVX]+)\.\s*$/u;
 export function sentences(text: string, lang: string): { index: number; segment: string }[] {
   const out: { index: number; segment: string }[] = [];
@@ -129,7 +129,7 @@ export async function speak() {
     const v = views.get(x.id);
     const b = v && blocks(v.state.doc)[x.block];
     if (!v || !b) return;
-    // Auf die Zeile rollen, nicht auf den Absatz: Am Absatzanfang ist der Elternknoten sonst der ganze Text
+    // Roll to the line, not to the paragraph: At the beginning of the paragraph, the parent node is otherwise the whole text
     const y = v.coordsAtPos(at(b, x.from));
     let box = v.dom.parentElement;
     while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
@@ -138,7 +138,7 @@ export async function speak() {
     if (y.top < r.top + r.height * 0.15 || y.bottom > r.top + r.height * 0.75) box.scrollTo({ top: box.scrollTop + y.top - r.top - r.height * 0.35, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   if (v0 !== null) {
-    // Den nächsten Satz schon berechnen, während der jetzige läuft
+    // Calculate the next set already while the current one is running
     const make = (x?: (typeof q)[number]) => (x ? api<{ data: string }>('voice.say', { text: x.text, voice: v0 || undefined, lang: mainLang }).then((r) => r.data, (e) => e as Error) : null);
     let ahead = make(q[0]);
     const mine = {};
@@ -178,9 +178,9 @@ export async function speak() {
 }
 export { TextSelection };
 void voicesReady();
-// ---------- Rundgang ----------
+// ---------- Tour ---------
 let guide: object | null = null;
-/** Einen erklärenden Text vorlesen, Satz für Satz. Endet mit `true`, wenn er ganz gelesen wurde. */
+/** Read the explanation one sentence at a time. Return true after the last sentence. */
 export async function tell(text: string, lang: string): Promise<boolean> {
   await asking;
   hush();

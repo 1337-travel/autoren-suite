@@ -1,4 +1,4 @@
-//! Eigene Regeln. Lieber einen Fehler übersehen als einen richtigen Satz anstreichen.
+//! It's better to overlook a mistake than paint a proper sentence.
 use crate::W;
 use regex::Regex;
 use std::sync::LazyLock;
@@ -6,22 +6,22 @@ use std::sync::LazyLock;
 type Raw = Vec<(usize, usize, String, Vec<String>, String)>;
 const PRON: &[&str] = &["ich", "du", "er", "es", "man", "wir"];
 const NEBENSATZ: &[&str] = &["dass", "weil", "obwohl", "sodass", "obgleich", "wohingegen"];
-/// Vor „das ich …“ steht hier zu Recht ein Relativsatz: „alles, das er hatte“
+/// "That I...-- is rightly a relative sentence here: "everything he had."
 const BEZUG: &[&str] = &["alles", "etwas", "nichts", "vieles", "manches", "jenes", "dasselbe", "dasjenige", "einziges", "das", "eines", "eins", "keines", "keins", "jedes", "dieses", "welches", "weniges", "anderes", "so", "solches", "beides"];
 const DOPPELT_GUT: &[&str] = &["der", "die", "das", "den", "dem", "sie", "ihr", "ihnen", "sich", "sehr", "viel", "viele", "nie", "ja", "nein", "nun", "na", "ganz", "lange", "so", "hin", "her", "ha", "he", "ho", "tief", "immer", "weiter", "wieder", "was", "dass", "nur", "mehr", "weit", "leise", "langsam", "schnell", "doch", "komm", "geh", "lauf", "bla", "tick", "tack", "klopf", "bitte", "danke", "schon", "zu", "ein", "eine", "einen", "in", "an", "auf", "aus", "um", "vor", "ab", "nach", "mit", "über", "unter", "durch", "bei", "zurück"];
-/// Hier heißt doppelt immer: vertippt
+/// Here double always means: typed
 const DOPPELT_NIE: &[&str] = &["ich", "du", "er", "es", "wir", "man", "und", "oder", "nicht", "ist", "war", "hat", "hatte", "wird", "wurde", "sein", "seine", "ihre", "dieser", "diese", "wenn", "als", "wie", "von", "im", "am", "zum", "zur", "vom", "für", "gegen", "ohne", "auch", "noch", "aber", "eines", "einer", "einem", "mein", "meine", "dein", "deine", "uns", "mir", "mich", "dir", "dich", "ihn", "ihm", "habe", "haben", "sind", "waren", "werden", "kann", "konnte", "muss", "musste", "will", "wollte", "soll", "sollte"];
 
 fn finite(t: &str) -> bool {
     t.starts_with("VER:") && !t.contains("INF") && !t.contains("PA1") && !t.contains("PA2") && !t.contains("IMP") && !t.contains("EIZ")
 }
-/// Person und Zahl einer gebeugten Form: „VER:3:SIN:PRÄ“ und „VER:AUX:3:SIN:PRÄ“.
+/// Person and number of a bended form: "VER:3:SIN:PRAE" and "VER:AUX:3:SIN:PRAE".
 fn person(t: &str) -> Option<(char, &str)> {
     let mut p = t.split(':').skip(1).skip_while(|x| !["1", "2", "3"].contains(x));
     Some((p.next()?.chars().next()?, p.next()?))
 }
 fn nominal(t: &str, art: &str) -> Option<(String, String, String)> {
-    // Fall, Zahl, Geschlecht
+    // Case, number, sex
     let r = t.strip_prefix(art)?;
     let v: Vec<&str> = r.split(':').collect();
     let k = v.iter().find(|x| ["NOM", "GEN", "DAT", "AKK"].contains(x))?;
@@ -42,25 +42,25 @@ pub(crate) fn check(t: &[W], out: &mut Raw) {
         let w = &t[i];
         let v = i.checked_sub(1).map(|j| &t[j]);
         let n = t.get(i + 1);
-        // Doppeltes Wort
+        // Double word
         if let Some(v) = v {
             if w.word() && w.space && v.low == w.low && w.w.chars().count() > 1 && !DOPPELT_GUT.contains(&w.low.as_str()) && (DOPPELT_NIE.contains(&w.low.as_str())) {
                 add(v.a, w.b, "Dieses Wort steht doppelt.", vec![v.w.to_string()], "DOPPELT");
             }
         }
-        // das / dass vor „er“, „ich“, „man“ …
+        // the / that before "er" , "I" , "man" ...
         if w.low == "das" && w.w != "DAS" {
             if n.is_some_and(|n| n.space && n.is(PRON) && !n.upper()) {
                 let komma = v.is_some_and(|x| x.w == ",");
                 let davor = if komma { i.checked_sub(2).map(|j| &t[j]) } else { v };
-                // Es muss ein Nebensatz folgen: Am Ende steht das gebeugte Verb
+                // A minor sentence must follow: In the end, the bent verb
                 let ende = (i + 2..t.len()).take_while(|j| t[*j].word()).last();
                 let verb_letzt = ende.is_some_and(|j| t[j].any(finite)) && !t.get(i + 2).is_some_and(|x| x.any(finite) && ende != Some(i + 2));
                 let verb = (i + 2..t.len()).take_while(|j| t[*j].word()).any(|j| t[j].any(finite));
                 if let Some(d) = davor.filter(|d| d.word() && verb && !BEZUG.contains(&d.low.as_str())) {
-                    // Substantiviertes wie „das Beste, das er kannte“ kennt das Wörterbuch nur als Adjektiv
+                    // Nouns like "the best he knew" know the dictionary only as an adjective
                     let nomen = hat(d, "SUB") || hat(d, "EIG") || d.upper() && d.all(|x| x.starts_with("ADJ")) || d.tags.is_empty();
-                    // Steht davor ein sächliches Wort, kann „das“ sich darauf beziehen: „gab ihm das Buch zurück, das er …“
+                    // When it comes to saying the truth, "that's what can be said:" gave him back the book that he...
                     let bezug = komma && t[..i].iter().any(|x| BEZUG.contains(&x.low.as_str()) && x.low != "das" && x.low != "so" || x.any(|y| y.contains("NEU") && y.contains("SIN") && y.starts_with("SUB")) || x.upper() && x.tags.is_empty());
                     if !nomen && !bezug && verb_letzt && !d.any(|x| x.starts_with("PRP")) && d.any(|x| x.starts_with("VER") || x.starts_with("NEG") || x.starts_with("PA") || x.starts_with("ADV") || x.starts_with("ADJ:PRD") || x.starts_with("ZUS")) {
                         let (a, r) = if komma { (w.a, "dass".into()) } else { (d.b, ", dass".to_string()) };
@@ -71,7 +71,7 @@ pub(crate) fn check(t: &[W], out: &mut Raw) {
                 }
             }
         }
-        // Komma vor Relativsätzen mit der, die, den, dem, deren …
+        // Comma before relative propositions with those who, the one whose ...
         if w.is(&["der", "die", "den", "dem", "dessen", "deren", "denen", "welcher", "welche", "welches", "welchen", "welchem"]) && !w.upper() {
             if let (Some(d), Some(n)) = (v, n) {
                 let ende = (i + 2..t.len()).take_while(|j| t[*j].word()).last();
@@ -81,7 +81,7 @@ pub(crate) fn check(t: &[W], out: &mut Raw) {
                 }
             }
         }
-        // Komma vor dass, weil, obwohl
+        // Comma before that, because, though
         if NEBENSATZ.contains(&w.low.as_str()) && !w.upper() {
             if let Some(d) = v.filter(|d| d.word() && w.space) {
                 let sicher = d.any(|x| x.starts_with("VER") || x.starts_with("SUB") || x.starts_with("PA2") || x.starts_with("ZUS") || x.starts_with("PRO:PER"));
@@ -91,30 +91,30 @@ pub(crate) fn check(t: &[W], out: &mut Raw) {
                 }
             }
         }
-        // ich gehst, du geht, wir geht
+        // I'm leaving, you're leaving, we're leaving
         if w.is(&["ich", "du", "er", "man", "wir"]) {
             if let Some(n) = n.filter(|n| n.space && n.word() && !n.upper() && n.all(|x| x.starts_with("VER"))) {
                 let (p, z) = match w.low.as_str() { "ich" => ('1', "SIN"), "du" => ('2', "SIN"), "wir" => ('1', "PLU"), _ => ('3', "SIN") };
                 let passt = n.any(|x| !finite(x) && !x.contains("IMP") || x.contains("IMP") && p == '1' && z == "SIN" || person(x).is_some_and(|y| y == (p, z)));
-                // „mehr als er wissen“, „wie ich sagte er“
+                // "More than he knows, "as I said,
                 let frei = v.is_none_or(|d| !d.is(&["als", "wie", "und", "oder", "sondern", "nur", "auch", "nicht"]));
-                // „sagte er lächelt“ ist kaputt, „meinte ich seid“ auch, aber hinter dem Verb gehört das Fürwort schon zum Satz davor
+                // "He said smiles" is broken, "I thought I was too," but behind the verb the intercession belongs to the sentence before
                 let vorher = v.is_some_and(|d| d.any(finite));
                 if !passt && frei && !vorher {
                     add(w.a, n.b, &format!("Die Verbform passt nicht zu „{}“.", w.low), vec![], "VERBFORM");
                 }
             }
         }
-        // Artikel, Adjektiv und Hauptwort passen nicht zusammen
+        // Article, adjective and main word do not fit together
         artikel(t, i, &mut add);
         subjekt(t, i, &mut add);
     }
 }
-/// Älterer Wemfall mit e: „dem Manne“, „einem Geschöpfe“
+/// Elderly case with e: "the man, "a creature
 fn alt_dativ(w: &W, n: &W) -> bool {
     w.is(&["dem", "einem", "keinem"]) && n.low.ends_with('e')
 }
-/// „ein neue Auto“, „der schöner Mann“, „mit dem alten Frau“
+/// "A new car, "the beautiful man, "with the old woman,"
 fn artikel(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<String>, &str)) {
     let w = &t[i];
     let ind = ["ein", "eine", "einen", "einem", "einer", "eines", "kein", "keine", "keinen", "keinem", "keiner", "keines"].contains(&w.low.as_str());
@@ -123,7 +123,7 @@ fn artikel(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<Strin
         return;
     }
     let v = i.checked_sub(1).map(|j| &t[j]);
-    // Nach Komma oder Verhältniswort hinter Komma steht oft ein Relativpronomen: „die Frau, der Hunde gehorchen“
+    // According to comma or relationship word behind comma is often a relative pronoun: "The woman who obeys dogs"
     if def && (v.is_some_and(|x| !x.word()) || i >= 2 && !t[i - 2].word() || v.is_some_and(|x| x.any(|y| y.starts_with("KON") || y.starts_with("SUB"))) || i == 0 && w.low == "das") {
         return;
     }
@@ -135,14 +135,14 @@ fn artikel(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<Strin
     if k.is_empty() {
         return;
     }
-    // Artikel + Adjektiv + Hauptwort
+    // Article + adjective + main word
     if let Some(y) = y.filter(|y| y.upper() && y.space && y.all(|z| z.starts_with("SUB"))) {
         if x.upper() || !x.all(|z| z.starts_with("ADJ") || z.starts_with("PA")) || x.any(|z| z.contains("PRD")) {
             return;
         }
         let art = if ind { "IND" } else { "DEF" };
         let adj: Vec<_> = x.tags.iter().filter(|z| z.contains(art)).filter_map(|z| nominal(z, "ADJ:").or_else(|| nominal(z, "PA1:")).or_else(|| nominal(z, "PA2:"))).collect();
-        // Nur wenn das Wörterbuch die Form überhaupt gebeugt kennt
+        // Only if the dictionary knows the form bent at all
         if !x.tags.iter().any(|z| z.contains("DEF") || z.contains("IND") || z.contains("SOL")) {
             return;
         }
@@ -156,7 +156,7 @@ fn artikel(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<Strin
         }
         return;
     }
-    // Artikel + Hauptwort
+    // Article + main word
     if x.upper() && x.all(|z| z.starts_with("SUB") && !z.contains(":ADJ")) && !alt_dativ(w, x) && !v.is_some_and(|x| x.any(|z| z.starts_with("ART") || z.starts_with("PRO:DEM") || z.starts_with("PRO:POS"))) && !y.is_some_and(|y| y.upper() || y.w == "-") {
         let nomen = forms(x, "SUB:");
         if !nomen.is_empty() && !k.iter().any(|a| nomen.iter().any(|c| same(a, c))) {
@@ -164,7 +164,7 @@ fn artikel(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<Strin
         }
     }
 }
-/// Richtige Endung des Adjektivs zu Artikel und Hauptwort.
+/// Correct extension of the adjective to article and main word.
 fn beugen(w: &W, x: &W, k: &[(String, String, String)], nomen: &[(String, String, String)]) -> Vec<String> {
     let Some(stamm) = ["en", "em", "er", "es", "e"].iter().find_map(|e| x.w.strip_suffix(e)) else { return vec![] };
     let mut v: Vec<String> = vec![];
@@ -186,7 +186,7 @@ fn beugen(w: &W, x: &W, k: &[(String, String, String)], nomen: &[(String, String
     v.truncate(3);
     v
 }
-/// „Die Kinder spielt im Garten.“ Nur am Satzanfang und nur, wenn kein anderes Wort das Subjekt sein kann.
+/// "The children play in the garden." Only at the beginning of the sentence and only when no other word can be the subject.
 fn subjekt(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<String>, &str)) {
     if i != 0 || t.len() < 4 {
         return;
@@ -212,7 +212,7 @@ fn subjekt(t: &[W], i: usize, add: &mut impl FnMut(usize, usize, &str, Vec<Strin
     if zahl.is_empty() || verb.is_empty() || zahl.iter().any(|z| verb.contains(z)) {
         return;
     }
-    // Kann danach noch ein Subjekt kommen? „Die Kinder sieht er selten.“
+    // Can a subject come after that? "He rarely sees the children.
     let mut pp = false;
     for x in &t[j + 2..] {
         if [".", ",", ";", ":", "!", "?"].contains(&x.w) {
@@ -236,7 +236,7 @@ const SAGEN: &str = "sagt|fragt|rief|ruft|antwortet|meint|flüstert|schrie|schre
 static OHNE: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!(r#"([“«"])\s+((?:{SAGEN})\p{{Ll}}*)\s+(ich|du|er|sie|es|wir|man|der|die|das|sein|seine|ihr|ihre|mein|meine|ein|eine|\p{{Lu}}\p{{Ll}}+)\b"#)).unwrap());
 static PUNKT: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!(r#"\.([“«"]),?\s+((?:{SAGEN})\p{{Ll}}*)\s+(ich|du|er|sie|es|wir|man|der|die|das|sein|seine|ihr|ihre|mein|meine|ein|eine|\p{{Lu}}\p{{Ll}}+)\b"#)).unwrap());
 static KOMMA_INNEN: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!(r#",([“«"])\s+((?:{SAGEN})\p{{Ll}}*)\s"#)).unwrap());
-/// Zeichen bei wörtlicher Rede: „Komm“, sagte er. „Komm!“, rief sie.
+/// Signs in literal speech: "Come, he said. " Come!, she cried.
 pub(crate) fn speech(text: &str, out: &mut Raw) {
     let pos = |b: usize| text[..b].chars().count();
     let mut belegt: Vec<usize> = vec![];
@@ -246,12 +246,12 @@ pub(crate) fn speech(text: &str, out: &mut Raw) {
             if belegt.contains(&q.start()) {
                 continue;
             }
-            // Gerade Anführungszeichen können auch eine Rede öffnen
+            // Especially quotes can also open a speech
             if &c[1] == "\"" && text[..q.start()].matches('"').count() % 2 == 0 {
                 continue;
             }
             let vor = text[..q.start()].chars().next_back().unwrap_or(' ');
-            // Kein Satz, nur ein Wort in Anführungszeichen: „das Wort „Haus“ sagt er oft“
+            // No sentence, just one word in quotation marks: "The word "house" he often says
             let auf = text[..q.start()].rfind(['„', '»', '"']).unwrap_or(0);
             let davor = text[..auf].trim_end();
             let satz = davor.is_empty() || davor.ends_with([':', '.', '!', '?', '…', ',', '“', '«', '–']);

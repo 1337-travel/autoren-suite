@@ -1,8 +1,10 @@
+#[path = "front_matter.rs"]
 pub mod anfang;
 pub mod bands;
 pub mod cover;
 pub mod layout;
 pub mod markup;
+#[path = "motif.rs"]
 pub mod motiv;
 pub mod pdf;
 pub mod report;

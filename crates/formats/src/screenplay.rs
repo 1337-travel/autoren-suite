@@ -1,4 +1,4 @@
-//! Fountain und Final Draft (FDX) lesen und schreiben.
+//! Fountain and Final Draft (FDX) read and write.
 use anyhow::{bail, Result};
 use serde_json::json;
 use suite_core::markdown::parse_inline;
@@ -48,7 +48,7 @@ pub fn read_fountain(src: &str) -> Script {
     let l: Vec<&str> = src.lines().collect();
     let mut s = Script::default();
     let mut i = 0;
-    // Titelseite
+    // Title
     if l.first().is_some_and(|x| x.contains(':') && !is_heading(x) && !x.trim_end().to_uppercase().ends_with("TO:")) {
         while i < l.len() && !l[i].trim().is_empty() {
             if let (Some((k, v)), false) = (l[i].split_once(':'), l[i].starts_with(' ')) {
@@ -350,7 +350,7 @@ pub fn write_fdx(title: &str, author: &str, blocks: &[Node]) -> String {
     };
     let mut i = 0;
     while i < blocks.len() {
-        // Doppeldialog: Figur A mit Rede, danach Figur B mit `dual`
+        // Dual dialogue starts with speaker A followed by speaker B marked dual.
         if blocks[i].attr("kind") == "character" {
             let end = |s: usize| (s + 1..blocks.len()).find(|k| !matches!(blocks[*k].attr("kind"), "dialogue" | "paren")).unwrap_or(blocks.len());
             let e = end(i);

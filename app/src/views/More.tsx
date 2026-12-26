@@ -8,7 +8,7 @@ import { Pic } from './Codex';
 
 export const SHOPS: [string, string][] = [['kindle', 'Amazon'], ['tolino', 'tolino'], ['apple', 'Apple Books'], ['kobo', 'Kobo'], ['generisch', 'Alle anderen']];
 type Book = { title: string; subtitle?: string; series?: string; nr?: string; blurb?: string; cover?: string; isbn?: string; links?: Record<string, string> };
-/** Ein Eintrag je Händler. Bei Amazon genügt die zehnstellige ASIN. */
+/** One entry per dealer. At Amazon, the ten-digit ASIN is sufficient. */
 function Links({ v, on }: { v: Record<string, string>; on: (v: Record<string, string>) => void }) {
   return <div className="stapel" style={{ gap: 6 }}>{SHOPS.map(([k, n]) => <label key={k} className="zeile"><span className="klein" style={{ width: 96, flex: 'none' }}>{t(n)}</span><Edit value={v[k]} placeholder={k === 'kindle' ? t('ASIN oder Link') : k === 'generisch' ? t('ein Link, der zu jedem Laden führt') : 'https://…'} aria-label={t(n)} onSave={(x) => on({ ...v, [k]: x.trim() })} /></label>)}</div>;
 }
@@ -18,7 +18,7 @@ function Shown({ n }: { n: any }): any {
   const c = (n.content ?? []).map((x: any, i: number) => <Shown key={i} n={x} />);
   return n.type === 'heading' ? <h4 style={{ marginTop: 10 }}>{c}</h4> : <p style={{ margin: '0 0 7px' }}>{c}</p>;
 }
-/** Weitere Bücher, Bewertung und Newsletter als Seite im Buch, im E-Book mit den Links des jeweiligen Händlers. */
+/** Further books, reviews and newsletters as a page in the book, in the e-book with the links of the respective dealer. */
 export function More() {
   const m = useStore((s) => s.settings.mehr) ?? {};
   const S = (k: string, v: unknown) => put('settings', 'mehr', { [k]: v });

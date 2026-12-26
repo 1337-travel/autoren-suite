@@ -5,10 +5,10 @@ import { schema } from './schema';
 import { get, project, toast } from '../store';
 import { t } from '../i18n';
 
-/** Schlägt dieses Gerät gerade vor, statt zu ändern? Im Lektorat immer. */
+/** Is this device just proposing instead of changing? */
 export const suggesting = () => get().suggest || get().role === 'lektorat';
 let told = 0;
-/** Darf diese Bearbeitung in der eigenen Rolle sein? */
+/** Can this work be in its own role? */
 export function allowed(tr: Transaction): boolean {
   const r = get().role;
   if (r !== 'lektorat' && r !== 'kommentar') return true;
@@ -20,7 +20,7 @@ export function allowed(tr: Transaction): boolean {
   }
   return ok;
 }
-/** Auszeichnungen vorschlagen: merkt sich, wie die Stelle vorher aussah. */
+/** Suggesting awards: remembers what the position looked like before. */
 function suggestMarks(state: EditorState, tr: Transaction): Transaction {
   const id = newId();
   for (const s of tr.steps) {
@@ -39,12 +39,12 @@ export const author = () => get().person || get().prefs.author || project().auth
 const stamp = () => new Date().toISOString().slice(0, 19) + 'Z';
 export const newId = () => crypto.randomUUID();
 
-/** Kennung der vorigen Einfügung weiterführen, solange zusammenhängend getippt wird. */
+/** Continue the identifier of the previous insertion as long as it is typed coherently. */
 function insMark(doc: PM, pos: number): Mark {
   const b = doc.resolve(pos).nodeBefore?.marks.find((m) => m.type === schema.marks.ins && m.attrs.author === author());
   return b ?? schema.marks.ins.create({ id: newId(), author: author(), date: stamp() });
 }
-/** Aus einer normalen Bearbeitung eine vorgeschlagene machen. */
+/** To make a proposal from normal processing. */
 export function suggest(state: EditorState, tr: Transaction): Transaction {
   if (tr.docChanged && tr.steps.every((s) => s instanceof AddMarkStep || s instanceof RemoveMarkStep)) return suggestMarks(state, tr);
   if (!tr.docChanged || !tr.steps.every((s) => s instanceof ReplaceStep)) return tr;
@@ -53,7 +53,7 @@ export function suggest(state: EditorState, tr: Transaction): Transaction {
   let sel: number | null = null;
   tr.steps.forEach((s, i) => {
     const st = s as ReplaceStep;
-    // Position im Ausgangsdokument, dann im neuen
+    // Position in the original document, then in the new
     const inv = new Mapping(tr.mapping.maps.slice(0, i)).invert();
     let from = out.mapping.map(inv.map(st.from, 1), 1);
     let to = out.mapping.map(inv.map(st.to, -1), -1);
@@ -105,7 +105,7 @@ export function suggest(state: EditorState, tr: Transaction): Transaction {
       });
       for (const [p, a] of blocks) out.setNodeMarkup(p, undefined, a);
       for (const p of fresh) { out.setNodeAttribute(p, 'm_ins', { ...m.attrs }); out.setNodeAttribute(p, 'm_del', null); }
-      // Der letzte Teil behält die ursprüngliche Absatzmarke, auch wenn das Eingefügte eigene Absätze mitbringt
+      // The last part retains the original paragraph mark, even if the inserted paragraph carries its own paragraph
       const $e = out.doc.resolve(end);
       if (blocks.length && tail.isTextblock && $e.parent.isTextblock) out.setNodeMarkup($e.before(), tail.type, tail.attrs);
       sel = end;
@@ -116,10 +116,10 @@ export function suggest(state: EditorState, tr: Transaction): Transaction {
   out.setStoredMarks(tr.storedMarks);
   return out.scrollIntoView();
 }
-/** Beginn des laufenden Durchgangs. Alles daraus trägt dieselbe Zeit, damit der Text nicht in Schnipsel zerfällt. */
+/** Beginning of the running passage. Everything from it bears the same time, so that the text does not decay into snippets. */
 const begun = new Map<number, number>();
 export const beginPass = (level: number) => void begun.set(level, Date.now());
-/** Überarbeitungsdurchgang: Neues bekommt die Farbe des Durchgangs. */
+/** Revision passage: New gets the color of the passage. */
 export function markPass(tr: Transaction, level: number): Transaction {
   const R: [number, number][] = [];
   tr.steps.forEach((s, i) => {

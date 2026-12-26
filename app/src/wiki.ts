@@ -1,18 +1,18 @@
 import { api, mediaUrl } from './api';
-import { SHEETS } from './fragen';
+import { SHEETS } from './questions';
 import { t } from './i18n';
-import { showDate } from './kalender';
+import { showDate } from './calendar';
 import { get, project, run, toast } from './store';
 import { target } from './target';
 import { KIND } from './views/Codex';
-/** Der Codex als eine einzige Webseite: für Leserinnen, für das Lektorat oder zum Nachschlagen auf dem Handy. */
+/** The codex as a single website: for readers, for the editor or to look up on your mobile phone. */
 const h = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 async function small(sha: string): Promise<string> {
   try { const i = new Image(); i.src = await mediaUrl(sha); await i.decode(); const c = document.createElement('canvas'); const k = Math.min(1, 700 / Math.max(i.naturalWidth, i.naturalHeight)); c.width = i.naturalWidth * k; c.height = i.naturalHeight * k; c.getContext('2d')!.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.84); } catch { return ''; }
 }
 export async function wikiHtml(readers: boolean): Promise<string> {
   const cx = Object.entries(get().codex).filter(([, e]) => e.name && !(readers && e.verborgen)).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de'));
-  // Längste Namen zuerst, damit „Anna Berg“ vor „Anna“ verlinkt wird
+  // Longest names first, so "Anna Berg" before "Anna" is linked
   const names = cx.flatMap(([id, e]) => [e.name, ...String(e.aliases ?? '').split(',')].map((n: string) => [n.trim(), id] as const)).filter(([n]) => n.length > 2).sort((a, b) => b[0].length - a[0].length);
   const by = new Map(names.map(([n, i]) => [n, i]));
   const re = names.length ? new RegExp(`(?<![\\p{L}\\p{N}])(${names.map(([n]) => h(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}])`, 'gu') : null;

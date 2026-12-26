@@ -6,14 +6,14 @@ import { schema } from '../editor/schema';
 import { SceneEditor } from '../editor/SceneEditor';
 import { newId } from '../editor/suggest';
 import { num, t } from '../i18n';
-import { useSheet } from '../papier';
+import { useSheet } from '../paper';
 import { act, create, del, find, get, lastScene, live, manuscript, parentOf, patch, put, run, scenes, set, setPrefs, toast, useStore, walk, type BNode } from '../store';
 import { confirm, Edit, F, menuAt, Modal, Pfad, Sel } from '../ui/kit';
-import { attach } from '../ui/Seite';
-import { Muster, note, NOTIZEN } from './Vorlagen';
+import { attach } from '../ui/Page';
+import { Muster, note, NOTIZEN } from './Templates';
 
 const parse = (html: string) => { const d = document.implementation.createHTMLDocument(''); d.body.innerHTML = html; return DOMParser.fromSchema(schema).parse(d.body).toJSON(); };
-/** Ordner „Recherche“ auf oberster Ebene, bei Bedarf angelegt. */
+/** Top-level research folder, created if needed. */
 export async function folder() {
   const f = get().binder.find((n) => n.kind === 'folder' && !n.trashed && n.title === t('Recherche'));
   return f?.id ?? ((await act('node.create', { kind: 'folder', parent: null, title: t('Recherche') })) as string);
@@ -46,7 +46,7 @@ export function Research() {
   const mat: BNode[] = [];
   walk(binder, (x) => { if (x.trashed || x.kind === 'manuscript') return false; if (['file', 'web', 'note'].includes(x.kind)) mat.push(x); });
   useEffect(() => { setCopy(false); if (show) setTab('inhalt'); }, [show?.id]); // eslint-disable-line
-  // Zurück zur Übersicht: die Auswahl geht wieder auf den Text, an dem du gerade schreibst
+  // Back to overview: the selection goes back to the text you're writing on
   const back = () => { setTab('inhalt'); const m = manuscript(); const l = m ? scenes([m]) : []; const last = l.find((x) => x.id === lastScene) ?? l[0]; set({ sel: last ? [last.id] : [], focus: last?.id ?? null }); };
   useEffect(() => { addEventListener('uebersicht', back); return () => removeEventListener('uebersicht', back); }, []); // eslint-disable-line
   return (
@@ -60,7 +60,7 @@ export function Research() {
     </>
   );
 }
-/** An welchen Szenen dieses Material hängt. Dort erscheint es rechts neben dem Text. */
+/** On which scenes this material hangs. There it appears to the right of the text. */
 function Pinned({ id }: { id: string }) {
   const binder = useStore((s) => s.binder);
   const m = manuscript(binder);
@@ -69,7 +69,7 @@ function Pinned({ id }: { id: string }) {
   const c = sc.filter(on).length;
   return <button className="btn" disabled={!sc.length} onClick={(e) => menuAt(e.currentTarget, sc.slice(0, 300).map((n) => ({ label: `${parentOf(n.id)?.kind === 'chapter' ? `${parentOf(n.id)!.title} › ` : ''}${n.title}`, on: on(n), run: () => attach(n.id, id, !on(n)) })))}><Paperclip size={16} />{c === 1 ? t('An 1 Szene') : c ? t('An {0} Szenen', c) : t('An Szene heften')}</button>;
 }
-/** Webseite im Ordner „Recherche“ ablegen. `html` kommt nur von der Browser-Erweiterung. */
+/** Save the page in Research. Only the browser extension supplies html. */
 export async function storePage(a: { url: string; full: boolean; html?: string }, quiet = false): Promise<boolean> {
   const r = await run(() => api('web.clip', a));
   if (!r) return false;
@@ -94,7 +94,7 @@ function Clip({ close }: { close: () => void }) {
   };
   return <Modal title={t('Webseite speichern')} onClose={close} foot={<button className="btn haupt" disabled={!u.trim() || busy} onClick={go}>{busy ? t('Lade …') : t('Speichern')}</button>}><F l={t('Adresse')} hint={t('Gespeichert wird der Artikeltext mit Bildern, ohne Menüs und Werbung.')}><input value={u} placeholder="https://" onChange={(e) => setU(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && go()} /></F><label className="haken"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />{t('Dazu eine vollständige Kopie der Seite ablegen, wie sie heute aussieht')}</label></Modal>;
 }
-/** Gespeicherte Webseite: Artikeltext oder die vollständige Kopie. Die Kopie läuft ohne Skripte und ohne Netz. */
+/** Saved website: article text or full copy. Copy runs without scripts and net. */
 export function Archived({ sha, title }: { sha: string; title: string }) {
   const [u, setU] = useState('');
   useEffect(() => { let x = ''; void run(async () => { const m = await api('media.get', { sha }); x = URL.createObjectURL(new Blob([fromB64(m.data) as BlobPart], { type: 'text/html;charset=utf-8' })); setU(x); }); return () => { if (x) URL.revokeObjectURL(x); }; }, [sha]);
@@ -121,7 +121,7 @@ function Pdf({ sha, title, id: nid, narrow }: { sha: string; title: string; id: 
   const [sel, setSel] = useState('');
   useEffect(() => { let off = false; void run(async () => { const { pdf } = await import('./pdf'); const m = await api('media.get', { sha }); const d = await pdf.getDocument({ data: fromB64(m.data), ...pdf.opts }).promise; if (off) return; doc.current = d; setPages(d.numPages); }); return () => { off = true; doc.current?.destroy?.(); }; }, [sha]);
   useEffect(() => { const f = () => { const s = getSelection(); setSel(s && box.current?.contains(s.anchorNode) ? s.toString().trim() : ''); }; document.addEventListener('selectionchange', f); return () => document.removeEventListener('selectionchange', f); }, []);
-  /** Markierung in Seitenmaßen ablegen, damit sie bei jedem Zoom passt. Das PDF bleibt unverändert. */
+  /** Place marking in side dimensions so that it fits with every zoom. The PDF remains unchanged. */
   const mark = () => {
     const s = getSelection();
     if (!s?.rangeCount) return;
@@ -134,7 +134,7 @@ function Pdf({ sha, title, id: nid, narrow }: { sha: string; title: string; id: 
     }
     if (by.size) { void saveMarks([...marks, ...by.values()]); s.removeAllRanges(); setCur(marks.length); }
   };
-  // Auswahl in den Text ziehen: kommt dort als Zitatblock mit Quelle und Seite an
+  // Drag selection into the text: arrives there as a quote block with source and page
   const drag = (e: React.DragEvent) => {
     const s = clean(String(getSelection() ?? ''));
     if (!s) return;
@@ -156,7 +156,7 @@ function Pdf({ sha, title, id: nid, narrow }: { sha: string; title: string; id: 
       {marks.length > 0 && !narrow && <aside className="stapel" style={{ width: 250, flex: 'none', padding: 12, borderLeft: '1px solid var(--linie)', overflow: 'auto' }}><h3>{t('Markierungen')}</h3>{marks.map((m, k) => <div key={k} className={`kommentar${k === cur ? ' jetzt' : ''}`} onClick={() => { setCur(k); box.current?.querySelector(`[data-seite="${m.p}"]`)?.scrollIntoView({ block: 'start' }); }}><div className="klein leise">{t('Seite {0}', m.p)}</div><div className="klein">„{m.text.slice(0, 180)}{m.text.length > 180 ? '…' : ''}“</div><div onClick={(e) => e.stopPropagation()}><Edit area rows={2} value={m.note} placeholder={t('Notiz')} aria-label={t('Notiz')} onSave={(v) => saveMarks(marks.map((x, i) => (i === k ? { ...x, note: v || undefined } : x)))} /></div><button className="btn klein weg" onClick={(e) => { e.stopPropagation(); setCur(null); void saveMarks(marks.filter((_, i) => i !== k)); }}>{t('Entfernen')}</button></div>)}</aside>}
     </div></>;
 }
-/** Trennstriche am Zeilenende und Umbrüche aus dem PDF entfernen */
+/** Remove slashes at the end of line and breaks from PDF */
 const clean = (s: string) => s.replace(/-\n(\p{Ll})/gu, '$1').replace(/\s+/g, ' ').trim();
 function PdfPage({ doc, i, zoom, root }: { doc: any; i: number; zoom: number; root: React.RefObject<HTMLDivElement | null> }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -200,7 +200,7 @@ const SF: Record<string, [string, string][]> = {
 };
 const B2: Record<string, string> = { author: 'author', editor: 'editor', title: 'title', subtitle: 'subtitle', year: 'year', date: 'year', publisher: 'publisher', address: 'place', location: 'place', journal: 'journal', journaltitle: 'journal', booktitle: 'booktitle', volume: 'volume', number: 'number', issue: 'number', pages: 'pages', edition: 'edition', doi: 'doi', url: 'url', urldate: 'accessed', isbn: 'isbn', translator: 'translator', school: 'publisher', institution: 'publisher' };
 const TEX: [RegExp, string][] = [[/\{?\\"\{?([aouAOU])\}?\}?/g, '$1\u0308'], [/\{?\\'\{?(\w)\}?\}?/g, '$1\u0301'], [/\{?\\`\{?(\w)\}?\}?/g, '$1\u0300'], [/\{?\\ss\}?/g, 'ß'], [/\\([&%#_$])/g, '$1'], [/--/g, '–'], [/[{}]/g, '']];
-/** BibTeX/BibLaTeX (Zotero, Citavi, Google Scholar) lesen. */
+/** Read BibTeX/BibLaTeX (Zotero, Citavi, Google Scholar). */
 export function readBib(src: string) {
   const o: any[] = [];
   const re = /@(\w+)\s*\{\s*([^,\s]+)\s*,/g;

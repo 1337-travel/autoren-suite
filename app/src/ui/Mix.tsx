@@ -7,7 +7,7 @@ import { closeModal, F, Modal, Sel } from './kit';
 
 type Zeile = { a: string | null; b: string | null; gleich: boolean; teile: { op: string; text: string }[] };
 type Wahl = 'a' | 'b' | 'beide' | 'keins';
-/** Zwei Fassungen einer Szene nebeneinander. Je Absatz wählt man links, rechts oder beide, daraus entsteht eine neue. */
+/** Two versions of a scene side by side. Each paragraph is chosen to the left, right or both, resulting in a new one. */
 export function Mix({ scene, a, b, setA, setB, o, back }: { scene: string; a: string; b: string; setA: (v: string) => void; setB: (v: string) => void; o: [string, string][]; back: () => void }) {
   const [l, setL] = useState<Zeile[] | null>(null);
   const [w, setW] = useState<Record<number, Wahl>>({});

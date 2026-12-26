@@ -1,4 +1,4 @@
-import { count } from './protokoll';
+import { count } from './writingLog';
 import { baseKeymap, chainCommands, createParagraphNear, deleteSelection, exitCode, joinBackward, joinForward, liftEmptyBlock, newlineInCode, selectNodeBackward, selectNodeForward, setBlockType, splitBlock, toggleMark } from 'prosemirror-commands';
 import { dropCursor } from 'prosemirror-dropcursor';
 import { gapCursor } from 'prosemirror-gapcursor';
@@ -20,14 +20,14 @@ import { schema } from './schema';
 import { allowed, markPass, suggest, suggesting } from './suggest';
 import { rules } from './typo';
 
-// ---------- Zugriff auf den aktiven Editor ----------
+// ---------- Access to the active editor ---------
 export const views = new Map<string, EditorView>();
 const twins = new Set<[string, EditorView]>();
 let active: { id: string; view: EditorView } | null = null;
 const asubs = new Set<() => void>();
 export const activeView = () => active;
 const notify = () => asubs.forEach((f) => f());
-/** Werkzeugleiste neu zeichnen, wenn sich Auswahl oder Editor ändern. */
+/** Redrawn toolbar when selection or editor changes. */
 export function useActive() {
   const [, f] = useState(0);
   useEffect(() => {
@@ -44,8 +44,8 @@ export const exec = (c: Command) => {
   return r;
 };
 
-// ---------- Markierungen (Codex, Stil, Suche, Vorlesen) ----------
-export type Hit = { block: number; from: number; to: number; cls: string; attrs?: Record<string, string>; /** Statt einer Hervorhebung eine Marke an dieser Stelle */ marke?: string };
+// ------------ Markers (codex, style, search, read out) -----------
+export type Hit = { block: number; from: number; to: number; cls: string; attrs?: Record<string, string>; /** Instead of highlighting a trade mark at this point */ marke?: string };
 type Deco = Record<string, DecorationSet>;
 export const decoKey = new PluginKey<Deco>('markierungen');
 const deco = () =>
@@ -76,10 +76,10 @@ const deco = () =>
       },
     },
   });
-/** Beginnt eine Seite mitten im getrennten Wort, steht die Marke davor. */
+/** If a page starts in the middle of a separate word, the mark is in front of it. */
 const wortAnfang = (n: PM, pos: number, start: number) => { const s = n.textBetween(0, Math.min(n.content.size, pos - start), '', '\ufffc'); return s.length === pos - start ? pos - (/[\p{L}\p{N}]*$/u.exec(s)?.[0].length ?? 0) : pos; };
 const marke = (cls: string, text: string) => () => { const e = document.createElement('span'); e.className = cls; e.contentEditable = 'false'; e.setAttribute('aria-hidden', 'true'); const i = document.createElement('i'); i.dataset.seite = text; i.title = t('Hier beginnt Seite {0} im gedruckten Buch', text); e.append(i); return e; };
-/** Der Satz unter der Schreibmarke, für „Nur aktuellen Satz hervorheben“. */
+/** The sentence under the pen mark, for "Remark only current sentence". */
 function sentence(s: EditorState): Decoration[] {
   const { $from } = s.selection;
   const p = $from.parent;
@@ -96,7 +96,7 @@ export function paint(id: string, layer: string, hits: Hit[]) {
   if (v) v.dispatch(v.state.tr.setMeta(decoKey, { layer, hits }).setMeta('addToHistory', false));
 }
 
-// ---------- Knotenansichten ----------
+// ------------ Node views ---------
 class ImageView implements NodeView {
   dom = document.createElement('figure');
   img = document.createElement('img');
@@ -123,7 +123,7 @@ class ImageView implements NodeView {
   }
 }
 
-// ---------- Tastatur ----------
+// ---------- Keyboard --------
 const N = schema.nodes;
 const M = schema.marks;
 const SP_NEXT: Record<string, string> = { scene: 'action', action: 'action', character: 'dialogue', paren: 'dialogue', dialogue: 'character', transition: 'scene' };
@@ -153,7 +153,7 @@ const br: Command = (st, d) => {
   d?.(st.tr.replaceSelectionWith(N.hard_break.create()).scrollIntoView());
   return true;
 };
-/** Über Szenengrenzen hinweg mit den Pfeiltasten gehen. */
+/** Go beyond scene boundaries with the arrow keys. */
 const cross = (id: string, dir: 1 | -1): Command => (st, _d, v) => {
   if (!v || !st.selection.empty || !v.endOfTextblock(dir === 1 ? 'down' : 'up')) return false;
   const $p = st.selection.$from;
@@ -167,14 +167,14 @@ const cross = (id: string, dir: 1 | -1): Command => (st, _d, v) => {
   n.dispatch(n.state.tr.setSelection(dir === 1 ? TextSelection.atStart(n.state.doc) : TextSelection.atEnd(n.state.doc)).scrollIntoView());
   return true;
 };
-/** Nach einer Nachricht antwortet die andere Seite. Eine leere Nachricht beendet den Chat. */
+/** After a message, the other side responds. An empty message ends the chat. */
 const msgEnter: Command = (st, d) => {
   const { $from, empty } = st.selection;
   if (!empty || $from.parent.type !== N.message) return false;
   if (!$from.parent.content.size) { d?.(st.tr.setNodeMarkup($from.before(), N.paragraph)); return true; }
   if ($from.parentOffset < $from.parent.content.size) return splitBlock(st, d);
   const at = $from.after();
-  // Der Name der letzten Nachricht derselben Seite gilt weiter
+  // The name of the last message from the same page continues to apply
   const side = $from.parent.attrs.side === 'l' ? 'r' : 'l';
   let name: string | null = null;
   $from.node($from.depth - 1).forEach((n, _o, i) => { if (i < $from.index($from.depth - 1) && n.type === N.message && n.attrs.side === side) name = n.attrs.name; });
@@ -198,7 +198,7 @@ const keys = (id: string) =>
     'Mod-Shift-Space': (st, d) => { d?.(st.tr.insertText('\u00A0')); return true; },
   });
 
-/** Im Vorschlagsmodus selbst löschen: schon Gestrichenes überspringen, nichts dem Browser überlassen. */
+/** In the proposal mode, delete yourself: skip deleted items, leave nothing to the browser. */
 const strikeOut = (dir: 1 | -1): Command => (st, d) => {
   if (!suggesting() || !st.selection.empty) return false;
   const { $from } = st.selection;
@@ -221,7 +221,7 @@ const strikeOut = (dir: 1 | -1): Command => (st, d) => {
 
 const RTL = /^(ar|he|fa|ur|yi)\b/;
 const ATOMS = ['footnote', 'citation', 'xref', 'index_mark', 'image'];
-/** Menü an der Überschrift eines Kastens. */
+/** Menu at the top of a box. */
 function boxMenu(v: EditorView, el: HTMLElement, e: MouseEvent) {
   const pos = v.posAtDOM(el, 0) - 1;
   const n = v.state.doc.nodeAt(pos);
@@ -235,7 +235,7 @@ function boxMenu(v: EditorView, el: HTMLElement, e: MouseEvent) {
 }
 export const editAtom = (view: EditorView, pos: number) => window.dispatchEvent(new CustomEvent('atom', { detail: { view, pos } }));
 
-/** Bilder einfügen: Datei aus Zwischenablage oder Ziehen. */
+/** Insert images: File from clipboard or drag. */
 async function images(v: EditorView, files: File[], pos: number) {
   for (const f of files) {
     const m = await run(() => mediaFile(f));
@@ -296,7 +296,7 @@ export function SceneEditor({ id, autofocus }: { id: string; autofocus?: boolean
         },
         handleClick(v, _p, e) {
           const el = e.target as HTMLElement;
-          // Überschrift eines Kastens: Art und Text ändern
+          // Title of a box: Change type and text
           if (el.matches('.ProseMirror aside') && (!el.firstElementChild || e.clientY < el.firstElementChild.getBoundingClientRect().top) && !get().readOnly) { boxMenu(v, el, e); return true; }
           const k = el.closest<HTMLElement>('[data-comment]');
           if (k) { const open = !!get().comments[k.dataset.comment!]?.offen; set({ inspector: open ? 'offen' : 'kommentare', modal: null }); setTimeout(() => window.dispatchEvent(new CustomEvent(open ? 'stelle' : 'kommentar', { detail: k.dataset.comment })), 20); }
@@ -311,7 +311,7 @@ export function SceneEditor({ id, autofocus }: { id: string; autofocus?: boolean
           return true;
         },
         handleDrop(v, e) {
-          // Zitat aus einem PDF: als eigener Block unter dem Absatz, auf den gezogen wurde
+          // Quote from a PDF: as a separate block under the paragraph on which it was drawn
           const z = e.dataTransfer?.getData('application/x-zitat');
           if (z) {
             const { text, source } = JSON.parse(z) as { text: string; source: string };
@@ -340,7 +340,7 @@ export function SceneEditor({ id, autofocus }: { id: string; autofocus?: boolean
       dead = true;
       if (view) {
         for (const x of twins) if (x[1] === view) twins.delete(x);
-        // Dieselbe Szene kann links und rechts offen sein
+        // The same scene can be left and right open
         const other = [...twins].find((x) => x[0] === id)?.[1];
         if (views.get(id) === view) other ? views.set(id, other) : views.delete(id);
         if (active?.view === view) { active = null; notify(); }

@@ -4,7 +4,7 @@ import { api } from '../api';
 import { num, t } from '../i18n';
 import { find, flushAll, run, set, useStore } from '../store';
 
-/** Andere lesen lassen und alles einsammeln, was zurückkommt. */
+/** Let others read and collect everything that comes back. */
 export function Eyes() {
   const comments = useStore((s) => s.comments);
   const [ch, setCh] = useState<Record<string, number>>({});

@@ -1,11 +1,11 @@
-import { age } from '../kalender';
+import { age } from '../calendar';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { t } from '../i18n';
 import { find, get, scenes, set } from '../store';
 import { KIND, Pic } from '../views/Codex';
 
-/** Zustand eines Eintrags an einer Stelle der Geschichte: der letzte, der bis dahin gilt. */
+/** State of an entry in a place of history: the last one to apply until then. */
 export function stateAt(e: any, scene: string): string {
   const order = scenes(get().binder).map((n) => n.id);
   const at = order.indexOf(scene);
@@ -14,7 +14,7 @@ export function stateAt(e: any, scene: string): string {
   for (const s of e.states ?? []) { const p = order.indexOf(s.from); if (p >= 0 && p <= at && p >= pos) { pos = p; best = s.text; } }
   return best;
 }
-/** Kärtchen beim Überfahren eines erkannten Namens. */
+/** Cards driving over a recognized name. */
 export function CodexCard() {
   const [c, setC] = useState<{ id: string; scene: string; x: number; y: number } | null>(null);
   useEffect(() => {

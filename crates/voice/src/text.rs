@@ -1,4 +1,4 @@
-//! Text zum Sprechen vorbereiten: Zahlen, Abkürzungen, Datum, Uhrzeit und Einheiten ausschreiben.
+//! Prepare text to speak: Write numbers, abbreviations, date, time and units.
 use regex::{Captures, Regex};
 use std::sync::LazyLock;
 
@@ -12,7 +12,7 @@ const ZEHNER: [&str; 10] = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig"
 const ONES: [&str; 20] = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
 const TENS: [&str; 10] = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
-/// Wortteil unter einer Million; `ein` am Ende bleibt ohne s.
+/// Number component below one million. A final ein has no trailing s.
 fn stamm(n: u64) -> String {
     match n {
         0 => String::new(),
@@ -23,7 +23,7 @@ fn stamm(n: u64) -> String {
         _ => format!("{}tausend{}", stamm(n / 1000), stamm(n % 1000)),
     }
 }
-/// Grundzahl auf Deutsch, zählend („eins“). 1100 bis 1999 heißt „neunzehnhundert…“.
+/// ==References====External links==* Official website
 pub fn zahl(n: u64) -> String {
     if n == 0 {
         return "null".into();
@@ -51,7 +51,7 @@ fn eins(s: String) -> String {
         s
     }
 }
-/// Ordnungszahl ohne Endung: „dritt“, „vierundzwanzigst“.
+/// Order number without ending: "Third," "Twenty-fourth."
 fn ordnung(n: u64) -> String {
     let r = n % 100;
     let kopf = |k: &str| if n > 100 && r > 0 { format!("{}{k}", stamm(n - r)) } else { k.to_string() };
@@ -74,7 +74,7 @@ fn under(n: u64) -> String {
         _ => format!("{} hundred and {}", ONES[n as usize / 100], under(n % 100)),
     }
 }
-/// Grundzahl auf Englisch.
+/// Basic number in English.
 pub fn number(n: u64) -> String {
     if n == 0 {
         return "zero".into();
@@ -123,7 +123,7 @@ fn roman(s: &str) -> Option<u64> {
     let v: Option<Vec<u64>> = s.chars().map(|c| Some(match c { 'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, 'C' => 100, 'D' => 500, 'M' => 1000, _ => return None })).collect();
     let v = v?;
     let n = (0..v.len()).fold(0i64, |a, i| if v.get(i + 1).is_some_and(|x| *x > v[i]) { a - v[i] as i64 } else { a + v[i] as i64 });
-    // Nur echte römische Zahlen: „MILD“ und „DILL“ sind Wörter
+    // Only real Roman numbers: "MILD" and "DILL" are words
     let mut r = n.max(0) as u64;
     let mut back = String::new();
     for (w, z) in [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")] {
@@ -149,7 +149,7 @@ re!(EN_ORD, r"\b(\d{1,3}(?:,\d{3})*)(?:st|nd|rd|th)\b");
 re!(EN_ZAHL, r"\b\d{1,3}(?:,\d{3})+(?:\.\d+)?|\b\d+(?:\.\d+)?");
 re!(RAUM, r"\s+");
 
-/// Endung der Ordnungszahl nach dem, was davor steht: „der dritte“, „am dritten“, „dritter Stock“.
+/// Ending of the order number according to what it says before: "the third," "the third," "the third stick."
 fn endung(davor: &str) -> &'static str {
     let w: Vec<String> = davor.split_whitespace().rev().take(2).map(|x| x.trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase()).collect();
     let satz = davor.trim_end().ends_with(['.', '!', '?', ',', ';', ':']);
@@ -183,7 +183,7 @@ fn ersetze(t: &str, r: &Regex, f: impl Fn(&Captures, &str) -> Option<String>) ->
     }
     o + &t[l..]
 }
-/// Abkürzung und Langform. Der Punkt gehört dazu, danach geht der Satz weiter.
+/// Abbreviation and long form. The point belongs to it, after that the sentence goes on.
 type Kurz = Vec<(Regex, &'static str)>;
 fn kurz(l: &[(&str, &'static str)]) -> Kurz {
     l.iter().map(|(a, b)| (Regex::new(a).unwrap(), *b)).collect()
@@ -213,7 +213,7 @@ static EN_EINHEIT: LazyLock<Kurz> = LazyLock::new(|| {
 const FRAUEN: &[&str] = &["Elisabeth", "Katharina", "Maria", "Margarethe", "Margrethe", "Victoria", "Viktoria", "Isabella", "Johanna", "Anna", "Beatrix", "Christina", "Elizabeth", "Catherine", "Mary"];
 const HERRSCHER: &[&str] = &["Heinrich", "Karl", "Ludwig", "Friedrich", "Wilhelm", "Otto", "Georg", "Paul", "Pius", "Leo", "Konrad", "Leopold", "Joseph", "Josef", "Franz", "Peter", "Nikolaus", "Alexander", "Napoleon", "Philipp", "Rudolf", "Maximilian", "Ferdinand", "Benedikt", "Johannes", "Ramses", "Gustav", "Christian", "Henry", "Charles", "George", "Edward", "William", "James", "Richard", "Philip", "Nicholas"];
 
-/// Lautet die Abkürzung mit dem Satzende zusammen, bleibt der Punkt: „… usw. Danach“ wird „und so weiter. Danach“.
+/// If the abbreviation sounds together with the end of the sentence, the point remains: "... etc. After that" and so on.
 fn kuerzel(t: &str, l: &Kurz) -> String {
     let mut t = t.to_string();
     for (r, b) in l {
@@ -253,7 +253,7 @@ fn deutsch(t: &str) -> String {
     let t = ersetze(&t, &DE_ORD, |c, d| {
         let mut e = endung(d);
         if e == "er" && !MONATE.split('|').any(|m| &c[3] == m) {
-            // „Kapitel“, „Jahrhundert“, „Mal“ sind sächlich, „Etage“ weiblich
+            // "Chapter, "century, "Mal, are a fact, "Etage, female
             let w = c[3].to_lowercase();
             if ["jahrhundert", "kapitel", "mal", "jahr", "regiment", "obergeschoss", "lebensjahr", "untergeschoss", "jh."].iter().any(|x| w.starts_with(x)) {
                 e = "es";
@@ -310,7 +310,7 @@ fn englisch(t: &str) -> String {
     });
     t.replace('&', " and ").replace('+', " plus ").replace('=', " equals ")
 }
-/// Fertig zum Sprechen: ausgeschrieben, ohne Zeichen, die niemand liest.
+/// Ready to speak: written out, without signs that no one reads.
 pub fn speakable(t: &str, lang: &str, own: &[(String, String)]) -> String {
     let mut t: String = t.chars().filter_map(|c| match c {
         '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2060}' | '\u{feff}' => None,
@@ -331,7 +331,7 @@ pub fn speakable(t: &str, lang: &str, own: &[(String, String)]) -> String {
         "en" => englisch(&t),
         _ => t,
     };
-    // Gedankenstrich als Pause; Anführungszeichen hört man nicht
+    // The indent as a pause; quotes are not heard
     let t = t.replace('/', " ").replace('"', "");
     let t = Regex::new(r"\s*[–—]\s*").unwrap().replace_all(&t, ", ").into_owned();
     let t = Regex::new(r"\s+([,.;:!?…])").unwrap().replace_all(&t, "$1").into_owned();
@@ -339,7 +339,7 @@ pub fn speakable(t: &str, lang: &str, own: &[(String, String)]) -> String {
     let t = Regex::new(r"([!?…]),").unwrap().replace_all(&t, "$1").into_owned();
     RAUM.replace_all(&t, " ").trim().trim_start_matches([',', '.', ';', ':', ' ']).to_string()
 }
-/// Lange Sätze an Satzzeichen teilen: Das Modell verträgt rund 300 Zeichen am Stück.
+/// Share long sentences to punctuation marks: The model tolerates around 300 characters at a time.
 pub fn pieces(t: &str, max: usize) -> Vec<String> {
     let mut o: Vec<String> = vec![];
     let mut rest = t.trim();

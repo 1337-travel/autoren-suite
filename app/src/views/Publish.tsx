@@ -1,22 +1,22 @@
 import { More } from './More';
-import { Cover } from './Umschlag';
-import { Blurb, Price } from './Verkauf';
+import { Cover } from './Cover';
+import { Blurb, Price } from './Sales';
 import { Listen } from './Listen';
 import { Catalogue, Ways } from './Ways';
 import { Device, FontGallery, PrintGallery, THEME, ThemeGallery } from './Gallery';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api, mediaFile, openExternal, pick, showInFolder } from '../api';
 import { dt, groesse, komma, num, t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { act, flushAll, manuscript, project, put, refresh, reloadScenes, run, set, setPrefs, toast, useStore, walk, type BNode } from '../store';
 import { Check, Checks, confirm, Edit, F, Num, Sel, Head } from '../ui/kit';
-import { layoutOf, SIZES, sizeOf, vorlagen, vorlagenDa, type Vorlagen } from '../buchseiten';
+import { layoutOf, SIZES, sizeOf, vorlagen, vorlagenDa, type Vorlagen } from '../bookPages';
 import { Pic } from './Codex';
-import { loadLib, takeToBook, useLib } from '../laeden';
+import { loadLib, takeToBook, useLib } from '../shops';
 import { openFonts } from '../ui/FontShop';
 
 type Vorl = Vorlagen;
-/** Angaben einer Druckerei, die nicht in der Liste steht, etwa für Offset- oder Dünndruck. */
+/** Information provided by a printer not included in the list, such as offset or thin print. */
 function OwnPrinter({ l, set }: { l: any; set: (p: any) => void }) {
   const o = { name: '', min: 1, max: 0, multiple: 4, bleed: 3, gutter: 13, outer: 10, ink: 300, gsm: 80, volume: 1.3, board: 0.5, ...(l.own_print ?? {}) };
   const S = (p: any) => set({ own_print: { ...o, ...p } });
@@ -120,14 +120,14 @@ function Print({ tpl }: { tpl: Vorl }) {
     </div>
   );
 }
-/** Mitgelieferte Schriften und die eigenen dieses Buchs. */
+/** The scriptures and the book's own. */
 export function useFonts(base: string[]) {
   const own = useStore((s) => s.settings.schriften);
   const lib = useLib();
   useEffect(() => { void loadLib().catch(() => {}); }, []);
   return useMemo(() => [...new Set([...Object.values(own ?? {}).map((f: any) => f?.family).filter(Boolean), ...Object.values(lib).map((f) => f.family), ...base])] as string[], [own, base, lib]);
 }
-/** Erst die Schrift ins Projekt legen, dann auswählen, sonst setzt der Satz mit einer Ersatzschrift. */
+/** First put the font into the project, then select it, otherwise the sentence sets with a replacement font. */
 export const withFont = (f: string, then: (f: string) => unknown) => void run(async () => { await takeToBook(f); await run(refresh); then(f); });
 function OwnFonts() {
   const own = useStore((s) => s.settings.schriften) ?? {};
@@ -135,7 +135,7 @@ function OwnFonts() {
   const add = async () => { const f = await pick({ mode: 'open', title: t('Eigene Schrift (.ttf, .otf)'), filters: [{ name: t('Schriften'), extensions: ['ttf', 'otf'] }] }); const r = f && (await act('layout.font', { path: f })); if (!r) return; r.embed ? toast(t('„{0}“ ist jetzt in der Liste der Schriften.', r.family)) : toast(t('Laut Datei darf „{0}“ nicht eingebettet werden. Frag den Hersteller nach einer Lizenz für Bücher.', r.family), 'fehler'); };
   return <div className="stapel" style={{ gap: 4 }}><button className="btn" onClick={add}>{t('Eigene Schrift hinzufügen …')}</button><button className="btn" onClick={() => openFonts()}>{t('Schriften holen …')}</button>{list.length > 0 && <p className="klein leise">{t('Dazu gehört auch die kursive und die fette Datei. Achte auf die Lizenz für Druck und E-Book.')}</p>}{list.map(([k, f]) => <div key={k} className="zeile klein"><span className="fuell kurz">{f.family} {f.weight}{f.italic ? ` ${t('kursiv')}` : ''}{f.embed === false && <b style={{ color: 'var(--rot)' }}> {t('Einbetten nicht erlaubt')}</b>}</span><button className="btn leicht" onClick={() => put('settings', 'schriften', { [k]: null })}>{t('Entfernen')}</button></div>)}</div>;
 }
-/** Schmuck für Sonderausgaben: Bilder am Kapitelanfang und zwischen Szenen, Rahmen, Farbschnitt. */
+/** Jewelry for special editions: pictures at the beginning of the chapter and between scenes, frames, color cut. */
 function Ornaments({ l, set }: { l: any; set: (p: any) => unknown }) {
   const Pick = ({ k, name }: { k: string; name: string }) => <div className="zeile">{l[k] && l[k] !== 'karte' && <Pic sha={l[k]} alt="" size={34} />}<label className="btn">{l[k] && l[k] !== 'karte' ? t('Anderes Bild') : name}<input type="file" hidden accept="image/png,image/jpeg" onChange={async (e) => { const f = e.target.files?.[0]; const m = f && (await run(() => mediaFile(f))); if (m) set({ [k]: m.sha }); }} /></label>{l[k] && <button className="btn leicht" onClick={() => set({ [k]: '' })}>{t('Entfernen')}</button>}</div>;
   const edge = !!(l.edge_color || l.edge_image);
@@ -152,7 +152,7 @@ function Ornaments({ l, set }: { l: any; set: (p: any) => unknown }) {
     <F l={t('Verszeilen zählen')}><Sel v={String(l.verse_numbers ?? 0)} on={(x) => set({ verse_numbers: +x })} o={[['0', t('Nicht zählen')], ['5', t('Jede fünfte Zeile')], ['10', t('Jede zehnte Zeile')]]} /></F>
   </div></details>;
 }
-/** Aufteilung in Bände: vorschlagen, verschieben, benennen. */
+/** Split into volumes: suggest, move, name. */
 export type Band = { start: string; title: string; isbn: string };
 function Volumes({ l, r, set, busy, cur, show }: { l: any; r: any; set: (p: any) => unknown; busy: boolean; cur: number; show: (n: number) => void }) {
   const binder = useStore((s) => s.binder);
@@ -229,7 +229,7 @@ function Ebook({ tpl }: { tpl: Vorl }) {
   const nr = bands.length ? bd : 0;
   const opts = { store: e.store ?? 'generisch', theme: e.theme ?? 'klassik', cover: e.cover ?? '', cover_alt: e.cover_alt || `${t('Titelbild')}: ${p.title ?? ''}`, scene_sep: e.scene_sep ?? '* * *', chapter_number: e.chapter_number ?? 'keine', drop_cap: !!e.drop_cap, toc_page: !!e.toc_page, print_isbn: p.isbn ?? '', isbn: nr ? (e.bandIsbn?.[nr] ?? '') : (e.isbn ?? ''), ...(e.schmuck !== false && !e.fest ? { chapter_image: lay.chapter_image ?? '', sep_image: lay.sep_image ?? '' } : {}), fixed: e.fest ? FEST.find((x) => x[0] === e.fest)?.[2] ?? [0, 0] : [0, 0] };
   const fonts = useFonts(tpl.fonts);
-  // Eine Datei je Händler, jede mit den Links dieses Ladens
+  // One file per dealer, each with the links of this store
   const every = async () => {
     const d = await pick({ mode: 'folder', title: t('Ordner für die E-Books') });
     if (!d) return;
@@ -268,7 +268,7 @@ function Ebook({ tpl }: { tpl: Vorl }) {
     <div style={{ padding: 22 }}><Device version={ver} /></div>
   </div>;
 }
-/** Angaben für VLB, Großhandel, Nationalbibliothek und die Formulare der Händler. */
+/** Information for VLB, wholesale trade, national library and the forms of dealers. */
 function Meta({ tpl }: { tpl: Vorl }) {
   const m = useStore((s) => s.settings.meldung) ?? {};
   const saved = useStore((s) => s.settings.layout) ?? {};
@@ -323,7 +323,7 @@ function Meta({ tpl }: { tpl: Vorl }) {
     </div>
   </div></div>;
 }
-/** Prüfung mit EPUBCheck oder Ace, wenn die Programme auf diesem Rechner liegen. */
+/** Check with EPUBCheck or Ace if the programs are on this computer. */
 function Outside({ last }: { last: string | null }) {
   const p = useStore((s) => s.prefs);
   const [r, setR] = useState<{ tool: string; errors: number; messages: { level: string; id: string; text: string; where: string }[] } | null>(null);
@@ -368,7 +368,7 @@ function Text() {
   return <div className="ansicht"><Head h={t('Andere Formate')} p={t('Dein Buch gehört dir: So nimmst du den Text in jedes andere Programm mit.')} /><div className="zeilen" style={{ maxWidth: 860 }}>{L.map(([a, b, f]) => <section key={a} className="stapel" style={{ borderTop: '1px solid var(--linie)', padding: '14px 0', gridTemplateColumns: 'minmax(0,1fr) auto', alignItems: 'center' }}><div><h3>{a}</h3><p className="leise" style={{ marginTop: 2 }}>{b}</p></div><button className="btn" aria-label={`${t('Speichern')}: ${a}`} onClick={f}>{t('Speichern')}</button></section>)}</div></div>;
 }
 
-/** Nur mit eigenem Server (Einstellung `eigener_server`, ohne Schalter in der Oberfläche). Leseprobe als Link über den eigenen Server: verschlüsselt, Rückmeldungen kommen von selbst zurück. */
+/** Sharing encrypted samples by link requires eigener_server, which has no UI toggle. Feedback returns automatically. */
 function ReaderLinks({ ids, r }: { ids: string[]; r: any }) {
   const p = useStore((s) => s.prefs);
   const [l, setL] = useState<any[]>([]);
@@ -404,7 +404,7 @@ function ReaderLinks({ ids, r }: { ids: string[]; r: any }) {
     <button className="btn" disabled={busy || !server.trim()} onClick={make}>{busy ? t('Verschlüssele …') : t('Link anlegen')}</button>
   </div></details>;
 }
-/** Was man den Testlesern dazu schreibt. Die Datei selbst geht als Anhang mit, dafür braucht es keinen Server. */
+/** What you write to the test readers. The file itself goes with it as an attachment, for that it does not need a server. */
 function Nachricht() {
   const title = String(project().title ?? '');
   const text = t('Hallo!\n\nIm Anhang ist mein Buch „{0}“. So liest du es:\n1. Speichere die Datei auf deinem Rechner und öffne sie mit einem Doppelklick. Sie geht im Browser auf.\n2. Klick auf einen Absatz, wenn dir etwas auffällt, und schreib es dazu.\n3. Klick am Ende auf „Rückmeldung als Datei speichern“ und schick mir die Datei zurück, die dabei entsteht.\n\nDanke, dass du mitliest!', title);

@@ -1,4 +1,4 @@
-//! Abgleich über den eigenen Server: ein Spiegel des Abgleich-Ordners. Zusammengeführt wird weiter nur in `sync.rs`.
+//! The server mirrors the sync folder. Only sync.rs merges changes.
 use crate::write_file;
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
@@ -21,7 +21,7 @@ fn fail(code: u16, body: &[u8]) -> anyhow::Error {
         None => anyhow!("Der Abgleich-Server antwortet nicht richtig ({code})."),
     }
 }
-/// Ohne HTTPS nur im eigenen Netz, sonst liefe der Zugangsschlüssel offen durchs Internet.
+/// Without HTTPS only on your own network, otherwise the access key would run open through the Internet.
 fn check(u: &str) -> Result<String> {
     let u = u.trim().trim_end_matches('/');
     let p = url::Url::parse(u).or_else(|_| url::Url::parse(&format!("https://{u}"))).map_err(|_| anyhow!("Das ist keine gültige Adresse."))?;
@@ -31,7 +31,7 @@ fn check(u: &str) -> Result<String> {
     Ok(p.as_str().trim_end_matches('/').to_string())
 }
 impl Remote {
-    /// Verbindungscode: `https://server/#raum.schluessel`
+    /// Connection code format: https://server/#raum.schluessel
     pub fn from_code(code: &str, cache: &Path) -> Result<Remote> {
         let bad = || anyhow!("Der Verbindungscode ist unvollständig. Bitte ganz kopieren.");
         let (u, k) = code.trim().split_once('#').ok_or_else(bad)?;
@@ -62,7 +62,7 @@ impl Remote {
     pub fn code(&self) -> String {
         format!("{}/#{}.{}", self.base, self.room, self.key)
     }
-    /// Raum auf dem Server mit allen Paketen löschen, dazu den eigenen Spiegel.
+    /// Delete space on the server with all packages, add your own mirror.
     pub fn delete(&self) -> Result<()> {
         body(agent().delete(format!("{}/v1/{}/", self.base, self.room)).header("authorization", format!("Bearer {}", self.key)).call(), 100_000)?;
         std::fs::remove_dir_all(&self.dir).ok();
@@ -83,17 +83,17 @@ impl Remote {
         let m = std::fs::metadata(self.dir.join(n)).ok()?;
         Some(format!("{}-{}", m.len(), m.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok()?.as_nanos()))
     }
-    /// Neues vom Server in den Spiegel holen.
+    /// Get some news from the server in the mirror.
     pub fn pull(&self) -> Result<usize> {
         let l: Vec<(String, u64, String)> = serde_json::from_slice(&self.get("")?).map_err(|_| fail(200, b""))?;
         let mut seen = self.seen();
         let mut n = 0;
         for (name, _, tag) in l {
-            // Dem Server wird nicht getraut: nur erwartete Namen landen auf der Platte
+            // The server is not trusted: only expected names land on the disk
             if !suite_names(&name) || (seen[&name]["tag"] == json!(tag) && self.dir.join(&name).exists()) {
                 continue;
             }
-            // Eigene, noch nicht gesendete Änderung geht vor
+            // Own, unsented change takes place
             if !seen[&name].is_null() && self.stamp(&name).is_some_and(|s| seen[&name]["ort"] != json!(s)) {
                 continue;
             }
@@ -105,7 +105,7 @@ impl Remote {
         }
         Ok(n)
     }
-    /// Eigenes auf den Server legen.
+    /// Place your own on the server.
     pub fn push(&self) -> Result<usize> {
         let mut seen = self.seen();
         let mut names: Vec<String> = vec!["projekt.bin".into(), "abgleich.json".into()];
@@ -137,7 +137,7 @@ fn suite_names(p: &str) -> bool {
     p == "abgleich.json" || p == "projekt.bin" || p.strip_prefix("t/").or(p.strip_prefix("m/")).is_some_and(name)
 }
 
-/// Leseprobe auf dem Server: anlegen, füllen, Rückmeldungen abholen, löschen.
+/// Read sample on the server: create, fill, collect and delete feedback.
 pub struct Portal {
     pub base: String,
     pub id: String,

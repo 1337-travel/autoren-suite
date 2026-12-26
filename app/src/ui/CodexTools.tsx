@@ -1,16 +1,16 @@
 import { Dices, Plus, RotateCw } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { newId } from '../editor/suggest';
-import { SHEETS, type Sheet } from '../fragen';
+import { SHEETS, type Sheet } from '../questions';
 import { t } from '../i18n';
-import { age, showDate, useCal } from '../kalender';
-import { confusing, invent, KLANG, person, place, SETS, type Klang } from '../namen';
+import { age, showDate, useCal } from '../calendar';
+import { confusing, invent, KLANG, person, place, SETS, type Klang } from '../names';
 import { find, get, put, run, scenes, set, toast, useStore } from '../store';
-import { build, lists, make, type Rules } from '../verzeichnis';
+import { build, lists, make, type Rules } from '../directory';
 import { Check, closeModal, Edit, F, menuAt, Modal, Sel } from './kit';
 import { StoryDate } from './StoryDate';
 
-/** Fragebögen an einem Eintrag. Es stehen nur die da, die man geöffnet oder beantwortet hat. */
+/** Questionnaires on an entry. There are only those that you have opened or answered. */
 export function Sheets({ e, save }: { e: any; save: (k: string, v: unknown) => void }) {
   const kind = e.kind ?? 'figur';
   const q: Record<string, string> = e.q ?? {};
@@ -20,7 +20,7 @@ export function Sheets({ e, save }: { e: any; save: (k: string, v: unknown) => v
   const A = (s: Sheet) => <details key={s.id} open className="bogen-q"><summary><b>{t(s.name)}</b> <span className="klein">{t('{0} von {1} beantwortet', s.q.filter(([k]) => q[k]).length, s.q.length)}</span></summary><div className="stapel" style={{ paddingTop: 10 }}>{s.q.map(([k, l, o]) => <F key={k} l={t(l)}>{o ? <Sel v={q[k] ?? ''} on={(v) => save('q', { ...q, [k]: v })} o={[['', '–'], ...o.map(([a, b]) => [a, t(b)] as [string, string])]} /> : <Edit area rows={2} value={q[k]} onSave={(v) => save('q', { ...(get().codex[e.__id]?.q ?? q), [k]: v })} />}</F>)}{!s.q.some(([k]) => q[k]) && <button className="btn leicht" style={{ justifySelf: 'start' }} onClick={() => save('sets', own.filter((x) => x !== s.id))}>{t('Fragebogen wieder ausblenden')}</button>}</div></details>;
   return <>{on.map(A)}{rest.length > 0 && <button className="btn" style={{ justifySelf: 'start' }} onClick={(x) => menuAt(x.currentTarget, rest.map((s) => ({ label: `${t(s.name)}: ${t(s.hint)}`, run: () => save('sets', [...own, s.id]) })))}><Plus size={15} />{t('Fragebogen hinzufügen')}</button>}</>;
 }
-/** Geburt und Tod mit dem Alter in den Szenen, in denen die Figur vorkommt. */
+/** Birth and death with the age in the scenes where the character occurs. */
 export function Life({ id, e, at, save }: { id: string; e: any; at: string[]; save: (k: string, v: unknown) => void }) {
   useCal();
   const binder = useStore((s) => s.binder);
@@ -32,7 +32,7 @@ export function Life({ id, e, at, save }: { id: string; e: any; at: string[]; sa
     {by.length > 0 && <p className="klein leise">{by[0].a === by.at(-1)!.a ? t('In allen Szenen mit Datum {0} Jahre alt.', by[0].a) : t('In der Geschichte {0} bis {1} Jahre alt.', by[0].a, by.at(-1)!.a)}</p>}
     {bad.length > 0 && <p className="klein" style={{ color: 'var(--rot)' }}>{t('Kommt vor der Geburt vor oder erzählt nach dem Tod in')}: {bad.map((n) => `${n.title} (${showDate(n.date)})`).join(', ')}</p>}</div>;
 }
-/** Namen suchen: gewöhnliche nach Zeit und Herkunft, erfundene nach Klang, Orte. */
+/** Searching for names: ordinary by time and origin, invented by sound, places. */
 export function Names({ data }: { data?: { id?: string } }) {
   const [what, setWhat] = useState<'person' | 'erfunden' | 'ort'>('person');
   const [from, setFrom] = useState('de1985');
@@ -59,7 +59,7 @@ export function Names({ data }: { data?: { id?: string } }) {
     <p className="klein leise">{t('Ein Klick übernimmt den Namen. Steht „wie …“ dabei, gibt es schon eine Figur, die ähnlich heißt.')}</p>
   </div></Modal>;
 }
-/** Personenverzeichnis oder Glossar anlegen. */
+/** Create a list of persons or glossary. */
 export function Directory() {
   const [what, setWhat] = useState<'personen' | 'glossar' | 'orte' | 'alles'>('personen');
   const K = { personen: ['figur'], glossar: ['begriff', 'gegenstand', 'gruppe'], orte: ['ort'], alles: ['figur', 'ort', 'gruppe', 'begriff', 'gegenstand', 'ereignis'] };

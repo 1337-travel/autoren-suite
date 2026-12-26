@@ -1,4 +1,4 @@
-import { te } from './meldungen';
+import { te } from './messages';
 import { createRoot } from 'react-dom/client';
 import 'prosemirror-view/style/prosemirror.css';
 import 'prosemirror-tables/style/tables.css';

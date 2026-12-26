@@ -2,7 +2,7 @@ import { CalendarDays, CalendarPlus, Cake, FileText, Flag, Flower2, MapPin, Plus
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { newId } from '../editor/suggest';
 import { num, t } from '../i18n';
-import { addDays, dayMonth, dayNo, today, useCal, weekday, yearLength, yearOf } from '../kalender';
+import { addDays, dayMonth, dayNo, today, useCal, weekday, yearLength, yearOf } from '../calendar';
 import { StoryDate } from '../ui/StoryDate';
 import { del, find, get, patch, put, set, setPrefs, toast, useStore } from '../store';
 import { colorOf } from '../ui/Binder';
@@ -10,12 +10,12 @@ import { figures, places } from '../ui/Inspector';
 import { closeModal, confirm, Edit, F, IB, menuAt, Modal, Sel } from '../ui/kit';
 import { Pic } from './Codex';
 import { useScenes } from './Plot';
-import { COLORS } from './Straenge';
+import { COLORS } from './Storylines';
 
 type Ev = { id: string; title: string; ts: number; day: number; date: string; time?: string; lane: string; art: 'szene' | 'ereignis' | 'geburt' | 'tod'; color?: string; wer: string[]; ort?: string; bis?: string; note?: string; nr?: number };
 const go = (id: string) => set({ view: 'schreiben', sel: [id], focus: id });
 const openEv = (data: any) => set({ modal: { name: 'ereignis', data } });
-/** Ereignis anlegen oder ändern. Für Szenen nur Tag und Uhrzeit. */
+/** Create or change event. For scenes only day and time. */
 export function EreignisDialog({ data }: { data?: any }) {
   const c = useCal();
   const scene = data?.scene ? find(data.scene) : null;
@@ -63,11 +63,11 @@ export function Time() {
   const days = [...new Set(all.map((e) => e.day))];
   const dateOf = (d: number) => all.find((e) => e.day === d)!.date;
   const gap = (d: number) => { const yr = c ? yearLength(c) : 365.25; const mo = c ? yr / c.months.length : 30.4; return d >= yr * 2 ? t('{0} Jahre', Math.round(d / yr)) : d >= mo * 2 ? t('{0} Monate', Math.round(d / mo)) : d >= 2 ? t('{0} Tage', d) : ''; };
-  // Szenen, die in der Geschichte früher liegen als die Szene davor im Buch
+  // Scenes that lie in the story earlier than the scene before in the book
   const dated = sc.filter((s) => s.n.date);
   const back = new Set(dated.filter((s, i) => i > 0 && dayNo(s.n.date!, s.n.time) < dayNo(dated[i - 1].n.date!, dated[i - 1].n.time)).map((s) => s.n.id));
   const missing = sc.filter((s) => !s.n.date);
-  // Spalten: Tage und dazwischen schmale Lücken
+  // Columns: Days and in between narrow gaps
   const cols: ({ d: number } | { g: string })[] = days.flatMap((d, i) => [...(i && gap(d - days[i - 1]) ? [{ g: gap(d - days[i - 1]) }] : []), { d }]);
   const years: { y: number | null; n: number }[] = [];
   for (const k of cols) { const y = 'd' in k ? yearOf(dateOf(k.d)) : null; if ('g' in k) { years.push({ y: null, n: 1 }); continue; } if (years.length && years.at(-1)!.y === y) years.at(-1)!.n++; else years.push({ y, n: 1 }); }
@@ -76,9 +76,9 @@ export function Time() {
   const drop = (e: React.DragEvent, d: number) => { const k = e.dataTransfer.getData('application/x-zeit'); if (!k) return; e.preventDefault(); const [a, id] = [k.slice(0, 1), k.slice(1)]; void (a === 's' ? patch(id, { date: dateOf(d) }) : put('events', id, { date: dateOf(d) })); };
   const over = (e: React.DragEvent) => { if (e.dataTransfer.types.includes('application/x-zeit')) e.preventDefault(); };
   const drag = (k: string) => ({ draggable: true, onDragStart: (e: React.DragEvent) => { e.dataTransfer.setData('application/x-zeit', k); e.dataTransfer.effectAllowed = 'move'; } });
-  // Lücken füllen: jede Szene ohne Datum einen Tag nach der Szene davor
+  // Filling gaps: every scene without date one day after the scene before
   const fill = async (step: number) => { let d = ''; for (const s of sc) { if (s.n.date) { d = s.n.date; continue; } d = d ? addDays(d, step) : dated[0]?.n.date ? addDays(dated[0].n.date!, -step * sc.indexOf(dated[0])) : today(); await patch(s.n.id, { date: d }); } toast(t('{0} Szenen haben jetzt ein Datum. Strg+Alt+Z macht es rückgängig.', num(missing.length))); };
-  // Beim Öffnen dorthin, wo das Buch beginnt, nicht zur ältesten Geburt
+  // When opening to where the book begins, not to the oldest birth
   const box = useRef<HTMLDivElement>(null);
   const start = days.findIndex((d) => all.some((e) => e.day === d && e.art === 'szene'));
   useEffect(() => { const el = box.current?.querySelectorAll<HTMLElement>('.zeittag')[Math.max(0, start)]; if (el && box.current) box.current.scrollLeft = Math.max(0, el.offsetLeft - 210); }, [mode, days.length > 0]); // eslint-disable-line

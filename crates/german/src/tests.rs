@@ -2,11 +2,11 @@ use super::*;
 fn g() -> &'static German {
     static G: std::sync::OnceLock<German> = std::sync::OnceLock::new();
     G.get_or_init(|| {
-        let d = concat!(env!("CARGO_MANIFEST_DIR"), "/../style/daten/");
+        let d = concat!(env!("CARGO_MANIFEST_DIR"), "/../style/data/");
         German::new(&std::fs::read(format!("{d}de_tokenizer.bin")).unwrap(), &std::fs::read(format!("{d}de_rules.bin")).unwrap()).unwrap()
     })
 }
-/// Fehlerhafter Satz, erwartete Regel, erwarteter Vorschlag (leer: egal)
+/// Wrong sentence, expected rule, expected suggestion (empty: no matter)
 const FALSCH: &[(&str, &str, &str)] = &[
     ("Ich gehe mit den Hund spazieren.", "DEN_DEM", "dem"),
     ("Das Haus das er kaufte war alt.", "KOMMA_RELATIV", ", das"),

@@ -2,7 +2,7 @@ import { api } from './api';
 import { t } from './i18n';
 import { get, opened, project, put, run, set, setPrefs, toast } from './store';
 
-/** Übungsbuch: ein ganzer Roman mit rund 600 Seiten zum Ausprobieren von Suche, Satz und Ausgabe. */
+/** Exercise book: a full novel with around 600 pages to try out search, sentence and edition. */
 export async function openDemo() {
   await run(async () => {
     toast(t('Lege das Übungsbuch an …'));
@@ -18,19 +18,19 @@ export async function openDemo() {
     await refresh();
   });
 }
-/** Rundgang mit dem ausgefüllten Beispielbuch. Gibt es das Buch schon, geht es dort weiter. */
+/** Tour with the completed sample book. If there is already the book, it continues there. */
 export async function openTour() {
   await run(async () => {
     const p = get().prefs.beispiel as string | undefined;
     let da = false;
-    if (p) { try { await api('project.peek', { dir: p }); if (get().path !== p) opened(await api('project.open', { dir: p })); da = !!project().beispiel; } catch { /* verschoben oder gelöscht: neu anlegen */ } }
+    if (p) { try { await api('project.peek', { dir: p }); if (get().path !== p) opened(await api('project.open', { dir: p })); da = !!project().beispiel; } catch { /* moved or deleted: create new */ } }
     if (!da) {
       toast(t('Lege das Beispielbuch an …'));
-      const { anlegen } = await import('./beispiel');
+      const { anlegen } = await import('./samples');
       await anlegen();
       await setPrefs({ beispiel: get().path, rundgang: 0 });
     }
-    else if (project().beispiel !== undefined) { const { nachruesten, STAND } = await import('./beispiel'); if (project().beispiel !== STAND) await nachruesten(); }
+    else if (project().beispiel !== undefined) { const { nachruesten, STAND } = await import('./samples'); if (project().beispiel !== STAND) await nachruesten(); }
     set({ tour: Number(get().prefs.rundgang ?? 0) });
   });
 }

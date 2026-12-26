@@ -4,16 +4,16 @@ import { api, inApp, pick, showInFolder } from '../api';
 import { dt, num, t } from '../i18n';
 import { flushAll, get, opened, put, refresh, reloadScenes, run, toast, set, setPrefs, useStore } from '../store';
 import { KINDS } from '../structures';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { models } from './Plot';
 import { openDemo, openTour } from '../tour';
 import { Check, closeModal, confirm, F, menu, Modal, Num, Sel, Weekdays } from '../ui/kit';
 import { Logo } from '../ui/Logo';
 import { GENRES } from '../genres';
-import { seitenEtwa } from '../buchseiten';
-import { useDeskTheme } from '../papier';
+import { seitenEtwa } from '../bookPages';
+import { useDeskTheme } from '../paper';
 import { cloth, height, leather, type Book } from '../shelf';
-import { dayGoal, iso, writingDays, type Goal } from '../ziele';
+import { dayGoal, iso, writingDays, type Goal } from '../goals';
 import { spellOn } from '../editor/spell';
 
 export const openDir = (dir: string, how?: 'trotzdem' | 'lesen') => run(async () => {
@@ -27,13 +27,13 @@ export const openDir = (dir: string, how?: 'trotzdem' | 'lesen') => run(async ()
     opened(v);
     if (v.conflicts) set({ modal: { name: 'konflikte' } });
   } catch (e: any) {
-    // Beschädigte Datei: gleich die passenden Sicherungen anbieten
+    // Corrupt file: to offer matching backups
     const text = String(e?.message ?? e);
     if (!text.includes('ist beschädigt') && !text.includes('is damaged')) throw e;
     set({ modal: { name: 'beschaedigt', data: { dir, text, list: await api('backup.find', { dir }) } } });
   }
 });
-/** Das Projekt ist woanders offen oder wurde dort nicht geschlossen. */
+/** The project is open elsewhere or was not closed there. */
 export function Busy({ data }: { data: { dir: string; cloud?: string; busy?: { host: string; here: boolean; ts: number }; left?: { host: string; ts: number } } }) {
   const b = data.busy;
   const go = (how: 'trotzdem' | 'lesen') => { closeModal(); void openDir(data.dir, how); };
@@ -43,7 +43,7 @@ export function Busy({ data }: { data: { dir: string; cloud?: string; busy?: { h
       <p className="klein leise">{t('Willst du auf zwei Geräten zugleich schreiben, richte unter „Einstellungen, Abgleich“ den Abgleich ein. Er führt die Texte zusammen.')}</p></div>
   </Modal>;
 }
-/** Konfliktkopien im Projektordner: zusammenführen, abtrennen oder weglegen. */
+/** Conflict Copies in the project folder: merge, separate or lay down. */
 export function Conflicts() {
   const [l, setL] = useState<any[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -74,7 +74,7 @@ export const restoreBackup = async () => {
   const f = await pick({ mode: 'open', title: t('Sicherung wählen'), filters: [{ name: 'ZIP', extensions: ['zip'] }] });
   if (f) await run(async () => opened(await api('backup.restore', { file: f, parent: get().prefs.ordner ?? get().info.home })));
 };
-/** Ein Buch im Regal: mit Titelbild oder als Leineneinband in fester Farbe. */
+/** A book on the shelf: with a cover or as a linen cover in solid colour. */
 function Volume({ b }: { b: Book }) {
   const part = b.goal ? Math.min(1, (b.words ?? 0) / b.goal) : 0;
   const drop = async () => { await run(() => api('shelf.drop', { path: b.path })); set({ prefs: (await api('app.info')).prefs }); };
@@ -87,7 +87,7 @@ export function Start() {
   const recent: Book[] = useStore((s) => s.prefs.recent) ?? [];
   const lang = useStore((s) => s.prefs.lang) ?? 'de';
   const now = recent[0];
-  // Der letzte Satz, davor einer als Anlauf, wenn beides zusammen kurz genug ist
+  // The last sentence, one before it as a start when both are short enough together
   const all = now?.last?.text.split('\u2028') ?? [];
   const end = (x: string) => (x.length > 210 ? `… ${x.slice(-190).replace(/^\S*\s/, '')}` : x);
   const say = all.length > 1 && all.join('').length > 230 ? [end(all.at(-1)!)] : all.map(end);
@@ -126,7 +126,7 @@ export function Start() {
     </div>
   );
 }
-/** Neues Buch in drei Fragen: Was wird es, wie heißt es, wie willst du arbeiten? */
+/** New book in three questions: What will it be, what does it say, how do you want to work? */
 export function NewProject({ data }: { data?: any }) {
   const [step, setStep] = useState(data?.kind ? 1 : 0);
   const [title, setTitle] = useState('');
@@ -161,7 +161,7 @@ export function NewProject({ data }: { data?: any }) {
     if (words) await put('settings', 'ziele', date ? { words, date, mode: 'frist', free } : { words });
     closeModal();
     if (g) toast(t(g.tipps[0]));
-    // Im Hintergrund, damit man sofort schreiben kann
+    // In the background so that you can write immediately
     if (ask) { if (spell) void spellOn().then((ok) => ok && toast(t('Rechtschreibung ist eingeschaltet'))); else await setPrefs({ woerterbuchNein: true }); }
   });
   const steps = [t('Was wird es?'), t('Wie heißt es?'), t('Ziel und Arbeitsweise')];

@@ -1,4 +1,4 @@
-//! Umwandlung zwischen Yjs-Dokumenten (so wie y-prosemirror sie schreibt) und unserem Dokumentmodell.
+//! Conversion between Yjs documents (as y-prosemirror writes them) and our document model.
 use crate::doc::{Attrs, Mark, Node};
 use anyhow::{anyhow, Result};
 use serde_json::{Map, Value};
@@ -56,7 +56,7 @@ fn out_to_json(o: &Out) -> Value {
     }
 }
 
-/// Markennamen, die sich überlappen dürfen; y-prosemirror hängt dort einen Hash an.
+/// Brand names that may overlap; y-prosemirror hangs a hash there.
 const OVERLAP: &[&str] = &["comment"];
 
 fn mark_name(raw: &str) -> &str {
@@ -69,7 +69,7 @@ fn mark_name(raw: &str) -> &str {
     raw
 }
 
-/// Rangfolge der Marken, identisch zur Reihenfolge im ProseMirror-Schema.
+/// Ranking of the marks, identical to the order in the ProseMirror scheme.
 pub const MARK_ORDER: &[&str] = &[
     "link", "strong", "em", "underline", "strike", "sup", "sub", "smallcaps", "code", "highlight", "lang", "revision", "fmt", "ins",
     "del", "comment",
@@ -89,7 +89,7 @@ fn read_children<T: ReadTxn>(txn: &T, kids: Vec<XmlOut>) -> Vec<Node> {
                 let mut at: Vec<(String, Value)> = e.attributes(txn).map(|(k, v)| (k.to_string(), out_to_json(&v))).collect();
                 at.sort_by(|a, b| a.0.cmp(&b.0));
                 n.attrs = at.into_iter().filter(|(_, v)| !v.is_null()).collect::<Attrs>();
-                // Yjs trägt Marken nur an Text. Vorschläge an Bildern, Fußnoten und Umbrüchen stehen deshalb als Attribut
+                // Yjs only bears marks on text. Suggestions for pictures, footnotes and upheavals are therefore an attribute
                 for (a, m) in LEAF_MARKS {
                     if let Some(v) = n.attrs.remove(*a) {
                         n.marks.push(Mark { kind: m.to_string(), attrs: v.as_object().cloned().unwrap_or_default() });
@@ -197,8 +197,8 @@ fn write_children<P: XmlFragment>(txn: &mut TransactionMut, parent: &P, start: u
     pos - start
 }
 
-/// Inhalt ersetzen, dabei unveränderte Blöcke am Anfang und Ende stehen lassen.
-/// Liefert das Update für andere Kopien desselben Dokuments.
+/// Replace content, leaving unchanged blocks at the beginning and end.
+/// Delivers the update for other copies of the same document.
 pub fn set_content(doc: &Doc, new: &Node) -> Vec<u8> {
     let old = to_node(doc);
     let (a, b) = (&old.content, &new.content);
@@ -253,7 +253,7 @@ mod tests {
         let y2 = new_doc();
         apply(&y2, &full_state(&y)).unwrap();
         assert_eq!(to_node(&y2), d);
-        // nur mittlerer Block ändert sich
+        // only middle block changes
         let mut d2 = d.clone();
         d2.content[1] = Node::para("neu");
         let up = set_content(&y, &d2);
@@ -264,7 +264,7 @@ mod tests {
 #[cfg(test)]
 mod leaf_tests {
     use super::*;
-    /// Eine vorgeschlagene Fußnote bleibt beim Speichern ein Vorschlag
+    /// A proposed footnote remains a proposal when saving
     #[test]
     fn vorschlaege_an_fussnoten() {
         let mk = |k: &str| { let mut m = Mark::new(k); m.attrs.insert("id".into(), Value::from("7")); m.attrs.insert("author".into(), Value::from("Lena")); m };

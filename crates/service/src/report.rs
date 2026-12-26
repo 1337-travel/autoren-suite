@@ -1,11 +1,11 @@
-//! Fehlerprotokoll nur auf diesem Rechner. Es enthält nie Manuskripttext und wird nie von selbst verschickt.
+//! Error log only on this computer. It never contains manuscript text and is never sent by itself.
 use std::io::Write;
 use std::path::Path;
 use std::sync::OnceLock;
 
 static FILE: OnceLock<std::path::PathBuf> = OnceLock::new();
 
-/// Fehlermeldungen können Textstücke zitieren. Alles in Anführungszeichen und alles nach 160 Zeichen fällt weg.
+/// Error messages can quote text pieces. Everything in quotes and everything after 160 characters falls away.
 pub fn scrub(s: &str) -> String {
     let mut o = String::new();
     let mut close: Option<char> = None;
@@ -32,7 +32,7 @@ pub fn scrub(s: &str) -> String {
     o.chars().take(160).collect()
 }
 pub fn add(file: &Path, what: &str) {
-    // Höchstens die letzten rund 60 KB behalten
+    // Keep the last 60 KB at most
     if std::fs::metadata(file).is_ok_and(|m| m.len() > 60_000) {
         if let Ok(s) = std::fs::read_to_string(file) {
             let from = s.len() - s.len() / 2;
@@ -44,7 +44,7 @@ pub fn add(file: &Path, what: &str) {
         writeln!(f, "{}  {}  {}", chrono::Local::now().format("%Y-%m-%d %H:%M:%S"), env!("CARGO_PKG_VERSION"), what.replace(['\n', '\r'], " ")).ok();
     }
 }
-/// Abstürze im Kern mitschreiben: nur Ort im Quelltext und bereinigte Meldung.
+/// Write down in the core: only location in source code and corrected message.
 pub(crate) fn watch(cfg: &Path) {
     if FILE.set(cfg.join("fehler.log")).is_err() {
         return;

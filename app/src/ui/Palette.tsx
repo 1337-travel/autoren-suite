@@ -9,7 +9,7 @@ import { closeModal } from './kit';
 import { viewIcon } from '../views';
 type Row = { id: string; l: string; s?: string; also?: string; keys?: string; icon: any; group: string; run: () => void; w: number };
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
-/** Bewertung: Anfang des Namens vor Wortanfang vor irgendwo, Buchstaben in Reihenfolge zuletzt. */
+/** Rating: Beginning of the name before word beginning before somewhere, letters in order last. */
 export function score(q: string, l: string, also = ''): number {
   if (!q) return 1;
   const a = plain(l);
@@ -30,7 +30,7 @@ export function score(q: string, l: string, also = ''): number {
   return sum;
 }
 let recent: string[] = [];
-/** Eine Suche für alles: Szenen, Codex, Befehle, Einstellungen und Hilfe. */
+/** A search for everything: scenes, codex, commands, settings and help. */
 export function Palette() {
   const [q, setQ] = useState('');
   const [i, setI] = useState(0);
@@ -57,7 +57,7 @@ export function Palette() {
       return [...r, ...rest.filter((x) => x.group === t('Gehe zu')), ...rest.filter((x) => x.group === t('Befehle')).slice(0, 12)];
     }
     const m = rows.map((x) => ({ x, v: score(q, x.l, x.also) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v || b.x.w - a.x.w).slice(0, 60);
-    // Gruppen in der Reihenfolge ihres besten Treffers
+    // Groups in the order of their best hit
     const g = [...new Set(m.map((x) => x.x.group))];
     return g.flatMap((k) => m.filter((x) => x.x.group === k).slice(0, 12).map((x) => x.x));
   }, [q, rows]);

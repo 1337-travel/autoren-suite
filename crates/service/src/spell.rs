@@ -1,4 +1,4 @@
-//! Rechtschreibung: Wörterbuch laden (auf Wunsch des Nutzers), prüfen, eigene Wörter.
+//! Spelling: load dictionary (at the user's request), check your own words.
 use crate::{write_file, App, A};
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use suite_spell::Speller;
 
-/// (Sprache, Adresse ohne Endung, Name). Die Lizenzen der Wörterbücher stehen bei den Quellen.
+/// (Language, address without ending, name). The licenses of the dictionaries are available from the sources.
 const LO: &str = "https://raw.githubusercontent.com/LibreOffice/dictionaries/master";
 const WO: &str = "https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries";
 const SOURCES: [(&str, &str, &str, &str); 26] = [
@@ -40,7 +40,7 @@ const SOURCES: [(&str, &str, &str, &str); 26] = [
 ];
 #[derive(Default)]
 pub struct Spell(Mutex<Option<(String, Arc<Speller>)>>);
-/// Wörterbuch zu einer Buchsprache. Leer: Es gibt keins, dann prüft das Betriebssystem.
+/// Dictionary to a book language. Empty: There is none, then the operating system checks.
 fn norm(l: &str) -> &'static str {
     let find = |k: &str| SOURCES.iter().find(|s| !s.0.is_empty() && s.0 == k).map(|s| s.0);
     find(l).or_else(|| find(l.split('-').next().unwrap_or(""))).unwrap_or("")
@@ -68,7 +68,7 @@ impl App {
     pub(crate) fn own_words(&self) -> Vec<String> {
         std::fs::read_to_string(self.cfg.join("eigene-woerter.txt")).unwrap_or_default().lines().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect()
     }
-    /// Namen aus dem Codex und eigene Wörter: Sie sind nie falsch geschrieben.
+    /// Names from the codex and own words: They are never written wrong.
     pub(crate) fn names(&self) -> HashSet<String> {
         let mut names: HashSet<String> = self.own_words().into_iter().collect();
         self.with(|p| {
@@ -89,12 +89,12 @@ impl App {
         let l = norm(a.so("lang").unwrap_or("de"));
         match cmd {
             "status" => Ok(json!({"ready": self.dict(l).0.exists(), "lang": l, "name": SOURCES.iter().find(|s| s.0 == l && !l.is_empty()).map(|s| s.3), "own": self.own_words()})),
-            // Ein Klick des Nutzers: Wörterbuch aus der LibreOffice-Sammlung in das eigene Verzeichnis
+            // One click of the user: Dictionary from the LibreOffice collection into your own directory
             "load" => {
                 let src = SOURCES.iter().find(|s| s.0 == l && !l.is_empty()).ok_or_else(|| anyhow!("Für diese Sprache gibt es kein Wörterbuch."))?;
                 let (af, df) = self.dict(l);
                 let hol = |basis: &str| -> Result<(Vec<u8>, Vec<u8>)> { Ok((crate::web::get(&format!("{basis}.aff"), 5_000_000)?.1, crate::web::get(&format!("{basis}.dic"), 40_000_000)?.1)) };
-                // GitHub lässt manchmal eine Weile niemanden mehr laden. Dann kommt dasselbe Wörterbuch von jsDelivr
+                // GitHub sometimes lets no one load for a while. Then the same dictionary of jsDelivr comes
                 let (aff, dic) = hol(&format!("{}/{}", src.1, src.2)).or_else(|e| hol(&format!("https://cdn.jsdelivr.net/npm/dictionary-{}/index", l.to_lowercase())).map_err(|_| e))?;
                 std::fs::create_dir_all(self.cfg.join("woerterbuch"))?;
                 write_file(&af, &aff)?;

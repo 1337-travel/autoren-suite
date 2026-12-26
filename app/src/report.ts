@@ -1,6 +1,6 @@
 import { api } from './api';
 let n = 0;
-/** Schreibt einen Fehler der Oberfläche ins örtliche Protokoll. Nur Meldung und Stelle im Programm, nie Text aus dem Buch. */
+/** Writes an error of the interface to the local protocol. Only message and location in the program, never text from the book. */
 export function logError(e: unknown) {
   if (n++ > 20) return;
   const x = e as Error;

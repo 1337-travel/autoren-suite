@@ -7,7 +7,7 @@ import { openDir } from '../views/Start';
 import { layoutOf } from '../views/Publish';
 import { confirm, F, IB, Modal } from './kit';
 
-/** Buchreihe: Bände, gemeinsamer Codex, Ersetzen überall, Sammelband. */
+/** Book series: Volumes, Common Codex, Replace everywhere, Compilation volume. */
 export function Series() {
   const [l, setL] = useState<any[] | null>(null);
   const [f, setF] = useState('');

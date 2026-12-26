@@ -7,9 +7,9 @@ import { target } from '../target';
 import { useScenes } from './Plot';
 
 type Sc = { id: string; head: string; inside: string; place: string; time: string; who: string[]; lines: number };
-/** „INNEN. KÜCHE – NACHT“ zerlegen */
+/** "INN. KITCHEN – NIGHT" disassemble */
 const cut = (h: string) => { const m = /^\s*(INT\.?\/EXT\.?|INNEN\/AUSSEN|I\/E|INNEN|AUSSEN|AUßEN|INT|EXT)\.?\s*(.*)$/i.exec(h); const rest = (m?.[2] ?? h).split(/\s+[-–—]\s+/); const time = rest.length > 1 ? rest.pop()! : ''; const k = (m?.[1] ?? '').toUpperCase(); return { inside: /\/|I\/E/.test(k) ? t('innen und außen') : /^(INNEN|INT)/.test(k) ? t('innen') : k ? t('außen') : '', place: rest.join(', ').trim(), time: time.trim() }; };
-/** Auszüge für den Dreh: Szenen, Figuren mit Redeanteil, Drehorte. */
+/** Excerpts for the shooting: scenes, characters with speech content, film locations. */
 export function Script() {
   const sc = useScenes();
   const [d, setD] = useState<{ scenes: Sc[]; who: { name: string; n: number; words: number; sc: Set<string> }[] } | null>(null);
@@ -50,6 +50,6 @@ export function Script() {
   return <div className="stapel" style={{ gap: 20 }}><div className="zeile"><p className="fuell leise">{t('{0} Szenen, {1} Figuren mit Text, {2} Drehorte. Eine Seite entspricht etwa einer Minute.', num(d.scenes.length), num(d.who.length), num(places.length))}</p><button className="btn" onClick={() => void out()}><FileDown size={16} />{t('Als PDF')}</button></div>
     <h3>{t('Figuren')}</h3><Tab h={H2} r={T2} /><h3>{t('Drehorte')}</h3><Tab h={H3} r={T3} /><h3>{t('Szenen')}</h3><Tab h={H1} r={T1} go={(i) => set({ view: 'schreiben', sel: [d.scenes[i].id], focus: d.scenes[i].id })} /></div>;
 }
-/** Länge in Achtelseiten, 55 Zeilen je Seite, mindestens ein Achtel */
+/** Length in eight pages, 55 lines per page, at least one eighth */
 const eighths = (lines: number) => Math.max(1, Math.round((lines / 55) * 8));
 const pages = (e: number) => { const [a, b] = [Math.floor(e / 8), e % 8]; return `${a || !b ? a : ''}${a && b ? ' ' : ''}${b ? `${b}/8` : ''}`; };

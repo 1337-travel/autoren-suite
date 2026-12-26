@@ -1,6 +1,8 @@
-//! Regelbasierte Stilanalyse. Rechnet je Absatz, trennt Erzähltext und wörtliche Rede, schreibt nichts um.
+//! Rule-based style analysis. Recalculates each paragraph, separates narrative text and literal speech, rewrites nothing.
 mod lists;
+#[path = "profile.rs"]
 pub mod profil;
+#[path = "language.rs"]
 pub mod sprache;
 use lists::*;
 use serde::{Deserialize, Serialize};
@@ -11,7 +13,7 @@ use unicode_segmentation::UnicodeSegmentation;
 #[serde(default)]
 pub struct Opts {
     pub lang: String,
-    /// 1 locker, 2 normal, 3 streng
+    /// 1 loose, 2 normal, 3 strict
     pub level: u8,
     pub skip_dialogue: bool,
     pub off: Vec<String>,
@@ -20,7 +22,7 @@ pub struct Opts {
     pub min_len: usize,
     pub window: usize,
     pub long_sentence: usize,
-    /// Sprache der Hinweise: „de“ oder „en“, leer wie das Buch
+    /// Language of the notes: "de" or "en" empty as the book
     pub ui: String,
 }
 impl Default for Opts {
@@ -32,15 +34,15 @@ impl Default for Opts {
 pub struct Finding {
     pub cat: &'static str,
     pub block: usize,
-    /// UTF-16-Positionen im Absatz, passend zum Editor
+    /// UTF-16 positions in paragraph, matching the editor
     pub from: usize,
     pub to: usize,
     pub sev: u8,
     pub hint: String,
-    /// Gemeinsamer Schlüssel zusammengehöriger Treffer
+    /// Joint key of matching hits
     #[serde(skip_serializing_if = "String::is_empty")]
     pub group: String,
-    /// Bei Wiederholungen die Stelle davor: Absatz, von, bis
+    /// In the case of repetitions, the place before: paragraph, from, until
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vor: Option<(usize, usize, usize)>,
 }
@@ -66,14 +68,14 @@ pub struct Metrics {
 pub struct Analysis {
     pub findings: Vec<Finding>,
     pub metrics: Metrics,
-    /// Befunddichte je Absatz (0 bis 1) für die Heatmap
+    /// Test density per paragraph (0 to 1) for the heatmap
     pub heat: Vec<f32>,
 }
 
-/// Die 16 Prüfungen.
+/// The 16 tests.
 pub const CATEGORIES: [&str; 16] = ["fuellwort", "phrase", "wiederholung", "passiv", "partizip", "adjektiv", "adverb", "filterwort", "nominalstil", "gleichzeitigkeit", "satzlaenge", "rhythmus", "dialoganteil", "sprechverb", "haeufigkeit", "lesbarkeit"];
 
-/// Ein Wort, das schon da war
+/// A word that was already there
 #[derive(Clone)]
 struct Frueher { st: String, wort: String, g: usize, n: usize, block: usize, from: usize, to: usize, noun: bool, teile: Vec<String>, satz: usize, kopf: (String, String), davor: String }
 #[derive(Clone, Debug)]
@@ -85,7 +87,7 @@ struct Tok<'a> {
     to: usize,
     dlg: bool,
     first: bool,
-    /// Wortart nach `sprache::TAGS`, 255 = keine Sprachdaten
+    /// Part of speech according to sprache::TAGS. A value of 255 indicates missing language data.
     tag: u8,
 }
 
@@ -93,17 +95,17 @@ fn set(s: &str) -> HashSet<&str> {
     s.split_whitespace().collect()
 }
 
-/// Ein Name oder Begriff in Anführungszeichen („Zum grünen Baum“), mitten im Satz: keine Rede.
+/// A name or term in quotation marks ("Zum grünen Baum"), in the middle of the sentence: no speech.
 fn nur_genannt(t: &str, s: usize, innen_bis: usize, e: usize) -> bool {
     let a = t[s..].chars().next().map_or(1, |c| c.len_utf8());
     let innen = &t[s + a..innen_bis];
     if innen.ends_with(['.', '!', '?', ',', '…', '–', ':', ';']) || innen.unicode_words().count() > 5 { return false; }
     let vor = t[..s].trim_end();
     let nach = t[e..].trim_start_matches(['“', '«', '”', '"']);
-    // Davor muss der Satz schon laufen, ohne Doppelpunkt oder Komma, und danach ohne Komma weitergehen
+    // Before that the sentence must run, without a colon or comma, and then continue without a comma
     let Some(v) = vor.split_whitespace().last() else { return false };
     if vor.ends_with(['.', '!', '?', ':', ',', ';', '–', '—', '…', '“', '«', '”', '"', '»', '„']) { return false; }
-    // „Er sagte „ja“ und ging“ bleibt Rede
+    // "He said, "Yes, and he went, and there remains talk.
     let _ = v;
     if vor.split_whitespace().rev().take(4).any(|v| ["sagte", "sagt", "sage", "rief", "ruft", "rufen", "riefen", "fragte", "antwortete", "flüsterte", "murmelte", "schrie", "said", "says", "say", "asked", "cried", "whispered", "shouted", "yelled", "answered", "replied", "muttered"].contains(&v.to_lowercase().as_str())) { return false; }
     let n = nach.trim_start();
@@ -111,7 +113,7 @@ fn nur_genannt(t: &str, s: usize, innen_bis: usize, e: usize) -> bool {
     fertig || nach.starts_with(' ') && n.starts_with(|c: char| c.is_alphabetic()) || nach.starts_with(['-', '’', '\''])
 }
 
-/// Wörtliche Rede für viele Absätze. Eine Rede, die am Absatzende offen bleibt („Ich ging hin.¶Dann sah ich ihn.“), läuft in den nächsten weiter.
+/// Literally speaking for many paragraphs. A speech that remains open at the end of the paragraph ("I went.¶Then I saw him.), continues in the next.
 pub fn dialogue_blocks(b: &[String]) -> Vec<Vec<(usize, usize)>> {
     let mut o = Vec::with_capacity(b.len());
     let mut offen: Option<&'static [char]> = None;
@@ -120,21 +122,21 @@ pub fn dialogue_blocks(b: &[String]) -> Vec<Vec<(usize, usize)>> {
         let Some(zu) = offen.take() else { let (v, z) = reden(t); offen = z; o.push(v); continue };
         let erstes = |t: &str| t.char_indices().find(|(_, c)| zu.contains(c) || auf(*c));
         match erstes(t) {
-            // Hier endet sie: Rest des Absatzes ganz normal lesen
+            // Here it ends: Read the rest of the paragraph normally
             Some((p, c)) if zu.contains(&c) => {
                 let e = p + c.len_utf8();
                 let (v, z) = reden(&t[e..]);
                 offen = z;
                 o.push(std::iter::once((0, e)).chain(v.into_iter().map(|x| (x.0 + e, x.1 + e))).collect());
             }
-            // Kein Zeichen in diesem Absatz: Nur weiter, wenn sie bald wirklich endet. Sonst fehlt bloß ein Schlusszeichen
+            // No sign in this paragraph: Only if it really ends soon. Otherwise, only one closing sign is missing
             None if b[i + 1..].iter().take(12).find_map(|t| erstes(t)).is_some_and(|x| zu.contains(&x.1)) => { offen = Some(zu); o.push(vec![(0, t.len())]); }
             _ => { let (v, z) = reden(t); offen = z; o.push(v); }
         }
     }
     o
 }
-/// Wörtliche Rede je Byteposition: gibt Bereiche zurück.
+/// Literal speech per byte position: returns areas.
 pub fn dialogue_ranges(t: &str) -> Vec<(usize, usize)> { reden(t).0 }
 fn reden(t: &str) -> (Vec<(usize, usize)>, Option<&'static [char]>) {
     let mut v = vec![];
@@ -158,7 +160,7 @@ fn reden(t: &str) -> (Vec<(usize, usize)>, Option<&'static [char]>) {
             }
             Some((s, close)) => {
                 if close.contains(c) {
-                    // Apostroph im Wort ist kein Ende
+                    // Apostrophe in word is no end
                     if *c == '’' && cs.get(i + 1).is_some_and(|x| x.1.is_alphanumeric()) {
                         continue;
                     }
@@ -171,10 +173,10 @@ fn reden(t: &str) -> (Vec<(usize, usize)>, Option<&'static [char]>) {
         }
     }
     if let Some((s, close)) = st {
-        // Rede über mehrere Absätze: zählt bis Absatzende
+        // Speech on several paragraphs: counts until end of paragraph
         if close != ['’'] {
             v.push((s, t.len()));
-            // Gerade Zeichen sehen vorn und hinten gleich aus, da lässt sich nichts fortsetzen
+            // Just signs look the same in front and back, nothing can be continued
             return (v, (close != ['"']).then_some(close));
         }
     }
@@ -217,7 +219,7 @@ pub fn sentences(t: &str) -> Vec<(usize, usize)> {
     v
 }
 
-/// Silben über Vokalgruppen, mit Regeln für beide Sprachen.
+/// Syllables about vowel groups, with rules for both languages.
 pub fn syllables(w: &str, de: bool) -> usize {
     let w: Vec<char> = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
     if w.is_empty() {
@@ -230,10 +232,10 @@ pub fn syllables(w: &str, de: bool) -> usize {
         if v(w[i]) {
             n += 1;
             if de {
-                // Zwielaute und Dehnungen zusammen, andere Vokalpaare getrennt (The-a-ter)
+                // Twilight and stretching together, other vowel pairs separated (the-a-ter)
                 let two: String = w[i..(i + 2).min(w.len())].iter().collect();
                 if ["ei", "ai", "ey", "ay", "au", "eu", "äu", "ie", "aa", "ee", "oo", "ui", "ou"].contains(&two.as_str()) {
-                    // -ie-n/-ie am Ende nach Betonung bleibt einsilbig (Näherung)
+                    // -ie-n/-ie at the end after emphasis remains monosyllable (during)
                     i += 1;
                 }
                 if i > 0 && w[i] == 'u' && w[i - 1] == 'q' {
@@ -327,7 +329,7 @@ impl Lang {
             sprache::PART => !t.low.ends_with("ing") && (self.is_part(&t.low) || sprache::get(false).and_then(|d| d.lemma(&t.low)).is_some_and(|x| x != t.low)),
             5 | 6 if self.de => self.is_part(&t.low),
             5 => self.is_part(&t.low) && !t.low.ends_with("ing"),
-            // „war verschlossen“, „was broken“: oft als Eigenschaft gelesen, die Form entscheidet
+            // "Was closed, "what broken: often read as a quality that decides form
             sprache::ADJD | sprache::ADJ => self.is_part(&t.low),
             9 | 10 => false,
             _ => self.part.contains(t.low.as_str()) && t.tag != sprache::NOUN && t.tag != sprache::PROPN,
@@ -338,7 +340,7 @@ impl Lang {
             return true;
         }
         if self.de {
-            // zugeworfen, unterschrieben: Vorsilbe vor einem unregelmäßigen Partizip
+            // tossed, signed: prefix before an irregular participle
             const SEP: [&str; 26] = ["zurück", "zusammen", "weiter", "herunter", "hinunter", "heraus", "hinaus", "herein", "hinein", "vorbei", "nach", "auf", "aus", "ein", "mit", "vor", "weg", "hin", "her", "los", "fest", "ab", "an", "zu", "um", "bei"];
             if SEP.iter().any(|p| w.strip_prefix(p).is_some_and(|r| r.starts_with("ge") && self.part.contains(r))) {
                 return true;
@@ -350,7 +352,7 @@ impl Lang {
             if n < 6 || self.sein.contains(w) {
                 return self.sein.contains(w);
             }
-            // ge…t, …ge…t (abgeholt), be-/ver-/er-/ent-/zer-…t, …iert
+            // ge...t, ...ge...t (picked), be/ver//er/zer-...t, ...iert
             (w.ends_with('t') && (w.starts_with("ge") || ["ab", "an", "auf", "aus", "bei", "ein", "mit", "nach", "vor", "weg", "zu", "um", "hin", "her", "los", "fest", "zurück", "zusammen"].iter().any(|p| w.starts_with(p) && w[p.len()..].starts_with("ge")))
                 || w.ends_with("iert")
                 || w.ends_with('t') && ["be", "ver", "er", "ent", "zer", "miss", "über", "unter"].iter().any(|p| w.starts_with(p) && w.len() > p.len() + 3))
@@ -361,7 +363,7 @@ impl Lang {
             w.len() > 3 && w.ends_with("ed") && !["need", "seed", "speed", "bleed", "breed", "hundred", "indeed", "naked", "wicked", "sacred", "exceed", "feed"].contains(&w)
         }
     }
-    /// Partizip und Grundform gleich: „wird vergessen“ kann auch Zukunft sein.
+    /// The same is true of participle and basic form: "will be forgotten" can also be future.
     fn like_infinitive(&self, w: &str) -> bool {
         INSEP.iter().filter_map(|p| w.strip_prefix(p)).any(|r| ["gessen", "fallen", "halten", "lassen", "raten", "schlafen", "laufen", "fahren", "tragen", "schlagen", "fangen", "pfangen", "rufen", "stoßen", "geben", "lesen", "sehen", "treten", "messen", "fressen", "kommen", "laden", "waschen", "wachsen", "graben"].contains(&r))
     }
@@ -410,7 +412,7 @@ impl Lang {
     }
 }
 
-/// Blick auf eine Sache: nur Dialog, nur Verben, Satzlängen in Farbe. Liefert (Absatz, von, bis, Stufe) in UTF-16.
+/// Look at one thing: only dialog, only verbs, set lengths in color. Delivered (paragraph, from, to, level) in UTF-16.
 pub fn focus(blocks: &[String], code: &str, kind: &str) -> Vec<(usize, usize, usize, u8)> {
     let de = !code.starts_with("en");
     let l = lang(de);
@@ -476,10 +478,10 @@ pub fn focus(blocks: &[String], code: &str, kind: &str) -> Vec<(usize, usize, us
 pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
     let de = !o.lang.starts_with("en");
     let l = lang(de);
-    // Hinweise in der Sprache des Programms, nicht des Buchs
+    // Notes in the language of the program, not the book
     let hd = if o.ui.is_empty() { de } else { o.ui == "de" };
     let data = sprache::get(de);
-    // Andere Sprachen: nur, was ohne Wortlisten stimmt
+    // Other languages: only what is true without word lists
     let known = o.lang.is_empty() || o.lang.starts_with("de") || !de;
     let data = data.filter(|_| known);
     let on = |c: &str| !o.off.iter().any(|x| x == c) && (known || matches!(c, "satzlaenge" | "rhythmus"));
@@ -488,7 +490,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
     let long = if o.long_sentence > 0 { o.long_sentence } else { [40, 32, 25][(o.level.clamp(1, 3) - 1) as usize] };
     let mut a = Analysis { heat: vec![0.0; blocks.len()], ..Default::default() };
     let mut f: Vec<Finding> = vec![];
-    // Wiederholungen: Stamm → letzte Stelle (globale Zeichenposition, Index)
+    // Repetitions: Tribe → last position (global character position, index)
     let mut recent: Vec<Frueher> = vec![];
     let mut nwort = 0usize;
     let mut split_cache: HashMap<String, Vec<String>> = HashMap::new();
@@ -501,7 +503,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
         nchars += text.chars().filter(|c| !c.is_whitespace()).count();
         nchars_d += dl.iter().map(|(x, y)| text[*x..*y].chars().filter(|c| !c.is_whitespace()).count()).sum::<usize>();
         let ss = sentences(text);
-        // UTF-16-Tabelle
+        // UTF-16 table
         let mut u16pos: Vec<usize> = vec![0; text.len() + 1];
         let mut p = 0;
         for (i, c) in text.char_indices() {
@@ -554,7 +556,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
             if toks.len() > long && !(o.skip_dialogue && mostly_dlg) {
                 add("satzlaenge", &toks[0], toks.last().unwrap(), if toks.len() > long * 3 / 2 { 1 } else { 2 }, if hd { format!("{} Wörter in einem Satz. Kommt man beim lauten Lesen ohne Luftholen durch?", toks.len()) } else { format!("{} words in one sentence. Can you read it aloud in one breath?", toks.len()) }, String::new());
             }
-            // Phrasen
+            // Phrases
             let low = sent.to_lowercase();
             let same = low.len() == sent.len();
             for (sev, ph, hint) in if de { PHRASE_DE } else { PHRASE_EN } {
@@ -576,7 +578,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                 if black.contains(w) {
                     add("fuellwort", t, t, 1, if hd { "Eigene Liste".into() } else { "Your list".into() }, String::new());
                 } else if let Some(sv) = l.fill.get(w) {
-                    // „Der Halt“, „das Eben“: ein Hauptwort
+                    // "The Stop, the Eben: a Main Word
                     let noun = de && t.t.starts_with(char::is_uppercase) && !t.first;
                     let klar = *sv == 1 && !harmlos(&toks, i, sent, *s);
                     if *sv <= o.level && !noun && (o.level == 3 || klar || l.stark.contains(w) && o.level == 2 && !harmlos(&toks, i, sent, *s) && !(l.weak.contains(w) && next.is_some_and(|n| l.is_adj(n)))) {
@@ -592,7 +594,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                     } else if hd { "Ein Gedanke mit Rahmen davor. Oft reicht der Gedanke selbst: statt „Sie wusste, dass er log“ besser „Er log“." } else { "A thought with a frame around it. The thought itself is often enough: “He was lying” instead of “She knew that he was lying”." };
                     add("filterwort", t, t, 2, h.into(), String::new());
                 }
-                // „Während des Krieges“ ist kein Nebensatz: der hätte ein Komma
+                // "During the war there is no secondary sentence: he would have a comma
                 let prep = w == "während" && (!sent.contains(',') || next.is_some_and(|n| ["des", "eines", "dieses", "jenes", "meines", "deines", "seines", "ihres", "unseres"].contains(&n.low.as_str())));
                 let prep = prep || w == "while" && i > 0 && ["a", "the", "little", "long", "short"].contains(&toks[i - 1].low.as_str());
                 if o.level == 3 && l.simul.contains(w) && !prep && (de || w != "as" || t.first) {
@@ -600,7 +602,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                 }
                 let stumm = l.stumm.contains(w);
                 if (stumm || l.laut.contains(w) || o.level == 3 && l.said.contains(w)) && !t.dlg && !dl.is_empty() {
-                    // Redebegleitung: „…“, lächelte sie. Ein eigener Satz danach („…“ Sie lächelte.) ist in Ordnung
+                    // Accompanied by speech, she smiled. A separate sentence after that ("..." she smiled. ") is fine.
                     let davor = dl.iter().any(|d| t.b >= d.1 && t.b - d.1 < 5 && text[d.1..t.b].starts_with(','))|| !de && dl.iter().any(|d| t.b >= d.1 && t.b - d.1 < 16 && !text[d.1..t.b].contains('.') && text[..d.1].trim_end_matches(['”', '"', '’']).ends_with(','));
                     let danach = !stumm && dl.iter().any(|d| d.0 > t.b && d.0 - t.b < 40 && text[t.b..d.0].trim_end().ends_with(':'));
                     if davor || danach {
@@ -615,7 +617,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                 }
                 if l.is_adj(t) {
                     nadj += 1;
-                    // Drei oder mehr Adjektive vor einem Hauptwort: „der alte, müde, graue Mann“
+                    // Three or more adjectives in front of one main word: "The old, tired, gray man
                     let mut e = i;
                     while toks.get(e + 1).is_some_and(|n| l.is_adj(n) && (n.tag != sprache::ADJD || !de)) && text[toks[e].b + toks[e].t.len()..toks[e + 1].b].chars().all(|c| c == ' ' || c == ',') && toks[e].low != "paar" { e += 1; }
                     let anfang = i == 0 || !l.is_adj(&toks[i - 1]);
@@ -628,13 +630,13 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                 } else if l.is_adv(t) {
                     nadv += 1;
                     let after_said = i > 0 && (l.said.contains(toks[i - 1].low.as_str()) || ["sagte", "fragte", "ging", "said", "asked", "went", "walked"].contains(&toks[i - 1].low.as_str())) || i > 1 && ["sagte", "fragte", "said", "asked", "ging"].contains(&toks[i - 2].low.as_str());
-                    // „schneller, als sie wollte“ ist ein Vergleich, „ging früh“ sagt, wann
+                    // "Faster than she wanted" is a comparison, "was early" says when
                     let vergleich = toks.get(i + 1).is_some_and(|n| ["als", "wie", "than", "as"].contains(&n.low.as_str())) || i > 0 && ["so", "zu", "as", "too", "nicht", "not"].contains(&toks[i - 1].low.as_str());
                     if after_said && !vergleich && (!de || l.adv.contains(w) && w != "plötzlich") || o.level == 3 {
                         add("adverb", t, t, 2, if hd { format!("„{}“ stützt ein schwaches Verb. Oft gibt es ein Verb, das beides sagt: „ging leise“ wird „schlich“.", t.t) } else { format!("“{}” props up a weak verb. Often one verb says both: “walked quietly” becomes “crept”.", t.t) }, String::new());
                     }
                 }
-                // Nominalstil
+                // Nominal style
                 if de && !plain_noun(w) && t.t.starts_with(char::is_uppercase) && t.t.chars().count() > 6 && ["ung", "ungen", "heit", "heiten", "keit", "keiten", "ität", "itäten", "ierung"].iter().any(|s| w.ends_with(s)) {
                     let cnt = toks.iter().filter(|x| !plain_noun(&x.low) && x.t.starts_with(char::is_uppercase) && ["ung", "ungen", "heit", "keit", "ität", "keiten"].iter().any(|s| x.low.ends_with(s)) && x.low.len() > 6).count();
                     if cnt >= 3 && cnt * 9 >= toks.len() || o.level == 3 {
@@ -646,9 +648,9 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                         add("nominalstil", t, t, 2, if hd { format!("{cnt} steif klingende Hauptwörter in einem Satz. In „{}“ steckt ein Verb.", t.t) } else { format!("{cnt} abstract nouns in one sentence. There is a verb hiding in “{}”.", t.t) }, String::new());
                     }
                 }
-                // Partizipialstil
+                // Participal style
                 if de && (t.first || !t.t.starts_with(char::is_uppercase)) && w.len() > 6 && ["end", "elnd", "ernd", "elnde", "ernde", "elnden", "ernden", "ende", "enden", "ender", "endes", "endem"].iter().any(|s| w.ends_with(s)) && !["dutzende", "während", "abend", "tausend", "irgend", "elend", "jugend", "gegend", "dutzend", "umgehend", "ausreichend", "entsprechend", "anschließend", "hervorragend", "wütend", "tugend", "legende", "wochenende", "blende", "spende", "tausende", "folgend", "folgende", "folgenden"].contains(&w) && !["wenden", "senden", "enden", "beenden", "spenden", "blenden", "verwenden"].iter().any(|x| w.ends_with(x)) {
-                    // „Lachend lief sie“, „Den Kopf schüttelnd ging er“: vorn im Satz, gleich vor dem Verb
+                    // "Laughing she ran, "the head shook he went: front in the sentence, just before the verb
                     let vorn = (w.ends_with("nd")) && next.is_some_and(|n| matches!(n.tag, 5 | 8) && !["war", "waren", "ist", "sind", "wurde", "blieb"].contains(&n.low.as_str()) && !text[t.b..n.b].contains(['»', '„', '"'])) && i < 5;
                     if vorn || o.level == 3 {
                         add("partizip", t, t, 2, if hd { format!("„{}“ vorn im Satz wirkt schnell gestelzt. Ein eigenes Verb ist lebendiger: „Sie lachte und lief los.“", t.t) } else { format!("“{}” at the start of a sentence can sound stilted. Try its own verb: “She laughed and ran off.”", t.t) }, String::new());
@@ -657,16 +659,16 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                     add("partizip", t, t, 2, if hd { format!("„{}“ vorn im Satz wirkt schnell gestelzt. Ein eigenes Verb ist lebendiger: „Sie lachte und lief los.“", t.t) } else { format!("“{}” at the start of a sentence can sound stilted. Try its own verb: “She laughed and ran off.”", t.t) }, String::new());
                 }
             }
-            // Passiv
+            // Liabilities
             passive(&toks, sent, *s, l, data, o.level == 3, &mut |x, y, _z| {
                 add("passiv", x, y, 2, if hd { "Passiv: Man erfährt nicht, wer handelt, oder erst spät. Ist das Absicht?".into() } else { "Passive: we do not learn who acts, or only late. Is that intended?".into() }, String::new())
             });
-            // Wiederholungen
+            // Repetitions
             let kopf = (toks[0].low.clone(), toks.get(1).map(|x| x.low.clone()).unwrap_or_default());
             for (ti, t) in toks.iter().enumerate() {
                 nwort += 1;
                 let n = t.t.chars().count();
-                // Kurze Hauptwörter zählen nur als Teil eines zusammengesetzten Worts (Haustür, Tür)
+                // Short main words only count as part of a compound word (door, door)
                 let short = n < o.min_len;
                 let upper = de && t.t.starts_with(char::is_uppercase) && !t.first;
                 if short && !(upper && n == 3 && data.is_some()) || l.stop.contains(t.low.as_str()) || white.contains(&t.low) || o.skip_dialogue && t.dlg || !t.t.chars().all(|c| c.is_alphabetic() || c == '-') {
@@ -681,7 +683,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                     _ => vec![],
                 };
                 let davor = if ti > 0 { toks[ti - 1].low.clone() } else { String::new() };
-                // Wie weit ein Wort nachklingt: ein seltenes lange, ein Allerweltswort gar nicht
+                // How far a word sounds: a rare long, an all-world word not at all
                 let verb = matches!(t.tag, 5 | 8);
                 let weit = |st: &str| match data.and_then(|d| d.zipf(st).or_else(|| d.zipf(t.t))) {
                     _ if o.level == 3 => 400,
@@ -689,7 +691,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                     Some(z) if z >= 5.0 => if verb { 0 } else { 9 },
                     Some(z) if z >= 4.4 => 14,
                     Some(_) => 22,
-                    // Kein bekanntes Wort und groß geschrieben: ein Name
+                    // No known word and great written: a name
                     None if t.t.starts_with(char::is_uppercase) => 0,
                     None => 18,
                 };
@@ -697,17 +699,17 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
                     let d = nwort - r.n - 1;
                     let gleich = !short && r.st == st;
                     let zusammen = de && noun && r.noun && data.is_some() && !(short && r.teile.len() < 2) && {
-                        // Zerlegt: Haustür und Türschloss teilen „tür“
+                        // Decomposed: Door door and door lock share "door"
                         let (a, b) = (&r.teile, &parts);
                         a.iter().any(|x| b.contains(x) && x.chars().count() >= 3)
                     } || de && noun && r.noun && data.is_none() && {
-                        // Kompositum: Haus / Haustür / Rathaus
+                        // Compositum: house / front door / town hall
                         let (a, b) = if r.st.len() < st.len() { (&r.st, &st) } else { (&st, &r.st) };
                         a.chars().count() >= 4 && b.len() >= a.len() + 3 && (b.starts_with(a.as_str()) || b.ends_with(a.as_str()))
                     };
                     if !(gleich || zusammen) || o.level < 3 && t.tag == sprache::PROPN { return false; }
                     if o.level == 3 { return true; }
-                    // Gewollt: „Hände. Grobe Hände“, „Achtzehn Uhr zwölf. Achtzehn Uhr elf“, zwei Sätze mit gleichem Bau
+                    // Wounded: "Hands. Groovy hands", "Eighten twelve o'clock, Eighteen eleven o'clock, two sets with the same construction
                     let echo = gleich && (d <= 1 || d <= 3 && !(noun && ["der", "die", "das", "den", "dem", "des"].contains(&davor.as_str())) && (de || davor != "the"));
                     let muster = r.satz + 1 == a.metrics.sentences && r.kopf == kopf || gleich && !davor.is_empty() && r.davor == davor && !["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "the", "a", "an", "und", "and", "in", "im", "zu", "zur", "zum", "of", "to", "er", "sie", "es", "ich", "wir", "he", "she", "it", "i", "we", "they"].contains(&davor.as_str()) || gleich && davor.is_empty() && r.davor.is_empty();
                     !echo && !muster && d <= if gleich { weit(&st) } else { 9 } && (gleich || d > 2)
@@ -724,7 +726,7 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
             }
         }
         gpos += text.len() + 1;
-        // Rhythmus: vier fast gleich lange Sätze nacheinander
+        // Rhythm: four almost equal sentences one after the other
         if on("rhythmus") && lens.len() >= 4 && !(o.skip_dialogue && nchars_d > 0 && dl.len() > 1) {
             for w in lens.windows(4).enumerate() {
                 let (mn, mx) = (w.1.iter().min().unwrap(), w.1.iter().max().unwrap());
@@ -774,9 +776,9 @@ pub fn analyze(blocks: &[String], o: &Opts) -> Analysis {
 }
 
 const INSEP: [&str; 10] = ["be", "ver", "er", "ent", "emp", "zer", "miss", "über", "unter", "wider"];
-/// Hauptwörter auf -ung, -heit, -keit, die Dinge oder Alltägliches benennen und kein Verb verstecken.
+/// Main words on -ung, -ness, -ness that name things or everyday things and hide no verb.
 fn tag_all<'a>(d: &sprache::Sprache, sent: &'a str, base: usize, toks: &mut [Tok<'a>]) {
-    // Satzzeichen gehören zum Zusammenhang, also mit einreihen
+    // Sentence marks belong to the context, i.e. with
     let mut raw: Vec<&str> = vec![];
     let mut at = vec![];
     let mut p = 0;
@@ -804,7 +806,7 @@ fn tag_all<'a>(d: &sprache::Sprache, sent: &'a str, base: usize, toks: &mut [Tok
         t.tag = tags[i];
     }
 }
-/// Grundform klein geschrieben, sonst der Wortstamm.
+/// Basic form in small letters, otherwise the word trunk.
 fn base_form(l: &Lang, d: Option<&sprache::Sprache>, w: &str) -> String {
     d.and_then(|d| d.lemma(w)).map(|x| x.to_lowercase()).unwrap_or_else(|| l.stem.stem(&w.to_lowercase()).into_owned())
 }
@@ -813,7 +815,7 @@ fn plain_noun(w: &str) -> bool {
         .iter()
         .any(|n| w.strip_suffix("en").unwrap_or(w).ends_with(n))
 }
-/// „und“, „oder“ vor einem neuen Teilsatz mit eigenem gebeugtem Verb trennt wie ein Komma.
+/// "And, "or" before a new subset with its own bent verb separates like a comma.
 fn split_at(t: &[Tok], st: usize, i: usize) -> bool {
     let fin = |x: &Tok| matches!(x.tag, 5 | 8);
     t.get(i + 1).is_some_and(|x| matches!(x.low.as_str(), "und" | "oder" | "aber")) && t[st..=i].iter().any(fin) && t[i + 2..].iter().take(4).any(fin)
@@ -822,7 +824,7 @@ fn passive<'a>(t: &[Tok<'a>], sent: &str, base: usize, l: &Lang, d: Option<&spra
     if l.de {
         const W: [&str; 12] = ["werde", "wirst", "wird", "werden", "werdet", "wurde", "wurdest", "wurden", "wurdet", "würde", "würden", "worden"];
         const S: [&str; 7] = ["ist", "sind", "war", "waren", "bin", "bist", "sei"];
-        // Teilsätze an Kommas trennen, Satzklammer bleibt so erhalten
+        // Separating subsets to commas, keeping the sentence clip
         let mut st = 0;
         let mut parts = vec![];
         for i in 0..t.len() {
@@ -842,10 +844,10 @@ fn passive<'a>(t: &[Tok<'a>], sent: &str, base: usize, l: &Lang, d: Option<&spra
             }
             let Some(v) = p.iter().position(|x| W.contains(&x.low.as_str())) else {
                 if let Some(v) = p.iter().position(|x| S.contains(&x.low.as_str())) {
-                    // Zustandspassiv: sein + Partizip, kein Perfekt mit Bewegungsverb
+                    // Condition Passive: be + participle, no perfect with movement verb
                     if let Some(k) = p.iter().rposition(|x| l.part_tok(x) && !l.sein.contains(x.low.as_str())) {
                         if !p.iter().any(|x| x.low == "gewesen" || x.low == "geworden") && (k == p.len() - 1 || v == p.len() - 1 && k + 1 == v) && k != v {
-                            // Ohne genannten Täter ist es meist eine Eigenschaft („war begeistert“)
+                            // Without named perpetrators, it is usually a characteristic ("was enthused")
                             if strict || p.iter().any(|x| x.low == "von" || x.low == "vom" || x.low == "durch") {
                                 let (a, b) = (v.min(k), v.max(k));
                                 out(&p[a], &p[b], true);
@@ -861,11 +863,11 @@ fn passive<'a>(t: &[Tok<'a>], sent: &str, base: usize, l: &Lang, d: Option<&spra
                 if now && (l.like_infinitive(&p[k].low) || same) {
                     continue;
                 }
-                // „wird geschlafen haben“: Zukunft, kein Passiv
+                // "will have slept": future, no passive
                 if p.get(k + 1).is_some_and(|x| x.low == "haben" || x.low == "sein") && !p.iter().any(|x| x.low == "worden") {
                     continue;
                 }
-                // Partizip am Ende des Teilsatzes oder direkt vor dem Hilfsverb
+                // Participle at the end of the subset or directly before the auxiliary verb
                 let last = p.len() - 1;
                 if k > v && k >= last.saturating_sub(1) || k < v && v - k <= 2 && !p[k..v].iter().any(|x| x.tag == 14 || x.low == "und") {
                     let (a, b) = (v.min(k), v.max(k));
@@ -882,8 +884,7 @@ fn passive<'a>(t: &[Tok<'a>], sent: &str, base: usize, l: &Lang, d: Option<&spra
             }
             for j in i + 1..(i + 4).min(t.len()) {
                 if l.part_tok(&t[j]) {
-                    // „is gone ing …“, „got married to“: Folgt noch ein Verlaufswort, war es kein Partizip
-                    // „was tired“ ist ein Zustand, „was surprised by“ ein Passiv
+                    // "is gone ing...", "got married to": If there's another word, it wasn't a participle," "what tired" is a state, "what surprised by" a passive
                     if ADJ_ED.contains(&t[j].low.as_str()) && t.get(j + 1).is_none_or(|n| n.low != "by") {
                         break;
                     }
@@ -898,18 +899,18 @@ fn passive<'a>(t: &[Tok<'a>], sent: &str, base: usize, l: &Lang, d: Option<&spra
     }
 }
 
-/// Füllwörter, die hier etwas bedeuten: „so natürlich wie“, „sehr geehrte“, „wirklich?“, „der wirklich gute“.
+/// Filling words that mean something here: "as naturally as, "honored," "really?", "the really good."
 fn harmlos(t: &[Tok], i: usize, sent: &str, base: usize) -> bool {
     let w = t[i].low.as_str();
     let (p, n) = (if i > 0 { t[i - 1].low.as_str() } else { "" }, t.get(i + 1).map(|x| x.low.as_str()).unwrap_or(""));
     let nach = sent[t[i].b - base + t[i].t.len()..].trim_start();
-    // Verneint oder verglichen: „nicht wirklich“, „so sehr“, „zu plötzlich“, „nicht nur scheinbar“
+    // Negated or compared: "Not really, "so much, "too suddenly, "not only seemingly,"
     if ["nicht", "so", "zu", "wie", "allzu", "ebenso", "genauso", "not", "so", "too", "as", "how"].contains(&p) || ["wie", "dass", "daß", "that", "as"].contains(&n) { return true; }
     match w {
         "sehr" => ["geehrte", "geehrter", "geehrten", "wohl"].contains(&n),
         "eben" => ["noch", "erst", "so", "dieser", "diese", "dieses", "jene", "jener"].contains(&n) || p == "so" || p == "gerade",
         "halt" => nach.starts_with(['!', ',']) || i == 0,
-        // „Eigenschaft: Sie war natürlich“ / „ganz natürlich“
+        // "Property: It was natural / "very natural
         "natürlich" | "schlicht" => nach.starts_with(['.', ',', ';']) && t[i].tag == sprache::ADJD && ["war", "ist", "waren", "ganz"].contains(&p),
         "total" | "absolut" | "relativ" | "very" | "pretty" => t[i].tag == sprache::ADJ,
         "nämlich" => false,
@@ -926,25 +927,25 @@ fn phrase_rat(ph: &str, h: &str, de: bool) -> String {
         _ => if de { format!("Kürzer: „{}“ statt „{ph}“.", h.replace(", oder streichen", "").replace("streichen oder ", "")) } else { format!("Shorter: “{}” instead of “{ph}”.", h.replace(", or cut", "")) },
     }
 }
-/// Drei Füllwörter in höchstens fünf Wörtern ohne Satzzeichen dazwischen, ab dem ersten davon. Liefert das letzte.
+/// Three fill words in a maximum of five words without punctuation characters in between, from the first one. Delivers the last one.
 fn gehaeuft(t: &[Tok], i: usize, l: &Lang, text: &str) -> Option<usize> {
     let f = |x: &Tok| l.fill.get(x.low.as_str()).is_some_and(|s| *s <= 2) && !(l.de && x.t.starts_with(char::is_uppercase) && !x.first);
     let e = (i + 5).min(t.len());
     let k: Vec<usize> = (i..e).filter(|x| f(&t[*x])).collect();
-    // Schon Teil der Gruppe davor?
+    // Already part of the group before that?
     if k.len() < 3 || (i.saturating_sub(4)..i).any(|x| f(&t[x])) { return None; }
     let z = *k.last().unwrap();
     (!text[t[i].b..t[z].b].contains([',', ';', ':', '–', '.'])).then_some(z)
 }
-/// Nimmt hier wirklich jemand etwas wahr? „Sie sah, wie …“, „Er hörte Schritte“, aber nicht „Er sah sie an“, „Die Kirche roch nach Wachs“.
+/// Is anyone really aware of anything here? "She saw, like, "He heard steps, but not "He looked at them," "The church smelled of wax."
 fn filtert(t: &[Tok], i: usize, sent: &str, base: usize, l: &Lang) -> bool {
     let x = &t[i];
-    // Wer? Fürwort oder Name direkt davor oder dahinter
+    // Who? Foreword or name right before or behind
     let wer = |k: &Tok| ["er", "sie", "ich", "wir", "du", "he", "she", "i", "we", "they", "you"].contains(&k.low.as_str()) || k.tag == sprache::PROPN;
     let subj = i > 0 && wer(&t[i - 1]) || t.get(i + 1).is_some_and(wer) || i > 1 && t[i - 1].tag == sprache::ADV && wer(&t[i - 2]);
     if !subj { return false; }
     let rest = &sent[x.b - base + x.t.len()..];
-    // Nebensatz gleich dahinter: „, wie“, „, dass“
+    // In addition, he said: ", such as, "that
     if let Some(k) = rest.find(',') {
         if rest[..k].unicode_words().count() <= 3 {
             let n = rest[k + 1..].trim_start().unicode_words().next().unwrap_or("").to_lowercase();
@@ -957,45 +958,45 @@ fn filtert(t: &[Tok], i: usize, sent: &str, base: usize, l: &Lang) -> bool {
     let Some(n) = t.get(j) else { return false };
     if !l.de && ["that", "how"].contains(&n.low.as_str()) { return true; }
     if !l.sinne.contains(x.low.as_str()) { return false; }
-    // Vorsilbe am Ende: „sah … an“, „hörte … auf“
+    // Prefix at the end: "Looked at ...," stopped ...
     let ende = rest.find([',', ';', '.', '!', '?', ':', '–']).map_or(rest, |k| &rest[..k]);
     let letzt = ende.unicode_words().last().unwrap_or("").to_lowercase();
     if l.de && ["an", "auf", "aus", "zu", "weg", "hin", "her", "nach", "um", "vorbei", "entgegen", "ähnlich", "vor", "ab", "zurück", "hinüber", "hinunter", "hinauf", "hinaus", "herüber", "durch"].contains(&letzt.as_str()) { return false; }
-    // „sah ihn winken“, „heard someone“
+    // "Saw him waving, "heard someone"
     if n.tag == sprache::INF && ende.unicode_words().count() <= 4 || ["jemand", "jemanden", "someone", "somebody"].contains(&n.low.as_str()) || !l.de && matches!(n.tag, 5 | 6) && j > i + 1 { return true; }
-    // Ein Ding dahinter: „hörte Schritte“, „spürte den Wind“
+    // One thing behind it: "Heard steps, "he felt the wind,
     let artikel = ["den", "das", "die", "einen", "eine", "ein", "seinen", "ihren", "seine", "ihre", "sein", "ihr", "the", "a", "an", "his", "her", "their", "etwas", "something"].contains(&n.low.as_str());
     let ding = |k: &Tok| k.tag == sprache::NOUN;
-    // „fühlte sich“, „felt tired“ sind keine Wahrnehmung von außen
+    // "I felt, "felt tired" are no perception from outside
     ding(n) || artikel && t[j + 1..(j + 5).min(t.len())].iter().any(ding)
 }
 
-/// Häufige Wörter im ganzen Buch, ohne Stoppwörter, nach Grundform zusammengefasst.
+/// Common words in the whole book, without stop words, summarized by basic form.
 #[derive(Debug, Clone, Serialize)]
 pub struct Frequent {
     pub word: String,
     pub count: usize,
     pub per10k: f64,
-    /// So viel öfter als in gewöhnlichen Texten; fehlt bei Namen und seltenen Wörtern
+    /// So much more often than in ordinary texts; missing with names and rare words
     pub ratio: Option<f64>,
-    /// Auffälligkeit (Log-Likelihood gegen den Vergleichswert)
+    /// Unusual (log-likelihood versus the comparative value)
     pub score: f64,
-    /// Name einer Figur oder eines Orts
+    /// Name of a figure or place
     pub name: bool,
 }
-/// Alte Schreibung für den Vergleich: „wußte“ ist „wusste“, „daß“ ist „dass“.
+/// Old writing for the comparison: "Knowed" is "knew", "that" is that.
 fn heutig(w: &str) -> String {
     let v: Vec<char> = w.chars().collect();
     let mut o = String::new();
     for (i, c) in v.iter().enumerate() {
-        // Nach kurzem Vokal am Silbenende steht heute ss
+        // After a short vowel at the end of syllables today is ss
         let kurz = *c == 'ß' && i > 0 && "iuüeä".contains(v[i - 1]) && !(i > 1 && "eiaä".contains(v[i - 2])) && v.get(i + 1).is_none_or(|n| "tl".contains(*n));
         let ganz = matches!(w, "daß" | "muß" | "naß" | "blaß" | "haß" | "schloß" | "roß" | "faß" | "paßte" | "mußte" | "mußten" | "ließ" | "hieß" | "stieß" | "fließt" | "grüßte" | "süß" | "büßte");
         if *c == 'ß' && (if ganz { !matches!(w, "ließ" | "hieß" | "stieß" | "fließt" | "grüßte" | "süß" | "büßte") } else { kurz }) { o.push_str("ss"); } else { o.push(*c); }
     }
     o
 }
-/// Grundformen aller Wörter mit Anzahl, ohne Allerweltswörter.
+/// Basic forms of all words with number, without Allerweltsworten.
 pub fn grundformen(texts: &[String], lang_code: &str) -> HashMap<String, usize> {
     let de = !lang_code.starts_with("en");
     let (l, d) = (lang(de), sprache::get(de));
@@ -1008,14 +1009,14 @@ pub fn grundformen(texts: &[String], lang_code: &str) -> HashMap<String, usize> 
     } }
     m
 }
-/// Häufigkeit in Romanen, wo sie über der in gewöhnlichen Texten liegt: „Hand“, „Tür“, „lächeln“.
+/// Frequency in novels, where it lies above the one in ordinary texts: "Hand--" door--" smile.
 fn roman(de: bool) -> &'static HashMap<&'static str, f64> {
     static L: [std::sync::OnceLock<HashMap<&'static str, f64>>; 2] = [std::sync::OnceLock::new(), std::sync::OnceLock::new()];
-    L[de as usize].get_or_init(|| (if de { include_str!("../daten/de.roman") } else { include_str!("../daten/en.roman") }).lines().filter_map(|l| { let (w, z) = l.split_once('\t')?; Some((w, z.parse::<f64>().ok()? / 100.0)) }).collect())
+    L[de as usize].get_or_init(|| (if de { include_str!("../data/de.fiction") } else { include_str!("../data/en.fiction") }).lines().filter_map(|l| { let (w, z) = l.split_once('\t')?; Some((w, z.parse::<f64>().ok()? / 100.0)) }).collect())
 }
 pub fn frequencies(texts: &[String], lang_code: &str, top: usize) -> Vec<Frequent> {
     let de = !lang_code.starts_with("en");
-    // Für andere Sprachen gibt es keine Vergleichswerte
+    // There are no comparative values for other languages
     let (l, d) = (lang(de), sprache::get(de).filter(|_| !de || lang_code.starts_with("de")));
     let mut keys: HashMap<String, String> = HashMap::new();
     let mut m: HashMap<String, (usize, HashMap<String, usize>)> = HashMap::new();
@@ -1043,7 +1044,7 @@ pub fn frequencies(texts: &[String], lang_code: &str, top: usize) -> Vec<Frequen
         .map(|(k, (c, f))| {
             let mut x: Vec<_> = f.into_iter().collect();
             x.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-            // Namen kennt das Wörterbuch nicht als Wort oder nur selten; der Vergleich gilt für das, was in Romanen üblich ist
+            // Names do not know the dictionary as a word or only rarely; comparison applies to what is common in novels
             let z0 = d.and_then(|d| d.zipf(&k));
             let p = d.and(z0.into_iter().chain(roman(de).get(k.to_lowercase().as_str()).copied()).reduce(f64::max)).map(|z| 10f64.powf(z - 9.0));
             let rel = c as f64 / total;
@@ -1052,7 +1053,7 @@ pub fn frequencies(texts: &[String], lang_code: &str, top: usize) -> Vec<Frequen
         })
         .collect();
     v.sort_by(|a, b| b.count.cmp(&a.count).then(a.word.cmp(&b.word)));
-    // Namen: Stehen sie im Satz meist als Eigenname, gehören sie nicht zu den Lieblingswörtern
+    // Names: If they usually stand in the sentence as their own name, they are not among the favorite words
     if let Some(d) = d {
         let mut art: HashMap<&str, (usize, usize)> = v.iter().filter(|x| x.word.starts_with(char::is_uppercase)).map(|x| (x.word.as_str(), (0, 0))).collect();
         for t in texts {
@@ -1070,7 +1071,7 @@ pub fn frequencies(texts: &[String], lang_code: &str, top: usize) -> Vec<Frequen
     let mut odd: Vec<Frequent> = v.iter().filter(|x| x.score > 11.0).cloned().collect();
     odd.sort_by(|a, b| b.score.total_cmp(&a.score));
     v.truncate(top);
-    // Auffällige Wörter kommen mit, auch wenn sie nicht zu den häufigsten zählen
+    // Distinctive words come along, even if they are not among the most common
     for x in odd.into_iter().take(top / 2) {
         if !v.iter().any(|y| y.word == x.word) {
             v.push(x);
@@ -1123,7 +1124,7 @@ mod tests {
         let b: Vec<String> = ["„Ich ging hin. Es war dunkel.", "Ich hatte Angst.", "Dann kam er.“ Sie schwieg.", "Ich stand auf."].iter().map(|x| x.to_string()).collect();
         let d = dialogue_blocks(&b);
         assert_eq!((d[0].len(), d[1].clone(), d[2].len(), d[3].len()), (1, vec![(0, b[1].len())], 1, 0));
-        // Fehlt nur ein Schlusszeichen, bleibt der Rest Erzählung
+        // If only one closing sign is missing, the rest of the story remains
         let b: Vec<String> = ["„Komm her.", "Sie ging.", "„Warum?“, fragte er."].iter().map(|x| x.to_string()).collect();
         assert!(dialogue_blocks(&b)[1].is_empty());
         assert!(dialogue_ranges("Er kam aus dem Gasthof „Zum grünen Baum“ und lief.").is_empty());

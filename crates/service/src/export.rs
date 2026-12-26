@@ -9,7 +9,7 @@ use suite_core::Node;
 use suite_typeset::layout::{self, Layout};
 use suite_typeset::{bands, cover, pdf};
 
-/// Zitierstil des Buchs: Auswahl unter „Ausgabe“, sonst die Vorgabe der Vorlage. „datei“ steht für die eigene CSL-Datei.
+/// Citation style of the book: Select under "Output", otherwise the default of the template. "file" stands for your own CSL file.
 fn style_of(p: &suite_core::Project, l: Option<&Layout>) -> Result<(String, Option<String>)> {
     let set = p.collection_get("settings", "layout");
     let name = match l {
@@ -34,13 +34,13 @@ fn style_of(p: &suite_core::Project, l: Option<&Layout>) -> Result<(String, Opti
 pub(crate) fn slug(s: &str) -> String {
     s.chars().map(|c| if c.is_alphanumeric() || " -_".contains(c) { c } else { '_' }).collect::<String>().trim().to_string()
 }
-/// „Buch.pdf“ → „Buch Band 2.pdf“
+/// "Buch.pdf" → "Book Volume 2.pdf"
 fn band_path(p: &Path, nr: u32, de: bool) -> std::path::PathBuf {
     let stem = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
     let ext = p.extension().map(|s| format!(".{}", s.to_string_lossy())).unwrap_or_default();
     p.with_file_name(format!("{stem} {} {nr}{ext}", if de { "Band" } else { "Volume" }))
 }
-/// Ein barrierefreies PDF muss ein einziges Dokument sein. Darüber reicht der Speicher vieler Rechner nicht.
+/// A barrier-free PDF must be a single document. The memory of many computers is not enough.
 const WHOLE_MAX: usize = 450_000;
 impl App {
     pub(crate) fn layout_of(&self, a: &A) -> Result<Layout> {
@@ -50,7 +50,7 @@ impl App {
         }
         Ok(l)
     }
-    /// Buch mit dem Zitierstil des übergebenen Layouts (die Vorschau zeigt auch ungespeicherte Änderungen).
+    /// Book with the citing style of the passed layout (the preview also shows unsaved changes).
     fn book_for(&self, a: &A, l: &Layout) -> Result<Book> {
         let mut b = self.book(a, true)?;
         if a.so("boxset").is_none() {
@@ -63,7 +63,7 @@ impl App {
         self.dress(&mut b, &[&l.chapter_image, &l.sep_image, &l.edge_image])?;
         Ok(b)
     }
-    /// Schmuckbilder und eigene Schriften gehören nicht zum Text und kommen erst für die Ausgabe dazu.
+    /// Jewelry pictures and own writings are not part of the text and come only for the issue.
     fn dress(&self, b: &mut Book, images: &[&str]) -> Result<()> {
         let mut want: Vec<String> = images.iter().filter(|s| !s.is_empty() && **s != "karte").map(|s| s.to_string()).collect();
         if images.contains(&"karte") {
@@ -81,7 +81,7 @@ impl App {
         b.fonts.extend(self.eigene_schriften()?);
         Ok(())
     }
-    /// Schriften, die im Projekt mitreisen.
+    /// Writings that travel in the project.
     pub(crate) fn eigene_schriften(&self) -> Result<Vec<(String, String, bool, Vec<u8>)>> {
         let own = self.with(|p| Ok(p.collection_get("settings", "schriften")))?;
         Ok(own.as_object().into_iter().flatten().filter(|x| x.1.is_object()).filter_map(|(sha, v)| {
@@ -128,7 +128,7 @@ impl App {
                 write_file(path?, &d)?;
                 Ok(json!({"path": a.s("path")?, "size": d.len(), "words": b.words()}))
             }
-            // Vorschau der Seiten „Weitere Bücher“
+            // Preview of the pages "More Books"
             "more" => {
                 let s = self.with(|p| Ok(p.collection_get("settings", "project")))?;
                 let g = |k: &str| s[k].as_str().unwrap_or("").to_string();
@@ -164,13 +164,13 @@ impl App {
                 if let Some(f) = a.so("font").filter(|_| o.fonts.is_empty()) {
                     o.fonts = suite_typeset::world::font_files(f).into_iter().map(|(w, i, d)| (f.to_string(), w, i, d)).collect();
                 }
-                // Seitenzahlen der Druckausgabe übernehmen
+                // Take over page numbers of print output
                 if a.0.get("layout").is_some() && !o.print_isbn.is_empty() && nr == 0 {
                     let l = self.layout_of(a)?;
                     if l.bands.len() < 2 {
                         o.page_list = pdf::unit_pages(&pdf::typeset(&b, &l, true)?);
                     } else if l.band_pages != "neu" {
-                        // Zählt jeder Band neu, sind Seitenzahlen im E-Book nicht eindeutig
+                        // If each volume counts new, page numbers in the e-book are not unique
                         for v in bands::typeset_bands(&b, &l, true, false)? {
                             o.page_list.extend(pdf::unit_pages(&v.set));
                         }
@@ -234,7 +234,7 @@ impl App {
                 }
                 Ok(json!({"svg": if path.is_err() { o.svg } else { String::new() }, "report": o.report, "spine": o.spine, "width": o.width, "height": o.height, "path": a.so("path")}))
             }
-            // Nur die Vorderseite als Bild, auch viele Entwürfe auf einmal
+            // Only the front as picture, also many designs at once
             "front" => {
                 let l = self.layout_of(a)?;
                 let own = self.eigene_schriften()?;
@@ -249,7 +249,7 @@ impl App {
                 let r: Result<Vec<Value>> = o.par_iter().map(|c| cover::front(c, &l, bilder.get(&c.image).map(|b| &b[..]), &own).map(|(s, w, h)| json!({"svg": s, "w": w, "h": h}))).collect();
                 Ok(json!(r?))
             }
-            // Ein im Fenster gerechnetes Bild ablegen
+            // Save an image calculated in the window
             "bild" => { write_file(path?, &a.data("data")?)?; Ok(json!(true)) }
             "motive" => Ok(json!(suite_typeset::motiv::MOTIVE.iter().map(|m| json!([m.0, m.1])).collect::<Vec<_>>())),
             "text" => {
@@ -316,7 +316,7 @@ impl App {
                 write_file(path?, s.as_bytes())?;
                 Ok(json!({"path": a.s("path")?, "size": s.len()}))
             }
-            // Exposé für Verlag oder Agentur aus Projektangaben, Codex und Zusammenfassungen
+            // Exposé for publisher or agency from project details, codex and summaries
             "expose" => {
                 let b = self.book(a, true)?;
                 let (codex, set) = self.with(|p| Ok((p.collection("codex"), p.collection_get("settings", "expose"))))?;
@@ -394,7 +394,7 @@ impl App {
                 let l = self.layout_of(a)?;
                 let b = self.book_for(a, &l)?;
                 let t0 = std::time::Instant::now();
-                // Die alte Vorschau zuerst freigeben, sonst liegen zwei ganze Bücher im Speicher
+                // Release the old preview first, otherwise there are two whole books in memory
                 self.set.lock().unwrap_or_else(|e| e.into_inner()).clear();
                 let (r, v) = if l.bands.len() > 1 {
                     let v = bands::typeset_bands(&b, &l, a.b("print"), false)?;
@@ -409,7 +409,7 @@ impl App {
                 *self.set.lock().unwrap_or_else(|e| e.into_inner()) = v;
                 Ok(r)
             }
-            // Wie viele Buchseiten sind es, und wo beginnt welche? Rührt die Vorschau nicht an
+            // How many book pages are there, and where does it start? Do not touch the preview
             "stand" => {
                 let l = self.layout_of(a)?;
                 let b = self.book_for(a, &l)?;
@@ -437,13 +437,13 @@ impl App {
                 let chars: usize = text.iter().flatten().map(|t| t.chars().count()).sum();
                 Ok(json!({"seiten": pages, "woerter": b.words(), "zeichen": chars, "norm": normseiten(&b), "starts": starts, "letzte": last, "breite": l.width, "hoehe": l.height, "zeile": sets.first().map_or(0.0, |s| (l.width - s.geo.inner - s.geo.outer) / (l.size * 0.3528)), "max": layout::rules(&l).max, "ms": t0.elapsed().as_millis() as u64}))
             }
-            // Vorschlag für die Aufteilung in Bände
+            // Proposal for the division into volumes
             "propose" => {
                 let l = self.layout_of(a)?;
                 let b = self.book_for(a, &l)?;
                 Ok(json!(bands::propose(&b, &l, a.i("count", 0).clamp(0, 20) as usize)?))
             }
-            // Drehbuch: Seiten der jetzigen Fassung sperren
+            // Screenplay: Block pages of the current version
             "lock" => {
                 let l = self.layout_of(a)?;
                 let b = self.book_for(a, &l)?;
@@ -455,14 +455,14 @@ impl App {
                 let s = g.get(a.i("band", 0).max(0) as usize).ok_or_else(|| anyhow!("Es gibt noch keine Vorschau."))?;
                 Ok(json!(pdf::svg_page(s, a.i("i", 0) as usize)))
             }
-            // Eigene CSL-Datei prüfen und im Projekt ablegen
+            // Check your own CSL file and save it to the project
             "style" => {
                 let d = std::fs::read_to_string(a.s("path")?).context("Datei kann nicht gelesen werden")?;
                 let name = suite_cite::style_title(&d)?;
                 self.with(|p| p.collection_put("settings", "csl", &json!({"name": name, "xml": d}), true))?;
                 Ok(json!({"name": name}))
             }
-            // Eigene Schrift prüfen und im Projekt ablegen
+            // Check your own font and place it in the project
             "font" => {
                 let f = Path::new(a.s("path")?);
                 let d = std::fs::read(f).context("Datei kann nicht gelesen werden")?;
@@ -475,7 +475,7 @@ impl App {
                 self.with(|p| p.collection_put("settings", "schriften", &json!({&sha: v}), false))?;
                 Ok(json!({"sha": sha, "family": family, "embed": embed}))
             }
-            // Eigenes CMYK-Druckprofil prüfen und im Projekt ablegen
+            // Check your own CMYK print profile and place it in the project
             "icc" => {
                 let f = Path::new(a.s("path")?);
                 let d = std::fs::read(f).context("Datei kann nicht gelesen werden")?;
@@ -487,7 +487,7 @@ impl App {
         }
     }
 }
-/// Normseiten, wirklich ausgezählt: 30 Zeilen zu 60 Zeichen, jedes Kapitel beginnt auf einer neuen Seite.
+/// Standard pages, really counted: 30 lines of 60 characters, each chapter starts on a new page.
 fn normseiten(b: &Book) -> usize {
     let (mut seiten, mut zeilen) = (0usize, 0usize);
     for u in &b.units {

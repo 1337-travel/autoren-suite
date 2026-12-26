@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { api, pick } from '../api';
 import { num, t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { tick, act, run, set, toast } from '../store';
 import { Check, closeModal, F, Modal, Sel } from './kit';
 
 const EXT = ['docx', 'docm', 'odt', 'scrivx', 'md', 'markdown', 'txt', 'rtf', 'html', 'htm', 'epub', 'fountain', 'fdx', 'pltr', 'yw7', 'zip', 'textpack'];
-/** Woher der Text kommt, was man dort speichert und was mitkommt. */
+/** Where the text comes from, what you store there and what comes with it. */
 const FROM: { id: string; name: string; steps: string; ext?: string[]; folder?: boolean }[] = [
   { id: 'word', name: 'Word oder LibreOffice', steps: 'Wähle die Datei. Überschriften werden Kapitel, * * * trennt Szenen. Kommentare und Änderungen kommen mit.', ext: ['docx', 'docm', 'odt', 'rtf'] },
   { id: 'papyrus', name: 'Papyrus', steps: 'Speichere das Buch in Papyrus über „Datei, Speichern unter“ als Word-Datei (.docx) oder RTF und wähle sie hier aus.', ext: ['docx', 'rtf'] },
@@ -49,7 +49,7 @@ export function Import() {
     if (!r) return;
     closeModal();
     if (r.first) set({ sel: [r.first], focus: r.first, view: 'schreiben' });
-    void tick(); // Eingelesenes zählt nicht als heute geschrieben
+    void tick(); // Read-in doesn't count as written today
     toast(`${t('{0} Szenen mit {1} Wörtern eingelesen', r.scenes, num(r.words))}${r.codex ? `, ${t('{0} Einträge im Codex', r.codex)}` : ''}`);
   };
   const file = async () => { const x = await pick({ mode: 'open', title: t('Datei einlesen'), filters: [{ name: t('Manuskripte'), extensions: f?.ext ?? EXT }] }); if (x) await look(x); };

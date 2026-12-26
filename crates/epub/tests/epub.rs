@@ -26,7 +26,7 @@ fn alle_laeden() {
     }
 }
 
-/// Ein Kapitel mit 90.000 Wörtern in einer einzigen Szene, mit Fußnoten, Register und Verweisen quer durch.
+/// A chapter with 90,000 words in a single scene, with footnotes, registers and references across.
 #[test]
 fn riesenkapitel_wird_geteilt() {
     use suite_core::Node;
@@ -80,7 +80,7 @@ fn regex_words(s: &str) -> usize {
     t.split_whitespace().count()
 }
 
-/// Sprechblasen, zweisprachiger Text, Schmuckbilder, Arabisch und ein Bilderbuch mit festen Seiten.
+/// Speech bubbles, bilingual text, jewelry pictures, Arabic and a picture book with fixed pages.
 #[test]
 fn sonderformen() {
     use suite_core::{Mark, Node};

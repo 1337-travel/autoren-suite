@@ -1,4 +1,4 @@
-//! Ein Werk in mehreren Bänden: aufteilen, Seiten durchzählen, Register und Verweise über alle Bände.
+//! A work in several volumes: split, count pages, registers and references to all volumes.
 use crate::layout::{rules, Layout};
 use crate::markup::{build_parts, roman, BandInfo, Geo, Head, Known};
 use crate::pdf::{shelf_turn, typeset_with, Extra, Set};
@@ -14,7 +14,7 @@ pub struct Volume {
     pub set: Set,
 }
 
-/// Buch an den gewählten Stellen teilen.
+/// Share book at the selected places.
 pub fn split(b: &Book, l: &Layout) -> Result<Vec<Book>> {
     let mut cuts = vec![0];
     for (i, x) in l.bands.iter().enumerate().skip(1) {
@@ -33,7 +33,7 @@ pub fn split(b: &Book, l: &Layout) -> Result<Vec<Book>> {
         .map(|(i, w)| {
             let mut c = Book { units: vec![], media: Default::default(), ..b.clone() };
             c.units = b.units[w[0]..w[1]].to_vec();
-            // Nur die Bilder dieses Bands, sonst würden fremde mitgeprüft
+            // Only the pictures of this band, otherwise strangers would be checked
             for u in &c.units {
                 u.node.walk(&mut |n| {
                     if n.kind == "image" {
@@ -51,7 +51,7 @@ pub fn split(b: &Book, l: &Layout) -> Result<Vec<Book>> {
         .collect())
 }
 
-/// Alle Bände setzen. Verweise und Gesamtregister brauchen die Seitenzahlen der anderen Bände, deshalb mehrere Runden.
+/// All volumes set. References and complete registers need the page numbers of the other volumes, therefore several rounds.
 pub fn typeset_bands(b: &Book, l: &Layout, print: bool, whole: bool) -> Result<Vec<Volume>> {
     let books = split(b, l)?;
     let of = books.len() as u32;
@@ -76,7 +76,7 @@ pub fn typeset_bands(b: &Book, l: &Layout, print: bool, whole: bool) -> Result<V
             overview,
         }
     };
-    // Kapitel aller Bände für den Überblick, noch ohne Satz
+    // Chapters of all volumes for the overview, still without sentence
     let mut overview = vec![];
     if l.band_toc {
         for (i, c) in books.iter().enumerate() {
@@ -126,7 +126,7 @@ pub struct ProposedBand {
     pub first: String,
     pub pages: u32,
 }
-/// Schlägt möglichst gleich dicke Bände vor, lieber an Teilen als an Kapiteln geschnitten. `count` 0 = so wenige wie nötig.
+/// Prefer part boundaries over chapter boundaries when balancing volumes. Set count to zero for the minimum number.
 pub fn propose(b: &Book, l: &Layout, count: usize) -> Result<Proposal> {
     let plain = Layout { bands: vec![], ..l.clone() };
     let s = typeset_with(b, &plain, true, &Extra::default())?;
@@ -134,11 +134,11 @@ pub fn propose(b: &Book, l: &Layout, count: usize) -> Result<Proposal> {
     let max = rules(l).max;
     let total = s.pages() as u32;
     let parts = b.units.iter().filter(|u| u.kind == "part").count() > 1;
-    // Mögliche Schnitte: (Kennung, Titel, Seite, ist ein Teil)
+    // Possible cuts: (ID, title, page, is a part)
     let mut cuts: Vec<(String, String, u32, bool)> = vec![];
     for u in b.units.iter().filter(|u| matches!(u.kind.as_str(), "part" | "chapter")) {
         if let Some(p) = s.known.pages.get(&format!("u-{}", u.id)) {
-            // Folgt ein Kapitel direkt auf seinen Teil, wird vor dem Teil geschnitten
+            // If a chapter follows directly on its part, it is cut before the part
             cuts.push((u.id.clone(), u.title.clone(), p.1, u.kind == "part"));
         }
     }
@@ -147,7 +147,7 @@ pub fn propose(b: &Book, l: &Layout, count: usize) -> Result<Proposal> {
     }
     cuts[0].2 = 1;
     let n = cuts.len();
-    // Jeder weitere Band bekommt eine eigene Titelei
+    // Each further band gets its own title
     let head = 6.0;
     let end = |j: usize| if j < n { cuts[j].2 as f64 } else { total as f64 + 1.0 };
     let solve = |k: usize| -> Vec<usize> {

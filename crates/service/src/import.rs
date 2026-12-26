@@ -22,7 +22,7 @@ type Item = (Option<usize>, String, String, Value, Option<Node>);
 pub fn root(p: &Project) -> Result<String> {
     p.linear(false)?.iter().find(|x| x.1["kind"] == "manuscript").and_then(|x| x.1["id"].as_str().map(String::from)).ok_or_else(|| anyhow!("Das Projekt hat kein Manuskript."))
 }
-/// Gliederung aus einer Vorlage: [{kind,title,extra,children}]. Ersetzt die leere Startszene.
+/// Structure from a template: [{kind,title,extra,children}]. Replaces the empty start scene.
 pub fn template(p: &mut Project, t: &[Value]) -> Result<()> {
     let r = root(p)?;
     fn go(v: &[Value], par: Option<usize>, o: &mut Vec<Item>) {
@@ -66,13 +66,13 @@ pub fn duplicate(p: &mut Project, id: &str) -> Result<String> {
     }
     let parent = l[..at].iter().rev().find(|x| x.0 + 1 == d).and_then(|x| x.1["id"].as_str().map(String::from));
     let ids = p.import_nodes(parent.as_deref(), o)?;
-    // direkt hinter das Original stellen
+    // put directly behind the original
     let sibs = l.iter().take(at).rev().take_while(|x| x.0 >= d).filter(|x| x.0 == d).count();
     p.node_move(&ids[..1], parent.as_deref(), sibs + 1)?;
     Ok(ids[0].clone())
 }
 
-/// Text in Kapitel und Szenen aufteilen.
+/// Split text into chapters and scenes.
 pub(crate) fn items(blocks: Vec<IBlock>, level: i64, scenes: bool, name: &str) -> Vec<Item> {
     let secs = sections(blocks, level, scenes);
     let parts = secs.iter().any(|s| s.level == 1) && secs.iter().any(|s| s.level == 2);
@@ -103,7 +103,7 @@ pub(crate) fn wrap(n: Node) -> Vec<IBlock> {
 pub(crate) fn text_of(b: &[u8]) -> String {
     match String::from_utf8(b.to_vec()) {
         Ok(s) => s.trim_start_matches('\u{FEFF}').to_string(),
-        // Alte Windows-Dateien
+        // Old Windows Files
         Err(_) => b.iter().map(|c| match c { 0x84 => '„', 0x93 => '“', 0x94 => '”', 0x96 => '–', 0x97 => '—', 0x85 => '…', 0x80 => '€', 0x91 => '‘', 0x92 => '’', c => *c as char }).collect(),
     }
 }
@@ -118,7 +118,7 @@ impl App {
                 if ext == "scriv" || ext == "scrivx" {
                     return self.scriv(if ext == "scrivx" { path.parent().unwrap_or(path) } else { path });
                 }
-                // Umzug mit Figuren, Orten und Notizen
+                // Moving with figures, places and notes
                 let moved = if path.is_dir() {
                     Some(umzug::folder(path)?)
                 } else if matches!(ext.as_str(), "zip" | "textpack" | "pltr" | "yw7" | "yw6") {
@@ -261,7 +261,7 @@ impl App {
             _ => bail!("Unbekannter Import: {cmd}"),
         }
     }
-    /// Umzug aus einem Planungs- oder Schreibprogramm: Manuskript, Codex, Stränge und Notizen.
+    /// Moving from a planning or writing program: manuscript, codex, strands and notes.
     fn moved(&self, mut m: umzug::Moved, a: &A) -> Result<Value> {
         let words: usize = m.items.iter().filter_map(|i| i.4.as_ref()).map(|n| suite_core::doc::count(&n.plain()).words).sum();
         let (ch, sc) = (m.items.iter().filter(|i| i.1 == "chapter").count(), m.items.iter().filter(|i| i.1 == "scene").count());
@@ -277,7 +277,7 @@ impl App {
             let have: BTreeMap<String, String> = p.collection("codex").as_object().into_iter().flatten().filter_map(|(i, e)| Some((e["name"].as_str()?.to_lowercase(), i.clone()))).collect();
             let mut ids = have.clone();
             for (k, n, e) in &m.codex {
-                // Gibt es den Namen schon, bleibt der vorhandene Eintrag, wie er ist
+                // If the name already exists, the existing entry remains as it is
                 if have.contains_key(&n.to_lowercase()) {
                     continue;
                 }
@@ -319,10 +319,10 @@ impl App {
         self.with(|p| {
             let r = root(p)?;
             drop_empty(p)?;
-            // Wurzel des Manuskripts überspringen, Verweise um eins verschieben
+            // Skip the root of the manuscript, move references to one
             let own = s.draft[0].text.clone();
             let mut its: Vec<Item> = s.draft.into_iter().skip(1).map(|i| (i.parent.and_then(|x| x.checked_sub(1)), i.kind, i.title, i.meta, i.text)).collect();
-            // Text an Kapiteln als eigene Szene führen
+            // Lead text to chapters as your own scene
             let n = its.len();
             for k in 0..n {
                 if its[k].1 != "scene" && its[k].4.is_some() {
@@ -336,7 +336,7 @@ impl App {
             let sc = its.iter().filter(|i| i.1 == "scene").count();
             let ids = p.import_nodes(Some(&r), its)?;
             for id in &ids {
-                // Kapiteltext gehört vor die übrigen Szenen
+                // Chapter text belongs to the other scenes
                 if p.linear(false)?.iter().any(|x| x.1["id"] == json!(id) && x.1.get("front_of_chapter").is_some()) {
                     let l = p.linear(false)?;
                     let at = l.iter().position(|x| x.1["id"] == json!(id)).unwrap();
@@ -404,7 +404,7 @@ fn screenplay(blocks: Vec<Node>, name: &str) -> Vec<Item> {
         cur.push(b);
     }
     flush(&mut o, &mut cur, &title, par, &mut syn);
-    // Kapitel ohne Inhalt weglassen
+    // Excluding Chapters without Contents
     if o.len() > 1 && !o.iter().any(|i| i.0 == Some(0)) {
         o.remove(0);
         for i in &mut o {
@@ -413,7 +413,7 @@ fn screenplay(blocks: Vec<Node>, name: &str) -> Vec<Item> {
     }
     o
 }
-/// Leere Startkapitel eines neuen Projekts vor dem Import entfernen.
+/// Remove empty start chapters of a new project before importing.
 fn drop_empty(p: &mut Project) -> Result<()> {
     if p.total_words()? == 0 {
         let v = p.manuscript(false)?;
@@ -468,7 +468,7 @@ fn word_merge(p: &mut Project, imp: &Imported, format: bool) -> Result<(Value, P
             rows.push(v);
         }
     }
-    // Unveränderte Szenen gar nicht erst anfassen
+    // Don't even touch unchanged scenes
     let changed: Vec<String> = r.scenes.iter().filter(|(k, n)| ours.get(*k) != Some(n)).map(|x| x.0.clone()).collect();
     r.scenes.retain(|k, _| changed.contains(k));
     let moved = moved_between(&r.scenes, &titles);
@@ -476,7 +476,7 @@ fn word_merge(p: &mut Project, imp: &Imported, format: bool) -> Result<(Value, P
     Ok((v, Pending { project: p.dir.clone(), before: ours, outline: word_outline(p)?, comments_before: comments, m: r, media: BTreeMap::new() }))
 }
 
-/// Absätze, die im Lektorat aus einer Szene in eine andere gewandert sind: dort gelöscht, hier eingefügt.
+/// Paragraphs that have migrated from one scene to another in the lectorate: deleted there, inserted here.
 fn moved_between(scenes: &BTreeMap<String, Node>, titles: &BTreeMap<String, String>) -> Vec<Value> {
     let runs = |n: &Node, k: &str| -> Vec<String> {
         let whole = if k == "ins" { "mark_ins" } else { "mark_del" };

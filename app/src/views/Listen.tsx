@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, pick, showInFolder } from '../api';
 import { num, t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { flushAll, get, put, run, toast, useStore, walk } from '../store';
 import { Check, F, Head } from '../ui/kit';
 import { VoicePick } from '../ui/Dialogs';
 import * as tts from '../editor/tts';
 
 type Job = { run: boolean; done: number; all: number; files: string[]; dir: string; error: string | null };
-/** Das Buch zum Anhören: Kapitel als MP3, gesprochen von der mitgelieferten Stimme. Zum Prüfen unterwegs, nicht als fertiges Hörbuch. */
+/** The book for listening: chapter as MP3, spoken of the included voice. To check on the way, not as a finished audiobook. */
 export function Listen() {
   const binder = useStore((s) => s.binder);
   const lang = useStore((s) => s.settings.project?.lang) ?? 'de';
@@ -21,7 +21,7 @@ export function Listen() {
   walk(binder, (n) => { if (n.trashed) return false; if (['chapter', 'front', 'back'].includes(n.kind)) { let w = 0; walk([n], (x) => { if (x.trashed || x.compile === false) return false; w += x.words; }); ch.push([n.id, n.title, w]); return false; } });
   const pickd: string[] = (r.chapters ?? []).filter((i: string) => ch.some((c) => c[0] === i));
   const words = ch.filter((c) => !pickd.length || pickd.includes(c[0])).reduce((a, c) => a + c[2], 0);
-  // 150 Wörter in der Minute, so schnell liest auch ein Hörbuchsprecher
+  // 150 words a minute, so fast also reads an audiobook speaker
   const min = Math.max(1, Math.round(words / 150 / (get().prefs.tempo ?? 1)));
   useEffect(() => {
     let off = false;

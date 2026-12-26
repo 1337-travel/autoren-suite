@@ -10,7 +10,7 @@ pub mod ydoc;
 pub use doc::{Mark, Node};
 pub use project::Project;
 
-/// Breite und Höhe eines Bilds aus den ersten Bytes (PNG, JPEG, GIF, WebP), ohne es zu entpacken.
+/// Width and height of an image from the first bytes (PNG, JPEG, GIF, WebP) without unpacking it.
 pub fn media_size(d: &[u8]) -> Option<(u32, u32)> {
     let be = |i: usize| d.get(i..i + 2).map(|x| u16::from_be_bytes([x[0], x[1]]) as u32);
     let le = |i: usize| d.get(i..i + 2).map(|x| u16::from_le_bytes([x[0], x[1]]) as u32);

@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { api, pick } from '../api';
 import { t } from '../i18n';
 import { run, set, toast, useStore, type View } from '../store';
-import { openDesk } from '../papier';
+import { openDesk } from '../paper';
 import { startGuide } from './Guide';
 import { openTour } from '../tour';
 import { Modal } from './kit';
 
-/** Gruppe, Titel, Absätze, dazu ein Knopf, der gleich dorthin führt. */
+/** Group, title, paragraphs, a button that leads right there. */
 type Topic = [group: string, title: string, text: string[], go?: [string, () => void]];
 const view = (v: View, seite?: string) => () => set({ modal: null, view: v, ...(seite ? { seite } : {}) });
 const box = (name: string, data?: any) => () => set({ modal: { name, data } });
@@ -59,9 +59,9 @@ const HELP: Topic[] = [
   ['Sicherheit', 'Mehrere Geräte', ['Leg das Projekt besser nicht in Dropbox, OneDrive oder iCloud. Das Programm warnt dich, wenn es auf einem anderen Gerät offen ist, und führt Konfliktkopien zusammen. Sicherer ist aber der Abgleich.', 'Nimm stattdessen den eingebauten Abgleich in den Einstellungen. Er legt nur verschlüsselte Pakete in den gemeinsamen Ordner. Schreib den Wiederherstellungscode auf, sonst hilft bei einem vergessenen Passwort niemand.']],
   ['Sicherheit', 'Was mit deinem Text passiert', ['Dein Text bleibt auf deinem Rechner. Es gibt kein Konto, keine Werbung und keine Auswertung. Rechtschreibung, Grammatik und Vorlesen laufen ohne Internet.', 'Eine vollständige Liste, wann das Programm überhaupt ins Internet geht, steht in den Einstellungen.'], ['Liste ansehen', box('einstellungen', { tab: 'daten' })]],
 ];
-/** Für die Suche in der Palette: Titel und Text in der Reihenfolge der Seiten. */
+/** For searching in the palette: Title and text in order of pages. */
 export const TOPICS: [string, string[]][] = HELP.map(([, l, x]) => [l, x]);
-/** Knöpfe, die ein offenes Buch brauchen */
+/** Buttons that need an open book */
 const FREE = ['Schnell anfangen', 'Suchen und Befehle', 'Umziehen von einem anderen Programm', 'Schreibnachweis', 'Was mit deinem Text passiert'];
 function Report() {
   const [r, setR] = useState<{ text: string; count: number } | null>(null);

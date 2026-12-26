@@ -1,16 +1,16 @@
-//! Deutsche Grammatik und Zeichensetzung ohne Internet.
-//! Grundlage sind Regeln und Wortformen von LanguageTool, aufbereitet von nlprule. Dazu kommen eigene Regeln
-//! für das, was dort nur in Java steht: das und dass, Kommas, Kongruenz, Zeichen bei wörtlicher Rede.
+//! German grammar and punctuation without internet.
+//! The basis are rules and word forms of LanguageTool prepared by nlprule. In addition, there are own rules for what is only written in Java: that and that, commas, congruence, characters in literal speech.
 use anyhow::{anyhow, Result};
 use nlprule::types::Token;
 use nlprule::{Rules, Tokenizer};
+#[path = "frequent.rs"]
 mod haeufig;
 mod own;
 mod say;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Hit {
-    /// Lage in UTF-16-Einheiten
+    /// Situation in UTF-16 units
     pub from: usize,
     pub to: usize,
     pub msg: String,
@@ -21,14 +21,14 @@ pub struct German {
     tk: Tokenizer,
     rules: Rules,
 }
-/// Stil prüft die Stilprüfung, Anführungszeichen und Striche setzt die Typografie. Figuren dürfen außerdem reden, wie sie wollen.
+/// Style checks the style check, quotation marks and strokes sets the typography. Figures are also allowed to talk as they want.
 const OFF: &[&str] = &["TYPOGRAPHY", "STYLE", "COLLOQUIALISMS", "REDUNDANCY", "GENDER_NEUTRALITY", "EMPFOHLENE_RECHTSCHREIBUNG", "CORRESPONDENCE", "SEMANTICS", "PROPER_NOUNS"];
-/// Aus den abgeschalteten Gruppen doch dabei: „größer wie“
+/// From the disabled groups, however: "greater as
 const ON: &[&str] = &["KOMP_WIE"];
-/// Einzelne Regeln, die in Erzähltexten zu oft danebenliegen oder die eine eigene Regel besser macht.
+/// Individual rules, which are too often wrong in narrative texts or which makes a separate rule better.
 const SKIP: &[&str] = &["ZU_KOMMA_ALS", "DOPPELTES_AUSRUFEZEICHEN", "DOPPELTE_SATZZEICHEN", "AUSLASSUNGSPUNKTE", "XJAEHRIG", "INDIREKTE_FRAGE", "FRAGEZEICHEN_STATT_PUNKT", "PUNKT_ENDE_DIREKTE_REDE", "NAJA_NA_JA", "EMAIL", "NIX", "INFINITIV_MIT_ZU", "FEHLERHAFTES_KOMMA_ALLG", "FALSCHES_RELATIVPRONOMEN", "PRAEP_PLUS_VERB", "BESTES_GEBEN", "FRAGEZEICHEN_NACH_DIREKTER_REDE", "ZEICHENSETZUNG_DIREKTE_REDE", "HIN_UND_WIDER", "DOPPELPUNKT_GROSS", "SONDER", "MAKE_UP", "MAENNER_VS_LEUTE", "LIEBE_SUBST"];
 
-/// Ein Wort mit seinen möglichen Formen, zum Beispiel `SUB:NOM:SIN:NEU`.
+/// A word and its possible forms, for example SUB:NOM:SIN:NEU.
 pub(crate) struct W<'a> {
     pub w: &'a str,
     pub low: String,
@@ -62,13 +62,13 @@ impl German {
     pub fn new(tokenizer: &[u8], rules: &[u8]) -> Result<German> {
         Ok(German { tk: Tokenizer::from_reader(tokenizer).map_err(|e| anyhow!("{e}"))?, rules: Rules::from_reader(rules).map_err(|e| anyhow!("{e}"))? })
     }
-    /// Kennt das Lexikon das Wort nicht? Das trifft auf Namen zu, aber auch auf seltene Zusammensetzungen.
+    /// Does the lexicon not know the word? This applies to names, but also to rare compositions.
     pub fn unbekannt(&self, w: &str) -> bool {
         !self.tk.pipe(w).any(|s| s.tokens().iter().any(|t| t.word().tags().iter().any(|x| !matches!(x.pos().as_str(), "" | "UNKNOWN" | "SENT_END" | "SENT_START"))))
     }
-    /// Einen Absatz prüfen.
+    /// Check a paragraph.
     pub fn check(&self, text: &str, swiss: bool) -> Vec<Hit> {
-        // Zeichenposition → UTF-16
+        // Character position → UTF-16
         let mut u = Vec::with_capacity(text.len() + 1);
         let mut n = 0;
         for c in text.chars() {
@@ -84,7 +84,7 @@ impl German {
                 continue;
             }
             let c = s.span().char().clone();
-            // „im Nachspiele“, „im Walde“: altes Dativ-e, kein fehlendes h
+            // "in replay, "in the forest: old dative-e, no missing h
             if rule == "IM_IHM" && text.chars().skip(c.end).skip_while(|x| x.is_whitespace()).take_while(|x| x.is_alphabetic()).last() == Some('e') {
                 continue;
             }

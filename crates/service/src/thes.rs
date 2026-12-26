@@ -1,4 +1,4 @@
-//! Synonyme: mitgeliefert für Deutsch (OpenThesaurus) und Englisch (WordNet), auf Wunsch eine eigene Datei von OpenThesaurus.
+//! Synonyms: supplied for German (OpenThesaurus) and English (WordNet), if desired a separate file of OpenThesaurus.
 use crate::{write_file, App};
 use anyhow::{bail, Context, Result};
 use serde_json::{json, Value};
@@ -6,14 +6,14 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use suite_style::sprache;
 
-/// Eine Zeile je Bedeutung, dazu ein Verzeichnis aller Wörter in Kleinschreibung.
+/// One line per meaning, with a list of all words in lowercase.
 struct Thes {
     lines: Vec<String>,
     index: HashMap<String, Vec<u32>>,
 }
 static CACHE: Mutex<Option<(String, Arc<Thes>)>> = Mutex::new(None);
 
-/// Ohne Zusätze in Klammern: „flott (ugs.)“ wird „flott“.
+/// Without additions in brackets: "Flott (ugs.)" becomes "flott".
 fn bare(s: &str) -> String {
     let mut o = String::new();
     let mut d = 0;
@@ -68,7 +68,7 @@ impl App {
                 return Some(t.clone());
             }
         }
-        let b = own.and_then(|p| std::fs::read(p).ok()).or_else(|| sprache::read(if de { "de.synonyme" } else { "en.synonyme" }))?;
+        let b = own.and_then(|p| std::fs::read(p).ok()).or_else(|| sprache::read(if de { "de.synonyms" } else { "en.synonyms" }))?;
         let t = Arc::new(Thes::parse(&String::from_utf8_lossy(&b)));
         *g = Some((key, t.clone()));
         Some(t)
@@ -76,7 +76,7 @@ impl App {
     pub(crate) fn thes_look(&self, w: &str, lang: &str) -> Result<Value> {
         let de = lang.starts_with("de");
         let Some(t) = (if de || lang.starts_with("en") { self.thes(de) } else { None }) else { return Ok(json!({"missing": true})) };
-        // Erst das Wort, dann seine Grundform, zuletzt geraten ohne Endung
+        // First the word, then its basic form, finally advised without ending
         let mut tries = vec![w.to_string()];
         tries.extend(sprache::get(de).and_then(|s| s.lemma(w).or_else(|| s.lemma(&w.to_lowercase()))));
         for e in if de { &["en", "er", "es", "em", "e", "n", "s", "st", "t", "te", "ten"][..] } else { &["s", "es", "ed", "ing", "ly"][..] } {
@@ -93,7 +93,7 @@ impl App {
             if !g.is_empty() {
                 let mut o = crate::werkbank::gegenteil(de, w);
                 if o.is_empty() { o = crate::werkbank::gegenteil(de, &x); }
-                // Ohne eigenen Eintrag: das Gegenteil eines Synonyms
+                // Without own entry: the opposite of a synonym
                 if o.is_empty() { o = g.iter().take(3).flat_map(|l| l.iter().take(5)).map(|s| crate::werkbank::gegenteil(de, &bare(s))).find(|v| !v.is_empty()).unwrap_or_default(); }
                 return Ok(json!({"word": x, "groups": g, "gegenteil": o}));
             }

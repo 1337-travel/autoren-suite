@@ -1,4 +1,4 @@
-//! Umschlag (U4, Rücken, U1) und EAN-13-Barcode.
+//! Cover (U4, back, U1) and EAN-13 barcode.
 use crate::layout::{printer, rules, spine, spine_estimated, Layout};
 use crate::markup::q;
 use crate::pdf::{to_pdfx, Report};
@@ -6,7 +6,7 @@ use crate::world::W;
 use anyhow::{anyhow, bail, Result};
 use serde::{Deserialize, Serialize};
 
-/// 95 Module: true = Strich.
+/// 95 modules: true = stroke.
 pub fn ean13(code: &str) -> Result<(String, Vec<bool>)> {
     let d: Vec<u8> = code.chars().filter(|c| c.is_ascii_digit()).map(|c| c as u8 - b'0').collect();
     if d.len() != 12 && d.len() != 13 {
@@ -34,7 +34,7 @@ pub fn ean13(code: &str) -> Result<(String, Vec<bool>)> {
     s.push_str("101");
     Ok((d.iter().map(|x| (x + b'0') as char).collect(), s.chars().map(|c| c == '1').collect()))
 }
-/// Fünfstelliges Zusatzfeld (Preis oder 90000).
+/// Five-digit additional field (price or 90000).
 pub fn ean5(code: &str) -> Result<Vec<bool>> {
     let d: Vec<usize> = code.chars().filter_map(|c| c.to_digit(10)).map(|x| x as usize).collect();
     if d.len() != 5 {
@@ -53,7 +53,7 @@ pub fn ean5(code: &str) -> Result<Vec<bool>> {
     }
     Ok(s.chars().map(|c| c == '1').collect())
 }
-/// Typst-Quelltext des Barcodes: reines Schwarz auf Weiß, Breite 0,33 mm je Modul (100 %).
+/// Barcode type source text: pure black on white, width 0.33 mm per module (100%).
 fn barcode_typ(isbn: &str, addon: &str, scale: f64) -> Result<(String, f64, f64)> {
     let (digits, m) = ean13(isbn)?;
     let x = 0.33 * scale;
@@ -105,7 +105,7 @@ fn barcode_typ(isbn: &str, addon: &str, scale: f64) -> Result<(String, f64, f64)
     Ok((format!("#box(width: {w}mm, height: {hh}mm, fill: weiss)[#set text(font: \"Source Sans 3\")\n{s}]"), w, hh))
 }
 fn hyphenate(d: &str) -> String {
-    // Ohne Verlagsnummernverzeichnis: nur Präfix und Gruppe sicher trennbar
+    // Without publisher's number index: only prefix and group can be separated safely
     format!("{}-{}-{}-{}", &d[..3], &d[3..4], &d[4..12], &d[12..])
 }
 
@@ -119,11 +119,11 @@ pub struct Cover {
     pub isbn: String,
     pub addon: String,
     pub spine_text: String,
-    /// CMYK in Prozent
+    /// CMYK as a percentage
     pub background: [f64; 4],
     pub ink: [f64; 4],
     pub font: String,
-    /// Bild (Medien-Kennung) für die Vorderseite oder den ganzen Umschlag
+    /// Image (media identifier) for the front or the whole envelope
     pub image: String,
     pub image_wrap: bool,
     pub guides: bool,
@@ -131,23 +131,23 @@ pub struct Cover {
     pub title_size: f64,
     pub entwurf: Option<Entwurf>,
 }
-/// Frei gestaltete Vorderseite. Maße in Prozent der Vorderseite, Schriftgrößen in Punkt für 135 mm Breite.
+/// Freely designed front. Dimensions in percent of the front, font sizes in point for 135 mm width.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct Entwurf {
     pub motiv: String,
     pub saat: u64,
-    /// Motiv über Rückseite, Rücken und Vorderseite
+    /// Motif over back, back and front
     pub ganz: bool,
-    /// Hintergrund, Haupt-, Neben-, Akzent- und Schriftfarbe in CMYK
+    /// Background, main, side, accent and font color in CMYK
     pub farben: Vec<[f64; 4]>,
     pub zeilen: Vec<Zeile>,
-    /// Bild nur in diesem Ausschnitt: x, y, Breite, Höhe
+    /// Image only in this section: x, y, width, height
     pub bild: Option<[f64; 4]>,
     pub rund: bool,
-    /// Bild abdunkeln, damit Schrift lesbar bleibt: oben, unten, beide, ganz
+    /// darken the image so that font remains readable: top, bottom, both, completely
     pub schatten: String,
-    /// Eigene Farbe für Rückseite und Rücken
+    /// Own colour for back and back
     pub hinten: Option<usize>,
     pub hintenschrift: Option<usize>,
 }
@@ -172,12 +172,12 @@ pub struct Zeile {
     pub dreh: f64,
     pub enge: f64,
 }
-/// Bricht um und verkleinert, bis Breite und Höhe passen. Kein Wort wird getrennt.
+/// Break around and down until width and height fit. No word is separated.
 const PASST: &str = "#let passt(w, h, gr, txt, st) = context { let g = gr; let zu(g) = txt.split(regex(\"[ \\n]\")).map(x => measure(st(g, x)).width).fold(0pt, calc.max) > w or measure(st(g, txt), width: w).height > h; while g > 5pt and zu(g) { g = g * 0.95 }; st(g, txt) }\n";
 fn farbe(c: [f64; 4]) -> String { format!("cmyk({}%, {}%, {}%, {}%)", c[0], c[1], c[2], c[3]) }
 impl Entwurf {
     fn f(&self, i: usize) -> [f64; 4] { self.farben.get(i).copied().unwrap_or(if i == 0 { [0.0; 4] } else { [0.0, 0.0, 0.0, 100.0] }) }
-    /// Motiv, auf `x, y, w, h` beschnitten. Die Mitte der Vorderseite liegt bei `cx`.
+    /// Clip the motif to x, y, w, h. The front cover is centered at cx.
     fn motiv_typ(&self, x: f64, y: f64, w: f64, h: f64, cx: f64, fw: f64) -> String {
         if self.motiv.is_empty() { return String::new(); }
         format!("#place(top + left, dx: {x}mm, dy: {y}mm, box(width: {w}mm, height: {h}mm, clip: true)[\n{}])\n", crate::motiv::zeichnen(&self.motiv, self.saat, [self.f(0), self.f(1), self.f(2), self.f(3)], w, h, cx - x, fw))
@@ -199,7 +199,7 @@ impl Entwurf {
         s
     }
 }
-/// Nur die Vorderseite, ohne Beschnitt: für Entwürfe, das kleine Shop-Bild und das E-Book.
+/// Only the front side, without trimming: for designs, the small shop image and the e-book.
 pub fn front(c: &Cover, l: &Layout, image: Option<&[u8]>, own: &[(String, String, bool, Vec<u8>)]) -> Result<(String, f64, f64)> {
     let (fw, fh) = (l.width, l.height);
     let e = c.entwurf.clone().unwrap_or_default();
@@ -213,14 +213,14 @@ pub fn front(c: &Cover, l: &Layout, image: Option<&[u8]>, own: &[(String, String
     let d = W::with_fonts(s, files, own)?.compile()?;
     Ok((crate::pdf::svg_of(&d).ok_or_else(|| anyhow!("Umschlag ist leer"))?, fw, fh))
 }
-/// Bild auf der Vorderseite: ganz oder in seinem Ausschnitt. `r`: Beschnitt rechts, oben und unten.
+/// Place the full or cropped image on the front cover. r is the bleed at the right, top and bottom.
 fn bild_typ(e: &Entwurf, x: f64, y: f64, fw: f64, fh: f64, r: f64) -> String {
     match e.bild {
         Some(b) => { let (w, h) = (fw * b[2] / 100.0, fh * b[3] / 100.0); format!("#place(top + left, dx: {}mm, dy: {}mm, box(width: {w}mm, height: {h}mm, clip: true{}, image(\"bild.png\", width: {w}mm, height: {h}mm, fit: \"cover\")))\n", x + fw * b[0] / 100.0, y + fh * b[1] / 100.0, if e.rund { ", radius: 50%" } else { "" }) }
         None => format!("#place(top + left, dx: {x}mm, dy: {}mm, image(\"bild.png\", width: {}mm, height: {}mm, fit: \"cover\"))\n", y - r, fw + r, fh + 2.0 * r),
     }
 }
-/// Durchsicht entfernen und auf Wunsch abdunkeln.
+/// Remove transparency and darken if desired.
 fn flach(i: &image::DynamicImage, schatten: &str) -> Result<Vec<u8>> {
     let rgba = i.to_rgba8();
     let h = rgba.height() as f64;
@@ -258,7 +258,7 @@ pub fn cover(c: &Cover, l: &Layout, pages: u32, image: Option<Vec<u8>>, x3: bool
     let mut rep = Report::default();
     let hc = l.binding == "hardcover";
     let sp = spine(l, pages).unwrap_or(pages as f64 * 0.0572);
-    // Hardcover: Decke größer als der Block, dazu Einschlag
+    // Hardcover: ceiling larger than the block, with impact
     let pr = printer(l);
     let (bw, bh, wrap) = if hc { (pr.decke.breiter, pr.decke.hoeher, pr.decke.einschlag) } else { (0.0, 0.0, ru.bleed) };
     let (fw, fh) = (l.width + bw, l.height + bh);
@@ -290,7 +290,7 @@ pub fn cover(c: &Cover, l: &Layout, pages: u32, image: Option<Vec<u8>>, x3: bool
             _ => { let x = if c.image_wrap { 0.0 } else { fx }; format!("#place(top + left, dx: {x}mm, dy: 0mm, image(\"bild.png\", width: {iw}mm, height: {h}mm, fit: \"cover\"))\n") }
         });
     }
-    // Vorderseite
+    // Front
     let safe = 12.0;
     let fx = wrap + fw + sp;
     if let Some(e) = ent {
@@ -302,7 +302,7 @@ pub fn cover(c: &Cover, l: &Layout, pages: u32, image: Option<Vec<u8>>, x3: bool
     } else {
         s.push_str(&schlicht(c, l, fx, wrap, fw, fh));
     }
-    // Rücken: erst ab ausreichender Breite
+    // Back: only from sufficient width
     let min_pages = pr.ruecktext_ab;
     if pages >= min_pages && sp >= 5.0 {
         let t = if c.spine_text.is_empty() { format!("{}   ·   {}", c.author, c.title) } else { c.spine_text.clone() };
@@ -314,7 +314,7 @@ pub fn cover(c: &Cover, l: &Layout, pages: u32, image: Option<Vec<u8>>, x3: bool
     } else {
         rep.checks.push(("warnung".into(), format!("Kein Rückentext: {pages} Seiten ergeben nur {sp:.1} mm Rücken (Text ab {min_pages} Seiten).")));
     }
-    // Rückseite
+    // Back
     if ent.is_some_and(|e| e.ganz && e.hinten.is_none() && !e.motiv.is_empty()) && !c.blurb.is_empty() {
         s.push_str(&format!("#place(top + left, dx: {}mm, dy: {}mm, rect(width: {}mm, height: {}mm, fill: {}))\n", wrap + safe - 2.0, wrap + safe, fw - 2.0 * safe + 4.0, fh - 2.0 * safe - 34.0, col(grund)));
     }

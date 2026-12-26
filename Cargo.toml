@@ -34,7 +34,7 @@ debug = 1
 [profile.dev.package."*"]
 opt-level = 2
 debug = false
-# Typst prüft im Testmodus strenger und bricht ab, wo es sonst neu rechnet
+# In test mode Typst aborts on conditions that normally trigger recalculation.
 [profile.dev.package.typst-layout]
 debug-assertions = false
 opt-level = 2
@@ -43,7 +43,7 @@ opt-level = 3
 lto = "thin"
 strip = true
 codegen-units = 4
-# Schneller Bau für Tests
+# Faster test builds
 [profile.probe]
 inherits = "release"
 lto = false

@@ -5,13 +5,13 @@ import { t } from '../i18n';
 import { setPrefs, useStore } from '../store';
 import { IB } from './kit';
 
-/** Fest vergebene Kürzel des Editors, die sich nicht umlegen lassen. */
+/** Fixed abbreviations of the editor that cannot be killed. */
 export const KEYS: [string, string][] = [
   ['Strg+Eingabe', 'Neue Szene hinter der aktuellen'], ['Strg+K, Strg+P', 'Suche für alles: Szenen, Figuren, Befehle, Einstellungen'], ['Strg+B, I, U', 'Fett, kursiv, unterstrichen'], ['Strg+Umschalt+K', 'Kapitälchen'], ['Strg+Umschalt+H', 'Hervorheben'], ['Strg+Alt+1, 2, 3, 0', 'Überschriften, Absatz'],
   ['Strg+Umschalt+Leertaste', 'Geschütztes Leerzeichen'], ['Alt+Links, Alt+Rechts', 'Zurück und vor, wie im Browser'], ['Alt+Hoch, Alt+Runter', 'Beim Überarbeiten: vorige und nächste Stelle'], ['Tab', 'Drehbuch: nächste Absatzart'], ['***', 'Szenentrenner (am Zeilenanfang)'], ['Esc', 'Schließen, ablenkungsfreien Modus verlassen'],
 ];
 const TAKEN = ['Strg+B', 'Strg+I', 'Strg+U', 'Strg+Z', 'Strg+Y', 'Strg+C', 'Strg+V', 'Strg+X', 'Strg+A', 'Strg+K', 'Strg+P', 'Strg+Eingabe', 'Strg+Umschalt+K', 'Strg+Umschalt+H', 'Strg+Umschalt+X', 'Strg+Umschalt+Z'];
-/** Alle Kürzel auf einen Blick, jedes Kommando mit eigenem Kürzel belegbar. */
+/** All abbreviations at a glance, each command can be certified with its own abbreviation. */
 export function Keys() {
   useStore((s) => s.prefs.kuerzel);
   const own = ownKeys();
@@ -27,7 +27,7 @@ export function Keys() {
       if (e.key === 'Escape') return setOn(null);
       const c = chord(e);
       if (!c) return;
-      // Ohne Strg oder Alt würde das Kürzel beim Schreiben auslösen
+      // Without Ctrl or Alt, the abbreviation would trigger when writing
       if (!/^F\d+$/.test(c.split('+').at(-1)!) && !/^(Strg|Alt)\+/.test(c)) return setBad(t('Nimm Strg oder Alt dazu, sonst löst es beim Schreiben aus.'));
       if (TAKEN.includes(c)) return setBad(t('{0} gehört fest zum Schreiben.', keyLabel(c)));
       const other = all.find((x) => x.id !== on && (own[x.id] ?? x.keys) === c);

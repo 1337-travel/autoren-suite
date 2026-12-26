@@ -1,5 +1,5 @@
-//! Abgleich über einen beliebigen gemeinsamen Ordner (Nextcloud, Dropbox, USB …), Ende-zu-Ende verschlüsselt.
-//! Jede Datei hat genau ein schreibendes Gerät, deshalb entstehen keine Konfliktkopien.
+//! Sync over any common folder (Nextcloud, Dropbox, USB ...), end-to-end encrypted.
+//! Each file has exactly one writing device, so there are no conflict copies.
 use crate::remote::Remote;
 use crate::{write_file, App, A};
 use anyhow::{anyhow, bail, Context, Result};
@@ -17,7 +17,7 @@ pub(crate) fn rnd<const N: usize>() -> Result<[u8; N]> {
 }
 fn derive(pass: &str, salt: &[u8]) -> Result<[u8; 32]> {
     let mut k = [0u8; 32];
-    // 64 MiB, 3 Durchläufe
+    // 64 MiB, 3 runs
     let p = argon2::Params::new(65536, 3, 1, Some(32)).map_err(|e| anyhow!("{e}"))?;
     Argon2::new(argon2::Algorithm::Argon2id, argon2::Version::V0x13, p).hash_password_into(pass.as_bytes(), salt, &mut k).map_err(|e| anyhow!("{e}"))?;
     Ok(k)
@@ -33,7 +33,7 @@ fn open(k: &[u8; 32], name: &str, d: &[u8]) -> Result<Vec<u8>> {
     }
     XChaCha20Poly1305::new(k.into()).decrypt(XNonce::from_slice(&d[..24]), Payload { msg: &d[24..], aad: name.as_bytes() }).map_err(|_| anyhow!("Passwort falsch oder Datei beschädigt"))
 }
-/// Dateinamen verraten nichts über den Inhalt.
+/// File names do not reveal the content.
 fn blind(k: &[u8; 32], s: &str) -> String {
     hex::encode(&Sha256::digest([&k[..], b"name", s.as_bytes()].concat())[..16])
 }
@@ -42,18 +42,18 @@ fn h(d: &[u8]) -> String {
 }
 
 const ABC: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-/// Wiederherstellungscode: 160 Bit in 8 Vierergruppen, ohne verwechselbare Zeichen.
+/// Recovery code: 160 bits in 8 groups of four, without confused characters.
 fn new_code() -> Result<String> {
     let r: [u8; 32] = rnd()?;
     let c: Vec<char> = r.iter().map(|b| ABC[(*b & 31) as usize] as char).collect();
     Ok(c.chunks(4).map(|x| x.iter().collect::<String>()).collect::<Vec<_>>().join(" "))
 }
-/// Code unabhängig von Leerzeichen und Kleinschreibung vergleichen; Passwörter bleiben, wie sie sind.
+/// Compare code independently of spaces and lowercase; passwords remain as they are.
 fn as_code(s: &str) -> Option<String> {
     let c: String = s.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_uppercase();
     (c.len() == 32 && c.bytes().all(|b| ABC.contains(&b))).then_some(c)
 }
-/// Der Projektschlüssel ist zufällig. Passwort und Code verpacken ihn nur, deshalb kostet ein neues Passwort nichts.
+/// The project key is random. Password and code only pack it, so a new password costs nothing.
 fn wrap(secret: &str, k: &[u8; 32]) -> Result<Value> {
     let salt: [u8; 16] = rnd()?;
     Ok(json!({"salt": hex::encode(salt), "key": hex::encode(seal(&derive(secret, &salt)?, "schluessel", k)?)}))
@@ -65,7 +65,7 @@ fn unwrap(secret: &str, v: &Value) -> Result<[u8; 32]> {
 fn head(dir: &Path) -> Result<Value> {
     serde_json::from_slice(&std::fs::read(dir.join("abgleich.json")).map_err(|_| anyhow!("Der Abgleich-Ordner ist gerade nicht da: {}", dir.display()))?).context("Abgleich-Ordner ist beschädigt")
 }
-/// Mit Passwort, Wiederherstellungscode oder Einladung aufschließen. Eine Einladung bringt Name und Rolle mit.
+/// Open with password, restore code or invitation. An invitation brings name and role.
 fn unlock(dir: &Path, secret: &str) -> Result<([u8; 32], Option<Value>)> {
     let v = head(dir)?;
     if let Ok(k) = unwrap(secret, &v["passwort"]) {
@@ -84,7 +84,7 @@ fn unlock(dir: &Path, secret: &str) -> Result<([u8; 32], Option<Value>)> {
     }
     bail!("Passwort oder Wiederherstellungscode passt nicht zu diesem Abgleich-Ordner.")
 }
-/// Fingerabdruck des Schlüssels: verrät nichts, zeigt aber, ob dieses Gerät noch dazugehört.
+/// Fingerprint of the key: reveals nothing, but shows whether this device is part of it.
 fn print_of(k: &[u8; 32]) -> String {
     hex::encode(&Sha256::digest([b"kennung".as_slice(), k].concat())[..8])
 }
@@ -101,7 +101,7 @@ fn found(dir: &Path, pass: &str) -> Result<([u8; 32], String)> {
     Ok((k, code))
 }
 
-/// Eigene Stände schreiben, fremde einlesen.
+/// Write your own stalls, read in strangers.
 fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value> {
     if head(dir)?["kennung"].as_str().is_some_and(|f| f != print_of(k)) {
         bail!("Dieses Gerät wurde vom Abgleich abgemeldet. Bitte neu verbinden.");
@@ -120,8 +120,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
     let mut seen: Value = p.meta("sync_seen").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
     let (mut sent, mut got) = (0, 0);
     let mut bad = vec![];
-    // ---- Verzeichnis je Gerät: Zähler und Prüfsummen, mit dem Projektschlüssel versiegelt ----
-    // Ein Server kann damit nicht unbemerkt einen alten Stand unterschieben. Verloren ginge dabei nichts, es fehlte nur Neues.
+    // ---- Directory per device: counters and checksums sealed with the project key ---- A server can't unnoticed move an old stand. Nothing would be lost, nothing was missing.
     let head_name = |d: &str| format!("{}.{d}.bin", blind(k, "~"));
     let my_n = seen["~n"].as_u64().unwrap_or(0);
     let mut stale = vec![];
@@ -136,7 +135,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
         if n < last {
             stale.push(d.clone());
             if d == dev {
-                // Eigene Dateien wurden zurückgesetzt: alles neu schreiben
+                // Your own files have been reset: rewrite everything
                 if let Some(o) = seen.as_object_mut() {
                     o.retain(|f, _| !f.ends_with(&format!(".{dev}.bin")));
                 }
@@ -146,7 +145,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
         }
         lists.insert(d, v);
     }
-    // ---- Wer ist gerade dabei? ----
+    // ---- Who's with you right now? ----
     let near = format!("{}.", blind(k, "!"));
     let now = suite_core::project::now();
     let mut present = vec![];
@@ -156,7 +155,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
             continue;
         }
         if let Some(v) = std::fs::read(e.path()).ok().and_then(|b| open(k, &name, &b).ok()).and_then(|b| serde_json::from_slice::<Value>(&b).ok()) {
-            // Uhren gehen verschieden, deshalb großzügig
+            // Watches go different, so generous
             if (now - v["ts"].as_i64().unwrap_or(0)).abs() < 180_000 {
                 present.push(v);
             }
@@ -172,7 +171,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
             seen["!"] = v;
         }
     }
-    // ---- Einlesen ----
+    // ---- Read in ----
     let mut structure: Vec<Vec<u8>> = vec![];
     let mut scenes: Vec<(String, Vec<u8>)> = vec![];
     let mut marks: Vec<(String, String)> = vec![];
@@ -187,7 +186,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
             continue;
         }
         let raw = std::fs::read(e.path());
-        // Passt die Datei nicht zum Verzeichnis ihres Geräts, ist sie noch unterwegs oder veraltet
+        // If the file does not fit to the directory of your device, it is still on the move or outdated
         if let (Ok(b), Some(v)) = (&raw, name.trim_end_matches(".bin").rsplit('.').next().and_then(|d| lists.get(d))) {
             if v["f"][&name].as_str().is_some_and(|x| x != h(b)) {
                 bad.push(name);
@@ -197,7 +196,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
         let d = match raw.map_err(anyhow::Error::from).and_then(|d| open(k, &name, &d)) {
             Ok(d) => d,
             Err(_) => {
-                // vermutlich noch nicht fertig übertragen: beim nächsten Mal
+                // probably not yet completed: next time
                 bad.push(name);
                 continue;
             }
@@ -229,7 +228,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
             seen[n] = json!(s);
         }
     }
-    // ---- Medien ----
+    // ---- Media
     let mine = p.media_list()?;
     for (sha, name, mime, _) in &mine {
         let f = dir.join("m").join(format!("{}.bin", blind(k, sha)));
@@ -262,7 +261,7 @@ fn run(p: &mut Project, dir: &Path, k: &[u8; 32], here: &Value) -> Result<Value>
             }
         }
     }
-    // ---- Schreiben ----
+    // ---- Letter ----
     let mut put = |p: &mut Project, id: &str, mark: &[u8], body: &mut dyn FnMut(&mut Project) -> Result<Vec<u8>>| -> Result<()> {
         let name = format!("{}.{dev}.bin", blind(k, id));
         let mk = h(mark);
@@ -335,7 +334,7 @@ impl App {
                 r["dir"] = json!(dir.to_string_lossy());
                 Ok(r)
             }
-            // Neues Passwort; der Projektschlüssel bleibt, alle Geräte bleiben verbunden
+            // New password; the project key remains, all devices remain connected
             "password" => {
                 let pass = a.s("pass")?;
                 if pass.chars().count() < 10 {
@@ -357,7 +356,7 @@ impl App {
                 }
                 Ok(json!({"code": code}))
             }
-            // Zweites Gerät: Projekt aus dem Abgleich-Ordner anlegen
+            // Second device: Create project from the reconciliation folder
             "join" => {
                 let link = a.so("link").filter(|s| !s.trim().is_empty());
                 let net = link.map(|l| Remote::from_code(l, &self.cfg)).transpose()?;
@@ -376,7 +375,7 @@ impl App {
                 let to = crate::free_dir(Path::new(a.s("parent")?), a.so("title").unwrap_or("Projekt"));
                 let mut p = Project::create_blank(&to)?;
                 p.set_meta("project_id", &id)?;
-                // Rolle und Name gelten nur auf diesem Gerät und werden nicht abgeglichen
+                // Role and name apply only on this device and are not compared
                 if let Some(g) = &guest {
                     p.set_meta("rolle", g["role"].as_str().unwrap_or("kommentar"))?;
                     p.set_meta("person", g["name"].as_str().unwrap_or(""))?;
@@ -389,7 +388,7 @@ impl App {
                 self.open_set(p)
             }
             "run" => {
-                // Netz außerhalb der Sperre, damit das Schreiben nie darauf wartet
+                // Net outside the lock so that writing never waits for it
                 let id = self.with(|p| Ok(p.meta("project_id").unwrap_or_default()))?;
                 let net = self.remote(&id)?;
                 if let Some(n) = &net {
@@ -413,7 +412,7 @@ impl App {
                 let id = self.with(|p| Ok(p.meta("project_id").unwrap_or_default()))?;
                 Ok(json!({"on": self.sync_key(&id).is_some(), "link": self.prefs()["sync"][&id]["link"], "dir": self.sync_key(&id).map(|k| k.0.to_string_lossy().into_owned())}))
             }
-            // Jemanden einladen: eigener Zugangscode, damit niemand das Passwort der Autorin braucht
+            // Invite someone: own access code so no one needs the author's password
             "invite" => {
                 let (name, role) = (a.s("name")?.trim().to_string(), a.s("role")?.to_string());
                 if name.is_empty() || !["coautor", "lektorat", "kommentar"].contains(&role.as_str()) {
@@ -457,7 +456,7 @@ impl App {
                 }
                 Ok(json!(v["einladungen"].as_array().into_iter().flatten().filter_map(who).collect::<Vec<_>>()))
             }
-            // Neuer Schlüssel für alles Künftige: andere Geräte müssen neu verbunden werden
+            // New key for everything to come: other devices have to be reconnected
             "renew" => {
                 let pass = a.s("pass")?.to_string();
                 self.sync("run", a)?;
@@ -469,7 +468,7 @@ impl App {
                 let net = self.remote(&id)?;
                 self.sync("off", a)?;
                 let made = match &net {
-                    // Auf dem Server ein neuer Raum, der alte wird gelöscht
+                    // On the server a new room, the old one will be deleted
                     Some(n) => self.sync("setup", &A(&json!({"server": n.base(), "invite": a.so("invite").unwrap_or(""), "pass": pass}))),
                     None => {
                         let gone = dir.with_file_name(format!("{} alt {}", dir.file_name().and_then(|n| n.to_str()).unwrap_or("Abgleich"), chrono::Local::now().format("%Y-%m-%d %H-%M-%S")));
@@ -491,7 +490,7 @@ impl App {
                         Ok(v)
                     }
                     Err(e) => {
-                        // Misslungen: alter Zustand gilt weiter
+                        // Missings: old condition continues
                         self.save_key(&id, &dir, &old, net.as_ref().map(|n| n.code()).as_deref())?;
                         Err(e)
                     }

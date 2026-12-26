@@ -1,4 +1,4 @@
-//! EPUB 3 mit EPUB Accessibility 1.1 und WCAG 2.1 AA als Ziel (BFSG).
+//! EPUB 3 with EPUB Accessibility 1.1 and WCAG 2.1 AA as its goal (BFSG).
 pub mod themes;
 use sha2::{Digest, Sha256};
 use anyhow::{bail, Result};
@@ -13,9 +13,9 @@ use suite_core::Node;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Opts {
-    /// generisch, kindle, apple, kobo, tolino
+    /// generic, childle, apple, kobo, tolino
     pub store: String,
-    /// klassik, modern, schlicht
+    /// classic, modern, simple
     pub theme: String,
     pub cover: String,
     pub cover_alt: String,
@@ -23,15 +23,15 @@ pub struct Opts {
     pub chapter_number: String,
     pub drop_cap: bool,
     pub toc_page: bool,
-    /// Seitenzahlen der Druckausgabe je Einheit
+    /// Number of pages per unit of print
     pub page_list: BTreeMap<String, u32>,
     pub print_isbn: String,
     pub isbn: String,
     pub identifier: String,
-    /// Schmuckbild am Kapitelanfang (Medien-Kennung oder „karte“) und zwischen Szenen
+    /// Jewelry image at the beginning of the chapter (media identifier or "map") and between scenes
     pub chapter_image: String,
     pub sep_image: String,
-    /// Bilderbuch mit festen Seiten: Breite und Höhe in Bildpunkten, 0 = fließender Text
+    /// Picture book with fixed pages: width and height in pixels, 0 = flowing text
     pub fixed: (u32, u32),
     #[serde(skip)]
     pub fonts: Vec<(String, String, bool, Vec<u8>)>,
@@ -93,10 +93,10 @@ fn file(i: usize) -> String {
     format!("t{i:03}.xhtml")
 }
 
-/// Ältere Lesegeräte brechen bei Kapiteldateien über 300 KB ab, viele werden schon darunter zäh.
+/// Older readers break down over 300 KB in chapter files, many of them become tough.
 const FILE_SOFT: usize = 170_000;
 const FILE_HARD: usize = 235_000;
-/// Grenzen der Händler: Name, Dateigröße in MB, Bildpunkte je Bild in Millionen, Mindestmaße des Umschlags (Höhe, Breite). Stand Dezember 2026.
+/// Dealer limits: name, file size in MB, pixels per image in millions, minimum envelope dimensions (height, width). As of December 2026.
 fn shop(store: &str) -> Option<(&'static str, u64, f64, (u32, u32))> {
     Some(match store {
         "kindle" => ("Amazon KDP", 650, 0.0, (1000, 625)),
@@ -107,7 +107,7 @@ fn shop(store: &str) -> Option<(&'static str, u64, f64, (u32, u32))> {
         _ => return None,
     })
 }
-/// Größe, Bilder und Umschlag gegen die Vorgaben der Händler halten.
+/// Keep size, pictures and envelope against the specifications of dealers.
 fn shop_check(b: &Book, o: &Opts, size: usize, used: &[&String], r: &mut Report) {
     let Some((name, max, mp, (ch, cw))) = shop(&o.store) else { return };
     let mb = size as f64 / 1e6;
@@ -133,13 +133,13 @@ fn shop_check(b: &Book, o: &Opts, size: usize, used: &[&String], r: &mut Report)
         r.add("warnung", format!("Bilder mit mehr als {mp} Millionen Bildpunkten: {big}. {name} kann das E-Book deshalb ablehnen."));
     }
     if matches!(o.store.as_str(), "kindle" | "generisch") {
-        // Amazon rundet auf ganze KB auf und zieht mindestens einen Cent ab
+        // Amazon rounds up all KB and pulls off at least one cent
         let fee = ((size as f64 / 1024.0).ceil() / 1024.0 * 0.12 * 100.0).round().max(1.0) / 100.0;
         r.add(if fee > 0.6 { "warnung" } else { "ok" }, format!("Amazon zieht bei 70 % Tantieme rund {} € Übertragungskosten je Verkauf ab (0,12 € je MB).", format!("{fee:.2}").replace('.', ",")));
     }
 }
 
-/// Kauflinks: `{shop}` oder shop-spezifische Adressen je Händler.
+/// Use the {shop} placeholder or a separate purchase URL per retailer.
 pub fn store_link(href: &str, store: &str, sources: &Value) -> Option<String> {
     if let Some(id) = href.strip_prefix("buch:") {
         let l = sources.get(id)?.get("links")?;
@@ -352,7 +352,7 @@ impl G<'_> {
             _ => self.blocks(&n.content, first),
         }
     }
-    /// Schmuckbild ohne Aussage, für Vorleseprogramme unsichtbar
+    /// Jewelry without statement, invisible to reading programmes
     fn ornament(&self, sha: &str, class: &str) -> Option<String> {
         let (m, _) = self.b.media.get(sha)?;
         Some(format!("<div class=\"{class}\"><img src=\"bilder/{sha}.{}\" alt=\"\" role=\"presentation\"/></div>\n", ext(m)))
@@ -368,7 +368,7 @@ impl G<'_> {
         }
     }
 }
-/// Aus der Projektkennung immer dieselbe gültige UUID (Version 8).
+/// From the project identifier always the same valid UUID (version 8).
 fn uuid_of(s: &str) -> String {
     if s.len() == 36 && s.bytes().enumerate().all(|(i, c)| if [8, 13, 18, 23].contains(&i) { c == b'-' } else { c.is_ascii_hexdigit() }) {
         return s.to_lowercase();
@@ -452,7 +452,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
         Ok(c) => g.cites = c,
         Err(x) => g.r.add("fehler", format!("Belege können nicht gesetzt werden: {x}")),
     }
-    // Einheiten auf Dateien verteilen: jede Nicht-Szene beginnt eine Datei
+    // Distribute units to files: each non-scene starts a file
     let mut files: Vec<Vec<usize>> = vec![];
     for (i, u) in b.units.iter().enumerate() {
         if u.kind != "scene" || files.is_empty() {
@@ -469,7 +469,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
             if role.is_empty() { String::new() } else { format!(" role=\"{role}\"") }
         )
     };
-    let mut docs: Vec<(String, String, String)> = vec![]; // Datei, Titel, Inhalt
+    let mut docs: Vec<(String, String, String)> = vec![]; // File, Title, Content
     let mut toc: Vec<(usize, String, String)> = vec![];
     let mut pages: Vec<(u32, String)> = vec![];
     if !o.cover.is_empty() && b.media.contains_key(&o.cover) {
@@ -488,7 +488,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
     let isbn = if o.isbn.is_empty() { String::new() } else { format!("<p>ISBN {}</p>\n", e(&o.isbn)) };
     docs.push(("impressum.xhtml".into(), if de { "Impressum".into() } else { "Copyright".into() }, page(if de { "Impressum" } else { "Copyright" }, "copyright-page", "", &format!("<div class=\"impressum\">{}{isbn}</div>\n", cr.split("\n\n").map(|p| format!("<p>{}</p>\n", e(p).replace('\n', "<br/>"))).collect::<String>()))));
     let fixed = o.fixed.0 > 0 && o.fixed.1 > 0;
-    // Bilderbuch: ganze Seiten ersetzen Umschlag, Titel und Impressum als fließenden Text
+    // Picture book: whole pages replace cover, title and imprint as flowing text
     let mut spreads: BTreeMap<String, &str> = BTreeMap::new();
     if fixed {
         docs.clear();
@@ -600,7 +600,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
             toc.push((if parts && head.kind != "part" { 1 } else { 0 }, title.clone(), name.clone()));
         }
         let mut prev = false;
-        // Lange Kapitel auf mehrere Dateien verteilen, am liebsten zwischen zwei Szenen
+        // Spread long chapters over multiple files, preferably between two scenes
         let mut done: Vec<(String, Vec<(usize, String)>)> = vec![];
         for ui in f {
             let u = &b.units[*ui];
@@ -618,7 +618,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
                 }
                 body.push_str(&format!("<span id=\"u-{}\"></span>\n", e(&u.id)));
             }
-            // Zwischentitel folgen lückenlos auf h1
+            // Intertitles follow completely on h1
             let mut min = 9;
             u.node.walk(&mut |n| if n.kind == "heading" { min = min.min(n.attr_i("level", 2)) });
             g.base = 2 - min.min(6) + 0;
@@ -637,7 +637,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
             }
         }
         done.push((body, std::mem::take(&mut g.notes)));
-        // Leere span-Blöcke dürfen nicht direkt im section stehen bleiben
+        // Empty span blocks must not stop directly in the section
         let (ty, role) = match head.kind.as_str() {
             "part" => ("part", "doc-part"),
             "front" => ("preface", "doc-preface"),
@@ -663,7 +663,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
             docs.push((n, title.clone(), page(&title, ty, if i == 0 { role } else { "" }, &body)));
         }
     }
-    // Verweise auf Stellen, die in eine Folgedatei gerutscht sind
+    // References to places that have slipped into a subsequent file
     if !moved.is_empty() {
         let fix = |s: &str| -> String {
             let mut o = String::with_capacity(s.len());
@@ -746,7 +746,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
     for (i, (d, t, f)) in toc.iter().enumerate() {
         let next = toc.get(i + 1).map(|x| x.0).unwrap_or(0);
         if *d == 1 && !open {
-            // Kapitel vor dem ersten Teil
+            // Chapter before the first part
             nav.push_str(&format!("<li><a href=\"{f}\">{}</a></li>\n", e(t)));
             continue;
         }
@@ -781,7 +781,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
     }
     navdoc.push_str("</body>\n</html>\n");
 
-    // Paketdatei
+    // Package File
     let id = if !o.isbn.is_empty() { format!("urn:isbn:{}", o.isbn.replace(['-', ' '], "")) } else if !o.identifier.is_empty() { format!("urn:uuid:{}", uuid_of(o.identifier.trim_start_matches("urn:uuid:"))) } else { bail!("Dem Buch fehlt eine Kennung.") };
     let mut used: Vec<&String> = b.media.keys().collect();
     used.retain(|k| **k == o.cover || docs.iter().any(|d| d.2.contains(k.as_str())));
@@ -822,7 +822,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
     if fixed {
         let (w, h) = o.fixed;
         meta.push_str("<meta property=\"rendition:layout\">pre-paginated</meta>\n<meta property=\"rendition:orientation\">auto</meta>\n<meta property=\"rendition:spread\">landscape</meta>\n");
-        // Diese Angaben liest Amazon
+        // Amazon reads this information
         meta.push_str(&format!("<meta name=\"fixed-layout\" content=\"true\"/>\n<meta name=\"original-resolution\" content=\"{w}x{h}\"/>\n<meta name=\"book-type\" content=\"children\"/>\n"));
     }
     for m in if has_img { vec!["textual", "visual"] } else { vec!["textual"] } {
@@ -833,7 +833,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
         meta.push_str(&format!("<meta property=\"schema:accessibilityFeature\">{f}</meta>\n"));
     }
     meta.push_str(&format!("<meta property=\"schema:accessibilityHazard\">none</meta>\n<meta property=\"schema:accessibilitySummary\">{}</meta>\n", e(summary)));
-    // Eine automatische Prüfung darf niemanden als Zertifizierer eintragen.
+    // An automatic test shall not enter anyone as a certifier.
     let mut man = String::from("<item id=\"nav\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\" properties=\"nav\"/>\n<item id=\"css\" href=\"stil.css\" media-type=\"text/css\"/>\n<item id=\"ncx\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/>\n");
     let mut spine = String::new();
     for (i, d) in docs.iter().enumerate() {
@@ -907,7 +907,7 @@ pub fn build(b: &Book, o: &Opts) -> Result<(Vec<u8>, Report)> {
     Ok((out, r))
 }
 
-/// Schnellprüfung: ZIP-Aufbau, Wohlgeformtheit, tote Verweise, doppelte Kennungen, Überschriftenfolge.
+/// Quick check: ZIP structure, well-formedness, dead references, double identifiers, title sequence.
 pub fn check(epub: &[u8], r: &mut Report) -> Result<()> {
     let mut z = zip::ZipArchive::new(std::io::Cursor::new(epub))?;
     {

@@ -1,4 +1,4 @@
-//! DOCX schreiben: Szenen-Anker, Manifest, Änderungen, Kommentare, Fuß- und Endnoten.
+//! DOCX Write: Scene anchor, manifesto, changes, comments, foot and end notes.
 use crate::xml::esc;
 use anyhow::Result;
 use serde_json::{json, Value};
@@ -11,16 +11,16 @@ use suite_core::{Mark, Node};
 
 #[derive(Debug, Clone)]
 pub struct Opts {
-    /// lektorat, normseite, shunn_modern, shunn_classic
+    /// lectrat, norm page, shunn_modern, shunn_classic
     pub layout: String,
-    /// Änderungsverfolgung in Word sofort einschalten
+    /// Enable change tracking in Word immediately
     pub track: bool,
-    /// Anker und Manifest für den Rückweg
+    /// Anchor and manifesto for the return journey
     pub anchors: bool,
     pub export_id: String,
     pub scene_sep: String,
     pub chapter_titles: bool,
-    /// Belege als aktive Zotero-Felder (nur ohne Rückweg)
+    /// Evidence as active Zotero fields (only without return)
     pub zotero: bool,
 }
 impl Default for Opts {
@@ -53,7 +53,7 @@ struct W<'a> {
 const NS: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14 w15""#;
 const HEAD: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n";
 
-/// Word kennt nur ganze Sekunden.
+/// Word only knows seconds.
 pub fn norm_date(d: &str) -> String {
     let b = d.trim_end_matches('Z').split('.').next().unwrap_or("");
     if b.len() >= 19 && b.is_ascii() { format!("{}Z", &b[..19]) } else { "2000-01-01T00:00:00Z".into() }
@@ -91,7 +91,7 @@ impl<'a> W<'a> {
     fn rpr(&mut self, marks: &[Mark], extra: &str) -> String {
         let mut s = String::from(extra);
         let has = |k: &str| marks.iter().any(|m| m.kind == k);
-        // Reihenfolge nach Schema: rStyle, rFonts, b, i, caps, smallCaps, strike, color, sz, highlight, u, vertAlign, lang
+        // Order by scheme: rStyle, rFonts, b, i, caps, smallCaps, strike, color, sz, highlight, u, vertAlign, long
         if has("link") {
             s.push_str("<w:rStyle w:val=\"Hyperlink\"/>");
         }
@@ -178,7 +178,7 @@ impl<'a> W<'a> {
         let mut open: Vec<String> = vec![];
         for n in v {
             let cs: Vec<String> = n.marks.iter().filter(|m| self.opt.layout == "lektorat" && m.kind == "comment").map(|m| m.attr("id").to_string()).filter(|i| self.book.comments.contains_key(i)).collect();
-            // Kommentarbereiche schließen und öffnen
+            // Close and open comment areas
             let close: Vec<String> = open.iter().filter(|o| !cs.contains(o)).cloned().collect();
             for c in close {
                 s.push_str(&self.comment_end(&c));
@@ -215,7 +215,7 @@ impl<'a> W<'a> {
                     ));
                     format!("<w:r><w:rPr><w:rStyle w:val=\"{st}\"/></w:rPr><w:{tag}Reference w:id=\"{i}\"/></w:r>")
                 }
-                // Ohne Rückweg: Beleg im gewählten Stil, bei Fußnotenstilen als Fußnote
+                // No way back: example in chosen style, footnote style as footnote
                 "citation" if !self.opt.anchors => match self.cites.take(n) {
                     Some(t) => {
                         self.cited = true;
@@ -234,7 +234,7 @@ impl<'a> W<'a> {
                     None => format!("<w:r><w:t xml:space=\"preserve\">{}</w:t></w:r>", esc(&cite_text(n, self.book))),
                 },
                 "citation" | "xref" => {
-                    // Als geschützter, verankerter Text. Aktive Zotero-Felder machen Word mit Änderungsverfolgung instabil.
+                    // As a protected, anchored text. Active Zotero fields make Word unstable with change tracking.
                     let i = self.id();
                     let t = if n.kind == "xref" { n.attr("text").to_string() } else { self.cites.take(n).filter(|_| !self.cites.note).map(|t| t.iter().filter_map(|x| x.text.clone()).collect()).unwrap_or_else(|| cite_text(n, self.book)) };
                     format!(
@@ -394,7 +394,7 @@ impl<'a> W<'a> {
             }
             "message" => {
                 let p = self.ppr(n, if n.attr("side") == "r" { "NachrichtRechts" } else { "NachrichtLinks" }, extra);
-                // Der Name steht als eigener Lauf davor und kommt beim Einlesen zurück ins Feld
+                // The name stands as its own run and comes back to the field when reading in
                 let name = if n.attr("name").is_empty() { String::new() } else { format!("<w:r><w:rPr><w:rStyle w:val=\"NachrichtName\"/></w:rPr><w:t xml:space=\"preserve\">{}</w:t></w:r><w:r><w:rPr><w:rStyle w:val=\"NachrichtName\"/></w:rPr><w:br/></w:r>", esc(n.attr("name"))) };
                 let i = self.inline(&n.content);
                 self.out.push_str(&format!("<w:p>{p}{name}{i}</w:p>"));
@@ -496,7 +496,7 @@ impl<'a> W<'a> {
 fn field_open(code: &str) -> String {
     format!("<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r><w:r><w:instrText xml:space=\"preserve\"> {} </w:instrText></w:r><w:r><w:fldChar w:fldCharType=\"separate\"/></w:r>", esc(code))
 }
-/// Beleg als Feld, wie es das Zotero-Zusatzprogramm in Word anlegt. Die Angaben zur Quelle liegen im Feld selbst.
+/// Evidence as a field, as it creates the Zotero add-on program in Word. The information about the source lies in the field itself.
 fn zotero_field(n: &Node, t: &[Node], b: &Book, id: i64, shown: &str) -> String {
     let plain: String = t.iter().filter_map(|x| x.text.clone()).collect();
     let keys: Vec<&str> = n.attr("keys").split(',').map(|k| k.trim()).filter(|k| !k.is_empty()).collect();
@@ -642,7 +642,7 @@ pub fn write(book: &Book, opt: &Opts) -> Result<Vec<u8>> {
     let round = if words < 1000 { words.div_ceil(100) * 100 } else { ((words + 500) / 1000) * 1000 };
     let hd = "<w:bookmarkStart w:id=\"900\" w:name=\"_sep_titel\"/>";
     let k = |s: &str| format!("<w:p><w:pPr><w:pStyle w:val=\"Kopf\"/></w:pPr>{hd}<w:r><w:t xml:space=\"preserve\">{}</w:t></w:r></w:p>", esc(s));
-    // Titelseite
+    // Title
     if shunn {
         let mut first = true;
         for l in std::iter::once(book.author.as_str()).chain(book.contact.lines()) {
@@ -707,7 +707,7 @@ pub fn write(book: &Book, opt: &Opts) -> Result<Vec<u8>> {
         first_unit = false;
     }
 
-    // Literaturverzeichnis. In der Fassung mit Rückweg bleibt es weg: Änderungen darin könnten nicht zurückkommen.
+    // Bibliography. In the version with way back, it remains gone: changes in it could not come back.
     if w.cited && !w.cites.entries.is_empty() {
         let t = if book.lang.starts_with("de") { "Literatur" } else { "Bibliography" };
         w.out.push_str(&format!("<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/><w:pageBreakBefore/></w:pPr><w:r><w:t>{t}</w:t></w:r></w:p>"));
@@ -722,7 +722,7 @@ pub fn write(book: &Book, opt: &Opts) -> Result<Vec<u8>> {
 
     let (pw, ph) = if shunn && !book.lang.starts_with("de") { (12240, 15840) } else { (11906, 16838) };
     let mar = match opt.layout.as_str() {
-        // 60 Anschläge × 7,2 pt = 432 pt = 8640 Twips; 30 Zeilen × 22,5 pt = 675 pt = 13500 Twips
+        // 60 stops × 7.2 pt = 432 pt = 8640 Twists; 30 lines × 22.5 pt = 675 pt = 13500 Twists
         "normseite" => format!("w:top=\"1701\" w:bottom=\"{}\" w:left=\"1500\" w:right=\"{}\"", 16838 - 1701 - 13500 - 20, 11906 - 1500 - 8640 - 20),
         _ => "w:top=\"1440\" w:bottom=\"1440\" w:left=\"1440\" w:right=\"1440\"".into(),
     };
@@ -737,7 +737,7 @@ pub fn write(book: &Book, opt: &Opts) -> Result<Vec<u8>> {
     let notes = |tag: &str, v: &[String]| {
         format!("{HEAD}<w:{tag}s {NS}><w:{tag} w:type=\"separator\" w:id=\"-1\"><w:p><w:r><w:separator/></w:r></w:p></w:{tag}><w:{tag} w:type=\"continuationSeparator\" w:id=\"0\"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:{tag}>{}</w:{tag}s>", v.concat())
     };
-    // Kommentare
+    // Comments
     let mut com = format!("{HEAD}<w:comments {NS}>");
     let mut comx = format!("{HEAD}<w15:commentsEx {NS}>");
     let list = w.comments.clone();
@@ -758,7 +758,7 @@ pub fn write(book: &Book, opt: &Opts) -> Result<Vec<u8>> {
     }
     com.push_str("</w:comments>");
     comx.push_str("</w15:commentsEx>");
-    // Listen
+    // Lists
     let mut num = format!("{HEAD}<w:numbering {NS}>");
     for (a, ord) in [(0, false), (1, true)] {
         num.push_str(&format!("<w:abstractNum w:abstractNumId=\"{a}\"><w:multiLevelType w:val=\"hybridMultilevel\"/>"));

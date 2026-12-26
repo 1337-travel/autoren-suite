@@ -1,4 +1,4 @@
-/** Projektarten und Plotmodelle. Prozentangaben sind übliche Richtwerte. */
+/** Project types and plot models. Percentages are standard benchmarks. */
 export type Beat = { t: string; at: number; d: string };
 export type Model = { id: string; name: string; group: string; beats: Beat[] };
 const b = (s: string): Beat[] => s.trim().split('\n').map((l) => { const [at, t, d] = l.split('|').map((x) => x.trim()); return { at: +at, t, d: d ?? '' }; });
@@ -225,7 +225,7 @@ export const MODELS: Model[] = [
 type T = { kind: string; title: string; extra?: any; children?: T[] };
 const sc = (title: string, synopsis = '', text = ''): T => ({ kind: 'scene', title, extra: synopsis ? { synopsis } : {}, ...(text ? { text } : {}) });
 const ch = (title: string, children: T[], extra = {}): T => ({ kind: 'chapter', title, extra, children });
-/** Projektarten für den Startbildschirm. */
+/** Project types for the start screen. */
 export const KINDS: { id: string; name: string; hint: string; model?: string; hide?: string[]; make: () => T[] }[] = [
   { id: 'roman', name: 'Roman', hint: 'Kapitel und Szenen', model: 'dreiakter', make: () => [ch('Kapitel 1', [sc('Erste Szene')])] },
   { id: 'kurz', name: 'Erzählung', hint: 'Ein Text, wenige Szenen', hide: ['zeit', 'tafel'], model: 'kurzgeschichte', make: () => [ch('Erzählung', [sc('Anfang'), sc('Mitte'), sc('Schluss')], { hide_title: true, numbered: false })] },

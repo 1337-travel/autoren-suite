@@ -4,15 +4,15 @@ import { t } from '../i18n';
 import { create, guest, manuscript, reloadScenes, run, set, toast, useStore } from '../store';
 import { Sel } from '../ui/kit';
 
-/** Verwandtschaft als feste Art einer Beziehung. „eltern“: a ist Vater oder Mutter von b. */
+/** Relation as a fixed kind of relationship. "Parents: a is father or mother of b. */
 export const KIN: Record<string, string> = { '': 'Beziehung', eltern: 'Elternteil von', kind: 'Kind von', paar: 'Paar', geschwister: 'Geschwister' };
-/** Wie zwei zusammenhängen, in einem Wort: die eigene Beschriftung, sonst die Verwandtschaft. */
+/** Like two related, in one word: one's own inscription, or the kinship. */
 export const kinText = (r: any): string => r.label || (r.kin === 'eltern' || r.kin === 'kind' ? t('Eltern und Kind') : r.kin && KIN[r.kin] ? t(KIN[r.kin]) : '');
 type Rel = { a: string; b: string; kin?: string };
 const [W, H, GX, GY] = [164, 56, 26, 78];
 export type Tree = { at: Map<string, [number, number]>; pairs: [string, string][]; families: { parents: string[]; children: string[] }[]; w: number; h: number };
 
-/** Anordnung in Reihen: jede Generation eine Zeile, Paare nebeneinander, Kinder unter ihren Eltern. */
+/** Arrangement in rows: each generation one line, couples side by side, children under their parents. */
 export function family(rels: Rel[], only?: string): Tree {
   const kin = rels.filter((r) => ['eltern', 'paar', 'geschwister'].includes(r.kin ?? '') && r.a !== r.b);
   let ids = [...new Set(kin.flatMap((r) => [r.a, r.b]))];
@@ -24,7 +24,7 @@ export function family(rels: Rel[], only?: string): Tree {
   const has = new Set(ids);
   const use = kin.filter((r) => has.has(r.a) && has.has(r.b));
   const gen = new Map(ids.map((i) => [i, 0]));
-  // Widersprüche (jemand ist sein eigener Großvater) dürfen nicht endlos laufen
+  // Contradictions (someone is his own grandfather) may not run endlessly
   for (let k = 0, go = true; go && k <= ids.length + 1; k++) {
     go = false;
     for (const r of use) {
@@ -32,7 +32,7 @@ export function family(rels: Rel[], only?: string): Tree {
       if (r.kin === 'eltern') { if (y < x + 1) { gen.set(r.b, x + 1); go = true; } } else if (x !== y) { gen.set(r.a, Math.max(x, y)); gen.set(r.b, Math.max(x, y)); go = true; }
     }
   }
-  // Eltern rücken direkt über ihre Kinder
+  // Parents move directly over their children
   for (let k = 0; k < ids.length; k++) for (const i of ids) {
     const kids = use.filter((r) => r.kin === 'eltern' && r.a === i).map((r) => gen.get(r.b)!);
     const mates = use.filter((r) => r.kin !== 'eltern' && (r.a === i || r.b === i));
@@ -45,13 +45,13 @@ export function family(rels: Rel[], only?: string): Tree {
   const parents = (i: string) => use.filter((r) => r.kin === 'eltern' && r.b === i).map((r) => r.a).sort();
   const fam = new Map<string, { parents: string[]; children: string[] }>();
   for (const i of ids) { const p = parents(i); if (p.length) { const f = fam.get(p.join()) ?? { parents: p, children: [] }; f.children.push(i); fam.set(p.join(), f); } }
-  // Geschwister ohne eingetragene Eltern hängen an einer gemeinsamen Klammer
+  // Siblings without registered parents hang on to a common bracket
   for (const r of use) if (r.kin === 'geschwister' && !(parents(r.a).length && parents(r.b).length)) {
     const own = [...fam.values()].find((f) => f.children.includes(r.a) || f.children.includes(r.b));
     if (own) { for (const x of [r.a, r.b]) if (!own.children.includes(x)) own.children.push(x); } else fam.set(`g${r.a}`, { parents: [], children: [r.a, r.b] });
   }
   const families = [...fam.values()];
-  // Einheiten: Paare (auch mehrere Ehen) stehen nebeneinander
+  // Units: Couples (also several marriages) stand side by side
   const unit = new Map<string, string[]>();
   for (const i of ids) unit.set(i, [i]);
   for (const [a, b] of [...pairs, ...families.filter((f) => f.parents.length === 2).map((f) => f.parents as [string, string])]) {
@@ -67,7 +67,7 @@ export function family(rels: Rel[], only?: string): Tree {
   const mid = (i: string) => { const u = unit.get(i)!; return (x.get(u) ?? 0) - wide(u) / 2 + u.indexOf(i) * (W + GX) + W / 2; };
   const mean = (l: number[]) => l.reduce((a, b) => a + b, 0) / l.length;
   rows.forEach((r) => { let p = 0; r.forEach((u) => { x.set(u, p + wide(u) / 2); p += wide(u) + GX * 1.6; }); });
-  /** Zielplätze so wenig wie möglich verschieben, bis sich nichts überdeckt. */
+  /** Move target locations as little as possible until nothing overlaps. */
   const settle = (row: string[][], want: Map<string[], number>) => {
     const off: number[] = [];
     row.forEach((u, i) => { off.push(i ? off[i - 1] + (wide(row[i - 1]) + wide(u)) / 2 + GX * 1.6 : 0); });
@@ -88,12 +88,12 @@ export function family(rels: Rel[], only?: string): Tree {
         }
         want.set(u, l.length ? mean(l) : x.get(u)!);
       }
-      // Wessen Eltern weiter links stehen, der steht auch im Paar links
+      // Whose parents are left, he is also left in the pair
       if (down) for (const u of row) if (u.length === 2) {
         const up = u.map((i) => { const f = families.find((q) => q.children.includes(i) && q.parents.length); return f ? mean(f.parents.map(mid)) : null; });
         if (up[0] !== null && up[1] !== null && up[0] > up[1]) u.reverse();
       }
-      // Geschwister bleiben beisammen: Reihenfolge nach der Mitte ihrer Eltern
+      // Siblings stay together: Order by the middle of their parents
       if (down) {
         const home = new Map(row.map((u) => {
           const l = u.flatMap((i) => { const f = families.find((q) => q.children.includes(i)); return f ? [f.parents.length ? mean(f.parents.map(mid)) : mean(f.children.map(mid))] : []; });
@@ -109,7 +109,7 @@ export function family(rels: Rel[], only?: string): Tree {
   return { at, pairs, families, w: Math.max(0, ...[...at.values()].map((p) => p[0] + W)) + 24, h: Math.max(0, ...[...at.values()].map((p) => p[1] + H)) + 24 };
 }
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-/** Linien: Paar waagrecht, von der Mitte eine Sammellinie zu den Kindern. Senkrechte überbrücken fremde Waagrechte. */
+/** Lines: Couple horizontal, from the middle a collection line to the children. Vertically bridge foreign horizontal rights. */
 function lines(tr: Tree): { flat: string[]; up: [number, number, number][] } {
   const flat: string[] = [];
   const up: [number, number, number][] = [];
@@ -129,7 +129,7 @@ function lines(tr: Tree): { flat: string[]; up: [number, number, number][] } {
     const xs = [...f.children.map((x) => c(x)[0]), ...(f.parents.length ? [px] : [])];
     const [l, r] = [Math.min(...xs), Math.max(...xs)];
     if (r - l < 1) { up.push([px, py, c(f.children[0])[1]]); continue; }
-    // Sammellinien, die sich überdecken würden, bekommen eigene Höhen
+    // Collecting lines that would overlap get their own heights
     const used = lanes.get(top) ?? [];
     let k = 0;
     while (used.some((u) => u[2] === k && u[0] < r + 6 && u[1] > l - 6) && k < 5) k++;
@@ -147,7 +147,7 @@ export function drawing(tr: Tree, codex: Record<string, any>, ink = '#1c1b22', p
   const p = [...tr.at].map(([i, [x, y]]) => { const e = codex[i] ?? {}; const sub = e.life || e.age || e.role || ''; return `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="${paper}" stroke="${e.main ? main : ink}" stroke-width="${e.main ? 2 : 1}"/><text x="${x + W / 2}" y="${y + (sub ? 25 : 33)}" text-anchor="middle" font-size="16" font-weight="600" fill="${ink}">${esc(cut(String(e.name ?? ''), 18))}</text>${sub ? `<text x="${x + W / 2}" y="${y + 43}" text-anchor="middle" font-size="12.5" fill="${ink}" opacity=".72">${esc(cut(String(sub), 24))}</text>` : ''}`; });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tr.w} ${tr.h}" width="${tr.w}" height="${tr.h}" font-family="Vollkorn, Georgia, serif"><rect width="100%" height="100%" fill="${paper}"/><g fill="none" stroke-width="1.4"><path d="${l.flat.join('')}" stroke="${ink}"/><path d="${l.up.filter((u) => u[2] - u[1] > 12).map((u) => `M${u[0]} ${u[1] + 3}V${u[2] - 3}`).join('')}" stroke="${paper}" stroke-width="9"/><path d="${l.up.map((u) => `M${u[0]} ${u[1]}V${u[2]}`).join('')}" stroke="${ink}"/></g>${p.join('')}</svg>`;
 }
-/** Dasselbe in Worten, als Bildbeschreibung für das Buch. */
+/** The same in words, as an image description for the book. */
 export const told = (tr: Tree, codex: Record<string, any>) => {
   const n = (i: string) => codex[i]?.name ?? '';
   const by = (l: string[]) => [...l].sort((a, b) => tr.at.get(a)![0] - tr.at.get(b)![0]);

@@ -1,4 +1,4 @@
-//! Wort- und Absatzvergleich (Myers).
+//! Word and paragraph comparison (Myers).
 use crate::doc::Node;
 use serde::Serialize;
 use similar::{ChangeTag, TextDiff};

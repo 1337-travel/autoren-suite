@@ -5,10 +5,10 @@ import { useActive } from '../editor/SceneEditor';
 import { t } from '../i18n';
 import { project, run } from '../store';
 
-/** Zu Artikeln, Fürwörtern und Ähnlichem sucht niemand Synonyme. */
+/** No one is looking for synonyms on articles, interlocutors and the like. */
 const KLEIN = /^(der|die|das|den|dem|des|ein|eine[nmrs]?|und|oder|aber|ich|du|er|sie|es|wir|ihr|mich|dich|sich|uns|euch|mir|dir|ihm|ihn|ihnen|sein|seine[nmrs]?|ihre[nmrs]?|mein|meine[nmrs]?|dein|deine[nmrs]?|in|im|an|am|auf|aus|bei|beim|mit|nach|von|vom|vor|zu|zum|zur|um|für|als|wie|dass|wenn|weil|nicht|the|an?|and|or|but|i|you|he|she|it|we|they|his|her|its|their|my|your|of|to|on|at|by|for|with|from|as|is|was|were|be)$/i;
 const plain = (w: string) => w.replace(/\s*\([^)]*\)/g, '').trim();
-/** Synonyme zum Wort an der Schreibmarke. Klick ersetzt es. */
+/** Synonyms to the word at the mark. Click replaces it. */
 export function Thesaurus() {
   const a = useActive();
   const [q, setQ] = useState('');
@@ -32,7 +32,7 @@ export function Thesaurus() {
     const h = setTimeout(() => run(async () => setR(await api('thes.look', { word: q, lang: project().lang ?? 'de' }))), 200);
     return () => clearTimeout(h);
   }, [q]);
-  // Wie oft steht das Wort schon im Buch? So greift man nicht zum nächsten Lieblingswort
+  // How many times does the word already appear in the book? So you don't use the next favorite word
   useEffect(() => {
     if (!r || r.missing || !q.trim()) return setN({});
     let off = false;

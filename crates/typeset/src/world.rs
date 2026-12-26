@@ -1,4 +1,4 @@
-//! Geschlossene Typst-Welt: kein Netz, keine Dateien außerhalb der übergebenen Daten.
+//! Closed Type World: no network, no files outside of the passed data.
 use anyhow::{bail, Result};
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -29,7 +29,7 @@ pub fn families() -> Vec<String> {
     v.dedup();
     v
 }
-/// Schriftdateien einer Familie (für EPUB und Vorschau).
+/// Text files of a family (for EPUB and preview).
 pub fn font_files(family: &str) -> Vec<(String, bool, Vec<u8>)> {
     let mut v = vec![];
     for f in &fonts().fonts {
@@ -45,16 +45,16 @@ pub struct W {
     lib: LazyHash<Library>,
     main: Source,
     files: HashMap<FileId, Bytes>,
-    /// Mitgelieferte und eigene Schriften, wenn das Buch eigene hat
+    /// Introduced and own writings, if the book has its own
     own: Option<Fonts>,
 }
-/// Schriftfamilie, Stärke, kursiv und ob der Hersteller das Einbetten erlaubt.
+/// Font family, strength, italics and whether the manufacturer allows embedding.
 pub fn font_info(d: &[u8]) -> Option<(String, String, bool, bool)> {
     let f = Font::new(Bytes::new(d.to_vec()), 0)?;
     let i = f.info();
     Some((i.family.to_string(), i.variant.weight.to_number().to_string(), i.variant.style != typst::text::FontStyle::Normal, may_embed(d)))
 }
-/// fsType in der OS/2-Tabelle: Bit 1 allein heißt „nicht einbetten“.
+/// fsType in the OS/2 table: Bit 1 alone means "do not embed".
 fn may_embed(d: &[u8]) -> bool {
     let u16_at = |i: usize| d.get(i..i + 2).map(|x| u16::from_be_bytes([x[0], x[1]]) as usize);
     let n = u16_at(4).unwrap_or(0);
@@ -80,7 +80,7 @@ impl W {
             m.insert(fid(&n)?, Bytes::new(d));
         }
         Ok(W { lib: LazyHash::new(Library::default()), main: Source::new(fid("main.typ")?, main), files: m, own: (!own.is_empty()).then(|| {
-            // Eigene zuerst: Bei gleichem Namen gilt die Datei des Autors
+            // First: With the same name, the author's file is valid
             let mut v: Vec<Font> = own.iter().flat_map(|f| Font::iter(Bytes::new(f.3.clone()))).collect();
             v.extend(fonts().fonts.iter().cloned());
             Fonts { book: LazyHash::new(FontBook::from_fonts(&v)), fonts: v }

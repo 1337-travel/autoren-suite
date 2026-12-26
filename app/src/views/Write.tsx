@@ -17,7 +17,7 @@ import '../editor/layers';
 import '../editor/grammar';
 import { spellOn } from '../editor/spell';
 import { getLang, num, t } from '../i18n';
-import { openDesk, useDeskTheme, useSheet } from '../papier';
+import { openDesk, useDeskTheme, useSheet } from '../paper';
 import { act, create, find, get, guest, manuscript, parentOf, patch, put, reloadScenes, run, scenes, set, setPrefs, sumWords, toast, useStore, walk, type BNode, placeOf } from '../store';
 import { Edit, IB, menuAt, Sel, type Item } from '../ui/kit';
 import { colorOf } from '../ui/Binder';
@@ -25,7 +25,7 @@ import { KIND, Pic } from './Codex';
 
 const N = schema.nodes;
 const M = schema.marks;
-/** Kästen für Sachbücher: Aussehen und Vorgabe für die Überschrift. */
+/** Boxes for non-fiction books: appearance and specification for the heading. */
 export const BOXES: [string, string][] = [['', 'Merke'], ['tipp', 'Tipp'], ['achtung', 'Achtung'], ['beispiel', 'Beispiel'], ['uebung', 'Übung'], ['fazit', 'Das Wichtigste']];
 const has = (s: EditorState | undefined, m: any) => !!s && (s.storedMarks ? !!m.isInSet(s.storedMarks) : s.selection.empty ? !!m.isInSet(s.selection.$from.marks()) : s.doc.rangeHasMark(s.selection.from, s.selection.to, m));
 export const SP_NAME: Record<string, string> = { scene: 'Szenenüberschrift', action: 'Handlung und Beschreibung', character: 'Figur', paren: 'Regieanweisung', dialogue: 'Dialog', transition: 'Übergang' };
@@ -74,7 +74,7 @@ const newParallel = () => {
   const row = () => N.table_row.create(null, [0, 1].map(() => N.table_cell.create(null, N.paragraph.create())));
   insertBlock([N.table.create({ parallel: true }, [row(), row(), row()]), N.paragraph.create()]);
 };
-/** Wer schreibt die Nachricht? Der Name steht über der Sprechblase. */
+/** The name is above the speech bubble. */
 function MessageName() {
   const a = useActive();
   const $p = a?.view.state.selection.$from;
@@ -226,7 +226,7 @@ export function useShown(): BNode[] {
   return useMemo(() => {
     const top = sel.filter((i) => !sel.some((j) => { let p = parentOf(i); while (p) { if (p.id === j) return true; p = parentOf(p.id); } return false; }));
     const l = scenes(top.map((i) => find(i, binder)).filter(Boolean) as BNode[]);
-    // Kapitel ohne Szenen: eigener Text ist trotzdem erreichbar
+    // Chapter without scenes: own text is still available
     if (!l.length && top.length === 1) { const n = find(top[0], binder); if (n && !['file', 'web', 'manuscript'].includes(n.kind)) return [n]; }
     return l;
   }, [binder, sel]);
@@ -239,7 +239,7 @@ export function Page({ list, side }: { list: BNode[]; side?: boolean }) {
   const act_ = useActive();
   const single = list.length === 1;
   const sheet = useSheet(useStore((s) => { const m = manuscript(s.binder); return m ? Math.round(sumWords(m) / 500) * 500 : 0; }));
-  // Zu einer Fundstelle springen
+  // Jump to a site
   useEffect(() => {
     if (!jump) return;
     let n = 0;
@@ -260,7 +260,7 @@ export function Page({ list, side }: { list: BNode[]; side?: boolean }) {
     };
     go();
   }, [jump]);
-  // Schreibmaschine: Zeile bleibt auf halber Höhe
+  // Typewriter: Line stays at half height
   useLayoutEffect(() => {
     const v = act_?.view;
     if (!type || !v?.hasFocus() || !root.current?.contains(v.dom) || !v.state.selection.empty) return;
@@ -271,7 +271,7 @@ export function Page({ list, side }: { list: BNode[]; side?: boolean }) {
   let last = '';
   return (
     <div className={`rolle ${para}`} ref={root} onMouseDown={(e) => {
-      // Klick aufs leere Blatt: am Ende weiterschreiben
+      // Click on the blank sheet: continue writing at the end
       const el = e.target as HTMLElement;
       if (!el.matches('.rolle, .blatt, .szene') || e.clientX > root.current!.getBoundingClientRect().left + root.current!.clientWidth) return;
       const id = (el.closest('[data-szene]') as HTMLElement | null)?.dataset.szene ?? list.at(-1)!.id;
@@ -294,7 +294,7 @@ export function Page({ list, side }: { list: BNode[]; side?: boolean }) {
   );
 }
 const FileView = lazy(() => import('./Research').then((m) => ({ default: m.FileView })));
-/** Rechte Hälfte: Szene, Notiz, Webseite, PDF, Bild oder Codex-Eintrag. */
+/** Right half: scene, note, website, PDF, image or codex entry. */
 function Second({ k = 'geteilt' }: { k?: 'geteilt' | 'drittes' }) {
   const v = useStore((s) => s.prefs[k]) as string;
   const third = useStore((s) => s.prefs.drittes);
@@ -305,12 +305,12 @@ function Second({ k = 'geteilt' }: { k?: 'geteilt' | 'drittes' }) {
   const { all, extra } = useMemo(() => { const extra: BNode[] = []; walk(binder, (n) => { if (n.trashed) return false; if (['file', 'web'].includes(n.kind)) extra.push(n); }); return { all: scenes(binder), extra }; }, [binder]);
   const c = v?.startsWith('codex:') ? v.slice(6) : null;
   const known = (c && codex[c]) || [...all, ...extra].some((n) => n.id === v);
-  // Einmal gewählt und dann fest: hinge die Vorgabe am Fokus, sprängen beide Hälften hin und her
+  // Once selected and then fixed: hang the default at the focus, push both halves back and forth
   const start = useRef<string | null>(null);
   start.current ??= all.find((n) => n.id !== get().focus && n.id !== other && !get().sel.includes(n.id))?.id ?? extra[0]?.id ?? all[0]?.id ?? '';
   const id = known ? v : start.current;
   const n = find(id, binder);
-  // Eigener Verlauf je Feld
+  // Own course per field
   const [past, setPast] = useState<string[]>([]);
   const last = useRef(id);
   useEffect(() => { if (last.current !== id) { const b = last.current; last.current = id; if (b) setPast((p) => [...p.slice(-49), b]); } }, [id]);
@@ -332,7 +332,7 @@ function CodexRead({ e }: { e: any }) {
   const K = KIND[e.kind ?? 'figur'] ?? KIND.figur;
   return <div className="rolle"><div className="blatt stapel" {...sheet} style={{ ...sheet.style, fontSize: 16 }}><div className="zeile" style={{ alignItems: 'start' }}>{e.image && <Pic sha={e.image} alt={e.name} size={110} />}<div><h2>{e.name}</h2><p className="leise">{t(K.name)}</p>{e.summary && <p style={{ marginTop: 8 }}>{e.summary}</p>}</div></div>{[...K.fields.map(([k, l]) => [t(l), e[k]]), ...(e.own ?? []).map((o: any) => [o.k, o.v]), [t('Notizen'), e.notes]].filter((x) => x[1]).map(([l, v], i) => <div key={i}><div className="etikett">{l}</div><div style={{ whiteSpace: 'pre-wrap' }}>{v}</div></div>)}</div></div>;
 }
-/** Einmal je Rechner: ohne eigenes Wörterbuch bleibt die Prüfung je nach Windows stumm. */
+/** Once per computer: without your own dictionary, the test remains silent depending on Windows. */
 function SpellOffer() {
   const p = useStore((s) => s.prefs);
   const [name, setName] = useState<string | null>(null);

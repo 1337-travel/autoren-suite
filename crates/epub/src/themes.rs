@@ -1,4 +1,4 @@
-//! Aussehen des E-Books. Lesegeräte überschreiben Schrift und Größe, deshalb prägen vor allem Kapitelanfang, Abstände und Trenner das Bild.
+//! Appearance of the e-book. Readers overwrite font and size, which is why the first chapter, distances and separators characterize the image.
 pub const THEMES: [(&str, &str); 12] = [
     ("klassik", ""),
     ("modern", "body { font-family: sans-serif; } p { text-align: left; } h1 { font-weight: 700; font-size: 1.9em; margin-top: 3.4em; letter-spacing: -0.01em; } h1 .nr { font-size: 0.45em; }"),

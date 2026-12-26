@@ -1,4 +1,4 @@
-//! Wortlisten. Schärfe 1 = fast immer streichbar, 2 = oft, 3 = nur bei strenger Prüfung.
+//! Word lists. Sharpness 1 = almost always strokeable, 2 = often, 3 = only with strict testing.
 pub const FILL_DE: &[(&str, &str)] = &[
     ("1", "eigentlich quasi sozusagen gewissermaßen irgendwie halt eben regelrecht schlichtweg schlicht prinzipiell grundsätzlich letztendlich letztlich jedenfalls überhaupt zweifellos zweifelsohne bekanntlich selbstverständlich natürlich offenkundig sowieso ohnehin"),
     ("2", "einfach ja doch mal wohl nun also auch noch schon aber dann plötzlich wirklich tatsächlich ziemlich relativ etwas ein wenig ganz sehr recht total absolut völlig wahrscheinlich vielleicht möglicherweise anscheinend scheinbar offenbar offensichtlich durchaus immerhin allerdings freilich gar bloß nur gerade ungefähr circa beinahe fast geradezu wiederum nämlich"),
@@ -9,7 +9,7 @@ pub const FILL_EN: &[(&str, &str)] = &[
     ("2", "just really very quite rather pretty perhaps maybe almost nearly suddenly definitely certainly probably possibly anyway fairly slightly apparently seemingly"),
     ("3", "then now still even only again already always never often sometimes also so well here there"),
 ];
-/// Füllwörter, die einzeln auffallen. Alle anderen („noch“, „aber“, „dann“) braucht der Satz meist wirklich: Sie zählen nur, wenn drei in einem Satz stehen.
+/// All the others ("still" but "then") usually need the phrase really: they only count if three are in one sentence.
 pub const FILL_STARK_DE: &str = "ziemlich relativ sehr total absolut völlig anscheinend scheinbar durchaus geradezu wirklich tatsächlich plötzlich nämlich freilich";
 pub const FILL_STARK_EN: &str = "very really quite rather pretty suddenly definitely certainly";
 pub const PHRASE_DE: &[(u8, &str, &str)] = &[
@@ -31,18 +31,18 @@ pub const PHRASE_EN: &[(u8, &str, &str)] = &[
 ];
 pub const FILTER_DE: &str = "sah sahen sieht hörte hörten hört spürte spürten spürt fühlte fühlten fühlt bemerkte bemerkten bemerkt merkte merkten merkt beobachtete beobachteten roch schmeckte dachte dachten denkt wusste wussten wußte wußten weiß glaubte glaubten erkannte erkannten erinnerte wunderte realisierte schien schienen scheint";
 pub const FILTER_EN: &str = "saw sees heard hears felt feels noticed notices watched watches smelled tasted thought thinks knew knows realized realised realizes wondered wonders remembered seemed seems appeared decided";
-/// Davon Sinne: auch mit einem Ding dahinter ein Filter („Sie hörte Schritte“)
+/// Of which senses: even with a thing behind it a filter ("She heard steps)
 pub const SINNE_DE: &str = "sah sahen sieht hörte hörten hört spürte spürten spürt fühlte fühlten fühlt bemerkte bemerkten bemerkt beobachtete beobachteten roch schmeckte";
 pub const SINNE_EN: &str = "saw sees heard hears felt feels noticed notices watched watches smelled tasted";
 pub const SIMUL_DE: &str = "während indem wobei gleichzeitig zeitgleich währenddessen dabei unterdessen";
 pub const SIMUL_EN: &str = "while as meanwhile simultaneously whilst";
-/// Alles, womit jemand spricht, außer sagte, fragte, antwortete
+/// Everything someone talks to unless said asked, answered
 pub const SAID_DE: &str = "flüsterte fauchte zischte brüllte schrie rief stammelte stotterte murmelte raunte hauchte knurrte keuchte seufzte schluchzte jammerte kreischte donnerte bellte krächzte wisperte grummelte brummte maulte schnaubte grinste lachte lächelte nickte entgegnete erwiderte konterte meinte erklärte bemerkte ergänzte verkündete behauptete gestand gab";
 pub const SAID_EN: &str = "whispered hissed shouted screamed yelled stammered stuttered muttered mumbled murmured growled snarled barked roared sighed sobbed whined shrieked exclaimed retorted replied responded declared announced chuckled laughed smiled grinned breathed gasped croaked demanded insisted";
-/// Damit kann man keinen Satz sagen
+/// You can't say a sentence with that
 pub const STUMM_DE: &str = "grinste lachte lächelte nickte schnaubte zuckte strahlte grinsten lachten lächelten nickten kicherte";
 pub const STUMM_EN: &str = "smiled grinned laughed chuckled nodded shrugged giggled smirked frowned";
-/// Drängen sich vor den Satz
+/// Urge yourself before the sentence
 pub const LAUT_DE: &str = "donnerte bellte krächzte konterte kreischte verkündete";
 pub const LAUT_EN: &str = "exclaimed retorted snarled barked roared shrieked growled croaked declared opined";
 pub const MODAL_ADV_DE: &str = "leise laut langsam schnell hastig vorsichtig sanft heftig plötzlich ruhig nervös wütend traurig glücklich müde still zögernd eilig sorgfältig mühsam gern gerne lautlos wortlos schweigend";

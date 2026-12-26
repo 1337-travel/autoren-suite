@@ -3,20 +3,20 @@ import { useEffect, useRef, useState } from 'react';
 import { api, fromB64, openExternal, pick } from '../api';
 import { dt, groesse, num, t } from '../i18n';
 import { act, get, project, set, toast, useStore } from '../store';
-import { allowed, fail, genreName, GENRES, watchDownloads, type NewFile } from '../laeden';
-import { loadShelf, onShelf, useShelf, type Buch } from '../lernen';
+import { allowed, fail, genreName, GENRES, watchDownloads, type NewFile } from '../shops';
+import { loadShelf, onShelf, useShelf, type Buch } from '../practice';
 import { confirm, F, Modal, Sel, tone } from './kit';
-import { askNet, NetzFrage } from './Netz';
+import { askNet, NetzFrage } from './Network';
 
 type Hit = { id: string; t: string; a: string; tot: number; j?: number; l: string; g: string[]; w?: number; ue?: string; frei: boolean | null; bis: number; tipp: boolean; da: boolean };
 const EXT = ['epub', 'mobi', 'azw', 'azw3', 'prc', 'fb2', 'pdf', 'docx', 'odt', 'rtf', 'txt', 'html', 'htm', 'xml', 'zip'];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Buch als kleiner Umschlag: gleiche Farbe für denselben Titel. */
+/** Book as a small envelope: same color for the same title. */
 export function Einband({ b, w = 92 }: { b: { titel: string; autor: string }; w?: number }) {
   return <span className="einband" style={{ width: w, height: w * 1.5, ['--w' as any]: `${w}px`, ['--farbe' as any]: tone(b.titel + b.autor) }}><b style={{ fontSize: Math.max(9, w / 8.5) }}>{b.titel.slice(0, 70)}</b><small>{b.autor.slice(0, 40)}</small></span>;
 }
-/** Text aus einem PDF: Kopf- und Fußzeilen fallen weg, Zeilen werden zu Absätzen. */
+/** Text from a PDF: Headers and footers fall away, lines become paragraphs. */
 async function pdfText(path: string, tick: (p: number) => void): Promise<string> {
   const { pdf } = await import('../views/pdf');
   const d = await pdf.getDocument({ data: fromB64(await api('buecher.roh', { path })), ...pdf.opts }).promise;
@@ -55,12 +55,12 @@ async function pdfText(path: string, tick: (p: number) => void): Promise<string>
   return out;
 }
 let prev = 0;
-/** Eine Datei vom Rechner ins Regal stellen. */
+/** Put a file from the computer on the shelf. */
 export async function addFile(path: string, tick: (p: number) => void = () => {}): Promise<Buch> {
   if (/\.pdf$/i.test(path)) return api('buecher.dazu', { name: path.split(/[\\/]/).pop(), text: await pdfText(path, tick) });
   return api('buecher.dazu', { path });
 }
-/** Freie Bücher suchen, eigene dazustellen, das Vergleichsregal pflegen. */
+/** Search for free books, add your own, maintain the comparison shelf. */
 export function BookShop({ data }: { data?: any }) {
   const [tab, setTab] = useState<string>(data?.tab ?? 'finden');
   const shelf = useShelf();
@@ -69,7 +69,7 @@ export function BookShop({ data }: { data?: any }) {
   const stop = useRef(false);
   useEffect(() => { void loadShelf().catch(fail); }, []);
   useEffect(() => watchDownloads(EXT.filter((x) => !['docx', 'odt', 'rtf', 'html', 'htm', 'xml'].includes(x)), (f) => { setFresh((o) => [...f, ...o]); setTab('eigene'); }), []);
-  /** Mehrere nacheinander, mit Fortschritt. Ein Fehler hält die anderen nicht auf. */
+  /** Several successively, with progress. One mistake does not stop the others. */
   const many = async (l: { name: string; run: (p: (x: number) => void) => Promise<Buch> }[], pause = 0) => {
     stop.current = false;
     const bad: string[] = [];

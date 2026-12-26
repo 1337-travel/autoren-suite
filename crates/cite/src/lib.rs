@@ -1,4 +1,4 @@
-//! Belege und Literaturverzeichnis nach CSL. Der Druck setzt sie mit Typst, Word und E-Book bekommen hier denselben Stil.
+//! Documents and bibliography according to CSL. The print puts them with Typest, Word and E-Book get the same style here.
 use anyhow::{anyhow, bail, Result};
 use hayagriva::archive::{locales, ArchivedStyle};
 use hayagriva::citationberg::{taxonomy::Locator, FontStyle, FontVariant, FontWeight, IndependentStyle, LocaleCode, Style, StyleClass, TextDecoration, VerticalAlign};
@@ -33,7 +33,7 @@ pub fn bibtex(b: &Book) -> (String, Vec<String>) {
     (o, keys)
 }
 
-/// Mitgelieferter Stil über den Namen oder eine eigene .csl-Datei.
+/// Included style via the name or its own .csl file.
 pub fn style(name: &str, csl: Option<&str>) -> Result<IndependentStyle> {
     if let Some(x) = csl {
         if x.len() > 2_000_000 {
@@ -56,9 +56,9 @@ pub fn style_title(csl: &str) -> Result<String> {
 
 #[derive(Default, Debug)]
 pub struct Cited {
-    /// Belege gehören bei diesem Stil in Fußnoten
+    /// References belong to this style in footnotes
     pub note: bool,
-    /// Verzeichnis in der Reihenfolge des Stils: Kürzel und Text
+    /// Directory in the order of style: abbreviation and text
     pub entries: Vec<(String, Vec<Node>)>,
     waiting: HashMap<String, VecDeque<Vec<Node>>>,
     last: HashMap<String, Vec<Node>>,
@@ -67,7 +67,7 @@ fn sign(n: &Node) -> String {
     [n.attr("keys"), n.attr("locator"), n.attr("prefix")].join("\u{1}")
 }
 impl Cited {
-    /// Text für die nächste Stelle mit diesem Beleg. Gleiche Belege können je nach Stelle verschieden lauten (ebd., Nummern).
+    /// Text for the next place with this document. Same documents can be different depending on the place (ibid., numbers).
     pub fn take(&mut self, n: &Node) -> Option<Vec<Node>> {
         let k = sign(n);
         if let Some(v) = self.waiting.get_mut(&k).and_then(|q| q.pop_front()) {
@@ -104,7 +104,7 @@ fn text(f: &Formatted, link: Option<&str>, o: &mut Vec<Node>) {
     if let Some(l) = link.filter(|l| l.starts_with("http")) {
         n = n.mark(Mark::new("link").with("href", l));
     }
-    // Gleich formatierte Stücke zusammenlegen
+    // Merge evenly formatted pieces
     match o.last_mut() {
         Some(p) if p.marks == n.marks => p.text = Some(p.text.take().unwrap_or_default() + n.text.as_deref().unwrap_or("")),
         _ => o.push(n),
@@ -137,7 +137,7 @@ fn walk(n: &Node, o: &mut Vec<Node>) {
         _ => n.content.iter().for_each(|x| walk(x, o)),
     }
 }
-/// Alle Belege des Buchs in Lesereihenfolge setzen.
+/// Put all documents of the book in read order.
 pub fn format(b: &Book, name: &str, csl: Option<&str>) -> Result<Cited> {
     let mut l = vec![];
     b.units.iter().for_each(|u| walk(&u.node, &mut l));
@@ -160,7 +160,7 @@ pub fn format(b: &Book, name: &str, csl: Option<&str>) -> Result<Cited> {
         }
         let end = found.len() - 1;
         let lt = n.attr("locator").trim();
-        // „S. 12“ → Seitenangabe des Stils, anderes wörtlich
+        // "S. 12: → Page indication of style, other literally
         let (kind, val) = match ["S. ", "S.", "p. ", "pp. ", "p."].iter().find_map(|p| lt.strip_prefix(p)).or(Some(lt).filter(|x| x.starts_with(|c: char| c.is_ascii_digit()))) {
             Some(v) => (Locator::Page, v.trim()),
             None => (Locator::Custom, lt),
@@ -174,7 +174,7 @@ pub fn format(b: &Book, name: &str, csl: Option<&str>) -> Result<Cited> {
         let mut t = all(&c.citation);
         let pre = n.attr("prefix").trim();
         if !pre.is_empty() {
-            // „vgl.“ in die Klammer hinein, sonst davor
+            // "See the parenthesis, otherwise before
             let first = t.iter_mut().find(|x| x.text.is_some());
             if let Some(x) = first {
                 let s = x.text.take().unwrap_or_default();

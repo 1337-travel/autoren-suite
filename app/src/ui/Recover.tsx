@@ -6,11 +6,11 @@ import { closeModal, confirm, Modal } from './kit';
 
 type Ver = { key: string; ts: number; name: string; words?: number; snap?: string; file?: string };
 type Sc = { id: string; title: string; gone?: boolean };
-/** Text mit Einfügungen und Streichungen gegenüber heute. */
+/** Text with insertions and deletions compared to today. */
 export function Diff({ d, only }: { d: any[]; only?: boolean }) {
   return <div className="ProseMirror" style={{ fontSize: 16 }}>{d.filter((x) => !only || x.op !== '=').map((x, i) => <p key={i} style={{ textIndent: 0, marginBottom: '.7em' }}>{x.pieces.map((p: any, k: number) => <span key={k} className={p.op === '+' ? 'ins' : p.op === '-' ? 'del' : ''}>{p.text}</span>)}</p>)}{d.every((x) => x.op === '=') && <p className="leise">{t('Kein Unterschied zum jetzigen Text.')}</p>}</div>;
 }
-/** Frühere Fassungen jeder Szene: gesicherte Stände und alle Sicherungen an einem Ort. */
+/** Previous versions of each scene: secured stands and all fuses in one place. */
 export function Recover() {
   const binder = useStore((s) => s.binder);
   const ro = useStore((s) => s.readOnly);
@@ -24,7 +24,7 @@ export function Recover() {
   const [d, setD] = useState<{ diff?: any[]; missing?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => { void run(async () => { await flushAll(); setFiles(await api('backup.list')); }); }, []);
-  // Gelöschte Szenen stehen noch in der neuesten Sicherung, in der es sie gab
+  // Deleted scenes are still in the latest backup they were in
   const seek = () => run(async () => {
     setBusy(true);
     const have = new Set(now.map((x) => x.id));

@@ -1,4 +1,4 @@
-//! Vorlesen: mit der eingebauten Stimme oder einem eigenen Programm wie Piper. Beides läuft auf diesem Rechner.
+//! Read out: with the built-in voice or a program like Piper. Both are running on this computer.
 use crate::{App, A};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
@@ -10,10 +10,10 @@ use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
 use suite_voice::{text::speakable, Mp3, Tag, Voice};
 
-/// Namen der zehn mitgelieferten Stimmen, fünf Frauen und fünf Männer.
+/// Names of the ten included voices, five women and five men.
 const NAMES: [&str; 10] = ["Ada", "Clara", "Edda", "Frieda", "Greta", "Anton", "Bruno", "Emil", "Konrad", "Viktor"];
 static ENGINE: Mutex<Option<Arc<Voice>>> = Mutex::new(None);
-/// Läuft gerade eine Ausgabe als Hördatei?
+/// Is an issue running as a hearing file?
 #[derive(Default, Clone)]
 struct Job {
     run: bool,
@@ -39,7 +39,7 @@ fn engine() -> Result<Arc<Voice>> {
     Ok(v)
 }
 
-/// Angaben in Anführungszeichen bleiben zusammen, Platzhalter werden erst danach eingesetzt.
+/// Information in quotation marks remains together, placeholders are only used afterwards.
 fn split(s: &str) -> Vec<String> {
     let (mut v, mut c, mut q, mut any) = (vec![], String::new(), false, false);
     for x in s.chars() {
@@ -67,7 +67,7 @@ impl App {
         let who = |a: &A| a.so("voice").and_then(|v| v.strip_prefix("suite:")).and_then(|n| n.parse::<usize>().ok());
         match cmd {
             "list" => Ok(json!({"ready": suite_voice::find().is_some(), "langs": suite_voice::LANGS, "voices": NAMES.iter().enumerate().map(|(i, n)| json!({"id": format!("suite:{i}"), "name": n, "female": i < 5})).collect::<Vec<_>>()})),
-            // Die Stimme belegt rund 300 MB. Wer fertig ist, bekommt sie zurück.
+            // The voice occupies about 300 MB. Those who are finished get it back.
             "free" => {
                 if !job().run {
                     *ENGINE.lock().unwrap_or_else(|e| e.into_inner()) = None;
@@ -114,14 +114,14 @@ impl App {
             _ => bail!("Unbekannter Befehl: voice.{cmd}"),
         }
     }
-    /// Eigene Aussprache aus dem Codex: Name und Lautschrift in gewöhnlichen Buchstaben.
+    /// Own pronunciation from the codex: name and phonetic writing in ordinary letters.
     fn spoken(&self) -> Vec<(String, String)> {
         let mut v: Vec<(String, String)> = self.with(|p| Ok(p.collection("codex"))).ok().and_then(|c| c.as_object().map(|m| m.values().filter_map(|e| Some((e["name"].as_str()?.trim().to_string(), e["say"].as_str()?.trim().to_string()))).filter(|(a, b)| !a.is_empty() && !b.is_empty()).collect())).unwrap_or_default();
-        // „Anna Maria“ vor „Anna“
+        // "Anna Maria" before "Anna
         v.sort_by_key(|(a, _)| std::cmp::Reverse(a.chars().count()));
         v
     }
-    /// Kapitel als Hördateien. Rechnet im Hintergrund weiter, die Oberfläche fragt nach dem Stand.
+    /// Chapters as audio files. Continues to calculate in the background, the surface asks for the stand.
     fn record(&self, a: &A, who: usize) -> Result<Value> {
         if job().run {
             bail!("Es entsteht gerade schon eine Hördatei.");
@@ -132,7 +132,7 @@ impl App {
         let speed = self.prefs()["tempo"].as_f64().unwrap_or(1.0) as f32;
         let own = self.spoken();
         let clean = |s: &str| s.chars().map(|c| if c.is_alphanumeric() || " -_".contains(c) { c } else { ' ' }).collect::<String>().split_whitespace().collect::<Vec<_>>().join(" ").chars().take(60).collect::<String>();
-        // Ein Stück je Kapitel: Titel und Absätze, None ist eine Pause zwischen Szenen
+        // One piece per chapter: title and paragraphs, None is a pause between scenes
         let mut l: Vec<(String, Vec<Option<String>>)> = vec![];
         for u in &b.units {
             let head = u.kind != "scene";
@@ -202,14 +202,14 @@ fn run(prog: &str, args: &[String], text: &str) -> Result<()> {
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
-        c.creation_flags(0x0800_0000); // kein schwarzes Fenster
+        c.creation_flags(0x0800_0000); // no black window
     }
     let mut k = c.spawn().context("Das Vorleseprogramm lässt sich nicht starten")?;
     if let Some(mut i) = k.stdin.take() {
         i.write_all(text.as_bytes()).ok();
         i.write_all(b"\n").ok();
     }
-    // Meldungen laufend abholen, sonst bleibt ein gesprächiges Programm stehen
+    // Collecting messages continuously, otherwise a talkable program will remain
     let e = k.stderr.take();
     let log = std::thread::spawn(move || {
         let mut s = String::new();

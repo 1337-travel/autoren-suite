@@ -11,7 +11,7 @@ import { Crumbs, useBox } from './Cards';
 const COLS: [string, string][] = [['synopsis', 'Zusammenfassung'], ['status', 'Status'], ['label', 'Etikett'], ['pov', 'Perspektive'], ['place', 'Ort'], ['date', 'Datum'], ['words', 'Wörter'], ['target', 'Wortziel'], ['compile', 'Ausgeben']];
 export function Outline() {
   const box = useBox();
-  // Etiketten nur zeigen, wenn schon eines vergeben ist
+  // Show labels only if one is already assigned
   const used = useMemo(() => { let u = false; if (box) walk(box.children, (n) => { if (n.label) u = true; }); return u; }, [box]);
   const cols: string[] = useStore((s) => s.prefs.spalten) ?? ['synopsis', 'status', ...(used ? ['label'] : []), 'pov', 'words', 'target'];
   useStore((s) => s.codex);

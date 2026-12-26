@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { BookOpen, CalendarRange, Coins, Compass, Eye, GitCompareArrows, Headphones, Image, LibraryBig, ListChecks, Map, Mountain, Palette as PaletteI, Scale, SlidersHorizontal, SpellCheck2, Spline, TabletSmartphone, Timer, Type, UserRound, Waypoints } from 'lucide-react';
 import { t } from '../i18n';
 import { get, set, setPrefs, useStore } from '../store';
-import { openDesk } from '../papier';
+import { openDesk } from '../paper';
 import { openTour } from '../tour';
 import { closeModal, Modal } from './kit';
 
-/** Was sich mit einer Hauptversion geändert hat. Erscheint einmal, wer neu ist, sieht es nicht. */
+/** What has changed with a main version. Once it appears who is new, it does not see. */
 const NEWS: [any, string, string, () => void, boolean?][] = [
   [Mountain, 'Landkarten bauen', 'Fertige Karten auf Pergament und über 160 Bausteine: Berge, Städte, Schiffe, Drachen. Mit einem Klick steht die Karte vorn im Buch.', () => set({ view: 'tafel' }), true],
   [UserRound, 'Über 500 Bilder', 'Für Figuren, Wesen, Orte und Gegenstände. Haut, Haare und Hintergrund änderst du selbst.', () => set({ view: 'codex' }), true],

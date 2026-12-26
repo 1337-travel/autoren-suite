@@ -1,26 +1,26 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { get } from '../store';
 import { getLang, t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 
-/** Erklärung beim Überfahren. Der Text gehört zur Beschriftung, deshalb brauchen Knöpfe und Felder keine eigene Angabe. */
+/** Explanation when crossing. The text belongs to the label, therefore buttons and fields do not need to be specified. */
 let book: Record<string, string> = {};
 let index = new Map<string, string>();
 let loaded = '';
-/** Beschriftung ohne Kürzel, Auslassung und angehängten Wert: „Größe: 18 px“ wird „Größe“. */
+/** Marking without abbreviation, omission and attached value: "Size: 18 px */
 const bare = (s: string) => s.replace(/\s+/g, ' ').replace(/\s*\((?:Strg|Alt|Esc|F\d|Umschalt|Ctrl|Shift)[^)]*\)$/, '').replace(/:\s.*$/, '').replace(/\s*[…:]$/, '').replace(/\{?\d+\}?/g, '#').trim();
 async function load() {
   const l = getLang();
   if (loaded === l) return;
-  const { WAS } = await import('../erklaer');
+  const { WAS } = await import('../hints');
   book = Object.fromEntries(Object.entries(WAS).map(([k, v]) => [k, v[l === 'en' ? 1 : 0]]));
   index = new Map(Object.keys(WAS).map((k) => {
-    // „ort/“ davor nur, wenn es wirklich ein Ort ist: „Groß/klein“ ist eine Beschriftung
+    // "place/before only if it is really a place: "Big/small" is an inscription
     const i = /^[a-z]+\//.exec(k)?.[0].length ?? 0;
     return [k.slice(0, i) + bare(t(k.slice(i))).toLowerCase(), k];
   }));
-  // Kennzahlen im Vergleich bringen ihre Erklärung mit
-  for (const m of (await import('../lernen')).METRICS) { const k = `vergleich/${m.n}`; if (!book[k]) { book[k] = t(m.was); index.set(`vergleich/${bare(t(m.n)).toLowerCase()}`, k); } }
+  // In comparison, key figures bring their explanation with
+  for (const m of (await import('../practice')).METRICS) { const k = `vergleich/${m.n}`; if (!book[k]) { book[k] = t(m.was); index.set(`vergleich/${bare(t(m.n)).toLowerCase()}`, k); } }
   loaded = l;
 }
 const PART: [string, string][] = [['.schublade', 'papier'], ['.menue', 'menue'], ['.inspektor', 'seite'], ['.kopf', 'kopf'], ['.fuss', 'fuss'], ['.seite', 'binder'], ['.start', 'start']];
@@ -30,12 +30,12 @@ function places(el: Element): string[] {
   const p = PART.find(([q]) => el.closest(q))?.[1];
   return p ? [p] : [get().view];
 }
-/** In Menüs steht das Kürzel daneben, es gehört nicht zum Namen. */
+/** In menus the abbreviation is next to it, it does not belong to the name. */
 const words = (e: Element | null | undefined) => ((e?.querySelector(':scope > .fuell') ?? e)?.textContent ?? '').trim();
 export type Spot = { el: HTMLElement; name: string; text?: string; shown: boolean };
-/** Was liegt unter dem Zeiger, wie heißt es, und gibt es eine Erklärung dazu? */
+/** What's under the pointer, what's it called, and is there an explanation? */
 export function spot(x: Element | null): Spot | null {
-  // Ein angestrichener Fehler im Text erklärt sich selbst
+  // A painted error in the text explains itself
   const bad = x?.closest<HTMLElement>('.grammatik[data-fehler]');
   if (bad) {
     const [msg, rep] = JSON.parse(bad.dataset.fehler!) as [string, string[]];
@@ -76,7 +76,7 @@ export function HintHost() {
       if (!now) return;
       const { el } = now;
       const back = () => { if (el.dataset.titel !== undefined && now?.el !== el) { if (!el.hasAttribute('title')) el.setAttribute('title', el.dataset.titel); delete el.dataset.titel; } };
-      // Nach einem Klick liegt der Zeiger noch darauf, dann käme sonst das graue Kästchen des Browsers
+      // After a click the pointer is still on it, then otherwise the gray box of the browser would come
       if (stay === true) el.addEventListener('pointerleave', () => setTimeout(back, 0), { once: true });
       if (el.getAttribute('aria-describedby') === 'tipp') el.removeAttribute('aria-describedby');
       now = null;
@@ -90,7 +90,7 @@ export function HintHost() {
       if (c !== clicks) return;
       const n = spot(x);
       if (n && now?.el === n.el) return clearTimeout(tm);
-      // Das Feld fängt keine Klicks ab. Liegt der Zeiger darauf, bleibt es trotzdem stehen, solange darunter nichts anderes ist.
+      // The field does not catch clicks. If the pointer is on it, it still stops as long as there is nothing else underneath it.
       const b = document.getElementById('tipp')?.getBoundingClientRect();
       const on = !!b && !!at && at.x >= b.left - 8 && at.x <= b.right + 8 && at.y >= b.top - 8 && at.y <= b.bottom + 8;
       if (on && !n) return clearTimeout(tm);
@@ -98,7 +98,7 @@ export function HintHost() {
       if (!n) { tm = window.setTimeout(hide, 120); return; }
       const off = get().prefs.erklaeren === false;
       if (off && !n.el.matches('.grammatik')) n.text = undefined;
-      // Steht der Name schon da und gibt es nichts zu erklären, bleibt es still
+      // If the name is already there and there is nothing to explain, it remains silent
       if (!n.text && n.shown) { tm = window.setTimeout(hide, 120); return; }
       tm = window.setTimeout(() => {
         hide();
@@ -106,16 +106,16 @@ export function HintHost() {
         if (!n.el.isConnected || document.querySelector('.zieht') || (veil && !veil.contains(n.el))) return;
         const old = n.el.getAttribute('title');
         if (old !== null) { n.el.dataset.titel = old; n.el.removeAttribute('title'); }
-        // Im Text selbst nichts anfassen, der Editor würde die Stelle neu zeichnen
+        // Don't touch anything in the text itself, the editor would rewrite the position
         if (n.text && !n.el.matches('.grammatik') && !n.el.hasAttribute('aria-describedby')) n.el.setAttribute('aria-describedby', 'tipp');
         now = n;
         setS(n);
       }, on ? 350 : Date.now() - warm < 400 || now ? 90 : wait);
     };
-    // Wechselt nach einem Klick nur der Inhalt unter dem ruhenden Zeiger, will niemand etwas erklärt haben
+    // If after a click only the content under the dormant pointer changes, nobody wants to have explained anything
     const over = (e: PointerEvent) => { if (e.pointerType !== 'touch' && Math.hypot(e.clientX - rest.x, e.clientY - rest.y) > 3) void show(e.target as Element, 450, e); };
     const focus = (e: FocusEvent) => { const x = e.target as Element; if (Date.now() - tab < 900 && x.matches?.(':focus-visible') && !x.matches('input, textarea, [contenteditable]')) void show(x, 700); };
-    let tab = 0; // Nur wer mit der Tastatur wandert, bekommt die Erklärung zum Feld. Setzt das Programm den Fokus, bleibt es still.
+    let tab = 0; // Only those who walk with the keyboard get the explanation to the field. If the program sets the focus, it remains silent.
     const key = (e: KeyboardEvent) => { if (/^(Tab|Arrow)/.test(e.key)) tab = Date.now(); if (e.key === 'Escape' || e.key.length === 1) hide(); };
     document.addEventListener('pointerover', over);
     document.addEventListener('focusin', focus);
@@ -125,7 +125,7 @@ export function HintHost() {
     document.addEventListener('scroll', hide, true);
     document.documentElement.addEventListener('pointerleave', hide);
     addEventListener('blur', hide);
-    // Verschwindet das Ziel, verschwindet die Erklärung
+    // If the target disappears, the explanation disappears
     const iv = setInterval(() => { if (now && (!now.el.isConnected || (document.querySelector('.schleier') && !now.el.closest('.schleier')))) hide(); }, 300);
     return () => {
       clearInterval(iv);
@@ -146,7 +146,7 @@ export function HintHost() {
     const r = s.el.getBoundingClientRect();
     const w = b.offsetWidth;
     const h = b.offsetHeight;
-    // In der rechten Leiste und in Menüs daneben, sonst darunter, ohne das nächste Feld zu verdecken
+    // In the right bar and in menus next to it, otherwise underneath without covering the next field
     const side = s.el.closest('.inspektor, .schublade, .menue, .fenster nav');
     let x = r.left + Math.min(r.width / 2, 120) - Math.min(w / 2, 120);
     let y = r.bottom + 7;

@@ -7,7 +7,7 @@ use tauri_plugin_opener::OpenerExt;
 
 struct St(Arc<App>);
 
-/// Einziger Eingang aus der Oberfläche. Läuft nie auf dem Fensterfaden.
+/// Run all UI requests off the window thread.
 #[tauri::command]
 async fn api(st: tauri::State<'_, St>, cmd: String, args: Value) -> Result<Value, String> {
     let a = st.0.clone();
@@ -32,7 +32,7 @@ fn show_in_folder(app: tauri::AppHandle, path: String) -> Result<(), String> {
     app.opener().reveal_item_in_dir(path).map_err(|e| e.to_string())
 }
 
-/// Ablenkungsfrei heißt auch ohne Fensterrahmen und Taskleiste.
+/// Hide the window frame and taskbar in distraction-free mode.
 #[tauri::command]
 fn fullscreen(w: tauri::WebviewWindow, on: bool) -> Result<(), String> {
     if w.is_fullscreen().map_err(|e| e.to_string())? != on {
@@ -41,7 +41,7 @@ fn fullscreen(w: tauri::WebviewWindow, on: bool) -> Result<(), String> {
     Ok(())
 }
 
-/// Titelleiste in der Farbe des Themas. Ältere Windows-Versionen lassen das still weg.
+/// Match the title bar to the theme. Older Windows versions ignore this setting.
 #[tauri::command]
 fn window_color(w: tauri::WebviewWindow, dark: bool, color: String) {
     #[cfg(windows)]
@@ -56,7 +56,7 @@ fn window_color(w: tauri::WebviewWindow, dark: bool, color: String) {
         };
         set(20, dark as u32);
         if let Ok(c) = u32::from_str_radix(color.trim_start_matches('#'), 16) {
-            // Windows will die Farbe als 0x00BBGGRR
+            // Windows expects the color in 0x00BBGGRR format.
             let c = (c & 0xff) << 16 | (c & 0xff00) | (c >> 16 & 0xff);
             set(35, c);
             set(34, c);
@@ -66,11 +66,11 @@ fn window_color(w: tauri::WebviewWindow, dark: bool, color: String) {
     let _ = (w, dark, color);
 }
 
-/// Geprüftes Update (oder die Vorversion) starten. Alles ist vorher gesichert, der Installer öffnet das Programm wieder.
+/// Launch the verified update or roll back. The installer reopens the app after the backup.
 #[tauri::command]
 fn install_update(app: tauri::AppHandle, st: tauri::State<'_, St>, back: bool) -> Result<(), String> {
     let src = if back { old_version().ok_or("Es liegt keine Vorversion bereit.")? } else { st.0.update_ready().map_err(|e| format!("{e:#}"))? };
-    // Aus dem Temp-Ordner starten: der Installer darf dann alles im Programmordner ersetzen
+    // Run from the temporary directory so the installer can replace every application file.
     let run = std::env::temp_dir().join("Autoren-Suite-Update.exe");
     std::fs::copy(&src, &run).map_err(|e| e.to_string())?;
     st.0.shutdown_checked(false).map_err(|e| e.to_string())?;
@@ -93,7 +93,7 @@ async fn finish_close(win: tauri::WebviewWindow, skip_backup: bool, state: tauri
     tauri::async_runtime::spawn_blocking(move || {
         a.shutdown_checked(skip_backup).map_err(|e| e.to_string())?;
         win.hide().ok();
-        // Fertig geladenes Update beim Schließen einspielen, ohne es wieder zu öffnen
+        // Apply the downloaded update on exit without restarting.
         if let Some(p) = a.update_on_close() {
             let run = std::env::temp_dir().join("Autoren-Suite-Update.exe");
             if std::fs::copy(&p, &run).is_ok() {
@@ -106,7 +106,7 @@ async fn finish_close(win: tauri::WebviewWindow, skip_backup: bool, state: tauri
 }
 
 fn main() {
-    // Lese-Schnittstelle: Autoren-Suite.exe --lesen <Projektordner> <Ziel.json>, ohne Fenster
+    // Read without opening a window: Autoren-Suite.exe --lesen <project> <output.json>
     let args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
     if args.first().is_some_and(|a| a == "--lesen") {
         let r = match (args.get(1), args.get(2)) {
@@ -119,7 +119,7 @@ fn main() {
         }
         return;
     }
-    // Ausgabe ohne Fenster: Autoren-Suite.exe --ausgeben <Projektordner> <epub|kindle|tolino|apple|kobo|pdf|lesen|docx|md> <Zieldatei>
+    // Export without opening a window: Autoren-Suite.exe --ausgeben <project> <epub|kindle|tolino|apple|kobo|pdf|lesen|docx|md> <output>
     if args.first().is_some_and(|a| a == "--ausgeben") {
         let r = match (args.get(1), args.get(2).and_then(|k| k.to_str()), args.get(3)) {
             (Some(p), Some(k), Some(z)) => App::new(&std::env::temp_dir().join("Autoren-Suite-Ausgabe")).publish(p.as_ref(), k, z.as_ref()).and_then(|report| {
@@ -148,7 +148,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![api, finish_close, open_external, show_in_folder, install_update, has_old_version, fullscreen, window_color])
         .setup(|app| {
-            // AUTOREN_SUITE_DATEN: anderer Ort für Einstellungen (Tests, Stick)
+            // AUTOREN_SUITE_DATEN overrides the settings directory for tests and portable installs.
             let cfg = std::env::var_os("AUTOREN_SUITE_DATEN").map(std::path::PathBuf::from).unwrap_or(app.path().app_data_dir()?);
             app.manage(St(Arc::new(App::new(&cfg))));
             if let Some(w) = app.get_webview_window("main") {
@@ -159,7 +159,7 @@ fn main() {
         })
         .on_window_event(|w, e| {
             if let WindowEvent::CloseRequested { api, .. } = e {
-                // Letzte Eingaben abholen, sichern, dann erst schließen
+                // Flush pending edits and save before closing.
                 api.prevent_close();
                 if let Some(v) = w.app_handle().get_webview_window("main") {
                     v.eval("window.dispatchEvent(new Event('suite-close'))").ok();

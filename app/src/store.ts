@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { api, inApp, invokeApp } from './api';
 import { setLang, t } from './i18n';
-import { te } from './meldungen';
+import { te } from './messages';
 
 export type BNode = {
   id: string; kind: string; title: string; words: number; chars: number; updated: number; children: BNode[];
@@ -11,7 +11,7 @@ export type BNode = {
 };
 export type Coll = Record<string, any>;
 export type View = 'schreiben' | 'karten' | 'gliederung' | 'plot' | 'zeit' | 'codex' | 'tafel' | 'recherche' | 'pruefen' | 'ausgabe' | 'fortschritt' | 'handlung' | 'stilgang' | 'fehler' | 'anhoeren' | 'augen' | 'vergleich' | 'plan' | 'widerspruch' | 'stil';
-/** Laufender Schreibsprint. */
+/** Ongoing writing print. */
 export type Sprint = { start: number; end: number; from: number; min: number; ziel: number; vor?: boolean; zen?: boolean };
 export type Present = { name: string; role: string; scene: string | null; ts: number };
 export type State = {
@@ -19,8 +19,8 @@ export type State = {
   binder: BNode[]; settings: Coll; codex: Coll; comments: Coll; sources: Coll; plot: Coll; boards: Coll; relations: Coll; events: Coll;
   view: View; seite: string; sel: string[]; focus: string | null; inspector: string | null; zen: boolean; days: any; saving: number; backed: number;
   toasts: { id: number; text: string; kind: 'ok' | 'fehler'; action?: { label: string; run: () => void } }[];
-  /** Geholte Schriften, Vergleichsregal und wohin die Ansicht „Vergleichen“ springen soll */
-  schriften?: Record<string, any>; sprint?: Sprint | null; /** Halt im Rundgang */ tour?: number | null; /** Gesetzter Stand des Buchs, siehe `buchseiten.ts` */ stand?: any; regal?: Record<string, any>; vergleichTab?: string; vergleichBuch?: string;
+  /** Recovered fonts, comparison shelf and where the view "Compare" should jump */
+  schriften?: Record<string, any>; sprint?: Sprint | null; /** Stop in the tour */ tour?: number | null; /** Typeset book snapshot. See bookPages.ts. */ stand?: any; regal?: Record<string, any>; vergleichTab?: string; vergleichBuch?: string;
   modal: { name: string; data?: any } | null; suggest: boolean; pass: number; jump: { scene: string; block: number; from: number; to: number; n: number } | null;
 };
 let s: State = {
@@ -47,7 +47,7 @@ export function toast(text: string, kind: 'ok' | 'fehler' = 'ok', action?: { lab
   set({ toasts: [...s.toasts.slice(-3), { id, text, kind, action }] });
   setTimeout(() => set({ toasts: s.toasts.filter((x) => x.id !== id) }), kind === 'fehler' ? 9000 : 4500);
 }
-/** Aktion mit Fehlermeldung statt Absturz. */
+/** Action with error message instead of crash. */
 export async function run<T>(f: () => Promise<T>): Promise<T | undefined> {
   try {
     return await f();
@@ -57,7 +57,7 @@ export async function run<T>(f: () => Promise<T>): Promise<T | undefined> {
   }
 }
 
-// ---------- Projekt ----------
+// ----------- Project ---------
 const COLLS = ['settings', 'codex', 'comments', 'sources', 'plot', 'boards', 'relations', 'events'] as const;
 function take(v: any): Partial<State> {
   const o: any = { path: v.path, id: v.id, readOnly: v.read_only, role: v.role ?? '', person: v.person ?? '', sync: !!v.sync, conflicts: v.conflicts ?? 0, cloud: v.cloud, binder: v.binder, backupDir: v.backup_dir };
@@ -71,7 +71,7 @@ export async function boot() {
   theme();
   if (info.open) { await refresh(); resume(); void tick(); void lastBackup(); }
   set({ ready: true });
-  // Nach dem Sprung auf eine neue Hauptversion einmal zeigen, was neu ist. Wer neu anfängt, hat noch keine Bücher.
+  // After the jump to a new main version, show what's new. Whoever starts new has no books yet.
   if ((s.prefs.neues ?? 0) < 3.2) { if (s.prefs.recent?.length && !location.search.includes('test')) set({ modal: { name: 'neues' } }); else void setPrefs({ neues: 3.2 }); }
 }
 export function theme() {
@@ -80,20 +80,20 @@ export function theme() {
   const dark = p.theme === 'nacht' || (p.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   d.dataset.theme = dark ? 'nacht' : ['grau', 'sepia', 'kontrast'].includes(p.theme) ? p.theme : 'loeschblatt';
   d.style.setProperty('--text-font', `"${p.font ?? 'Literata'}"`);
-  // Eine geholte Schrift liegt nicht im Programm, sie muss erst angemeldet werden
-  if (p.font) void import('./laeden').then((m) => m.ensure(p.font)).catch(() => {});
+  // A fetched font is not in the program, it has to be logged in first
+  if (p.font) void import('./shops').then((m) => m.ensure(p.font)).catch(() => {});
   d.style.setProperty('--text-size', `${p.size ?? 18}px`);
   d.style.setProperty('--text-leading', `${p.leading ?? 1.6}`);
   d.style.setProperty('--text-width', `${p.width ?? 38}em`);
   d.style.setProperty('--text-spur', `${(p.abstand ?? 0) / 100}em`);
   d.style.setProperty('--text-indent', p.indent === false ? '0' : '1.4em');
   d.style.setProperty('--text-gap', p.indent === false ? '0.8em' : '0');
-  // Durchscheinen nur, wo es flüssig läuft und niemand darauf verzichten will. WebKit unter Linux rechnet Unschärfe in Software.
+  // Show only where it runs smoothly and no one wants to do without it. WebKit under Linux calculates blurry in software.
   const slow = s.info.os === 'linux' && inApp;
   d.dataset.glas = p.glas === false || matchMedia('(prefers-reduced-transparency: reduce)').matches || matchMedia('(prefers-contrast: more)').matches || slow ? 'aus' : 'an';
   d.dataset.ruhig = p.ruhig ? 'an' : 'aus';
   (document.body.style as any).zoom = p.zoom && p.zoom !== 100 ? String(p.zoom / 100) : '';
-  void import('./papier').then(async (m) => { await m.dress(p, dark); m.ruleLines(); if (inApp) void invokeApp('window_color', { dark: dark || d.dataset.tisch === 'dunkel', color: getComputedStyle(d).getPropertyValue('--rahmen').trim() }).catch(() => {}); });
+  void import('./paper').then(async (m) => { await m.dress(p, dark); m.ruleLines(); if (inApp) void invokeApp('window_color', { dark: dark || d.dataset.tisch === 'dunkel', color: getComputedStyle(d).getPropertyValue('--rahmen').trim() }).catch(() => {}); });
   d.lang = p.lang ?? 'de';
 }
 let pn = 0;
@@ -102,7 +102,7 @@ export async function setPrefs(p: Record<string, unknown>) {
   set({ prefs: { ...s.prefs, ...p } });
   if ('lang' in p) setLang(p.lang as string);
   theme();
-  // Der Reihe nach speichern. Nur die letzte Antwort zählt, sonst überschreibt eine frühere, was danach gesetzt wurde
+  // Save in turn. Only the last answer counts, otherwise an earlier one overwrites what was set afterwards
   const n = ++pn;
   const r = await (saveChain = saveChain.then(() => run(() => api('app.prefs', p))));
   if (r && n === pn) set({ prefs: r });
@@ -114,20 +114,20 @@ export function opened(v: any) {
   void lastBackup();
 }
 const lastBackup = () => api<any[]>('backup.list').then((l) => set({ backed: l[0]?.ts ?? 0 }), () => {});
-/** Dort weitermachen, wo zuletzt geschrieben wurde. */
+/** Continue where the last writing was done. */
 function resume() {
   let last: string | null = null;
-  try { last = localStorage.getItem(`ort:${s.id}`); } catch { /* egal */ }
+  try { last = localStorage.getItem(`ort:${s.id}`); } catch { /* None */ }
   const buch = buchszenen(s.binder);
   const n = buch.find((x) => x.id === last) ?? buch[0] ?? scenes(s.binder)[0];
   if (n && !n.trashed) select(n.id);
 }
-/** Die Szene, an der zuletzt geschrieben wurde. Ansichten für Material kehren dorthin zurück. */
+/** The scene where the last one was written. Views for material return there. */
 export let lastScene = '';
 let kept = '';
 subs.add(() => {
   if (s.focus && s.focus !== lastScene && ['scene', 'chapter', 'front', 'back'].includes(find(s.focus)?.kind ?? '')) lastScene = s.focus;
-  if (s.path && s.focus && s.focus !== kept) { kept = s.focus; try { localStorage.setItem(`ort:${s.id}`, kept); } catch { /* egal */ } }
+  if (s.path && s.focus && s.focus !== kept) { kept = s.focus; try { localStorage.setItem(`ort:${s.id}`, kept); } catch { /* None */ } }
 });
 export async function refresh() {
   const v = await api('project.state');
@@ -155,8 +155,8 @@ export function closeProject() {
 async function closeToShelf(skipBackup: boolean) {
   return run(async () => {
     await flushAll();
-    // Letzter Stand für die Startseite. Das Regal zeigt damit, wo es weitergeht.
-    await run(async () => { const { noteShelf } = await import('./shelf'); const { dayGoal } = await import('./ziele'); const m = manuscript(); const total = m ? sumWords(m) : 0; const h = s.days?.days?.[0]; const today = h ? total - (h.total - h.words) : 0; await noteShelf(today, dayGoal(s.settings.ziele ?? {}, total, today)); });
+    // Last stand for the start page. The shelf shows where to go.
+    await run(async () => { const { noteShelf } = await import('./shelf'); const { dayGoal } = await import('./goals'); const m = manuscript(); const total = m ? sumWords(m) : 0; const h = s.days?.days?.[0]; const today = h ? total - (h.total - h.words) : 0; await noteShelf(today, dayGoal(s.settings.ziele ?? {}, total, today)); });
     await flushAll();
     if (get().saving) throw new Error(t('Noch nicht gespeichert. Bitte erneut versuchen.'));
     try { await api('project.close', { skipBackup }); }
@@ -177,16 +177,16 @@ export async function tick() {
   }
 }
 
-/** Ausstehende Tastatureingaben aller Editoren sofort speichern. */
+/** Save pending keystrokes of all editors immediately. */
 export const flushers = new Set<() => Promise<void>>();
 export const flushAll = async () => {
   await Promise.all([...flushers].map((f) => f()));
 };
-/** Editoren nach Änderungen im Kern neu einlesen. */
+/** Reread editors after changes in the core. */
 export const reloaders = new Map<string, Set<() => void>>();
 export const reloadScenes = (ids?: string[]) => (ids ?? [...reloaders.keys()]).forEach((i) => reloaders.get(i)?.forEach((f) => f()));
 
-// ---------- Binder ----------
+// ------------ Binders --------
 export const walk = (n: BNode[], f: (n: BNode, depth: number, parent: BNode | null) => void | false, d = 0, p: BNode | null = null) => {
   for (const x of n) if (f(x, d, p) !== false) walk(x.children, f, d + 1, x);
 };
@@ -201,7 +201,7 @@ export function parentOf(id: string): BNode | null {
   walk(s.binder, (x, _d, p) => { if (x.id === id) r = p; });
   return r;
 }
-/** Wo eine Szene steht: „Erstes Buch › Erstes Kapitel“. Ohne Teile nur das Kapitel. */
+/** Where a scene stands: "First book › First chapter. Without parts only the chapter. */
 export function placeOf(id: string): string {
   const l: string[] = [];
   for (let p = parentOf(id); p && p.kind !== 'manuscript'; p = parentOf(p.id)) if (p.title) l.unshift(p.title);
@@ -209,9 +209,9 @@ export function placeOf(id: string): string {
 }
 export const manuscript = (b = s.binder) => b.find((n) => n.kind === 'manuscript') ?? null;
 export const live = (n: BNode) => !n.trashed;
-/** Dasselbe, aber nur was im Manuskript steht: ohne Notizen aus der Recherche. */
+/** The same, but only what the manuscript says: without notes from the research. */
 export const buchszenen = (b = s.binder) => { const m = manuscript(b); return m ? scenes([m]) : []; };
-/** Einträge mit eigenem Text in Lesereihenfolge. */
+/** Entries with own text in read order. */
 export function scenes(n: BNode[]): BNode[] {
   const o: BNode[] = [];
   walk(n, (x) => {
@@ -225,7 +225,7 @@ export function select(id: string, multi = false) {
   const sel = multi ? (s.sel.includes(id) ? s.sel.filter((x) => x !== id) : [...s.sel, id]) : [id];
   set({ sel, focus: sel.includes(s.focus ?? '') ? s.focus : (scenes(sel.map((i) => find(i)!).filter(Boolean))[0]?.id ?? id) });
 }
-/** Verlauf wie im Browser: jede besuchte Ansicht mit ihrer Auswahl. */
+/** History as in the browser: each viewed view with its selection. */
 type Place = { view: View; sel: string[]; focus: string | null };
 const visited: Place[] = [];
 let spot = -1;
@@ -243,7 +243,7 @@ subs.add(() => {
 export const canGo = (d: 1 | -1) => !!visited[spot + d];
 export function go(d: 1 | -1) {
   let i = spot + d;
-  // Gelöschte Szenen überspringen
+  // Skip deleted scenes
   while (visited[i] && !find(visited[i].sel[0])) i += d;
   if (!visited[i]) return;
   spot = i;
@@ -251,7 +251,7 @@ export function go(d: 1 | -1) {
   set(visited[i]);
   jumping = false;
 }
-/** Direkte, sofort sichtbare Änderung an Metadaten. */
+/** Direct, immediately visible change to metadata. */
 export async function patch(ids: string | string[], p: Record<string, unknown>) {
   const l = Array.isArray(ids) ? ids : [ids];
   const go = (n: BNode[]): BNode[] => n.map((x) => ({ ...x, ...(l.includes(x.id) ? p : {}), children: go(x.children) }));
@@ -269,7 +269,7 @@ export async function create(kind: string, parent: string | null, title = '', in
   if (id) set({ sel: [id], focus: id });
   return id as string | undefined;
 }
-/** Neue Szene hinter der aktuellen. */
+/** New scene behind the current one. */
 export async function newScene() {
   const cur = find(s.focus);
   const m = manuscript();
@@ -299,10 +299,10 @@ export async function undoStructure(redo = false) {
   return r;
 }
 
-// ---------- Sammlungen ----------
+// ---------- Collections ---------
 type CName = (typeof COLLS)[number];
 export async function put(name: CName, id: string, p: Record<string, unknown>, replace = false): Promise<string | undefined> {
-  // Für den gemeinsamen Codex einer Reihe: der neuere Eintrag gewinnt
+  // For the common codex of a series: the newer entry wins
   if (name === 'codex' && !('x' in p)) p = { ...p, changed: Date.now() };
   if (id) {
     const old = replace ? {} : (s[name][id] ?? {});
@@ -318,15 +318,15 @@ export async function del(name: CName, ids: string[]) {
   set({ [name]: c } as any);
   await run(() => api('coll.delete', { name, ids }));
 }
-/** Als Gast eingeladen: Gliederung und Einstellungen gehören der Autorin. */
+/** Invited as a guest: structure and attitudes belong to the author. */
 export const guest = (r = s.role) => r === 'lektorat' || r === 'kommentar';
 export const ROLES: Record<string, string> = { '': 'Autor', coautor: 'Co-Autor', lektorat: 'Lektorat', kommentar: 'Nur kommentieren' };
 export const project = () => s.settings.project ?? {};
 
-/** Name des Kapitels, mit dem Teil davor, wenn der Name im Buch mehrmals vorkommt („Zweites Buch, Fünftes Kapitel“). */
+/** Name of the chapter, with the part before it, if the name occurs several times in the book ("Second Book, Fifth Chapter"). */
 let named: { b: BNode[]; n: Map<string, number>; up: Map<string, BNode> } | null = null;
 export function chapterName(id: string): string {
-  // Eltern einmal je Gliederung nachschlagen, sonst wird es bei tausend Szenen träge
+  // Parents will look up each layout, otherwise it will be sluggish for a thousand scenes
   if (named?.b !== s.binder) {
     const n = new Map<string, number>();
     const up = new Map<string, BNode>();

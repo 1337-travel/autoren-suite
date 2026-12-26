@@ -1,4 +1,4 @@
-import { seitenEtwa } from '../buchseiten';
+import { seitenEtwa } from '../bookPages';
 import { FileDown } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { api } from '../api';
@@ -6,9 +6,9 @@ import { dt, getLang, num, t } from '../i18n';
 import { get, manuscript, project, put, run, sumWords, toast, useStore } from '../store';
 import { target } from '../target';
 import { Edit, F, Num, Sel, Weekdays } from '../ui/kit';
-import { dayGoal, finish, iso, isFree, pace, streak, writingDays, type Goal } from '../ziele';
+import { dayGoal, finish, iso, isFree, pace, streak, writingDays, type Goal } from '../goals';
 
-/** Heute geschriebene Wörter, gerechnet ab dem Stand beim Öffnen. */
+/** Words written today, calculated from the stand when opening. */
 export const todayWords = (total: number) => { const d = get().days; const h = d?.days?.[0]; return h && h.day === iso(new Date()) ? Math.max(0, total - (h.total - h.words)) : 0; };
 export function Curve({ days, goal }: { days: { day: string; total: number; words: number }[]; goal: number }) {
   const [hit, setHit] = useState<number | null>(null);
@@ -33,7 +33,7 @@ export function Curve({ days, goal }: { days: { day: string; total: number; word
     {h && <g pointerEvents="none"><line x1={X(h.day)} x2={X(h.day)} y1={8} y2={H - B} stroke="var(--leise)" strokeDasharray="2 3" /><circle cx={X(h.day)} cy={Y(h.total)} r={4.5} fill="var(--tinte)" stroke="var(--blatt)" strokeWidth={2} /></g>}
   </svg><p className="klein leise" style={{ minHeight: 20 }}>{h ? t('{0}: {1} Wörter, {2} an diesem Tag', dt(Date.parse(h.day), false), num(h.total), `${h.words >= 0 ? '+' : ''}${num(h.words)}`) : t('Zeige auf die Kurve, um einen Tag zu sehen.')}</p></div>;
 }
-/** Ein Kästchen je Tag im letzten halben Jahr. */
+/** One box per day in the last six months. */
 export function Heatmap({ goal }: { goal: number }) {
   const days = useStore((s) => s.days);
   const map = new Map<string, number>((days?.days ?? []).map((d: any) => [d.day, d.words]));
@@ -42,11 +42,11 @@ export function Heatmap({ goal }: { goal: number }) {
   start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
   const cells = Array.from({ length: 189 }, (_, i) => { const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i, 12); const k = iso(d); return { k, w: map.get(k) ?? 0, f: k > iso(now) }; });
   const max = Math.max(goal || 500, 1);
-  // Monatsnamen über der Woche, in der ein Monat beginnt
+  // Month names over the week in which a month begins
   const wochen = Array.from({ length: 27 }, (_, i) => { const c = cells.slice(i * 7, i * 7 + 7).find((x) => x.k.endsWith('-01') && !x.f); return c ? new Date(`${c.k}T12:00`).toLocaleString(getLang() === 'en' ? 'en-GB' : 'de-DE', { month: 'short' }) : ''; });
   return <div className="schreibtage"><div aria-hidden className="monate">{wochen.map((m, i) => <small key={i}>{m}</small>)}</div><div aria-hidden className="wochentage">{[t('Mo'), '', t('Mi'), '', t('Fr'), '', t('So')].map((x, i) => <small key={i}>{x}</small>)}</div><div role="img" aria-label={t('Geschriebene Wörter je Tag im letzten halben Jahr')} style={{ display: 'grid', gridAutoFlow: 'column', gridTemplateRows: 'repeat(7, 14px)', gridAutoColumns: '14px', gap: 3 }}>{cells.map((c) => <span key={c.k} title={`${dt(Date.parse(`${c.k}T12:00`), false)}: ${num(c.w)} ${t('Wörter')}`} style={{ borderRadius: 4, visibility: c.f ? 'hidden' : undefined, background: c.w > 0 ? `color-mix(in srgb, var(--tinte) ${Math.round(25 + 75 * Math.min(1, c.w / max))}%, transparent)` : 'var(--mulde)' }} />)}</div></div>;
 }
-/** Zielvorgaben, in der Ansicht und in den Einstellungen gleich. */
+/** Targets, in the view and in the settings equal. */
 export function GoalForm() {
   const g: Goal = useStore((s) => s.settings.ziele) ?? {};
   const save = (p: Partial<Goal>) => put('settings', 'ziele', p);
@@ -76,7 +76,7 @@ export function Progress() {
   const per = pace(days);
   const long = (d: Date) => d.toLocaleDateString(getLang(), { day: 'numeric', month: 'long', year: 'numeric' });
   const late = eta && g.date && iso(eta) > g.date;
-  // Plan für die nächsten sieben Tage
+  // Plan for the next seven days
   const base = total + Math.max(0, goal - today);
   const plan = Array.from({ length: 7 }, (_, i) => { const n = new Date(); const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + i, 12); const f = isFree(g, d); return { d, f, w: i === 0 ? goal : f || (g.date && iso(d) > g.date) ? 0 : g.mode === 'frist' && g.words ? Math.min(Math.max(0, g.words - base), goal || Math.ceil(left / Math.max(1, writingDays(g)))) : g.daily ?? 0 }; });
   const chapters = (m?.children ?? []).flatMap((c) => (c.kind === 'part' ? c.children : [c])).filter((c) => !c.trashed).map((c) => ({ c, w: sumWords(c) }));

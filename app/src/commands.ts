@@ -2,15 +2,15 @@ import { dt, t } from './i18n';
 import { api } from './api';
 import { act, closeProject, flushAll, get, newChapter, newScene, put, run, set, setPrefs, toast, undoStructure, type View } from './store';
 import { STEPS, VIEWS } from './views';
-import { openDesk } from './papier';
+import { openDesk } from './paper';
 
-/** Alles, was man auslösen kann: für die Suche (Strg+K) und für eigene Tastenkürzel. */
+/** Everything you can trigger: for the search (Ctrl+K) and for your own shortcuts. */
 export type Command = { id: string; name: string; also?: string; keys?: string; run: () => void; start?: boolean };
 const modal = (name: string, data?: any) => () => set({ modal: { name, data } });
 const pub = (seite: string) => () => set({ view: 'ausgabe', seite });
 const kind = (k: string, name: string) => () => void run(async () => { const id = await put('codex', '', { kind: k, name }); set({ view: 'codex' }); setTimeout(() => dispatchEvent(new CustomEvent('codex', { detail: id })), 60); });
 const inspect = (k: string) => () => set({ view: 'schreiben', inspector: k });
-/** Kürzel, die fest zum Programm gehören. „also“ sind Wörter, unter denen man es auch sucht. */
+/** Acronyms that are firmly part of the program. "That is to say, words among which one seeks it. */
 export const COMMANDS: Command[] = [
   { id: 'szene', name: 'Neue Szene', keys: 'Strg+Eingabe', run: () => void newScene() },
   { id: 'kapitel', name: 'Neues Kapitel', run: () => void newChapter() },
@@ -27,7 +27,7 @@ export const COMMANDS: Command[] = [
   { id: 'geteilt', name: 'Zweites Feld daneben öffnen', also: 'geteilt Fenster teilen', run: () => { set({ view: 'schreiben' }); void setPrefs({ geteilt: get().prefs.geteilt ? null : 'szene', drittes: null }); } },
   { id: 'schreibmaschine', name: 'Schreibmaschine ein- und ausschalten', also: 'Zeile auf halber Höhe', run: () => void setPrefs({ schreibmaschine: !get().prefs.schreibmaschine }) },
   { id: 'kommentar', name: 'Kommentar an der Markierung', keys: 'Strg+Alt+K', run: () => void import('./views/Write').then((m) => m.addComment()) },
-  { id: 'offen', name: 'Offene Stelle merken', also: 'TODO später nachschauen Platzhalter', keys: 'Strg+Alt+O', run: () => void import('./ui/Seite').then((m) => m.markOpen()) },
+  { id: 'offen', name: 'Offene Stelle merken', also: 'TODO später nachschauen Platzhalter', keys: 'Strg+Alt+O', run: () => void import('./ui/Page').then((m) => m.markOpen()) },
   { id: 'stellen', name: 'Offene Stellen abarbeiten', also: 'TODO Liste', run: inspect('offen') },
   { id: 'blick', name: 'In dieser Szene', also: 'Figuren Ort Material nachsehen', run: inspect('blick') },
   { id: 'notizen', name: 'Notizen und Aufgaben', also: 'To-do abhaken', run: inspect('notizen') },
@@ -66,7 +66,7 @@ export const COMMANDS: Command[] = [
   { id: 'schliessen', name: 'Alle Bücher', also: 'Projekt schließen Startseite', run: () => void closeProject() },
 ];
 export const viewCommands = (): Command[] => VIEWS.map(([k, l], i) => ({ id: `ansicht:${k}`, name: l, also: STEPS.find((s) => s.show.includes(k))?.name, keys: i < 10 ? `Strg+${(i + 1) % 10}` : undefined, run: () => set({ view: k as View }) }));
-/** „Strg+Umschalt+K“ aus einem Tastendruck. */
+/** "Ctrl+Shift+K" from one keystroke. */
 export function chord(e: KeyboardEvent): string | null {
   const k = e.key;
   if (['Control', 'Shift', 'Alt', 'Meta', 'AltGraph', 'Dead'].includes(k)) return null;
@@ -76,7 +76,7 @@ export function chord(e: KeyboardEvent): string | null {
 }
 export const keyLabel = (s: string) => s.split('+').map((x) => t(x)).join('+');
 export const ownKeys = (): Record<string, string> => get().prefs.kuerzel ?? {};
-/** Eigene Kürzel gehen vor. Gibt zurück, ob eins gepasst hat. */
+/** Your own abbreviations go ahead. Returns if one has fit. */
 export function runKey(e: KeyboardEvent): boolean {
   const own = ownKeys();
   const c = Object.keys(own).length ? chord(e) : null;
@@ -86,7 +86,7 @@ export function runKey(e: KeyboardEvent): boolean {
   x.run();
   return true;
 }
-/** Wo welche Einstellung steht, damit die Suche direkt dorthin führt. */
+/** Where is the setting so that the search leads directly to it. */
 export const SETTINGS: [string, string, string?][] = [
   ['Titel', 'buch'], ['Impressum', 'buch'], ['ISBN', 'buch'], ['Sprache des Buchs', 'buch'], ['Etiketten und Status', 'listen'], ['Tagesziel', 'ziele', 'Wörter Frist'],
   ['Farben', 'aussehen', 'Thema dunkel hell'], ['Stimmungen', 'aussehen', 'Papier Licht Unterlage'], ['Schriftgröße', 'aussehen', 'Größe Text'], ['Zeilenabstand', 'aussehen'], ['Zeilenlänge', 'aussehen', 'Breite'], ['Sprache der Oberfläche', 'aussehen', 'Englisch'], ['Sichtbare Ansichten', 'aussehen'],

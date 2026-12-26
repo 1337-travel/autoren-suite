@@ -24,10 +24,10 @@ export const statuses = (): string[] => get().settings.status?.list ?? [t('Idee'
 export const colorOf = (l?: string) => labels().find((x) => x.name === l)?.color;
 
 const closed = new Set<string>(JSON.parse(localStorageGet('zu') ?? '[]'));
-/** Notizen, Dateien und Webseiten außerhalb des Manuskripts gehören zur Recherche und haben keine Buchseiten. */
+/** Notes, files and websites outside the manuscript belong to research and do not have book pages. */
 const outside = (n: BNode) => { let x: BNode | null = n; while (x && x.kind !== 'manuscript') x = parentOf(x.id); return !x; };
 function localStorageGet(k: string) { try { return localStorage.getItem(k); } catch { return null; } }
-function keep() { try { localStorage.setItem('zu', JSON.stringify([...closed].slice(-500))); } catch { /* egal */ } }
+function keep() { try { localStorage.setItem('zu', JSON.stringify([...closed].slice(-500))); } catch { /* None */ } }
 
 export async function trash(ids: string[]) {
   await act('node.trash', { ids });
@@ -81,7 +81,7 @@ async function toChapter(ids: string[]) {
   await act('node.move', { ids: l, parent: id, index: 0 });
 }
 
-/** Eine Stelle hoch oder runter, am Rand eines Kapitels ins nächste. Geht ohne Ziehen, mit Tasten und im Menü. */
+/** One place up or down, at the edge of a chapter to the next. Go without dragging, with buttons and in the menu. */
 export async function shift(ids: string[], d: 1 | -1) {
   const l = order(ids);
   const p = parentOf(l[0]);
@@ -90,14 +90,14 @@ export async function shift(ids: string[], d: 1 | -1) {
   const at = d < 0 ? sib.findIndex((x) => x.id === l[0]) - 1 : sib.findIndex((x) => x.id === l.at(-1)) + 1;
   const to = sib[at];
   if (to) return void act('node.move', { ids: l, parent: p?.id ?? null, index: all.findIndex((x) => x.id === to.id) + (d > 0 ? 1 : 0) });
-  // Szenen wandern ins Kapitel davor oder danach
+  // Scenes wander into the chapter before or after
   if (!p || p.kind !== 'chapter' || find(l[0])?.kind !== 'scene') return;
   const chapters: BNode[] = [];
   walk(get().binder, (n) => { if (n.trashed) return false; if (n.kind === 'chapter') chapters.push(n); });
   const c = chapters[chapters.findIndex((x) => x.id === p.id) + d];
   if (c) await act('node.move', { ids: l, parent: c.id, index: d < 0 ? c.children.length : 0 });
 }
-/** Ziel aus einer Liste wählen statt zu ziehen. */
+/** Select target from a list instead of drag. */
 export function MoveTo({ data }: { data: { ids: string[] } }) {
   const [q, setQ] = useState('');
   const l: { n: BNode; d: number }[] = [];
@@ -160,7 +160,7 @@ export function Binder() {
         const [a, b] = [ids.indexOf(get().sel[0]), ids.indexOf(n.id)].sort((x, y) => x - y);
         set({ sel: ids.slice(a, b + 1), focus: n.id });
       } else if (get().prefs.fest && get().prefs.geteilt && get().view === 'schreiben' && !(e.ctrlKey || e.metaKey) && (n.kind === 'file' || n.kind === 'web' || !n.children.length)) {
-        // Linkes Feld ist festgehalten: im zweiten Feld öffnen
+        // Left field is recorded: open in the second field
         void setPrefs({ geteilt: n.id });
         return;
       } else select(n.id, e.ctrlKey || e.metaKey);

@@ -6,7 +6,7 @@ import { target } from '../target';
 import { Check } from './kit';
 import { UPDATES_IM_NETZ } from './Update';
 
-/** Jede Verbindung, die das Programm aufbauen kann, mit Zustand und Schalter. */
+/** Any connection that the program can establish, with state and switch. */
 export function Privacy() {
   const p = useStore((s) => s.prefs);
   const s = useStore((x) => x.settings);

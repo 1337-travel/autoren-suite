@@ -1,4 +1,4 @@
-//! Einzelne Szenen aus einer Sicherung ansehen und zurückholen, ohne das Projekt zu wechseln.
+//! View and retrieve individual scenes from a backup without changing the project.
 use crate::{App, A};
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
@@ -9,7 +9,7 @@ fn words(n: &Node) -> usize {
     n.textblocks().iter().map(|b| b.plain_all().split_whitespace().count()).sum()
 }
 impl App {
-    /// Sicherung in einen eigenen Ordner auspacken und nur zum Lesen öffnen. Die letzte bleibt liegen, damit Blättern schnell ist.
+    /// Unpack backup into your own folder and open only for reading. The last one remains to make sheets fast.
     fn peek_backup<T>(&self, file: &Path, f: impl FnOnce(&mut Project) -> Result<T>) -> Result<T> {
         let m = std::fs::metadata(file).map_err(|_| anyhow!("Die Sicherung wurde nicht gefunden."))?;
         let ts = m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |d| d.as_millis());
@@ -31,12 +31,12 @@ impl App {
     pub(crate) fn recover(&self, cmd: &str, a: &A) -> Result<Value> {
         let file = PathBuf::from(a.s("file")?);
         match cmd {
-            // Was in der Sicherung steht, in Lesereihenfolge
+            // What is in the fuse, in read order
             "look" => self.peek_backup(&file, |p| {
                 let l: Vec<Value> = p.linear(false)?.into_iter().filter(|(_, m)| !matches!(m.get("kind").and_then(Value::as_str), Some("manuscript" | "file" | "web"))).map(|(d, m)| json!({"id": m.get("id"), "title": m.get("title"), "kind": m.get("kind"), "words": m.get("words"), "depth": d})).collect();
                 Ok(json!({"scenes": l, "words": p.total_words()?}))
             }),
-            // Unterschied einer Szene zwischen Sicherung und heute
+            // Difference of a scene between backup and today
             "scene" => {
                 let id = a.s("scene")?;
                 let old = self.peek_backup(&file, |p| p.scene_node(id)).ok();
@@ -46,7 +46,7 @@ impl App {
                     None => Ok(json!({"missing": true})),
                 }
             }
-            // Szene zurückholen: Der jetzige Text bleibt als Stand erhalten. Gibt es die Szene nicht mehr, wird sie neu angelegt.
+            // Retrieve the scene: The current text is preserved as a stand. If the scene no longer exists, it will be re-created.
             "take" => {
                 self.guest("scene.set", a)?;
                 let id = a.s("scene")?;
@@ -93,10 +93,10 @@ mod tests {
         assert_eq!(s["words"], json!(5));
         app.call("recover.take", &json!({"file": f, "scene": id})).unwrap();
         assert!(app.call("scene.node", &json!({"id": id})).unwrap().to_string().contains("alte Text"));
-        // Der überschriebene Text ist als Stand da
+        // The overwritten text is available as a status
         let sn = app.call("snap.list", &json!({"scene": id})).unwrap();
         assert_eq!(sn.as_array().unwrap().len(), 1, "{sn}");
-        // Endgültig gelöscht und trotzdem zurück
+        // Definitively deleted and still back
         app.call("node.trash", &json!({"ids": [id]})).unwrap();
         app.call("node.purge", &json!({"days": 0})).unwrap();
         let r = app.call("recover.take", &json!({"file": f, "scene": id})).unwrap();

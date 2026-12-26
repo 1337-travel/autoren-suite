@@ -1,8 +1,8 @@
 import { Schema, type DOMOutputSpec, type MarkSpec, type NodeSpec } from 'prosemirror-model';
 
-/** Namen und Attribute müssen zu crates/core (doc.rs, ydoc.rs) passen. */
+/** Keep names and attributes in sync with crates/core/src/doc.rs and ydoc.rs. */
 const track = { mark_ins: { default: null }, mark_del: { default: null }, fmt_change: { default: null }, conflict: { default: null } };
-/** Vorschläge an Bildern, Fußnoten und Umbrüchen: Yjs kennt Marken nur an Text, deshalb als Attribut. */
+/** Suggestions on images, footnotes and upheavals: Yjs knows brands only about text, therefore as an attribute. */
 const leaf = { m_ins: { default: null }, m_del: { default: null } };
 const align = { align: { default: null } };
 const blockAttrs = (n: any, extra: Record<string, any> = {}) => {
@@ -34,7 +34,7 @@ const nodes: Record<string, NodeSpec> = {
     toDOM: (n) => [`h${n.attrs.level}`, blockAttrs(n), 0],
   },
   verse: { group: 'block', content: 'inline*', defining: true, attrs: { ...track }, parseDOM: [{ tag: 'p.vers', priority: 60 }], toDOM: (n) => ['p', blockAttrs(n, { class: 'vers' }), 0] },
-  /** Chat- oder Textnachricht als Sprechblase */
+  /** Chat or text message as speech bubble */
   message: {
     group: 'block', content: 'inline*', defining: true, attrs: { side: { default: 'l' }, name: { default: null }, ...track },
     parseDOM: [{ tag: 'p[data-nachricht]', priority: 60, getAttrs: (d) => ({ side: (d as HTMLElement).dataset.nachricht, name: (d as HTMLElement).dataset.name || null }) }],

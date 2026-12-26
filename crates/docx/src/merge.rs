@@ -1,6 +1,6 @@
-//! 3-Wege-Zusammenführung: Stand beim Export (Basis), lektorierte Word-Datei, heutiger Stand im Projekt.
+//! 3-way merge: state of export (base), edited Word file, today's status in the project.
 //!
-//! Grundsatz: Nichts verschwindet still. Vorschläge landen als Marken im Text, nie als Löschung.
+//! Principle: Nothing disappears silently. Suggestions end up as marks in the text, never as deletion.
 use crate::read::{IBlock, IComment, Imported, Role};
 use crate::write::{atom_tag, norm_date};
 use serde::Serialize;
@@ -29,7 +29,7 @@ pub struct Merged {
     pub comments: BTreeMap<String, Value>,
     pub titles: Vec<(String, String)>,
     pub reports: Vec<SceneReport>,
-    /// Textstellen, die keiner Szene zugeordnet werden konnten
+    /// Text passages that could not be assigned to a scene
     pub lost: Vec<Node>,
     pub warnings: Vec<String>,
 }
@@ -121,7 +121,7 @@ fn nodes(u: Vec<U>) -> Vec<Node> {
     }
     out
 }
-/// Vergleichstext eines Blocks mit allen Ebenen.
+/// Comparison text of a block with all levels.
 fn key(n: &Node) -> String {
     let mut s = format!("{}|", if matches!(n.kind.as_str(), "paragraph" | "heading" | "verse") { "p" } else { n.kind.as_str() });
     fn go(n: &Node, s: &mut String) {
@@ -151,7 +151,7 @@ fn ratio(a: &str, b: &str) -> f32 {
     }
     similar::capture_diff_slices(Algorithm::Myers, &x, &y).iter().map(|o| if let DiffOp::Equal { len, .. } = o { *len as f32 } else { 0.0 }).sum::<f32>() * 2.0 / (x.len() + y.len()) as f32
 }
-/// Ordnet b-Einträge den a-Einträgen zu: Ergebnis je b der Index in a.
+/// Arranges b-entries to the a-entries to: result per b of the index in a.
 fn align(a: &[String], b: &[String]) -> Vec<Option<usize>> {
     let mut m = vec![None; b.len()];
     for op in similar::capture_diff_slices(Algorithm::Patience, a, b) {
@@ -162,7 +162,7 @@ fn align(a: &[String], b: &[String]) -> Vec<Option<usize>> {
                 }
             }
             DiffOp::Replace { old_index, old_len, new_index, new_len } => {
-                // Reihenfolgetreue Zuordnung mit größter Gesamtähnlichkeit
+                // Orderly assignment with the greatest overall similarity
                 let (n, k) = (old_len.min(400), new_len.min(400));
                 let mut t = vec![vec![0f32; k + 1]; n + 1];
                 let mut r = vec![vec![0f32; k]; n];
@@ -218,15 +218,15 @@ fn fmts(m: &[Mark]) -> Vec<&str> {
 
 enum Edit {
     Ins(U),
-    /// Absatz endet hier; Attribute für den Absatz davor, Art des nächsten
+    /// Paragraph ends here; attributes for the paragraph before, type of next
     Split(Value, Node),
 }
 
-/// Überträgt die Änderungen der Word-Blöcke `t` (Basis `b`) auf den heutigen Block `o`.
+/// Apply changes from Word blocks t relative to base b to the current block o.
 fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
     let bu = units(&b.content);
     let ou = units(&o.content);
-    // Word-Seite in Basis-Folge und Einfügungen zerlegen
+    // Split Word page into base sequences and insertions
     let mut tb: Vec<U> = vec![];
     let mut del: Vec<Option<Mark>> = vec![];
     let mut edits: Vec<(usize, Edit)> = vec![];
@@ -252,7 +252,7 @@ fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
             edits.push((tb.len(), Edit::Split(blk.attrs.get("mark_ins").cloned().unwrap_or(Value::Null), Node { content: vec![], ..t[bi + 1].clone() })));
         }
     }
-    // Nicht protokollierte Textänderungen: Basis-Folge gegen echte Basis
+    // Non-logged text changes: basic sequence against real basis
     let bs: Vec<char> = bu.iter().map(|u| u.c).collect();
     let ts: Vec<char> = tb.iter().map(|u| u.c).collect();
     let mut t2b: Vec<Option<usize>> = vec![None; tb.len()];
@@ -309,7 +309,7 @@ fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
             b_del[b] = Some(m.clone());
         }
     }
-    // Basis auf heutigen Stand abbilden
+    // Mapping the basis on today's stand
     let os: Vec<char> = ou.iter().map(|u| u.c).collect();
     let mut b2o: Vec<Option<usize>> = vec![None; bu.len()];
     if os == bs {
@@ -327,7 +327,7 @@ fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
     }
     let mut conflict = false;
     let at_o = |b: usize| -> usize { b2o[..b].iter().rev().find_map(|x| x.map(|o| o + 1)).unwrap_or(0) };
-    // Einfügungen vor O-Position sammeln: (O-Position, Reihenfolge, Edit)
+    // Collect insertions before O position: (O position, order, edit)
     let mut ins: Vec<(usize, (usize, usize), Edit)> = vec![];
     for (n, (pos, e)) in edits.into_iter().enumerate() {
         let b = anchor[pos];
@@ -356,7 +356,7 @@ fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
     if gone > 0 && gone < ndel {
         conflict = true;
     }
-    // Formatierung und Kommentare je Zeichen übernehmen
+    // Apply formatting and comments per character
     let mut o_fmt: Vec<Option<(Vec<Mark>, Mark)>> = vec![None; ou.len()];
     let mut o_com: Vec<Vec<Mark>> = vec![vec![]; ou.len()];
     let mut um: Option<Mark> = None;
@@ -383,7 +383,7 @@ fn overlay(t: &[Node], b: &Node, o: &Node, c: &mut Ctx) -> Vec<Node> {
             }
         }
     }
-    // Ausgabe
+    // Issue
     let mut out: Vec<Node> = vec![];
     let mut cur = Node { content: vec![], ..o.clone() };
     if let Some(l) = t.first() {
@@ -483,7 +483,7 @@ fn block_attrs(cur: &mut Node, t: &Node, b: &Node, c: &mut Ctx) {
     }
 }
 
-/// Zeichenvergleich, der auf Wortgrenzen ausgerichtet ist.
+/// Character comparison, which is oriented towards word boundaries.
 fn diff_words(a: &[char], b: &[char]) -> Vec<DiffOp> {
     fn tok(s: &[char]) -> Vec<(usize, usize)> {
         let mut v = vec![];
@@ -516,7 +516,7 @@ fn diff_words(a: &[char], b: &[char]) -> Vec<DiffOp> {
         .collect()
 }
 
-/// Gleiche Verschachtelung bis auf den Text?
+/// Same nesting except for the text?
 fn same_shape(a: &Node, b: &Node) -> bool {
     if a.is_textblock() && b.is_textblock() {
         return true;
@@ -532,7 +532,7 @@ fn deep_overlay(t: &Node, b: &Node, o: &Node, c: &mut Ctx) -> Node {
     r
 }
 
-/// Platzhalter für Belege in Notizen: über die Kennung zurück in `[@kant, S. 5]`, sonst bleibt der sichtbare Text.
+/// Restore citation placeholders by ID, such as [@kant, S. 5]. Keep the visible text if lookup fails.
 fn note_cites(t: &str, tags: &HashMap<String, Node>) -> String {
     let mut o = String::new();
     let mut r = t;
@@ -548,7 +548,7 @@ fn note_cites(t: &str, tags: &HashMap<String, Node>) -> String {
     }
     o + r
 }
-/// Beim Einlesen ohne Bezug zum Projekt: Belege in Notizen als einfacher Text.
+/// When reading without reference to the project: Documents in notes as simple text.
 pub fn plain_notes(blocks: &mut [Node]) {
     for b in blocks {
         b.walk_mut(&mut |n| {
@@ -559,7 +559,7 @@ pub fn plain_notes(blocks: &mut [Node]) {
         });
     }
 }
-/// Zitate, Verweise, Registermarken und Notizen mit ihren vollständigen Daten aus der Basis versehen.
+/// Quotations, references, index marks and notes with their complete data from the base.
 fn hydrate(blocks: &mut [Node], base: &[Node]) {
     let mut tags: HashMap<String, Node> = HashMap::new();
     let mut idx: HashMap<(String, String), Node> = HashMap::new();
@@ -631,17 +631,17 @@ fn has_text(n: &Node) -> bool {
 }
 
 pub struct Input<'a> {
-    /// Stand beim Export je Szene
+    /// Stand at export per scene
     pub base: &'a BTreeMap<String, Node>,
-    /// Heutiger Stand je Szene
+    /// Today's stand per scene
     pub ours: &'a BTreeMap<String, Node>,
-    /// Reihenfolge der Szenen beim Export
+    /// Order of scenes during export
     pub order: &'a [String],
     pub titles: &'a BTreeMap<String, String>,
     pub comments: &'a BTreeMap<String, Value>,
     pub check_format: bool,
     pub now: String,
-    /// Texte der Titelseite, die nicht zum Manuskript gehören
+    /// Texts of the front page which do not belong to the manuscript
     pub ignore: Vec<String>,
 }
 
@@ -678,7 +678,7 @@ pub fn merge(imp: &Imported, i: &Input) -> Merged {
     let (cmap, newc) = match_comments(&imp.comments, i.comments);
     let existing: HashSet<String> = i.comments.keys().cloned().collect();
     out.comments = newc;
-    // 1. Blöcke den Szenen zuordnen
+    // 1. Assign blocks to the scenes
     let mut t: Vec<(Option<String>, Node)> = vec![];
     for b in &imp.blocks {
         match &b.role {
@@ -703,7 +703,7 @@ pub fn merge(imp: &Imported, i: &Input) -> Merged {
     }
     let missing = t.iter().any(|x| x.0.is_none());
     if missing {
-        // Anker fehlen: über den Text zuordnen
+        // Anchor missing: assign via the text
         let mut bk = vec![];
         let mut bs = vec![];
         for s in i.order {
@@ -714,7 +714,7 @@ pub fn merge(imp: &Imported, i: &Input) -> Merged {
         }
         let all: Vec<Node> = i.base.values().flat_map(|n| n.content.clone()).collect();
         let known = keys_of(&all);
-        // Getrennte Absätze gehören zusammen und werden gemeinsam zugeordnet
+        // Separate paragraphs belong together and are assigned together
         let blocks: Vec<Node> = t.iter().map(|x| x.1.clone()).collect();
         let gs = group(&blocks, &known);
         let tk: Vec<String> = gs
@@ -750,7 +750,7 @@ pub fn merge(imp: &Imported, i: &Input) -> Merged {
             None => out.lost.push(n),
         }
     }
-    // 2. Je Szene zusammenführen
+    // 2. Merge each scene
     for s in i.order {
         let Some(base) = i.base.get(s) else { continue };
         let mut tb = per.remove(s).unwrap_or_default();
@@ -793,7 +793,7 @@ pub fn merge(imp: &Imported, i: &Input) -> Merged {
     out
 }
 
-/// Durch eingefügte Absatzmarken getrennte Absätze gehören zusammen.
+/// Paragraphs separated by inserted paragraph marks belong together.
 fn group(t: &[Node], known: &HashSet<Key>) -> Vec<std::ops::Range<usize>> {
     let mut g: Vec<std::ops::Range<usize>> = vec![];
     let mut join = false;
@@ -882,7 +882,7 @@ fn merge_scene(t: &[Node], b: &[Node], o: &[Node], c: &mut Ctx, existing: &HashS
                 let mut g = g.clone();
                 g.iter_mut().for_each(|x| remap(x, c));
                 if tk[gi].split('|').nth(1).is_none_or(|x| x.trim().is_empty()) && !g.iter().any(has_text) {
-                    continue; // leere Absätze aus Word
+                    continue; // empty paragraphs from Word
                 }
                 if !rej[gi].is_empty() && rej[gi].iter().any(has_text) {
                     let m = untracked("ins", c.now, c.un);
@@ -950,7 +950,7 @@ fn format_differs(t: &Node, b: &Node) -> bool {
     })
 }
 
-/// Freier Import ohne Bezug zu einem Projekt: Überschriften bilden Kapitel, Trenner Szenen.
+/// Free import without reference to a project: headings form chapters, separator scenes.
 pub struct Section {
     pub level: i64,
     pub title: String,

@@ -1,18 +1,18 @@
-//! `suite-dev <port> <cfg-ordner> [dist]`: nur für Entwicklung und Tests, lauscht nur lokal.
+//! suite-dev <port> <config-directory> [dist] listens locally for development and tests only.
 use serde_json::{json, Value};
 use std::sync::Arc;
 use tiny_http::{Header, Response, Server};
 
 fn main() {
     let v: Vec<String> = std::env::args().collect();
-    // Testprojekt erzeugen: suite-dev buch <ordner> <wörter>
+    // Create test project: suite-dev book <folder> <words>
     if v.get(1).map(|s| s.as_str()) == Some("buch") {
         let mut p = suite_core::Project::create(std::path::Path::new(&v[2]), "Die Mühle am Fluss", "roman", "de").unwrap();
         let r = p.linear(false).unwrap()[0].1["id"].as_str().unwrap().to_string();
         p.import_nodes(Some(&r), suite_core::sample::novel(v[3].parse().unwrap(), 7)).unwrap();
         return;
     }
-    // Steckbriefe fremder Bücher als JSON-Zeilen: suite-dev steckbrief <dateien …>
+    // Profiles of foreign books as JSON lines: suite-dev profile <files ...>
     if v.get(1).map(|s| s.as_str()) == Some("steckbrief") {
         for f in &v[2..] {
             let n = f.rsplit('/').next().unwrap_or("");
@@ -23,7 +23,7 @@ fn main() {
         }
         return;
     }
-    // Dokument mit allen Bausteinen als JSON: suite-dev alles <bild-kennung>
+    // Document with all blocks as JSON: suite-dev everything <image-identification>
     if v.get(1).map(|s| s.as_str()) == Some("alles") {
         println!("{}", serde_json::to_string(&suite_core::sample::everything(v.get(2).map(|s| s.as_str()))).unwrap());
         return;
@@ -31,7 +31,7 @@ fn main() {
     let port = v.get(1).cloned().unwrap_or("5199".into());
     let app = Arc::new(suite_service::App::new(std::path::Path::new(v.get(2).map(|s| s.as_str()).unwrap_or("/tmp/suite-cfg"))));
     let dist = v.get(3).cloned().unwrap_or("app/dist".into());
-    // Dieselbe Sicherheitsregel wie im echten Fenster, damit Tests dieselben Verbote treffen
+    // The same safety rule as in the real window to make tests meet the same prohibitions
     let conf: Value = serde_json::from_str(include_str!("../../../app/src-tauri/tauri.conf.json")).unwrap();
     let csp: Arc<str> = conf["app"]["security"]["csp"].as_str().unwrap().into();
     let s = Arc::new(Server::http(format!("127.0.0.1:{port}")).unwrap());

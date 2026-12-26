@@ -6,7 +6,7 @@ import { places } from '../ui/Inspector';
 import { Edit, Sel } from '../ui/kit';
 
 type Pin = { x: number; y: number; codex?: string; text?: string };
-/** Eine Karte der Romanwelt: Bild mit Nadeln, die auf Orte im Codex zeigen. */
+/** A map of the world of novels: image with needles pointing to places in codex. */
 export function WorldMap({ id }: { id: string }) {
   const b = useStore((s) => s.boards[id]) ?? {};
   useStore((s) => s.codex);

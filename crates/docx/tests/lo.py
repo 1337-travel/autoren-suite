@@ -1,4 +1,4 @@
-"""Bearbeitet eine DOCX-Datei mit LibreOffice, mit eingeschalteter Änderungsverfolgung."""
+"""Edits a DOCX file with LibreOffice, with change tracking enabled."""
 import subprocess, sys, time, os, tempfile, shutil
 sys.path += ['/usr/lib/python3/dist-packages', '/usr/lib/libreoffice/program']
 src, dst, script = sys.argv[1:4]

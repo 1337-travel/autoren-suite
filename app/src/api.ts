@@ -1,4 +1,4 @@
-/** Verbindung zum Programmkern: im Fenster über Tauri, beim Testen über HTTP. */
+/** Connection to the core of the program: in the window via Tauri, when testing over HTTP. */
 type Tauri = { invoke: (c: string, a?: unknown) => Promise<unknown> };
 const tauri = (window as unknown as { __TAURI_INTERNALS__?: Tauri }).__TAURI_INTERNALS__;
 export const inApp = !!tauri;
@@ -17,7 +17,7 @@ export async function api<T = any>(cmd: string, args: Record<string, unknown> = 
   return j as T;
 }
 
-/** Befehle, die nur das Fenster kennt (Update, Neustart). */
+/** Commands that only the window knows (update, restart). */
 export async function invokeApp<T = unknown>(cmd: string, args: Record<string, unknown> = {}): Promise<T> {
   if (!tauri) throw new Error('Nur im Programm möglich.');
   try { return (await tauri.invoke(cmd, args)) as T; } catch (e) { throw new Error(String(e)); }
@@ -25,7 +25,7 @@ export async function invokeApp<T = unknown>(cmd: string, args: Record<string, u
 
 export type Filter = { name: string; extensions: string[] };
 export type PickOpts = { mode: 'open' | 'save' | 'folder'; title?: string; filters?: Filter[]; name?: string };
-/** Dateidialog. Im Browser (Tests) antwortet `window.__pick`. */
+/** File selection uses window.__pick in browser tests. */
 export async function pick(o: PickOpts): Promise<string | null> {
   if (tauri) {
     const { open, save } = await import('./dialog');
@@ -56,7 +56,7 @@ export const fromB64 = (s: string) => {
 };
 
 const blobs = new Map<string, Promise<string>>();
-/** Mediendatei als Blob-Adresse. */
+/** Media file as blob address. */
 export function mediaUrl(sha: string): Promise<string> {
   let p = blobs.get(sha);
   if (!p) {

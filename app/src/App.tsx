@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ChevronDown, House, LayoutPanelLeft, Maximize2, Palette as PaletteI, PanelRight, Search as SearchI, Settings as SettingsI } from 'lucide-react';
-import { Rundgang } from './ui/Rundgang';
+import { Rundgang } from './ui/Tour';
 import { openTour } from './tour';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { addComment, Write } from './views/Write';
@@ -17,15 +17,15 @@ import { Inspector } from './ui/Inspector';
 import { CodexCard } from './ui/CodexCard';
 import { Atoms } from './ui/Atoms';
 import { Dialogs, syncNow } from './ui/Dialogs';
-import { useBuchseiten, type Stand } from './buchseiten';
-import { seitenText } from './ui/Umfang';
+import { useBuchseiten, type Stand } from './bookPages';
+import { seitenText } from './ui/Length';
 import { IB, initials, tone, menuAt, MenuHost, Toasts } from './ui/kit';
 import { SceneDoc } from './editor/doc';
 import { rescan } from './editor/layers';
 import { dt, num, t } from './i18n';
 import { api, inApp, invokeApp } from './api';
 import { logError } from './report';
-import { openDesk, useDeskTheme } from './papier';
+import { openDesk, useDeskTheme } from './paper';
 import { guest, ROLES, act, canGo, closeProject, confirmBackupFailure, find, flushAll, get, go, manuscript, project, run, set, setPrefs, sumWords, tick, toast, undoStructure, useStore, walk, type View } from './store';
 import { useShown } from './views/Write';
 import { STEPS, stepOf, VIEWS } from './views';
@@ -34,23 +34,23 @@ import { HintHost } from './ui/Hint';
 import { runKey } from './commands';
 import { PublishNav } from './views/Ways';
 import { noteShelf } from './shelf';
-import { dayGoal } from './ziele';
+import { dayGoal } from './goals';
 import { UpdateNote, watchUpdates } from './ui/Update';
-import { listen, reminders } from './editor/klang';
-import { markOpen, OpenStyle } from './ui/Seite';
+import { listen, reminders } from './editor/sound';
+import { markOpen, OpenStyle } from './ui/Page';
 import { SprintPill } from './ui/Sprint';
 
 const Board = lazy(() => import('./views/Board').then((m) => ({ default: m.Board })));
 const Progress = lazy(() => import('./views/Progress').then((m) => ({ default: m.Progress })));
 const Story = lazy(() => import('./views/Story').then((m) => ({ default: m.Story })));
-const Gang = lazy(() => import('./views/Gang').then((m) => ({ default: m.Gang })));
-const Stil = lazy(() => import('./views/Stil').then((m) => ({ default: m.Stil })));
-const Compare = lazy(() => import('./views/Vergleich').then((m) => ({ default: m.Compare })));
-const Hear = lazy(() => import('./views/Gang').then((m) => ({ default: m.Hear })));
+const Gang = lazy(() => import('./views/ReviewPass').then((m) => ({ default: m.Gang })));
+const Stil = lazy(() => import('./views/Style').then((m) => ({ default: m.Stil })));
+const Compare = lazy(() => import('./views/Compare').then((m) => ({ default: m.Compare })));
+const Hear = lazy(() => import('./views/ReviewPass').then((m) => ({ default: m.Hear })));
 const Eyes = lazy(() => import('./views/Eyes').then((m) => ({ default: m.Eyes })));
 const Research = lazy(() => import('./views/Research').then((m) => ({ default: m.Research })));
 
-/** Arbeitsplatz: Ansicht, geteiltes Fenster, Seitenleiste und Breiten unter einem Namen merken. */
+/** A workspace stores the view, split panes, sidebar and widths under a name. */
 type Place = { name: string; view: View; inspector: any; prefs: Record<string, any> };
 const PLACE = ['geteilt', 'drittes', 'untereinander', 'binder', 'inspektor', 'fokusSatz', 'fokusAbsatz', 'schreibmaschine', 'theme', 'kartenAlle', 'kartenNach', 'plotAnsicht'];
 function layouts(at: HTMLElement) {
@@ -60,17 +60,17 @@ function layouts(at: HTMLElement) {
     { label: t('Jetzigen Arbeitsplatz merken …'), run: () => set({ modal: { name: 'eingabe', data: { title: t('Arbeitsplatz merken'), label: t('Name'), value: '', ok: t('Merken'), run: (n: string) => setPrefs({ plaetze: [...l.filter((x) => x.name !== n), now(n)] }) } } }) },
     ...l.map((p) => ({ label: t('„{0}“ vergessen', p.name), run: () => setPrefs({ plaetze: l.filter((x) => x !== p) }) }))]);
 }
-/** Zuletzt in jedem Schritt benutzte Ansicht, damit der Wechsel dorthin zurückführt. */
+/** Restore the last view used in each step. */
 const lastIn: Record<string, View> = {};
-/** Ansichten, die dieses Projekt gerade anbietet. */
+/** Views available for the current project. */
 const offered = (v: View, hidden: string[], role: string) => !hidden.includes(v) && !(guest(role as any) && ['ausgabe', 'plot', 'tafel', 'recherche', 'fortschritt'].includes(v));
-/** Werkzeuge des Schritts, in der Seitenleiste über der Gliederung. */
+/** Show tools for the current step above the outline. */
 function Tools({ list, view, nummern }: { list: View[]; view: View; nummern?: boolean }) {
   if (list.length < 2) return null;
   let n = 0;
   return <nav className="werkzeuge" role="tablist" aria-orientation="vertical" aria-label={t('Werkzeuge')}>{list.map((k) => { const [, l, I] = VIEWS.find((x) => x[0] === k)!; const nr = nummern && k !== 'pruefen' ? ++n : 0; return <button key={k} role="tab" aria-selected={view === k} onClick={() => { set({ view: k }); if (view === k) dispatchEvent(new Event('uebersicht')); }}>{nr ? <span className="nr">{nr}</span> : <I size={17} aria-hidden />}{t(l)}</button>; })}</nav>;
 }
-/** Ein Fehler in einer Ansicht darf das Schreiben nicht mitreißen. */
+/** A failed view must leave the manuscript accessible. */
 class Guard extends Component<{ children: ReactNode; k: string }, { e: Error | null }> {
   state = { e: null as Error | null };
   static getDerivedStateFromError(e: Error) { return { e }; }
@@ -113,21 +113,21 @@ function Foot() {
   const total = m ? sumWords(m) : 0;
   const shown = list.reduce((a, n) => a + n.words, 0);
   const chars = list.reduce((a, n) => a + n.chars, 0);
-  // Notizen aus der Recherche stehen auf keiner Buchseite
+  // Search highlights do not belong on printed pages.
   const imBuch = useMemo(() => { const w = new Set<string>(); if (m) walk([m], (x) => { w.add(x.id); }); return list.every((n) => w.has(n.id)); }, [m, list]);
   const lay = useStore((s) => s.settings.layout) ?? {};
   const focus = useStore((s) => s.focus);
   useBuchseiten();
   const st = useStore((s) => s.stand) as Stand | undefined;
-  // Gesetzt wird in den Schreibpausen, dazwischen wächst die Zahl mit dem Text mit
+  // Recalculate pagination during typing pauses. Estimate growth between updates.
   const pages = st && total ? Math.max(1, Math.round((st.seiten * total) / Math.max(1, st.woerter))) : 0;
   const over = !!lay.max && pages > lay.max && !(lay.eigene?.bands?.length > 1);
   const at = useMemo(() => { let n = 0; let hit: number | null = null; if (m && focus && total) walk([m], (x) => { if (x.trashed) return false; if (x.id === focus) hit = Math.round((n / total) * 100); n += x.words; }); return hit; }, [m, focus, total]);
-  // Wörter von heute = jetzt minus Stand heute früh. Eingelesene Texte rechnet der Kern aus dem Stand heraus
+  // Count words added since this morning. The backend excludes imported text.
   const today = days ? total - (days.total - (days.days[0]?.words ?? 0)) : 0;
   const plan = dayGoal(goal, total, today);
   const backed = useStore((s) => s.backed);
-  // Startseite: den Stand merken, sobald eine Weile nichts getippt wurde
+  // Save a snapshot after a pause in typing.
   const updated = focus ? find(focus, binder)?.updated : 0;
   useEffect(() => { const h = setTimeout(() => void (get().modal ? Promise.resolve() : noteShelf(today, plan)).catch(() => {}), 1500); return () => clearTimeout(h); }, [focus, updated, total, plan]);
   return (
@@ -154,7 +154,7 @@ export function App() {
   const desk = useDeskTheme();
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      // Neu laden und Drucken des Fensters haben hier nichts zu suchen
+      // Suppress the browser's reload and print shortcuts.
       if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && ['r', 'p'].includes(e.key.toLowerCase()))) e.preventDefault();
       if (!get().modal && runKey(e)) { e.preventDefault(); return; }
       if (e.key === 'F1') { e.preventDefault(); set({ modal: { name: 'hilfe' } }); return; }
@@ -180,7 +180,7 @@ export function App() {
       e.preventDefault();
     };
     addEventListener('keydown', k);
-    // Seitentasten der Maus
+    // Mouse navigation buttons.
     const side = (e: MouseEvent) => { if ((e.button === 3 || e.button === 4) && get().path && !get().modal) { e.preventDefault(); go(e.button === 3 ? -1 : 1); } };
     addEventListener('mouseup', side);
     const min = setInterval(() => void tick(), 60_000);
@@ -191,9 +191,9 @@ export function App() {
     const br = setInterval(async () => {
       if (taking || !get().path || !get().prefs.bruecke) return;
       taking = true;
-      try { const l = await api<{ url: string; html: string }[]>('bridge.take'); if (l.length) { const { storePage } = await import('./views/Research'); for (const x of l) await storePage({ ...x, full: get().prefs.webVoll !== false }, true); } } catch { /* beim nächsten Mal */ } finally { taking = false; }
+      try { const l = await api<{ url: string; html: string }[]>('bridge.take'); if (l.length) { const { storePage } = await import('./views/Research'); for (const x of l) await storePage({ ...x, full: get().prefs.webVoll !== false }, true); } } catch { /* next time */ } finally { taking = false; }
     }, 2000);
-    // Sind andere gerade dabei, wird öfter abgeglichen
+    // Sync more frequently while collaborators are active.
     let last = 0;
     const sy = setInterval(() => { if (get().path && get().sync && Date.now() - last >= (get().present.length ? 2_000 : 45_000)) { last = Date.now(); void syncNow(); } }, 1_000);
     const bye = () => void run(flushAll);

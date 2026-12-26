@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { t } from '../i18n';
 import { get, set, setPrefs, useStore, type View } from '../store';
 
-/** Kurze Führung an der echten Oberfläche: eine Stelle heller, daneben ein Satz. */
+/** Short guidance on the real surface: a spot brighter, next to it a set. */
 const STOPS: { at: string; view?: View; title: string; text: string }[] = [
   { at: '.schritte', view: 'schreiben', title: 'Vier Schritte bis zum Buch', text: 'Planen, Schreiben, Überarbeiten, Veröffentlichen. Du kannst jederzeit hin und her springen.' },
   { at: '.baum', view: 'schreiben', title: 'Deine Gliederung', text: 'Kapitel enthalten Szenen. Ein Klick öffnet, ziehen ordnet um, ein Rechtsklick zeigt alles Weitere.' },
@@ -31,7 +31,7 @@ export function Guide() {
   const go = (d: number) => (i + d >= STOPS.length ? end() : setI(Math.max(0, i + d)));
   const W = 340;
   const box = r && { left: Math.max(6, r.left - 6), top: Math.max(6, r.top - 6), width: Math.min(innerWidth - 12, r.width + 12), height: Math.min(innerHeight - 12, r.height + 12) };
-  // Daneben, wo Platz ist: rechts, links, sonst darunter oder darüber
+  // Next to where there is place: right, left, otherwise below or above
   const at = !box ? { left: innerWidth / 2 - W / 2, top: innerHeight / 2 - 100 }
     : box.left + box.width + W + 24 < innerWidth && box.height > 120 ? { left: box.left + box.width + 16, top: Math.min(innerHeight - 230, Math.max(20, box.top + 30)) }
     : box.left - W - 24 > 0 && box.height > 120 ? { left: box.left - W - 16, top: Math.min(innerHeight - 230, Math.max(20, box.top + 30)) }

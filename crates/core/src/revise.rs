@@ -1,7 +1,5 @@
-//! Vorgeschlagene Änderungen annehmen oder ablehnen.
-//! Textmarken `ins`/`del`, Formatmarke `fmt` (Attribut `old`: vorherige Marken),
-//! Absatzattribute `mark_ins`/`mark_del` für eingefügte oder gelöschte Absatzmarken,
-//! `row_ins`/`row_del` für Tabellenzeilen.
+//! Accept or reject proposed changes.
+//! Use ins/del for text changes, fmt with old for prior formatting, mark_ins/mark_del for paragraph breaks and row_ins/row_del for table rows.
 use crate::doc::{Mark, Node};
 use serde_json::Value;
 
@@ -14,7 +12,7 @@ pub fn has_changes(n: &Node) -> bool {
     });
     f
 }
-/// Zählt wie ein Mensch: Ein Wort durch ein anderes ersetzt ist eine Änderung, nicht zwei.
+/// Counts like one man: One word replaced by another is a change, not two.
 pub fn count_changes(n: &Node) -> usize {
     let mut seen = std::collections::HashSet::new();
     let mut paar = std::collections::HashSet::new();
@@ -43,7 +41,7 @@ pub fn count_changes(n: &Node) -> usize {
     seen.len() - paar.len() / 2
 }
 
-/// Wer hat wie viele offene Vorschläge? Name → Kennungen
+/// Who has how many open suggestions? Name → Identifiers
 pub fn by_author(n: &Node) -> std::collections::BTreeMap<String, std::collections::BTreeSet<String>> {
     let mut o: std::collections::BTreeMap<String, std::collections::BTreeSet<String>> = Default::default();
     n.walk(&mut |x| {
@@ -61,7 +59,7 @@ pub fn by_author(n: &Node) -> std::collections::BTreeMap<String, std::collection
     });
     o
 }
-/// Der Text ohne alle Vorschläge, Absatz für Absatz. Daran darf ein Lektorat nichts ändern.
+/// The text without all the proposals, paragraph by paragraph.
 pub fn original(n: &Node) -> Vec<(String, String)> {
     resolve(n, false, None).textblocks().iter().map(|b| (b.kind.clone(), b.plain())).filter(|x| !x.1.is_empty()).collect()
 }
@@ -72,7 +70,7 @@ fn attr_id<'a>(n: &'a Node, k: &str) -> Option<Option<&'a str>> {
     n.attrs.get(k).map(|v| v.get("id").and_then(|i| i.as_str()))
 }
 
-/// `only`: Kennungen einzelner Änderungen, sonst alle.
+/// Restrict changes to IDs in only, or include all changes by default.
 pub fn resolve(n: &Node, accept: bool, only: Option<&[String]>) -> Node {
     let mut d = n.clone();
     go(&mut d, accept, only);
@@ -106,7 +104,7 @@ fn go(n: &mut Node, accept: bool, only: Option<&[String]>) {
                 }
             }
         }
-        // Tabellenzeilen
+        // Table Lines
         let (rk, rd) = if accept { ("row_ins", "row_del") } else { ("row_del", "row_ins") };
         if attr_id(&c, rd).is_some_and(|i| hit(i, only)) {
             continue;
@@ -136,7 +134,7 @@ fn go(n: &mut Node, accept: bool, only: Option<&[String]>) {
                 }
             }
         }
-        // Absatzmarken: weg fallende Marke zieht den nächsten Absatz heran
+        // Sales marks: falling off brand draws on next sales
         let (mk, md) = if accept { ("mark_ins", "mark_del") } else { ("mark_del", "mark_ins") };
         if attr_id(&c, mk).is_some_and(|i| hit(i, only)) {
             c.attrs.remove(mk);
@@ -147,7 +145,7 @@ fn go(n: &mut Node, accept: bool, only: Option<&[String]>) {
         }
         if let Some(mut p) = merge_next.take() {
             if c.is_textblock() {
-                // Der verbleibende Absatz behält die Eigenschaften des letzten (wie in Word)
+                // The remaining paragraph retains the properties of the last (as in Word)
                 p.content.append(&mut c.content);
                 c.content = p.content;
             } else if !p.content.is_empty() {
@@ -174,14 +172,14 @@ pub fn rev(id: &str, author: &str, date: &str) -> Value {
     serde_json::json!({"id": id, "author": author, "date": date})
 }
 
-/// Eine zusammenhängende Stelle aus einem Überarbeitungsdurchgang.
+/// A coherent body from a revision process.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct PassSpot {
     pub level: i64,
-    /// Beginn des Durchgangs (Millisekunden), 0 = unbekannt
+    /// Start of the pass (Milliseseconds), 0 = unknown
     pub at: i64,
     pub block: usize,
-    /// UTF-16-Stelle im Absatz
+    /// UTF-16 position in paragraph
     pub from: usize,
     pub to: usize,
     pub text: String,
@@ -196,7 +194,7 @@ fn size(n: &Node) -> usize {
         _ => 0,
     }
 }
-/// Alle Stellen in Lesereihenfolge. Der Index in dieser Liste ist die Kennung für `resolve_passes`.
+/// The index in reading order identifies each location for resolve_passes.
 pub fn passes(n: &Node) -> Vec<PassSpot> {
     let mut v: Vec<PassSpot> = vec![];
     for (block, b) in n.textblocks().into_iter().enumerate() {
@@ -222,7 +220,7 @@ pub fn passes(n: &Node) -> Vec<PassSpot> {
     }
     v
 }
-/// `what` entscheidet je Stelle: annehmen (Farbe weg), verwerfen (Text weg) oder `None` für unverändert.
+/// For each location, what selects acceptance (clear color), rejection (remove text) or None (leave unchanged).
 pub fn resolve_passes(n: &Node, what: &dyn Fn(usize, &PassSpot) -> Option<bool>) -> Node {
     let all = passes(n);
     let mut out = n.clone();

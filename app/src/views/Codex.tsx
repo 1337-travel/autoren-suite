@@ -5,7 +5,7 @@ import { api, mediaUrl } from '../api';
 import { newId } from '../editor/suggest';
 import { num, t } from '../i18n';
 import { chapterName, del, flushAll, get, parentOf, put, run, scenes, set, setPrefs, useStore } from '../store';
-import { Auftritte } from './Auftritte';
+import { Auftritte } from './Appearances';
 import { Family, KIN } from './Family';
 import { Check, confirm, Edit, F, IB, menuAt, Sel } from '../ui/kit';
 import * as tts from '../editor/tts';
@@ -25,7 +25,7 @@ export function Pic({ sha, alt, size = 40 }: { sha?: string; alt: string; size?:
   useEffect(() => { setU(''); if (sha) mediaUrl(sha).then(setU).catch(() => {}); }, [sha]);
   return u ? <img src={u} alt={alt} style={{ width: size, height: size, objectFit: 'cover', borderRadius: size > 60 ? 5 : '50%', flex: 'none' }} /> : null;
 }
-/** Aussprache für das Vorlesen, zum Beispiel „Schiwon“ für Siobhán. */
+/** Pronunciation for reading, such as "Shiwon" for Siobhán. */
 function Spoken({ e, save }: { e: any; save: (v: string) => void }) {
   const b = tts.useBuiltin();
   const lang = useStore((s) => s.settings.project?.lang) ?? 'de';
@@ -44,13 +44,13 @@ export function Codex() {
   const totals = useMemo(() => { const c: Record<string, number> = {}; Object.values(where).forEach((m) => Object.entries(m).forEach(([k, n]) => { c[k] = (c[k] ?? 0) + n; })); return c; }, [where]);
   const list = Object.entries(codex).filter(([, e]) => !q || JSON.stringify(e).toLowerCase().includes(q.toLowerCase())).sort((a, b) => (a[1].name ?? '').localeCompare(b[1].name ?? ''));
   const add = async (kind: string) => { const i = newId(); await put('codex', i, { kind, name: t(KIND[kind].name) }); setId(i); };
-  // Ohne Auswahl den ersten Eintrag zeigen statt einer leeren Seite
+  // Show the first entry without selection instead of an empty page
   const first = Object.keys(KIND).flatMap((k) => list.filter(([, x]) => (x.kind ?? 'figur') === k))[0]?.[0];
   useEffect(() => { if (!id && first && !q) setId(first); }, [id, first]); // eslint-disable-line
   const e = id ? codex[id] : null;
   const K = KIND[e?.kind ?? 'figur'] ?? KIND.figur;
   const order = scenes(get().binder);
-  // Auftritte nach dem Ende einer Figur
+  // Performances after the end of a character
   const endAt = e ? Math.max(-1, ...(e.states ?? []).filter((x: any) => x.end).map((x: any) => order.findIndex((n) => n.id === x.from))) : -1;
   const late = endAt >= 0 ? order.slice(endAt + 1).filter((n) => where[n.id]?.[id!]) : [];
   const S = (k: string, v: unknown) => put('codex', id!, { [k]: v, ...(k === 'name' ? { vorlage: null } : {}) });
@@ -99,7 +99,7 @@ export function Codex() {
   );
 }
 type Mention = { scene: string; block: number; from: number; to: number; word: string; before: string; after: string };
-/** Wo ein Eintrag vorkommt: erste und letzte Stelle, längste Pause, benutzte Namen, jede Nennung zum Anspringen. */
+/** Where an entry occurs: first and last place, longest pause, used names, each name to jump in. */
 function Mentions({ id, where, order }: { id: string; where: Record<string, Record<string, number>>; order: ReturnType<typeof scenes> }) {
   const [r, setR] = useState<{ hits: Mention[]; forms: Record<string, number> } | null>(null);
   const [open, setOpen] = useState<string | null>(null);

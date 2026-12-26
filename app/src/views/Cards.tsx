@@ -1,4 +1,4 @@
-import { useCardTheme } from '../papier';
+import { useCardTheme } from '../paper';
 import { useMemo, useRef, useState } from 'react';
 import { num, t } from '../i18n';
 import { act, create, find, get, live, manuscript, parentOf, patch, run, select, set, sumWords, toast, useStore, walk, type BNode } from '../store';
@@ -13,7 +13,7 @@ function picture(id: string) {
   i.onchange = () => { const f = i.files?.[0]; if (f) void run(async () => { const m = await mediaFile(f); if (m) await patch(id, { image: m.sha }); }); };
   i.click();
 }
-/** Der Behälter, dessen Inhalt gezeigt wird: Kapitel, Teil oder Manuskript. */
+/** The container whose contents are shown: chapter, part or manuscript. */
 export function useBox(): BNode | null {
   const binder = useStore((s) => s.binder);
   const focus = useStore((s) => s.focus);
@@ -52,11 +52,11 @@ export function Cards() {
     if (!p || drag.current.includes(target.id)) return;
     void act('node.move', { ids: drag.current, parent: p.id, index: p.children.findIndex((x) => x.id === target.id) + (after ? 1 : 0) });
   };
-  // Freie Anordnung: gemerkte Stelle, sonst ein lockeres Raster
+  // Free arrangement: marked place, otherwise a loose grid
   const spot = (n: BNode, i: number): [number, number] => (n.pin as [number, number] | undefined) ?? [(i % 4) * 270, Math.floor(i / 4) * 300];
   const adopt = () => {
     const l = list.map((n, i) => ({ n, p: spot(n, i) })).sort((a, b) => a.p[1] - b.p[1]);
-    // Karten, die ungefähr auf einer Höhe liegen, bilden eine Zeile
+    // Cards that are approximately at one height form a line
     const rows: (typeof l)[] = [];
     for (const x of l) { const r = rows.at(-1); if (r && x.p[1] - r[0].p[1] < 130) r.push(x); else rows.push([x]); }
     const ids = rows.flatMap((r) => r.sort((a, b) => a.p[0] - b.p[0]).map((x) => x.n.id));

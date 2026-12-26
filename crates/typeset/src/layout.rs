@@ -1,20 +1,20 @@
-//! Einstellungen, Vorlagen und Druckdienstleister.
+//! Settings, templates and print service providers.
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Layout {
     pub template: String,
-    /// Endformat in mm
+    /// Final format in mm
     pub width: f64,
     pub height: f64,
     pub printer: String,
-    /// taschenbuch, hardcover
+    /// pocket book, hardcover
     pub binding: String,
-    /// weiss, creme
+    /// white, cream
     pub paper: String,
     pub color: bool,
-    /// Ränder in mm; 0 = automatisch
+    /// Margins in mm; 0 = automatic
     pub inner: f64,
     pub outer: f64,
     pub top: f64,
@@ -27,18 +27,18 @@ pub struct Layout {
     pub indent: f64,
     pub justify: bool,
     pub hyphenate: bool,
-    /// zentriert, links, gross, schlicht, linie, nummer
+    /// centered, left, big, plain, line, number
     pub chapter_style: String,
-    /// nummer, wort, keine
+    /// number, word, none
     pub chapter_number: String,
     pub chapter_start: String,
     pub sink: f64,
     pub drop_cap: bool,
     pub first_caps: bool,
     pub scene_sep: String,
-    /// aussen, mitte, keine
+    /// outside, center, none
     pub header: String,
-    /// unten, oben, keine
+    /// down, up, none
     pub folio: String,
     pub toc: bool,
     pub title_page: bool,
@@ -46,7 +46,7 @@ pub struct Layout {
     pub dedication: String,
     pub notes: String,
     pub cite_style: String,
-    /// Eigenes CMYK-Profil (Medien-Kennung), leer = FOGRA39
+    /// Own CMYK profile (media identifier), empty = FOGRA39
     pub icc: String,
     #[serde(skip)]
     pub icc_data: Option<Vec<u8>>,
@@ -54,40 +54,40 @@ pub struct Layout {
     /// din5007-1, din5007-2
     pub index_sort: String,
     pub figures_list: bool,
-    /// Bild am Kapitelanfang: Medien-Kennung oder „karte“ für das Bild der Karteikarte
+    /// Image at the beginning of the chapter: Media ID or "map" for the image of the tab
     pub chapter_image: String,
-    /// kopf = über dem Titel, seite = hinter der ganzen ersten Seite
+    /// head = above the title, page = behind the whole first page
     pub chapter_image_place: String,
-    /// Bild statt Zeichen zwischen zwei Szenen
+    /// Image instead of character between two scenes
     pub sep_image: String,
-    /// keine, linie, doppelt, ecken
+    /// none, line, double, corners
     pub frame: String,
-    /// Farbschnitt: Farbe (#rrggbb) oder Bild, das über alle Blätter läuft
+    /// Color cut: color (#rrggbb) or image running across all leaves
     pub edge_color: String,
     pub edge_image: String,
     pub edge_all: bool,
-    /// Schnittmarken außerhalb des Endformats
+    /// Cut marks outside the end format
     pub marks: bool,
-    /// Jede wievielte Verszeile gezählt wird, 0 = keine
+    /// Each how many lines is counted, 0 = none
     pub verse_numbers: u32,
-    /// Vorgaben einer selbst eingetragenen Druckerei (`printer` = „eigen“)
+    /// Custom printer settings apply when printer is "eigen".
     pub own_print: OwnPrint,
-    /// Aufteilung in Bände, leer = ein Band
+    /// Split into volumes, empty = one volume
     pub bands: Vec<Band>,
-    /// weiter = Seitenzahlen laufen durch, neu = jeder Band beginnt bei 1
+    /// further = page numbers run through, new = each band starts at 1
     pub band_pages: String,
-    /// letzter = Gesamtregister im letzten Band, alle = in jedem, jeder = jeder Band nur seine Einträge
+    /// last = total register in the last volume, all = in each, each = each volume only its entries
     pub band_index: String,
-    /// Schlusszeile „Ende von Band I“
+    /// Final line "End of Volume I
     pub band_end: bool,
-    /// Überblick über den Inhalt aller Bände
+    /// Overview of the contents of all volumes
     pub band_toc: bool,
-    /// Drehbuch: gesperrte Seiten der ausgegebenen Fassung, leer = frei
+    /// Screenplay: blocked pages of the output, empty = free
     pub locked: Vec<Lock>,
-    /// Drehbuch: Name der Fassung in der Kopfzeile, zum Beispiel „Blau, 24.12.2026“
+    /// Screenplay: Name of the version in the header, for example "Blue, 24.12.2026
     pub revision: String,
 }
-/// Ein Band: beginnt mit diesem Teil oder Kapitel (der erste immer am Anfang).
+/// A volume: begins with this part or chapter (the first always at the beginning).
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Band {
@@ -95,16 +95,16 @@ pub struct Band {
     pub title: String,
     pub isbn: String,
 }
-/// Eine Stelle, an der in der gesperrten Fassung eine Seite begann.
+/// A place where a page began in the locked version.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Lock {
     pub unit: String,
     pub index: usize,
     pub text: String,
-    /// Prüfsummen aller Blöcke bis zur nächsten Stelle, damit alte Absätze von neuen zu unterscheiden sind
+    /// checksum of all blocks to the next place so that old paragraphs from new ones can be distinguished
     pub blocks: Vec<u32>,
-    /// Seitennummern bis zur nächsten Stelle, meist nur eine
+    /// Page numbers to the next location, usually only one
     pub labels: Vec<String>,
 }
 impl Default for Layout {
@@ -208,8 +208,8 @@ pub fn templates() -> Vec<(&'static str, &'static str, Layout)> {
     .collect()
 }
 
-// ---------- Druckdaten ----------
-/// Vorgaben der Druckereien als Daten mit Quelle und Prüfdatum. Eine neuere, signierte Fassung kann mit den Updates kommen.
+// ------------ Print data ---------
+/// Requirements of the printers as data with source and test date. A newer, signed version can come with the updates.
 #[derive(Debug, Clone, Deserialize)]
 pub struct PrintData {
     pub stand: String,
@@ -221,7 +221,7 @@ pub struct Printer {
     pub quelle: String,
     pub geprueft: String,
     pub hinweis: String,
-    /// Die erste passende Zeile gilt
+    /// The first matching line applies
     pub seiten: Vec<PageRule>,
     pub teiler: u32,
     pub farbauftrag: u32,
@@ -249,7 +249,7 @@ pub struct PageRule {
     pub min: u32,
     pub max: u32,
 }
-/// Millimeter je Seite und Zuschlag für den Einband.
+/// Millimeters per side and supplement for the cover.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Spine {
     pub weiss: f64,
@@ -259,7 +259,7 @@ pub struct Spine {
     pub hardcover: f64,
     pub geschaetzt: bool,
 }
-/// Hardcover-Decke gegenüber dem Buchblock.
+/// Hardcover ceiling across from the book block.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Case {
     pub breiter: f64,
@@ -276,11 +276,11 @@ pub fn print_data() -> std::sync::Arc<PrintData> {
     if let Some(d) = DATA.read().unwrap_or_else(|e| e.into_inner()).as_ref() {
         return d.clone();
     }
-    let d = std::sync::Arc::new(parse(include_str!("druckdaten.json")).expect("mitgelieferte Druckdaten"));
+    let d = std::sync::Arc::new(parse(include_str!("print_data.json")).expect("mitgelieferte Druckdaten"));
     *DATA.write().unwrap_or_else(|e| e.into_inner()) = Some(d.clone());
     d
 }
-/// Neuere Daten übernehmen. Unvollständiges oder Älteres wird abgelehnt.
+/// Newer data take over. Incomplete or older is rejected.
 pub fn set_print_data(s: &str) -> bool {
     match parse(s) {
         Some(d) if d.stand > print_data().stand => {
@@ -290,7 +290,7 @@ pub fn set_print_data(s: &str) -> bool {
         _ => false,
     }
 }
-/// Eigene Druckerei, etwa für Offset- oder Dünndruck: Angaben aus deren Angebot.
+/// In-house printing works, for example for offset or thin print: information from their offer.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct OwnPrint {
@@ -302,11 +302,11 @@ pub struct OwnPrint {
     pub gutter: f64,
     pub outer: f64,
     pub ink: u32,
-    /// Papier in g/m²
+    /// Paper in g/m2
     pub gsm: f64,
-    /// Volumen in cm³/g, bestimmt mit dem Gewicht die Dicke
+    /// Volume in cm3/g, determined by weight thickness
     pub volume: f64,
-    /// Zuschlag des Einbands auf den Rücken in mm
+    /// Supplement of the cover on the back in mm
     pub board: f64,
 }
 impl Default for OwnPrint {
@@ -315,7 +315,7 @@ impl Default for OwnPrint {
     }
 }
 fn own_printer(o: &OwnPrint) -> Printer {
-    // Ein Blatt hat zwei Seiten
+    // A leaf has two sides
     let page = (o.gsm * o.volume / 1000.0 / 2.0).clamp(0.005, 1.0);
     let max = if o.max == 0 { 100_000 } else { o.max };
     Printer {
@@ -359,11 +359,11 @@ pub fn rules(l: &Layout) -> Rules {
     let (min, max) = r.map(|r| (r.min, r.max)).unwrap_or((1, 100_000));
     Rules { name: p.name, min, max, multiple: p.teiler, ink: p.farbauftrag, bleed: p.beschnitt, note: p.hinweis }
 }
-/// Schreibrichtung von rechts nach links?
+/// Writing direction from right to left?
 pub fn rtl(lang: &str) -> bool {
     matches!(lang.split('-').next().unwrap_or(""), "ar" | "he" | "fa" | "ur" | "yi" | "ps" | "ckb" | "sd" | "ug")
 }
-/// Mindestbundsteg in mm nach Seitenzahl.
+/// Minimum beam bar in mm by number of pages.
 pub fn min_gutter(l: &Layout, pages: u32) -> f64 {
     let p = printer(l);
     p.bund.iter().find(|b| pages <= b.0).or(p.bund.last()).map(|b| b.1).unwrap_or(13.0)
@@ -372,7 +372,7 @@ pub fn min_outer(l: &Layout) -> f64 {
     let p = printer(l);
     if l.bleed { p.rand_beschnitt } else { p.rand }
 }
-/// Rückenstärke in mm. `None`: ohne Dienstleister gibt es keine Vorgabe.
+/// Spine width in millimeters. None means no printer specification is available.
 pub fn spine(l: &Layout, pages: u32) -> Option<f64> {
     let s = printer(l).ruecken?;
     Some(pages as f64 * if l.color { s.farbe } else if l.paper == "creme" { s.creme } else { s.weiss } + if l.binding == "hardcover" { s.hardcover } else { s.paperback })

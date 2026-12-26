@@ -40,7 +40,7 @@ Section
   ${If} ${FileExists} "$INSTDIR\Autoren-Suite.exe"
     FileOpen $0 "$INSTDIR\Autoren-Suite.exe" a
     ${If} ${Errors}
-      ; Beim Update schließt sich das Programm gerade erst: bis zu 60 Sekunden warten
+      ; Allow up to 60 seconds for the app to exit.
       ${If} ${Silent}
       ${AndIf} $3 < 120
         IntOp $3 $3 + 1
@@ -54,16 +54,18 @@ Section
   ${EndIf}
   File "/oname=Autoren-Suite.exe" "${EXE}"
   File "${DLL}"
-  File /r "${LIZ}"
+  SetOutPath "$INSTDIR\Lizenzen"
+  File /r "${LIZ}\*"
+  SetOutPath "$INSTDIR"
   File /r "${SPR}"
-  ; Die Vorlesestimme ist groß. In Updates fehlt sie, dann bleibt die vorhandene liegen.
+  ; Update packages reuse the installed voices.
   !ifdef STIMME
     File /r "${STIMME}"
   !endif
-  File /r /x "*.zip" "../erweiterung"
+  File /r /x "*.zip" "../browser-extension"
   RMDir /r "$INSTDIR\Browser-Erweiterung"
-  Rename "$INSTDIR\erweiterung" "$INSTDIR\Browser-Erweiterung"
-  ; Diesen Installer aufheben, damit man zur Vorversion zurück kann
+  Rename "$INSTDIR\browser-extension" "$INSTDIR\Browser-Erweiterung"
+  ; Keep the installer available for rollback.
   CreateDirectory "$INSTDIR\Installer"
   ReadRegStr $4 HKCU "${REG}" "DisplayVersion"
   ${If} $4 != "${VERSION}"
@@ -90,7 +92,7 @@ Section
     ExecShell "open" "https://developer.microsoft.com/microsoft-edge/webview2/"
   ${EndIf}
 SectionEnd
-; Nach einem Update aus dem Programm heraus wieder öffnen
+; Open again after an update from the program
 Function .onInstSuccess
   ${If} ${Silent}
     ${GetParameters} $5
@@ -101,7 +103,7 @@ Function .onInstSuccess
     ${EndIf}
   ${EndIf}
 FunctionEnd
-; Projekte, Einstellungen und Sicherungen bleiben beim Entfernen immer liegen
+; Uninstalling preserves projects, settings and backups.
 Section "Uninstall"
   Delete "$INSTDIR\Autoren-Suite.exe"
   Delete "$INSTDIR\WebView2Loader.dll"

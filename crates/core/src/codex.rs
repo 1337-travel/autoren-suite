@@ -1,4 +1,4 @@
-//! Namen aus dem Codex im Text finden, auch gebeugt („Annas“, „des alten Fährmanns“).
+//! Find names from the codex in the text, also bent ("Annas", "the old ferryman").
 use regex::Regex;
 use serde_json::{json, Value};
 
@@ -25,7 +25,7 @@ fn word(w: &str, last: bool) -> String {
 }
 fn pattern(name: &str, exact: bool) -> Option<String> {
     let mut ws: Vec<&str> = name.split_whitespace().collect();
-    // „der alte Fährmann“: Artikel wechselt mit dem Fall
+    // "The old ferryman: article changes with the case
     if ws.len() > 1 && !exact && matches!(ws[0].to_lowercase().as_str(), "der" | "die" | "das" | "ein" | "eine" | "the" | "a" | "an") {
         ws.remove(0);
     }
@@ -36,12 +36,12 @@ fn pattern(name: &str, exact: bool) -> Option<String> {
     Some(ws.iter().enumerate().map(|(i, w)| if exact { regex::escape(w) } else { word(w, i + 1 == l) }).collect::<Vec<_>>().join(r"\s+"))
 }
 impl Matcher {
-    /// `codex`: Sammlung {id: {name, aliases:[…] oder "a, b", match: "aus"|"genau"|""}}
+    /// Codex entries use {id: {name, aliases: [...] or "a, b", match: "aus"|"genau"|""}}.
     pub fn new(codex: &Value) -> Matcher {
         let mut v: Vec<(usize, String, String)> = vec![];
         for (id, e) in codex.as_object().into_iter().flatten() {
             let mode = e.get("match").and_then(|m| m.as_str()).unwrap_or("");
-            // Platzhalter aus einer Genre-Vorlage („Sie“, „Täter“) zählen erst, wenn sie einen Namen haben
+            // Placeholders from a genre template ("You" or "Doer") only count when they have a name
             if mode == "aus" || e["vorlage"] == true {
                 continue;
             }
@@ -65,7 +65,7 @@ impl Matcher {
         let single = v.into_iter().filter_map(|(_, id, p)| Regex::new(&format!("^(?:{p})$")).ok().map(|r| (id, r))).collect();
         Matcher { all, single }
     }
-    /// (Kennung, Anfang, Ende) in UTF-16-Einheiten
+    /// (Identifier, beginning, end) in UTF-16 units
     pub fn find(&self, t: &str) -> Vec<(String, usize, usize)> {
         let Some(a) = &self.all else { return vec![] };
         let mut o = vec![];

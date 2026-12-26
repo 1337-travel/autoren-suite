@@ -1,4 +1,4 @@
-//! Zusammengestelltes Buch: gemeinsame Grundlage aller Exporte.
+//! Compiled book: common basis of all exports.
 use crate::doc::Node;
 use crate::project::Project;
 use anyhow::Result;
@@ -14,7 +14,7 @@ pub struct Unit {
     pub title: String,
     pub synopsis: String,
     pub depth: usize,
-    /// Laufende Nummer bei Teilen und Kapiteln (0 = ohne Nummer)
+    /// Order number for parts and chapters (0 = without number)
     pub number: usize,
     pub node: Node,
     pub meta: Map<String, Value>,
@@ -34,10 +34,10 @@ pub struct Book {
     pub units: Vec<Unit>,
     pub comments: BTreeMap<String, Value>,
     pub sources: BTreeMap<String, Value>,
-    /// Zitierstil: mitgelieferter Name oder eigene CSL-Datei
+    /// Citation style: included name or own CSL file
     pub cite_style: String,
     pub csl: Option<String>,
-    /// Eigene Schriften des Projekts: Familie, Stärke, kursiv, Datei
+    /// Own fonts of the project: family, strength, italics, file
     #[serde(skip)]
     pub fonts: Vec<(String, String, bool, Vec<u8>)>,
     #[serde(skip)]
@@ -45,7 +45,7 @@ pub struct Book {
 }
 
 impl Book {
-    /// Erst nach der Auswahl von Ausgabe und Band prüfen.
+    /// Check only after selection of output and volume.
     pub fn require_images(&self) -> Result<()> {
         for unit in &self.units {
             let mut missing = false;
@@ -61,8 +61,7 @@ impl Book {
         Ok(())
     }
 
-    /// `resolve_changes`: vorgeschlagene Änderungen für die Ausgabe wie „abgelehnt“ behandeln (Originaltext),
-    /// damit nichts Unbestätigtes gedruckt wird.
+    /// When resolve_changes is set, export the original text as if suggested changes had been rejected.
     pub fn compile(p: &mut Project, only: Option<&[String]>, resolve_changes: bool) -> Result<Book> {
         let s = p.collection_get("settings", "project");
         let g = |k: &str| s.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
@@ -79,7 +78,7 @@ impl Book {
             ..Default::default()
         };
         let list = p.manuscript(true)?;
-        // Ausgewählte Knoten samt allem darunter
+        // Selected nodes and all of them
         let mut take_depth: Option<usize> = None;
         let (mut parts, mut chapters) = (0, 0);
         for (depth, m) in list {
@@ -144,7 +143,7 @@ impl Book {
         }
         Ok(b)
     }
-    /// Nur behalten, was in diese Ausgabe gehört: „druck“ oder „ebook“ (Angabe `only` am Kapitel oder an der Szene).
+    /// Filter chapters and scenes by their only field for print (druck) or ebook (ebook).
     pub fn keep(&mut self, what: &str) {
         let mut cut: Option<usize> = None;
         self.units.retain(|u| {
@@ -159,7 +158,7 @@ impl Book {
             !other
         });
     }
-    /// Only drop empty planning placeholders. Keep images, notes, breaks and other non-text nodes.
+    /// Only drop empty planning placesholders. Keep images, notes, breaks and other non-text nodes.
     pub fn omit_blank_scenes(&mut self) {
         self.units.retain(|u| {
             u.kind != "scene" || u.node.content.iter().any(|p| {

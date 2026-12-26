@@ -1,4 +1,4 @@
-//! Markdown lesen und schreiben (Spiegel, Import, Export).
+//! Read and write markdown (mirror, import, export).
 use crate::doc::{Mark, Node};
 
 fn esc(s: &str) -> String {
@@ -53,7 +53,7 @@ pub fn inline(n: &[Node], notes: &mut Vec<String>) -> String {
             }
             "citation" => {
                 if c.attr("keys").is_empty() && !c.attr("tag").is_empty() {
-                    // Aus Word: Platzhalter, bis der Beleg über die Kennung wiedergefunden ist
+                    // From Word: Placeholder until the proof of the identification is found
                     o.push_str(&format!("\u{E000}{}\u{E001}{}\u{E002}", c.attr("tag"), c.attr("text")));
                     continue;
                 }
@@ -132,7 +132,7 @@ fn blocks(v: &[Node], pre: &str, o: &mut String, notes: &mut Vec<String>) {
     }
 }
 
-/// Beleg im Text: `[@kant1781]`, `[@kant1781; @arendt, S. 12]`, `[vgl. @kant1781, S. 5]`.
+/// Inline citations include [@kant1781], [@kant1781; @arendt, S. 12] and [vgl. @kant1781, S. 5].
 fn cite(r: &str) -> Option<(Node, usize)> {
     let b = r.strip_prefix('[')?;
     let e = b.find([']', '[', '\n'])?;
@@ -165,7 +165,7 @@ fn cite(r: &str) -> Option<(Node, usize)> {
     }
     Some((n, e + 2))
 }
-/// Einfache Inline-Auszeichnung (auch für Fußnotentexte).
+/// Simple inline award (also for footnote texts).
 pub fn parse_inline(s: &str) -> Vec<Node> {
     let mut out = vec![];
     parse_run(s, &[], &mut out, &Default::default());
@@ -233,7 +233,7 @@ fn parse_run(s: &str, marks: &[Mark], out: &mut Vec<Node>, notes: &Notes) {
                 if at == 0 || esc {
                     from = at + close.len();
                 } else if longer {
-                    // „**“ innerhalb von „*“: überspringen
+                    // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
                     from = at + 2;
                 } else if body[..at].ends_with(char::is_whitespace) {
                     from = at + close.len();

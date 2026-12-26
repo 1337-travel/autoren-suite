@@ -1,12 +1,12 @@
 import { api } from '../api';
 import { t } from '../i18n';
-import { te } from '../meldungen';
+import { te } from '../messages';
 import { get, project, run, set, setPrefs, toast } from '../store';
 import { menu } from '../ui/kit';
 import { at, blocks, blockText } from './pos';
 import { paint, views } from './SceneEditor';
 
-/** Grammatik und Zeichensetzung beim Schreiben, absatzweise und ohne Internet. Der Absatz, an dem gerade getippt wird, kommt erst nach einer Pause dran. */
+/** Grammar and punctuation when writing, in place and without the Internet. The paragraph on which you just typed comes only after a break. */
 export type Fault = [from: number, to: number, msg: string, rep: string[], rule: string];
 const known = new Map<string, Map<string, Fault[]>>();
 const timers = new Map<string, number>();
@@ -14,7 +14,7 @@ const lang = () => String(project().lang ?? 'de');
 export const grammarOn = () => get().prefs.grammatik !== false && /^(de|en)/.test(lang());
 const off = () => (get().prefs.grammatikAus ?? []) as string[];
 
-/** Absätze prüfen. Leere Liste, wenn es für die Sprache keine Prüfung gibt. */
+/** Check paragraphs. Empty list if there is no check for the language. */
 export const faults = (texts: string[]) => api<{ hits?: Fault[][] }>('grammar.check', { lang: lang(), blocks: texts, off: off() }).then((r) => r.hits ?? []);
 
 async function check(id: string) {
@@ -50,7 +50,7 @@ export async function ruleOff(rule: string) {
   regrammar();
   toast(t('Diese Regel meldet sich nicht mehr'), 'ok', { label: t('Rückgängig'), run: () => void setPrefs({ grammatikAus: off().filter((x) => x !== rule) }).then(regrammar) });
 }
-/** So liest man den Vorschlag: führendes Komma und Leerraum werden sichtbar. */
+/** This is how you read the proposal: leading comma and empty space become visible. */
 export const shown = (rep: string, old: string) => (rep.trim() ? `${/^\s*,/.test(rep) && !/^\s*,/.test(old) ? '…' : ''}${rep.trim()}` : t('„{0}“ streichen', old.trim()));
 
 addEventListener('contextmenu', (e) => {
@@ -60,7 +60,7 @@ addEventListener('contextmenu', (e) => {
   if (!el || !v || (e.target as HTMLElement).closest('.schreibfehler')) return;
   e.preventDefault();
   const [msg, rep, rule] = JSON.parse(el.dataset.fehler!) as [string, string[], string];
-  // Die Stelle kann durch andere Auszeichnungen in mehrere Stücke zerfallen
+  // The place can disintegrate into several pieces by other awards
   const all = [...v.dom.querySelectorAll<HTMLElement>('.grammatik')].filter((x) => x.dataset.fehler === el.dataset.fehler && x.parentElement?.closest('p,h1,h2,h3,h4,h5,h6,li,div') === el.parentElement?.closest('p,h1,h2,h3,h4,h5,h6,li,div'));
   const i = all.indexOf(el);
   let a = i;

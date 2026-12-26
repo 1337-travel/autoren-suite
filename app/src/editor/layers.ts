@@ -2,7 +2,7 @@ import { api } from '../api';
 import { flushAll, get, run } from '../store';
 import { paint, views } from './SceneEditor';
 
-/** Codex-Namen im Text unterstreichen, kurz nach dem Tippen aktualisieren. */
+/** Underline codex names in text shortly after typing. */
 const timers = new Map<string, number>();
 async function scan(ids: string[]) {
   const on = get().prefs.codexZeigen !== false && Object.keys(get().codex).length > 0;
@@ -19,7 +19,7 @@ addEventListener('bereit', (e) => later((e as CustomEvent).detail, 60));
 addEventListener('getippt', (e) => later((e as CustomEvent).detail, 1500));
 export const rescan = () => { if (views.size) void scan([...views.keys()]); };
 
-/** Blick: nur Dialog, nur Verben … hervorheben, alles andere tritt zurück. */
+/** Look: only dialogue, only verbs ... highlight, everything else steps back. */
 export const VIEWS_ON: [string, string][] = [['', 'Alles gleich'], ['dialog', 'Nur wörtliche Rede'], ['erzaehlung', 'Nur Erzähltext'], ['verb', 'Verben'], ['adjektiv', 'Adjektive'], ['adverb', 'Adverbien'], ['nomen', 'Substantive'], ['satzlaenge', 'Satzlängen in Farbe']];
 let was = '';
 async function look(ids: string[]) {
