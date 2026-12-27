@@ -16,12 +16,11 @@ fn alle_laeden() {
     p.collection_put("sources", "q", &json!({"key":"mann1901","type":"book","title":"Buddenbrooks","author":"Mann, Thomas","year":"1901","publisher":"S. Fischer"}), true).unwrap();
     p.collection_put("settings", "project", &json!({"author":"Ben Test","description":"Ein Roman."}), false).unwrap();
     let b = Book::compile(&mut p, None, true).unwrap();
-    std::fs::create_dir_all("/tmp/satz").unwrap();
     for store in ["generisch", "kindle", "apple", "kobo", "tolino"] {
         let pl = b.units.iter().filter(|u| u.kind == "chapter").enumerate().map(|(i, u)| (u.id.clone(), i as u32 * 12 + 7)).collect();
         let o = Opts { store: store.into(), cover: sha.clone(), cover_alt: "Titelbild".into(), page_list: pl, print_isbn: "978-3-16-148410-0".into(), identifier: "urn:uuid:0190a1b2-0000-7000-8000-000000000001".into(), drop_cap: true, chapter_number: "nummer".into(), toc_page: store == "kindle", ..Default::default() };
         let (d, r) = build(&b, &o).unwrap();
-        std::fs::write(format!("/tmp/satz/{store}.epub"), d).unwrap();
+        std::fs::write(t.path().join(format!("{store}.epub")), d).unwrap();
         assert_eq!(r.errors(), 0, "{store}: {:?}", r.checks);
     }
 }
@@ -45,8 +44,7 @@ fn riesenkapitel_wird_geteilt() {
     a.node.content.insert(n - 5, par("Spät ", Node::new("footnote").with("text", "Die letzte Note")));
     let words = b.words();
     let (d, r) = build(&b, &Opts { store: "kindle".into(), identifier: "x".into(), print_isbn: "978-3-16-148410-0".into(), page_list: [(id.clone(), 300)].into(), ..Default::default() }).unwrap();
-    std::fs::create_dir_all("/tmp/satz").unwrap();
-    std::fs::write("/tmp/satz/riese.epub", &d).unwrap();
+    std::fs::write(t.path().join("large.epub"), &d).unwrap();
     assert_eq!(r.errors(), 0, "{:?}", r.checks);
     let mut z = zip::ZipArchive::new(std::io::Cursor::new(&d)).unwrap();
     let (mut parts, mut seen) = (0, 0);
@@ -107,7 +105,7 @@ fn sonderformen() {
     for (n, lang, o) in [("chat", "de", Opts { chapter_image: "karte".into(), sep_image: a.clone(), ..Default::default() }), ("arabisch", "ar", Opts::default()), ("bilderbuch", "de", Opts { fixed: (1024, 768), cover: a.clone(), store: "kindle".into(), ..Default::default() })] {
         b.lang = lang.into();
         let (d, r) = build(&b, &Opts { identifier: "x".into(), ..o }).unwrap();
-        std::fs::write(format!("/tmp/satz/{n}.epub"), &d).unwrap();
+        std::fs::write(t.path().join(format!("{n}.epub")), &d).unwrap();
         assert_eq!(r.errors(), 0, "{n}: {:?}", r.checks);
     }
 }
